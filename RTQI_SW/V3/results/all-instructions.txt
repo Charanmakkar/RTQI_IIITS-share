@@ -1,0 +1,13 @@
+sudo apt update
+sudo apt install -y python3-venv python3-picamera2
+
+python3 -m venv --system-site-packages .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -r requirements-rpi5.txt
+----------------------------------------------------
+cd ~/RTQI_SW
+sudo apt update -y
+sudo apt install -y python3-full python3-venv python3-picamera2
+
+python3 -m venv --system-site-packages .venv_rpi
+.venv_rpi/bin/python -m pip install -r requirements-rpi5.txt

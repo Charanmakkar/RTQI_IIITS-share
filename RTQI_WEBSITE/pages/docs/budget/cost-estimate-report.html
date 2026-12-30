@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCB Cost Estimate Report (INR) — RTQI_IIITS</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="mobile-bar">
+  <a class="mobile-bar-title" href="../../../index.html">RTQI_IIITS</a>
+  <div class="mobile-bar-actions">
+    <button type="button" class="mobile-icon-btn" data-search-trigger aria-label="Search documentation"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <button type="button" class="mobile-icon-btn" data-theme-toggle data-icon-only aria-label="Toggle dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    <button type="button" class="menu-btn" aria-controls="sidebar" aria-expanded="false"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg><span>Menu</span></button>
+  </div>
+</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+    <div class="brand">
+      <a class="brand-link" href="../../../index.html">
+        <div class="brand-badge">Dec 2026 • v2.0 Unified</div>
+        <div class="brand-title">RTQI_IIITS</div>
+        <p>Real-Time Quality Inspection<br>Master Engineering Portal</p>
+      </a>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-label">Overview</div>
+      <a href="../../../index.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Project Home</a>
+      <div class="nav-label">Full Portals (Complete)</div>
+      <a href="../../../hw-portal/index.html" class="nav-portal-hw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>HW Engineering Portal</a>
+      <a href="../../../sw-portal/index.html" class="nav-portal-sw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>SW Engineering Portal</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="../../../pages/evaluation.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>RPi 5 vs Jetson Nano</a>
+      <a href="../../../pages/rpi5-4gb-plan.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering Summaries</div>
+      <a href="../../../pages/hardware.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>Hardware (RPi5_HAT)</a>
+      <a href="../../../pages/software.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Software (RTQI_SW)</a>
+      <a href="../../../pages/planning.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><path d="M9 3v15M15 6v15"/></svg></span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Library</div>
+      <a href="../../../pages/budget.html" class="active" aria-current="page"><span class="nav-icon"><span class="nav-icon-rupee" aria-hidden="true">₹</span></span>Budget &amp; Costing (INR)</a>
+      <a href="../../../pages/reports.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>All Web Docs (38+14)</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Web Edition:</strong> Full Content<br><strong>Offline Ready:</strong> Zero Raw Files</div>
+  </aside>
+  <main class="main" id="main-content" tabindex="-1">
+    <div class="topbar" role="region" aria-label="Portal controls">
+      <div class="topbar-left">
+        <span class="topbar-context">PCB Cost Estimate Report (INR)</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="tb-btn tb-search" data-search-trigger aria-label="Search all 81 pages">
+          <span class="tb-search-label"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search all docs…</span></span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button type="button" class="tb-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark Mode</span></button>
+        <button type="button" class="tb-btn" onclick="window.print()" aria-label="Print or save as PDF"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+      </div>
+    </div>
+    <div class="content-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Home</a>
+      <span class="sep">/</span>
+      <a href="../../reports.html">Docs Library</a>
+      <span class="sep">/</span>
+      <a href="../../budget.html">Budget &amp; Costing</a>
+      <span class="sep">/</span>
+      <span>PCB Cost Estimate Report (INR)</span>
+    </nav>
+    <header class="hero">
+      <span class="hero-tag">Cost Report • Web Edition</span>
+      <h1>PCB Cost Estimate Report (INR)</h1>
+      <p>Executive summary of landed prototype &amp; pilot-volume PCB manufacturing pricing in INR ₹.</p>
+      <div class="meta-bar"><span class="meta-chip">31 Lines</span><span class="meta-chip">1.9 KB</span><span class="meta-chip">Full Document</span></div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+        <a href="../../budget.html" class="btn">← Budget &amp; Costing</a>
+        <a href="../../reports.html" class="btn">All Documentation</a>
+      </div>
+    </header>
+    <div class="card doc-body">
+<h2 id="rtqi-pcb-manufacturing-cost-estimate-all-figures-in-inr">RTQI PCB Manufacturing Cost Estimate (All Figures in INR ₹)</h2>
+<p><strong>Conversion Basis:</strong> <code>₹92.90 / USD</code> (reference rate recorded in <code>Procurement_Assumptions!B4</code>) <strong>Workbook:</strong> <a href="rtqi-pcb-manufacture-cost-estimate.html">RTQI_PCB_Manufacture_Cost_Estimate.xlsx</a> (7 formula-driven sheets, <strong>all values formatted in INR <code>₹</code></strong>, <strong>0 formula errors</strong>)</p>
+<p>&lt;strong&gt;[Figure: Cost Comparison Charts]&lt;/strong&gt;</p>
+<h3 id="executive-cost-summary-1-board-all-in-landed-in-inr">Executive Cost Summary (1× Board, All-In Landed in INR ₹)</h3>
+<p><em>Includes raw BOM, bare PCB fab (5-pc MOQ), ENIG, stencil, setup, shipping, customs/GST, accessories (L1/L5 antenna, coin cell, 15 mm standoffs, XT30 cable, 45 W+ PD PSU for RPi5), and a 15% contingency buffer.</em></p>
+<div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Jetson HAT (4-Layer, 100×79 mm)</th><th>RPi5 HAT+ (2-Layer, 65×56 mm)</th><th><strong>Both Together (1× Each)</strong></th></tr></thead><tbody><tr><td><strong>Budget Imported (JLCPCB + LCSC)</strong></td><td><strong>₹27,100</strong></td><td><strong>₹27,734</strong></td><td><strong>₹48,566</strong> <em>(combined DHL saves ₹6,268)</em></td></tr><tr><td><strong>India Domestic (LionCircuits — 18% GST ITC)</strong></td><td><strong>₹33,399</strong></td><td><strong>₹30,274</strong></td><td><strong>₹63,672</strong> <em>(zero customs hassle)</em></td></tr><tr><td><strong>Full Turnkey Premium (PCBWay + DigiKey)</strong></td><td><em>see workbook</em></td><td><strong>₹39,146</strong></td><td><em>see workbook</em></td></tr></tbody></table></div>
+<h3 id="raw-bom-cost-only-1-populated-board-ex-fab-tax-shipping">Raw BOM Cost Only (1× Populated Board, Ex-Fab/Tax/Shipping)</h3>
+<div class="table-wrap"><table><thead><tr><th>Design</th><th>LCSC (₹)</th><th>DigiKey (₹)</th><th>India Dom. (₹)</th></tr></thead><tbody><tr><td><strong>Jetson Nano B01 HAT (92 placed + 11 DNP)</strong></td><td>₹6,753</td><td>— <em>(see sheet)</em></td><td>₹10,342</td></tr><tr><td><strong>RPi5 HAT+ (96 placed + 2 DNP <code>R9/R10</code> + 11 DNP)</strong></td><td>₹6,826</td><td>₹8,894</td><td>₹10,524</td></tr></tbody></table></div>
+<h4 id="top-5-cost-drivers-75-of-entire-bom">Top 5 Cost Drivers (~75% of Entire BOM)</h4>
+<ol><li><strong><code>U1</code> <code>NEO-F10N-01B</code></strong> (dual-band L1/L5 GNSS): ₹1,291 – ₹1,507</li><li><strong><code>J6</code> <code>ESQ-120-44-G-D</code></strong> (Samtec 2×20 elevated socket): ₹1,254 – ₹1,375 <em>(generic 15 mm stacking header is <strong>~₹111</strong>, saving <strong>~₹1,200/board</strong>!)</em></li><li><strong><code>U4</code> <code>DS3231SN#</code></strong> (authentic ADI/Maxim RTC): ₹910 – ₹1,389</li><li><strong><code>U2</code> <code>ISM330DHCXTR</code></strong> (6-axis IMU): ₹799 – ₹1,003</li><li><strong><code>U6</code> <code>LM76005RNPR</code></strong> (5 A buck regulator): ₹567 – ₹657</li></ol>
+</div>
+    <footer>RTQI_IIITS Portal • PCB Cost Estimate Report (INR) • <a href="../../reports.html">Back to Docs Library</a> • <a href="../../../index.html">Home</a></footer>
+  </div></main>
+</div>
+<script src="../../../assets/js/search-index.js"></script>
+<script src="../../../assets/js/nav-tree.js"></script>
+<script src="../../../assets/js/portal-core.js"></script>
+<script src="../../../assets/js/app.js"></script>
+</body>
+</html>

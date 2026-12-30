@@ -1,0 +1,775 @@
+{
+  "source_library_templates": [
+    {
+      "altium_source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+      "source_footprint": "CAPC1005X55X25LL05T10",
+      "native_footprint": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.pretty/CAPC1005X55X25LL05T10.kicad_mod",
+      "native_step": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/CAPC1005X55X25LL05T10-Altium-library-extrusions.step",
+      "step_sha256": "6746c2b6955732cc2a456aa7e60ced609a168811b069064d4f699f0e226e8704",
+      "body_count": 3,
+      "body_geometry": [
+        {
+          "source_record": 0,
+          "source_id": "{90C71D54-A743-4E39-9B78-59E50E4030C2}",
+          "source_color_rgb": [
+            0.7529411764705882,
+            0.7529411764705882,
+            0.7529411764705882
+          ],
+          "vertices_local_mm": [
+            [
+              0.27500072,
+              0.27500072
+            ],
+            [
+              0.27500072,
+              -0.27500072
+            ],
+            [
+              0.52500022,
+              -0.27500072
+            ],
+            [
+              0.52500022,
+              0.27500072
+            ]
+          ],
+          "bottom_mm": 0.0,
+          "top_mm": 0.5499989,
+          "source_outline_vertices": 4,
+          "source_xy_raw": [
+            [
+              108268.0,
+              108268.0
+            ],
+            [
+              108268.0,
+              -108268.0
+            ],
+            [
+              206693.0,
+              -108268.0
+            ],
+            [
+              206693.0,
+              108268.0
+            ]
+          ],
+          "source_properties": {
+            "V7_LAYER": "MECHANICAL13",
+            "NAME": " ",
+            "KIND": "0",
+            "SUBPOLYINDEX": "-1",
+            "UNIONINDEX": "0",
+            "ARCRESOLUTION": "0.5mil",
+            "ISSHAPEBASED": "FALSE",
+            "CAVITYHEIGHT": "0mil",
+            "STANDOFFHEIGHT": "0mil",
+            "OVERALLHEIGHT": "21.6535mil",
+            "BODYPROJECTION": "0",
+            "BODYCOLOR3D": "12632256",
+            "BODYOPACITY3D": "1.000",
+            "IDENTIFIER": "",
+            "TEXTURE": "",
+            "TEXTURECENTERX": "0mil",
+            "TEXTURECENTERY": "0mil",
+            "TEXTURESIZEX": "0mil",
+            "TEXTURESIZEY": "0mil",
+            "TEXTUREROTATION": " 3.60000000000000E+0002",
+            "MODELID": "{90C71D54-A743-4E39-9B78-59E50E4030C2}",
+            "MODEL.CHECKSUM": "2675818285",
+            "MODEL.EMBED": "FALSE",
+            "MODEL.NAME": "",
+            "MODEL.2D.X": "0mil",
+            "MODEL.2D.Y": "0mil",
+            "MODEL.2D.ROTATION": "0.000",
+            "MODEL.3D.ROTX": "0.000",
+            "MODEL.3D.ROTY": "0.000",
+            "MODEL.3D.ROTZ": "0.000",
+            "MODEL.3D.DZ": "0mil",
+            "MODEL.MODELTYPE": "0",
+            "MODEL.EXTRUDED.MINZ": "0mil",
+            "MODEL.EXTRUDED.MAXZ": "21.6535mil"
+          },
+          "source_outline_hex": "0400000000000000c06efa4000000000c06efa4000000000c06efa4000000000c06efac000000000283b094100000000c06efac000000000283b094100000000c06efa40"
+        },
+        {
+          "source_record": 1,
+          "source_id": "{90C71D54-A743-4E39-9B78-59E50E4030C2}",
+          "source_color_rgb": [
+            0.7529411764705882,
+            0.7529411764705882,
+            0.7529411764705882
+          ],
+          "vertices_local_mm": [
+            [
+              -0.52500022,
+              0.27500072
+            ],
+            [
+              -0.52500022,
+              -0.27500072
+            ],
+            [
+              -0.27499818,
+              -0.27500072
+            ],
+            [
+              -0.27499818,
+              0.27500072
+            ]
+          ],
+          "bottom_mm": 0.0,
+          "top_mm": 0.5499989,
+          "source_outline_vertices": 4,
+          "source_xy_raw": [
+            [
+              -206693.0,
+              108268.0
+            ],
+            [
+              -206693.0,
+              -108268.0
+            ],
+            [
+              -108267.0,
+              -108268.0
+            ],
+            [
+              -108267.0,
+              108268.0
+            ]
+          ],
+          "source_properties": {
+            "V7_LAYER": "MECHANICAL13",
+            "NAME": " ",
+            "KIND": "0",
+            "SUBPOLYINDEX": "-1",
+            "UNIONINDEX": "0",
+            "ARCRESOLUTION": "0.5mil",
+            "ISSHAPEBASED": "FALSE",
+            "CAVITYHEIGHT": "0mil",
+            "STANDOFFHEIGHT": "0mil",
+            "OVERALLHEIGHT": "21.6535mil",
+            "BODYPROJECTION": "0",
+            "BODYCOLOR3D": "12632256",
+            "BODYOPACITY3D": "1.000",
+            "IDENTIFIER": "",
+            "TEXTURE": "",
+            "TEXTURECENTERX": "0mil",
+            "TEXTURECENTERY": "0mil",
+            "TEXTURESIZEX": "0mil",
+            "TEXTURESIZEY": "0mil",
+            "TEXTUREROTATION": " 3.60000000000000E+0002",
+            "MODELID": "{90C71D54-A743-4E39-9B78-59E50E4030C2}",
+            "MODEL.CHECKSUM": "2675818285",
+            "MODEL.EMBED": "FALSE",
+            "MODEL.NAME": "",
+            "MODEL.2D.X": "0mil",
+            "MODEL.2D.Y": "0mil",
+            "MODEL.2D.ROTATION": "0.000",
+            "MODEL.3D.ROTX": "0.000",
+            "MODEL.3D.ROTY": "0.000",
+            "MODEL.3D.ROTZ": "0.000",
+            "MODEL.3D.DZ": "0mil",
+            "MODEL.MODELTYPE": "0",
+            "MODEL.EXTRUDED.MINZ": "0mil",
+            "MODEL.EXTRUDED.MAXZ": "21.6535mil"
+          },
+          "source_outline_hex": "0400000000000000283b09c100000000c06efa4000000000283b09c100000000c06efac000000000b06efac000000000c06efac000000000b06efac000000000c06efa40"
+        },
+        {
+          "source_record": 2,
+          "source_id": "{4D833C1D-CD3F-4C7C-A572-5A059447F6CA}",
+          "source_color_rgb": [
+            0.8117647058823529,
+            0.788235294117647,
+            0.7098039215686275
+          ],
+          "vertices_local_mm": [
+            [
+              -0.27499818,
+              0.27500072
+            ],
+            [
+              -0.27499818,
+              -0.27500072
+            ],
+            [
+              0.27500072,
+              -0.27500072
+            ],
+            [
+              0.27500072,
+              0.27500072
+            ]
+          ],
+          "bottom_mm": 0.0,
+          "top_mm": 0.5499989,
+          "source_outline_vertices": 4,
+          "source_xy_raw": [
+            [
+              -108267.0,
+              108268.0
+            ],
+            [
+              -108267.0,
+              -108268.0
+            ],
+            [
+              108268.0,
+              -108268.0
+            ],
+            [
+              108268.0,
+              108268.0
+            ]
+          ],
+          "source_properties": {
+            "V7_LAYER": "MECHANICAL13",
+            "NAME": " ",
+            "KIND": "0",
+            "SUBPOLYINDEX": "-1",
+            "UNIONINDEX": "0",
+            "ARCRESOLUTION": "0.5mil",
+            "ISSHAPEBASED": "FALSE",
+            "CAVITYHEIGHT": "0mil",
+            "STANDOFFHEIGHT": "0mil",
+            "OVERALLHEIGHT": "21.6535mil",
+            "BODYPROJECTION": "0",
+            "BODYCOLOR3D": "11913679",
+            "BODYOPACITY3D": "1.000",
+            "IDENTIFIER": "",
+            "TEXTURE": "",
+            "TEXTURECENTERX": "0mil",
+            "TEXTURECENTERY": "0mil",
+            "TEXTURESIZEX": "0mil",
+            "TEXTURESIZEY": "0mil",
+            "TEXTUREROTATION": " 3.60000000000000E+0002",
+            "MODELID": "{4D833C1D-CD3F-4C7C-A572-5A059447F6CA}",
+            "MODEL.CHECKSUM": "2676479726",
+            "MODEL.EMBED": "FALSE",
+            "MODEL.NAME": "",
+            "MODEL.2D.X": "0mil",
+            "MODEL.2D.Y": "0mil",
+            "MODEL.2D.ROTATION": "0.000",
+            "MODEL.3D.ROTX": "0.000",
+            "MODEL.3D.ROTY": "0.000",
+            "MODEL.3D.ROTZ": "0.000",
+            "MODEL.3D.DZ": "0mil",
+            "MODEL.MODELTYPE": "0",
+            "MODEL.EXTRUDED.MINZ": "0mil",
+            "MODEL.EXTRUDED.MAXZ": "21.6535mil"
+          },
+          "source_outline_hex": "0400000000000000b06efac000000000c06efa4000000000b06efac000000000c06efac000000000c06efa4000000000c06efac000000000c06efa4000000000c06efa40"
+        }
+      ],
+      "board_models_with_same_footprint_name": [
+        {
+          "reference": "C24",
+          "board_model": "3D/ExtrudedBoardModels/C24-Altium-extrusions.step",
+          "geometry_matches_within_0.00001_mm": true
+        }
+      ]
+    },
+    {
+      "altium_source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+      "source_footprint": "DIOD-SOD123-2_V",
+      "native_footprint": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.pretty/DIOD-SOD123-2_V.kicad_mod",
+      "native_step": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/DIOD-SOD123-2_V-Altium-library-extrusions.step",
+      "step_sha256": "0a3b2c24c2316ffb98dfa2c1dbb8eb4b6373678c353f0337460b09756b6b6f04",
+      "body_count": 1,
+      "body_geometry": [
+        {
+          "source_record": 0,
+          "source_id": "{9B844D61-51B3-45A5-BD55-04E01F1FD011}",
+          "source_color_rgb": [
+            0.5019607843137255,
+            0.5019607843137255,
+            0.5019607843137255
+          ],
+          "vertices_local_mm": [
+            [
+              -1.34999984,
+              0.77499972
+            ],
+            [
+              -1.34999984,
+              -0.77499972
+            ],
+            [
+              1.34999984,
+              -0.77499972
+            ],
+            [
+              1.34999984,
+              0.77499972
+            ]
+          ],
+          "bottom_mm": 0.0,
+          "top_mm": 1.44999964,
+          "source_outline_vertices": 4,
+          "source_xy_raw": [
+            [
+              -531496.0,
+              305118.0
+            ],
+            [
+              -531496.0,
+              -305118.0
+            ],
+            [
+              531496.0,
+              -305118.0
+            ],
+            [
+              531496.0,
+              305118.0
+            ]
+          ],
+          "source_properties": {
+            "V7_LAYER": "MECHANICAL13",
+            "NAME": " ",
+            "KIND": "0",
+            "SUBPOLYINDEX": "-1",
+            "UNIONINDEX": "0",
+            "ARCRESOLUTION": "0.5mil",
+            "ISSHAPEBASED": "FALSE",
+            "CAVITYHEIGHT": "0mil",
+            "STANDOFFHEIGHT": "0mil",
+            "OVERALLHEIGHT": "57.0866mil",
+            "BODYPROJECTION": "0",
+            "BODYCOLOR3D": "8421504",
+            "BODYOPACITY3D": "1.000",
+            "IDENTIFIER": "55,52,55,52",
+            "TEXTURE": "",
+            "TEXTURECENTERX": "0mil",
+            "TEXTURECENTERY": "0mil",
+            "TEXTURESIZEX": "0mil",
+            "TEXTURESIZEY": "0mil",
+            "TEXTUREROTATION": " 0.00000000000000E+0000",
+            "MODELID": "{9B844D61-51B3-45A5-BD55-04E01F1FD011}",
+            "MODEL.CHECKSUM": "2648998041",
+            "MODEL.EMBED": "FALSE",
+            "MODEL.NAME": "",
+            "MODEL.2D.X": "0mil",
+            "MODEL.2D.Y": "0mil",
+            "MODEL.2D.ROTATION": "0.000",
+            "MODEL.3D.ROTX": "0.000",
+            "MODEL.3D.ROTY": "0.000",
+            "MODEL.3D.ROTZ": "0.000",
+            "MODEL.3D.DZ": "0mil",
+            "MODEL.MODELTYPE": "0",
+            "MODEL.EXTRUDED.MINZ": "0mil",
+            "MODEL.EXTRUDED.MAXZ": "57.0866mil"
+          },
+          "source_outline_hex": "0400000000000000503820c100000000789f124100000000503820c100000000789f12c1000000005038204100000000789f12c1000000005038204100000000789f1241"
+        }
+      ],
+      "board_models_with_same_footprint_name": [
+        {
+          "reference": "D2",
+          "board_model": "3D/ExtrudedBoardModels/D2-Altium-extrusions.step",
+          "geometry_matches_within_0.00001_mm": true
+        },
+        {
+          "reference": "D3",
+          "board_model": "3D/ExtrudedBoardModels/D3-Altium-extrusions.step",
+          "geometry_matches_within_0.00001_mm": true
+        }
+      ]
+    },
+    {
+      "altium_source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+      "source_footprint": "MURA-1210_H_2.7_M",
+      "native_footprint": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.pretty/MURA-1210_H_2.7_M.kicad_mod",
+      "native_step": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/MURA-1210_H_2.7_M-Altium-library-extrusions.step",
+      "step_sha256": "8518855de4564cdf8256c80a5721b84378b3609baf162a4b3f623435e7f4437e",
+      "body_count": 3,
+      "body_geometry": [
+        {
+          "source_record": 0,
+          "source_id": "{908731BA-003C-4605-8105-0EB109A89B25}",
+          "source_color_rgb": [
+            0.8117647058823529,
+            0.788235294117647,
+            0.7098039215686275
+          ],
+          "vertices_local_mm": [
+            [
+              -1.44999964,
+              1.34999984
+            ],
+            [
+              -1.44999964,
+              -1.34999984
+            ],
+            [
+              1.44999964,
+              -1.34999984
+            ],
+            [
+              1.44999964,
+              1.34999984
+            ]
+          ],
+          "bottom_mm": 0.0,
+          "top_mm": 2.69999968,
+          "source_outline_vertices": 4,
+          "source_xy_raw": [
+            [
+              -570866.0,
+              531496.0
+            ],
+            [
+              -570866.0,
+              -531496.0
+            ],
+            [
+              570866.0,
+              -531496.0
+            ],
+            [
+              570866.0,
+              531496.0
+            ]
+          ],
+          "source_properties": {
+            "V7_LAYER": "MECHANICAL13",
+            "NAME": " ",
+            "KIND": "0",
+            "SUBPOLYINDEX": "-1",
+            "UNIONINDEX": "0",
+            "ARCRESOLUTION": "0.5mil",
+            "ISSHAPEBASED": "FALSE",
+            "CAVITYHEIGHT": "0mil",
+            "STANDOFFHEIGHT": "0mil",
+            "OVERALLHEIGHT": "106.2992mil",
+            "BODYPROJECTION": "0",
+            "BODYCOLOR3D": "11913679",
+            "BODYOPACITY3D": "1.000",
+            "IDENTIFIER": "",
+            "TEXTURE": "",
+            "TEXTURECENTERX": "0mil",
+            "TEXTURECENTERY": "0mil",
+            "TEXTURESIZEX": "0mil",
+            "TEXTURESIZEY": "0mil",
+            "TEXTUREROTATION": " 0.00000000000000E+0000",
+            "MODELID": "{908731BA-003C-4605-8105-0EB109A89B25}",
+            "MODEL.CHECKSUM": "2687852639",
+            "MODEL.EMBED": "FALSE",
+            "MODEL.NAME": "",
+            "MODEL.2D.X": "0mil",
+            "MODEL.2D.Y": "0mil",
+            "MODEL.2D.ROTATION": "0.000",
+            "MODEL.3D.ROTX": "0.000",
+            "MODEL.3D.ROTY": "0.000",
+            "MODEL.3D.ROTZ": "0.000",
+            "MODEL.3D.DZ": "0mil",
+            "MODEL.MODELTYPE": "0",
+            "MODEL.EXTRUDED.MINZ": "0mil",
+            "MODEL.EXTRUDED.MAXZ": "106.2992mil"
+          },
+          "source_outline_hex": "0400000000000000e46b21c1000000005038204100000000e46b21c100000000503820c100000000e46b214100000000503820c100000000e46b21410000000050382041"
+        },
+        {
+          "source_record": 1,
+          "source_id": "{DA35D6E4-2453-4748-A2E3-45C65A4F1B20}",
+          "source_color_rgb": [
+            0.7529411764705882,
+            0.7529411764705882,
+            0.7529411764705882
+          ],
+          "vertices_local_mm": [
+            [
+              -1.75000158,
+              1.34999984
+            ],
+            [
+              -1.75000158,
+              -1.34999984
+            ],
+            [
+              -1.44999964,
+              -1.34999984
+            ],
+            [
+              -1.44999964,
+              1.34999984
+            ]
+          ],
+          "bottom_mm": 0.0,
+          "top_mm": 2.69999968,
+          "source_outline_vertices": 4,
+          "source_xy_raw": [
+            [
+              -688977.0,
+              531496.0
+            ],
+            [
+              -688977.0,
+              -531496.0
+            ],
+            [
+              -570866.0,
+              -531496.0
+            ],
+            [
+              -570866.0,
+              531496.0
+            ]
+          ],
+          "source_properties": {
+            "V7_LAYER": "MECHANICAL13",
+            "NAME": " ",
+            "KIND": "0",
+            "SUBPOLYINDEX": "-1",
+            "UNIONINDEX": "0",
+            "ARCRESOLUTION": "0.5mil",
+            "ISSHAPEBASED": "FALSE",
+            "CAVITYHEIGHT": "0mil",
+            "STANDOFFHEIGHT": "0mil",
+            "OVERALLHEIGHT": "106.2992mil",
+            "BODYPROJECTION": "0",
+            "BODYCOLOR3D": "12632256",
+            "BODYOPACITY3D": "1.000",
+            "IDENTIFIER": "",
+            "TEXTURE": "",
+            "TEXTURECENTERX": "0mil",
+            "TEXTURECENTERY": "0mil",
+            "TEXTURESIZEX": "0mil",
+            "TEXTURESIZEY": "0mil",
+            "TEXTUREROTATION": " 0.00000000000000E+0000",
+            "MODELID": "{DA35D6E4-2453-4748-A2E3-45C65A4F1B20}",
+            "MODEL.CHECKSUM": "2673580251",
+            "MODEL.EMBED": "FALSE",
+            "MODEL.NAME": "",
+            "MODEL.2D.X": "0mil",
+            "MODEL.2D.Y": "0mil",
+            "MODEL.2D.ROTATION": "0.000",
+            "MODEL.3D.ROTX": "0.000",
+            "MODEL.3D.ROTY": "0.000",
+            "MODEL.3D.ROTZ": "0.000",
+            "MODEL.3D.DZ": "0mil",
+            "MODEL.MODELTYPE": "0",
+            "MODEL.EXTRUDED.MINZ": "0mil",
+            "MODEL.EXTRUDED.MAXZ": "106.2992mil"
+          },
+          "source_outline_hex": "0400000000000000a20625c1000000005038204100000000a20625c100000000503820c100000000e46b21c100000000503820c100000000e46b21c10000000050382041"
+        },
+        {
+          "source_record": 2,
+          "source_id": "{DA35D6E4-2453-4748-A2E3-45C65A4F1B20}",
+          "source_color_rgb": [
+            0.7529411764705882,
+            0.7529411764705882,
+            0.7529411764705882
+          ],
+          "vertices_local_mm": [
+            [
+              1.44999964,
+              1.34999984
+            ],
+            [
+              1.44999964,
+              -1.34999984
+            ],
+            [
+              1.7499990399999998,
+              -1.34999984
+            ],
+            [
+              1.7499990399999998,
+              1.34999984
+            ]
+          ],
+          "bottom_mm": 0.0,
+          "top_mm": 2.69999968,
+          "source_outline_vertices": 4,
+          "source_xy_raw": [
+            [
+              570866.0,
+              531496.0
+            ],
+            [
+              570866.0,
+              -531496.0
+            ],
+            [
+              688976.0,
+              -531496.0
+            ],
+            [
+              688976.0,
+              531496.0
+            ]
+          ],
+          "source_properties": {
+            "V7_LAYER": "MECHANICAL13",
+            "NAME": " ",
+            "KIND": "0",
+            "SUBPOLYINDEX": "-1",
+            "UNIONINDEX": "0",
+            "ARCRESOLUTION": "0.5mil",
+            "ISSHAPEBASED": "FALSE",
+            "CAVITYHEIGHT": "0mil",
+            "STANDOFFHEIGHT": "0mil",
+            "OVERALLHEIGHT": "106.2992mil",
+            "BODYPROJECTION": "0",
+            "BODYCOLOR3D": "12632256",
+            "BODYOPACITY3D": "1.000",
+            "IDENTIFIER": "",
+            "TEXTURE": "",
+            "TEXTURECENTERX": "0mil",
+            "TEXTURECENTERY": "0mil",
+            "TEXTURESIZEX": "0mil",
+            "TEXTURESIZEY": "0mil",
+            "TEXTUREROTATION": " 0.00000000000000E+0000",
+            "MODELID": "{DA35D6E4-2453-4748-A2E3-45C65A4F1B20}",
+            "MODEL.CHECKSUM": "2673580251",
+            "MODEL.EMBED": "FALSE",
+            "MODEL.NAME": "",
+            "MODEL.2D.X": "0mil",
+            "MODEL.2D.Y": "0mil",
+            "MODEL.2D.ROTATION": "0.000",
+            "MODEL.3D.ROTX": "0.000",
+            "MODEL.3D.ROTY": "0.000",
+            "MODEL.3D.ROTZ": "0.000",
+            "MODEL.3D.DZ": "0mil",
+            "MODEL.MODELTYPE": "0",
+            "MODEL.EXTRUDED.MINZ": "0mil",
+            "MODEL.EXTRUDED.MAXZ": "106.2992mil"
+          },
+          "source_outline_hex": "0400000000000000e46b2141000000005038204100000000e46b214100000000503820c100000000a006254100000000503820c100000000a00625410000000050382041"
+        }
+      ],
+      "board_models_with_same_footprint_name": [
+        {
+          "reference": "C21",
+          "board_model": "3D/ExtrudedBoardModels/C21-Altium-extrusions.step",
+          "geometry_matches_within_0.00001_mm": true
+        },
+        {
+          "reference": "C22",
+          "board_model": "3D/ExtrudedBoardModels/C22-Altium-extrusions.step",
+          "geometry_matches_within_0.00001_mm": true
+        },
+        {
+          "reference": "C23",
+          "board_model": "3D/ExtrudedBoardModels/C23-Altium-extrusions.step",
+          "geometry_matches_within_0.00001_mm": true
+        }
+      ]
+    },
+    {
+      "altium_source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+      "source_footprint": "W16#H2_L",
+      "native_footprint": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.pretty/W16#H2_L.kicad_mod",
+      "native_step": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/W16#H2_L-Altium-library-extrusions.step",
+      "step_sha256": "a2f9e248781e7354235bca2c01ff6818f20e7a348931c5930d62efc8548012d5",
+      "body_count": 1,
+      "body_geometry": [
+        {
+          "source_record": 0,
+          "source_id": "{CD2AAB3B-5A50-4C61-B4B1-3A17606EA3E7}",
+          "source_color_rgb": [
+            0.5019607843137255,
+            0.5019607843137255,
+            0.5019607843137255
+          ],
+          "vertices_local_mm": [
+            [
+              -3.7999974799999996,
+              5.249999659999999
+            ],
+            [
+              -3.7999974799999996,
+              -5.249999659999999
+            ],
+            [
+              3.80000256,
+              -5.249999659999999
+            ],
+            [
+              3.80000256,
+              5.249999659999999
+            ]
+          ],
+          "bottom_mm": 0.09999979999999999,
+          "top_mm": 2.64999978,
+          "source_outline_vertices": 4,
+          "source_xy_raw": [
+            [
+              -1496062.0,
+              2066929.0
+            ],
+            [
+              -1496062.0,
+              -2066929.0
+            ],
+            [
+              1496064.0,
+              -2066929.0
+            ],
+            [
+              1496064.0,
+              2066929.0
+            ]
+          ],
+          "source_properties": {
+            "V7_LAYER": "MECHANICAL13",
+            "NAME": " ",
+            "KIND": "0",
+            "SUBPOLYINDEX": "-1",
+            "UNIONINDEX": "0",
+            "ARCRESOLUTION": "0.5mil",
+            "ISSHAPEBASED": "FALSE",
+            "CAVITYHEIGHT": "0mil",
+            "STANDOFFHEIGHT": "3.937mil",
+            "OVERALLHEIGHT": "104.3307mil",
+            "BODYPROJECTION": "0",
+            "BODYCOLOR3D": "8421504",
+            "BODYOPACITY3D": "1.000",
+            "IDENTIFIER": "",
+            "TEXTURE": "",
+            "TEXTURECENTERX": "0mil",
+            "TEXTURECENTERY": "0mil",
+            "TEXTURESIZEX": "0mil",
+            "TEXTURESIZEY": "0mil",
+            "TEXTUREROTATION": " 0.00000000000000E+0000",
+            "MODELID": "{CD2AAB3B-5A50-4C61-B4B1-3A17606EA3E7}",
+            "MODEL.CHECKSUM": "2680411794",
+            "MODEL.EMBED": "FALSE",
+            "MODEL.NAME": "",
+            "MODEL.2D.X": "0mil",
+            "MODEL.2D.Y": "0mil",
+            "MODEL.2D.ROTATION": "0.000",
+            "MODEL.3D.ROTX": "0.000",
+            "MODEL.3D.ROTY": "0.000",
+            "MODEL.3D.ROTZ": "0.000",
+            "MODEL.3D.DZ": "0mil",
+            "MODEL.MODELTYPE": "0",
+            "MODEL.EXTRUDED.MINZ": "3.937mil",
+            "MODEL.EXTRUDED.MAXZ": "104.3307mil"
+          },
+          "source_outline_hex": "0400000000000000fed336c100000000f1893f4100000000fed336c100000000f1893fc10000000000d4364100000000f1893fc10000000000d4364100000000f1893f41"
+        }
+      ],
+      "board_models_with_same_footprint_name": [
+        {
+          "reference": "U4",
+          "board_model": "3D/ExtrudedBoardModels/U4-Altium-extrusions.step",
+          "geometry_matches_within_0.00001_mm": true
+        }
+      ]
+    }
+  ],
+  "board_recovered_vault_template": {
+    "native_footprint": "Libraries/Jetson_HAT/Vault.pretty/RESC1608X55X25LL10T15.kicad_mod",
+    "placed_board_source": "R24",
+    "native_step": "3D/ExtrudedBoardModels/R24-Altium-extrusions.step",
+    "step_sha256": "b308c5ef5980e0428c674f7aa091220611677048a0cd08d2947919649ec6adbd",
+    "linked_body_count": 3,
+    "alignment": "Vault footprint was recovered from the same R24 placement with its origin and rotation normalized. STEP uses the R24 local coordinate system."
+  }
+}

@@ -1,0 +1,23 @@
+[Unit]
+Description=RTQI Pothole Detection Central FastAPI Server
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=rtqi
+Group=rtqi
+WorkingDirectory=/opt/rtqi/server
+EnvironmentFile=/opt/rtqi/server/.env
+ExecStart=/opt/rtqi/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 2
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/rtqi/server/data /var/log/rtqi
+
+[Install]
+WantedBy=multi-user.target

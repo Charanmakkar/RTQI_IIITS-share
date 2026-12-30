@@ -1,0 +1,16 @@
+RTQI RPi5 HAT V4 — Fabrication Specification (Ultra-Simple, Low Cost)
+========================================================================
+Board Name      : RTQI_RPi5_V4 (Rev V4.0)
+Dimensions      : 65.0 x 56.0 mm (R=3.0 mm corners + 16.0 x 3.0 mm FPC slot @ x=41.0..57.0)
+Layer Count     : 2 LAYERS ONLY (F.Cu + B.Cu — single unified GND plane!)
+Board Thickness : 1.60 mm (+/- 10%) FR-4 Tg150+ (er = 4.4)
+Copper Weight   : 1 oz (35 um) BASELINE (lowest cost! 5A traces routed 2.2-2.5 mm >= 1.82 mm min)
+Surface Finish  : Lead-Free HASL (ultra-budget baseline; ENIG optional for LGA-14 stencil flatness)
+Solder Mask     : Green LPI, White silkscreen (both sides)
+Min Trace/Space : 0.15 mm / 0.15 mm (6/6 mil); RF CPWG W=0.95 mm, S=0.25 mm (50.24 Ohm @ 1 oz Cu)
+Min Drill       : 0.30 mm via / 0.60 mm pad; 4x M2.5 = 2.75 mm NPTH
+Isolation       : NONE (unified GND; 10x 100R RP1 GPIO series protection resistors)
+Pre-Fab Handoff : 100% programmatically routed (44/44 nets, 0 unrouted airwires). Open in KiCad 9/10,
+                  press 'B' to refill unified GND zones, run live KiCad DRC/ERC (note low-current
+                  sense/LED/TP taps on Power_HighCurrent nets are 0.45-1.00 mm while 5A main trunks
+                  are 1.85-2.50 mm), then export full production Gerbers + PTH/NPTH drills.

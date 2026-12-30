@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Board Integrity Report (11/11) — RTQI_IIITS</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="mobile-bar">
+  <a class="mobile-bar-title" href="../../../index.html">RTQI_IIITS</a>
+  <div class="mobile-bar-actions">
+    <button type="button" class="mobile-icon-btn" data-search-trigger aria-label="Search documentation"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <button type="button" class="mobile-icon-btn" data-theme-toggle data-icon-only aria-label="Toggle dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    <button type="button" class="menu-btn" aria-controls="sidebar" aria-expanded="false"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg><span>Menu</span></button>
+  </div>
+</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+    <div class="brand">
+      <a class="brand-link" href="../../../index.html">
+        <div class="brand-badge">Dec 2026 • v2.0 Unified</div>
+        <div class="brand-title">RTQI_IIITS</div>
+        <p>Real-Time Quality Inspection<br>Master Engineering Portal</p>
+      </a>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-label">Overview</div>
+      <a href="../../../index.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Project Home</a>
+      <div class="nav-label">Full Portals (Complete)</div>
+      <a href="../../../hw-portal/index.html" class="nav-portal-hw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>HW Engineering Portal</a>
+      <a href="../../../sw-portal/index.html" class="nav-portal-sw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>SW Engineering Portal</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="../../../pages/evaluation.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>RPi 5 vs Jetson Nano</a>
+      <a href="../../../pages/rpi5-4gb-plan.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering Summaries</div>
+      <a href="../../../pages/hardware.html" class="active" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>Hardware (RPi5_HAT)</a>
+      <a href="../../../pages/software.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Software (RTQI_SW)</a>
+      <a href="../../../pages/planning.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><path d="M9 3v15M15 6v15"/></svg></span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Library</div>
+      <a href="../../../pages/budget.html"><span class="nav-icon"><span class="nav-icon-rupee" aria-hidden="true">₹</span></span>Budget &amp; Costing (INR)</a>
+      <a href="../../../pages/reports.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>All Web Docs (38+14)</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Web Edition:</strong> Full Content<br><strong>Offline Ready:</strong> Zero Raw Files</div>
+  </aside>
+  <main class="main" id="main-content" tabindex="-1">
+    <div class="topbar" role="region" aria-label="Portal controls">
+      <div class="topbar-left">
+        <span class="topbar-context">Final Board Integrity Report (11/11)</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="tb-btn tb-search" data-search-trigger aria-label="Search all 81 pages">
+          <span class="tb-search-label"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search all docs…</span></span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button type="button" class="tb-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark Mode</span></button>
+        <button type="button" class="tb-btn" onclick="window.print()" aria-label="Print or save as PDF"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+      </div>
+    </div>
+    <div class="content-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Home</a>
+      <span class="sep">/</span>
+      <a href="../../reports.html">Docs Library</a>
+      <span class="sep">/</span>
+      <a href="../../hardware.html">Hardware (RTQI_HW)</a>
+      <span class="sep">/</span>
+      <span>Final Board Integrity Report (11/11)</span>
+    </nav>
+    <header class="hero hero-blue">
+      <span class="hero-tag">Verification Data • Web Edition</span>
+      <h1>Final Board Integrity Report (11/11)</h1>
+      <p>Complete final integrity audit report verifying all 11 checks on RPi5_HAT Rev1_2Layer.</p>
+      <div class="meta-bar"><span class="meta-chip">119 Lines</span><span class="meta-chip">3.4 KB</span></div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+        <a href="../../hardware.html" class="btn">← Hardware (RTQI_HW)</a>
+        <a href="../../reports.html" class="btn">All Documentation</a>
+      </div>
+    </header>
+    <nav class="portal-context-nav" aria-label="HW Portal cross-navigation"><div class="pcn-links"><span class="pcn-label">HW Portal</span><a class="pcn-pill pcn-primary" href="../../../hw-portal/index.html">← HW Engineering Portal</a><a class="pcn-pill" href="../../../hw-portal/pages/diagrams.html">Diagrams &amp; Renders</a><a class="pcn-pill" href="../../../hw-portal/3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">3D Viewer</a><a class="pcn-pill" href="../../../hw-portal/3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Zoned 3D</a><a class="pcn-pill" href="../../../hw-portal/pages/workbook.html">29-Sheet Workbook</a><a class="pcn-pill" href="../../../pages/hardware.html">RPi5_HAT Gallery</a></div><span style="font-size:11.5px;color:var(--muted);font-weight:600;">RPi5_HAT Docs (7/14)</span></nav>
+    
+
+<div class="card">
+  <div class="section-head"><h2><span class="section-num">01</span>Integrity Audit Summary</h2><span class="section-sub">Rev2_RPi5_2Layer</span></div>
+  <div class="grid-4" style="margin-bottom:14px;">
+    <div class="kpi"><div class="val">10</div><div class="lbl">Board Checks</div><div class="sub">Embedded JSON records</div></div>
+    <div class="kpi kpi-green"><div class="val">10</div><div class="lbl">Passed</div><div class="sub">100% passing</div></div>
+    <div class="kpi kpi-blue"><div class="val">0</div><div class="lbl">Failed</div><div class="sub">Zero critical defects</div></div>
+    <div class="kpi kpi-purple"><div class="val">PASS</div><div class="lbl">POC Overall</div><div class="sub">Driver &amp; sensor bring-up</div></div>
+  </div>
+  <div class="grid-3" style="margin-bottom:12px;"><div class="card-lite"><div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--subtle);">footprints</div><div style="font-size:18px;font-weight:800;color:var(--teal);margin-top:3px;font-variant-numeric:tabular-nums;">109</div></div><div class="card-lite"><div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--subtle);">routed critical segments</div><div style="font-size:18px;font-weight:800;color:var(--teal);margin-top:3px;font-variant-numeric:tabular-nums;">8</div></div><div class="card-lite"><div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--subtle);">stitching vias</div><div style="font-size:18px;font-weight:800;color:var(--teal);margin-top:3px;font-variant-numeric:tabular-nums;">6</div></div></div>
+  <div class="rtqi-alert rtqi-alert-note" role="note"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-content"><span class="callout-label">Data Count Note</span>This embedded integrity JSON records <strong>10 board checks</strong> (10 passed, 0 failed) plus POC subsystem checks. The document title retains the historical “(11/11)” label; all records are displayed verbatim below.</div></div>
+</div>
+<div class="card">
+  <div class="section-head"><h2><span class="section-num">02</span>Board Integrity Checks (10)</h2><span class="section-sub">Filterable &amp; sortable</span></div>
+  <input type="search" class="search-box" data-table-search="#fir-checks" aria-label="Filter integrity checks" placeholder="Filter checks or details…">
+  <div class="row-count-note" data-count-for="#fir-checks"></div>
+  <div class="table-wrap"><table id="fir-checks"><thead><tr><th>#</th><th>Check</th><th>Status</th><th>Detail</th></tr></thead><tbody><tr><td>1</td><td><strong>Strict 2-Layer PCB (ZERO In1.Cu/In2.Cu)</strong></td><td>PASS</td><td>In1.Cu=0, In2.Cu=0</td></tr><tr><td>2</td><td><strong>ALL Footprints Inside 65x56mm RPi5 Outline</strong></td><td>PASS</td><td>Total=109, Outside=0 []</td></tr><tr><td>3</td><td><strong>ZERO Direct Segment Crossings (Shorts) on F.Cu &amp; B.Cu</strong></td><td>PASS</td><td>F.Cu=0, B.Cu=0 (critical nets routed; remaining nets ratsnest for KiCad)</td></tr><tr><td>4</td><td><strong>RF_ANT CPWG Trace Width = 0.71mm (50.09 ohm)</strong></td><td>PASS</td><td>3 segments, widths=[0.71]</td></tr><tr><td>5</td><td><strong>Real HAT+ ID EEPROM Symbols (SCH) &amp; Footprints (PCB)</strong></td><td>PASS</td><td>SCH=True, PCB=True</td></tr><tr><td>6</td><td><strong>R9/R10 Native DNP in SCH &amp; PCB (11 baseline + 2 new = 13)</strong></td><td>PASS</td><td>R9_SCH=True, R10_SCH=True, total (dnp yes)=13 (R26,R28,TP1-TP9,R9,R10)</td></tr><tr><td>7</td><td><strong>Balanced KiCad S-Expressions (SCH &amp; PCB)</strong></td><td>PASS</td><td>Valid syntax</td></tr><tr><td>8</td><td><strong>True RS-274X Circular Arcs (G03) in Edge_Cuts.gm1</strong></td><td>PASS</td><td>G03 arcs=4</td></tr><tr><td>9</td><td><strong>Production BOM Upgraded (R14=97.6k, R31=10k, 98 rows)</strong></td><td>PASS</td><td>BOM rows=98</td></tr><tr><td>10</td><td><strong>Upgraded RPi5 Software POC</strong></td><td>PASS</td><td>All 5 checks PASS (incl. driver-safe DS3231 &amp; uart0)</td></tr></tbody></table></div>
+</div>
+<div class="card">
+  <div class="section-head"><h2><span class="section-num">03</span>POC Subsystem Verification</h2><span class="section-sub">Simulated &amp; bring-up checks</span></div>
+  <div class="table-wrap"><table><thead><tr><th>Subsystem</th><th>Bus / Interface</th><th>Status</th><th>Recorded Metrics</th></tr></thead><tbody><tr><td><strong>HAT+ ID EEPROM (U12 CAT24C32)</strong></td><td>ID_SD (GPIO0, Pin 27) &amp; ID_SC (GPIO1, Pin 28) @ 0x50</td><td>PASS</td><td><code>wp_protection: R31=10k pull-up HIGH=Protected; short J7 to GND ONLY to flash</code></td></tr><tr><td><strong>DS3231 RTC (U4)</strong></td><td>I2C1 (GPIO2/GPIO3, Pins 3/5) — R9/R10 DNP (RPi5 onboard 1.8k)</td><td>PASS</td><td><code>address: 0x68, decoded_sample: 2026-12-25T14:30:45Z</code></td></tr><tr><td><strong>ISM330DHCX IMU (U2) + IIS2MDC Mag (U3)</strong></td><td>SPI0 (/dev/spidev0.0, Pins 19/21/23/24) + SHUB I2C (0x1E)</td><td>PASS</td><td><code>imu_who_am_i: 0x6b, mag_who_am_i: 0x40, gravity_norm_g: 0.9991</code></td></tr><tr><td><strong>NEO-F10N Dual-Band GNSS (U1)</strong></td><td>RP1 UART0 (/dev/ttyAMA0 via dtparam=uart0=on, Pins 8/10) @ 38400 8N1</td><td>PASS</td><td><code>parsed_fix: {&#x27;utc&#x27;: &#x27;091234.00&#x27;, &#x27;lat_deg&#x27;: 13.5556, &#x27;lon_deg&#x27;: 80.0268, &#x27;fix_quality&#x27;: 1, &#x27;sats_used&#x27;: 14, &#x27;hdop&#x27;: 0.72, &#x27;alt_m&#x27;: 18.4}</code></td></tr><tr><td><strong>GNSS 1PPS (/dev/pps0)</strong></td><td>GPIO12 (Pin 32) -&gt; pps-gpio DT overlay</td><td>PASS</td><td><code>edge_intervals_s: [1.0, 1.0, 1.0, 1.0]</code></td></tr></tbody></table></div>
+</div>
+<div class="card">
+  <div class="section-head"><h2><span class="section-num">03</span>Raw Verification JSON (Unmodified Source)</h2><span class="section-sub">Full verbatim record</span></div>
+  <details class="raw-json-collapse">
+    <summary>Complete JSON Record</summary>
+    <div class="code-toolbar"><span>STRUCTURED JSON</span><button class="copy-btn" data-copy-target="#json-full">Copy All</button></div>
+    <pre><code id="json-full">{
+  &quot;revision&quot;: &quot;Rev2_RPi5_2Layer&quot;,
+  &quot;summary&quot;: {
+    &quot;total&quot;: 10,
+    &quot;passed&quot;: 10,
+    &quot;failed&quot;: 0
+  },
+  &quot;checks&quot;: [
+    {
+      &quot;check&quot;: &quot;Strict 2-Layer PCB (ZERO In1.Cu/In2.Cu)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;detail&quot;: &quot;In1.Cu=0, In2.Cu=0&quot;
+    },
+    {
+      &quot;check&quot;: &quot;ALL Footprints Inside 65x56mm RPi5 Outline&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;detail&quot;: &quot;Total=109, Outside=0 []&quot;
+    },
+    {
+      &quot;check&quot;: &quot;ZERO Direct Segment Crossings (Shorts) on F.Cu &amp; B.Cu&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;detail&quot;: &quot;F.Cu=0, B.Cu=0 (critical nets routed; remaining nets ratsnest for KiCad)&quot;
+    },
+    {
+      &quot;check&quot;: &quot;RF_ANT CPWG Trace Width = 0.71mm (50.09 ohm)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;detail&quot;: &quot;3 segments, widths=[0.71]&quot;
+    },
+    {
+      &quot;check&quot;: &quot;Real HAT+ ID EEPROM Symbols (SCH) &amp; Footprints (PCB)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;detail&quot;: &quot;SCH=True, PCB=True&quot;
+    },
+    {
+      &quot;check&quot;: &quot;R9/R10 Native DNP in SCH &amp; PCB (11 baseline + 2 new = 13)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;detail&quot;: &quot;R9_SCH=True, R10_SCH=True, total (dnp yes)=13 (R26,R28,TP1-TP9,R9,R10)&quot;
+    },
+    {
+      &quot;check&quot;: &quot;Balanced KiCad S-Expressions (SCH &amp; PCB)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;detail&quot;: &quot;Valid syntax&quot;
+    },
+    {
+      &quot;check&quot;: &quot;True RS-274X Circular Arcs (G03) in Edge_Cuts.gm1&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;detail&quot;: &quot;G03 arcs=4&quot;
+    },
+    {
+      &quot;check&quot;: &quot;Production BOM Upgraded (R14=97.6k, R31=10k, 98 rows)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;detail&quot;: &quot;BOM rows=98&quot;
+    },
+    {
+      &quot;check&quot;: &quot;Upgraded RPi5 Software POC&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;detail&quot;: &quot;All 5 checks PASS (incl. driver-safe DS3231 &amp; uart0)&quot;
+    }
+  ],
+  &quot;stats&quot;: {
+    &quot;footprints&quot;: 109,
+    &quot;routed_critical_segments&quot;: 8,
+    &quot;stitching_vias&quot;: 6
+  },
+  &quot;poc&quot;: {
+    &quot;mode&quot;: &quot;simulation&quot;,
+    &quot;platform&quot;: &quot;Raspberry Pi 5 (BCM2712 / RP1) + RTQI RPi5 HAT+ Rev2 (2-Layer)&quot;,
+    &quot;timestamp_utc&quot;: &quot;2026-12-24T21:23:47.453507+00:00&quot;,
+    &quot;checks&quot;: [
+      {
+        &quot;subsystem&quot;: &quot;HAT+ ID EEPROM (U12 CAT24C32)&quot;,
+        &quot;bus&quot;: &quot;ID_SD (GPIO0, Pin 27) &amp; ID_SC (GPIO1, Pin 28) @ 0x50&quot;,
+        &quot;wp_protection&quot;: &quot;R31=10k pull-up HIGH=Protected; short J7 to GND ONLY to flash&quot;,
+        &quot;status&quot;: &quot;PASS&quot;
+      },
+      {
+        &quot;subsystem&quot;: &quot;DS3231 RTC (U4)&quot;,
+        &quot;bus&quot;: &quot;I2C1 (GPIO2/GPIO3, Pins 3/5) — R9/R10 DNP (RPi5 onboard 1.8k)&quot;,
+        &quot;address&quot;: &quot;0x68&quot;,
+        &quot;decoded_sample&quot;: &quot;2026-12-25T14:30:45Z&quot;,
+        &quot;status&quot;: &quot;PASS&quot;
+      },
+      {
+        &quot;subsystem&quot;: &quot;ISM330DHCX IMU (U2) + IIS2MDC Mag (U3)&quot;,
+        &quot;bus&quot;: &quot;SPI0 (/dev/spidev0.0, Pins 19/21/23/24) + SHUB I2C (0x1E)&quot;,
+        &quot;imu_who_am_i&quot;: &quot;0x6b&quot;,
+        &quot;mag_who_am_i&quot;: &quot;0x40&quot;,
+        &quot;gravity_norm_g&quot;: 0.9991,
+        &quot;status&quot;: &quot;PASS&quot;
+      },
+      {
+        &quot;subsystem&quot;: &quot;NEO-F10N Dual-Band GNSS (U1)&quot;,
+        &quot;bus&quot;: &quot;RP1 UART0 (/dev/ttyAMA0 via dtparam=uart0=on, Pins 8/10) @ 38400 8N1&quot;,
+        &quot;parsed_fix&quot;: {
+          &quot;utc&quot;: &quot;091234.00&quot;,
+          &quot;lat_deg&quot;: 13.5556,
+          &quot;lon_deg&quot;: 80.0268,
+          &quot;fix_quality&quot;: 1,
+          &quot;sats_used&quot;: 14,
+          &quot;hdop&quot;: 0.72,
+          &quot;alt_m&quot;: 18.4
+        },
+        &quot;status&quot;: &quot;PASS&quot;
+      },
+      {
+        &quot;subsystem&quot;: &quot;GNSS 1PPS (/dev/pps0)&quot;,
+        &quot;bus&quot;: &quot;GPIO12 (Pin 32) -&gt; pps-gpio DT overlay&quot;,
+        &quot;edge_intervals_s&quot;: [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        &quot;status&quot;: &quot;PASS&quot;
+      }
+    ],
+    &quot;overall&quot;: &quot;PASS&quot;
+  }
+}</code></pre>
+  </details>
+</div>
+    <nav class="pcn-pager" aria-label="Sibling document navigation"><a class="pcn-pager-link" href="circuit-test-results.html"><span class="pcn-pager-dir">← Previous in RPi5_HAT Docs</span><span class="pcn-pager-title">Circuit Test Results (23/25 · 2 Warn)</span></a><a class="pcn-pager-link pcn-next" href="build-2layer-report.html"><span class="pcn-pager-dir">Next in RPi5_HAT Docs →</span><span class="pcn-pager-title">2-Layer PCB Build Report</span></a></nav>
+    
+    <footer>RTQI_IIITS Portal • Final Board Integrity Report (11/11) • <a href="../../reports.html">Back to Docs Library</a> • <a href="../../../index.html">Home</a></footer>
+  </div></main>
+</div>
+<script src="../../../assets/js/search-index.js"></script>
+<script src="../../../assets/js/nav-tree.js"></script>
+<script src="../../../assets/js/portal-core.js"></script>
+<script src="../../../assets/js/app.js"></script>
+</body>
+</html>

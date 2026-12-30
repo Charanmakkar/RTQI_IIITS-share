@@ -1,0 +1,1809 @@
+[2026-12-25 16:22:37] START mode=headless config=config\settings.yaml python=python
+[2026-12-25 16:22:40] STARTED PID=10896 mode=headless
+[2026-12-25 16:22:43] RESTART requested mode=headless config=config\settings.yaml
+[2026-12-25 16:22:43] STOP PID=10896
+[2026-12-25 16:22:46] STOPPED PID=10896
+[2026-12-25 16:22:47] START mode=headless config=config\settings.yaml python=python
+[2026-12-25 16:22:49] STARTED PID=8932 mode=headless
+[2026-12-25 16:22:52] STOP PID=8932
+[2026-12-25 16:22:54] STOPPED PID=8932
+[2026-12-26 03:46:31] START mode=headless config=config/settings.rpi5.yaml python=/usr/bin/python3
+Traceback (most recent call last):
+  File "/home/pi/RTQI_SW/main.py", line 56, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/pi/RTQI_SW/main.py", line 25, in main
+    from core.pipeline import RTQIPipeline
+  File "/home/pi/RTQI_SW/core/pipeline.py", line 10, in <module>
+    import cv2
+ModuleNotFoundError: No module named 'cv2'
+[2026-12-26 03:46:32] ERROR failed to start mode=headless
+[2026-12-26 06:24:03] START mode=headless config=config/settings.rpi5.yaml python=/usr/bin/python3
+Traceback (most recent call last):
+  File "/home/pi/RTQI_SW/main.py", line 56, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/pi/RTQI_SW/main.py", line 25, in main
+    from core.pipeline import RTQIPipeline
+  File "/home/pi/RTQI_SW/core/pipeline.py", line 10, in <module>
+    import cv2
+ModuleNotFoundError: No module named 'cv2'
+[2026-12-26 06:24:04] ERROR failed to start mode=headless
+[2026-12-26 16:55:11] START mode=headless config=config/settings.rpi5.yaml python=/usr/bin/python3
+Traceback (most recent call last):
+  File "/home/pi/RTQI_SW/main.py", line 56, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/pi/RTQI_SW/main.py", line 25, in main
+    from core.pipeline import RTQIPipeline
+  File "/home/pi/RTQI_SW/core/pipeline.py", line 10, in <module>
+    import cv2
+ModuleNotFoundError: No module named 'cv2'
+[2026-12-26 16:55:12] ERROR failed to start mode=headless
+[2026-12-27 00:31:31] START mode=headless config=config/settings.rpi5.yaml python=/home/pi/RTQI_SW/.venv/bin/python
+2026-12-27 00:31:32 | WARNING | MainThread     | rtqi.gps | GPS serial unavailable ([Errno 2] could not open port /dev/ttyAMA0: [Errno 2] No such file or directory: '/dev/ttyAMA0'); using last known fix.
+2026-12-27 00:31:32 | WARNING | MainThread     | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:31:32 | WARNING | MainThread     | rtqi.detector | Model weights not found at 'data/models/yolo11n_pothole_ncnn_model' (backend=ncnn). Running in dry-run mode (0 detections) until YOLO11n pothole weights (.pt / .onnx / _ncnn_model) are placed there.
+2026-12-27 00:31:32 | INFO    | MainThread     | rtqi | Starting RTQI_SW in headless mode...
+2026-12-27 00:31:32 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=5)
+[ WARN:0@0.125] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@0.163] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:31:32 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[2026-12-27 00:31:32] STARTED PID=2955 mode=headless
+[ WARN:0@3.165] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@3.166] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:31:35 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:31:37 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@6.166] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@6.167] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:31:38 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@9.167] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@9.168] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:31:41 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:31:42 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@12.168] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@12.170] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:31:44 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:31:47 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@15.170] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@15.172] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:31:47 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@18.172] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@18.174] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:31:50 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:31:52 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@21.174] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@21.175] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:31:53 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@24.176] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@24.177] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:31:56 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:31:57 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@27.178] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@27.179] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:31:59 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:32:02 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@30.179] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@30.181] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:02 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@33.181] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@33.183] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:05 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:32:07 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@36.183] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@36.184] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:08 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@39.185] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@39.186] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:11 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:32:12 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@42.186] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@42.188] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:14 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:32:17 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@45.188] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@45.189] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:17 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@48.190] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@48.191] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:20 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:32:22 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@51.192] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@51.193] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:23 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@54.193] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@54.195] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:26 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:32:27 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@57.195] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@57.197] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:29 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:32:32 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@60.197] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@60.199] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:32 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@63.199] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@63.200] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:35 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:32:37 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@66.201] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@66.202] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:38 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@69.203] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@69.204] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:41 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:32:42 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@72.204] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@72.206] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:44 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:32:47 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@75.206] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@75.208] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:47 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@78.208] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@78.209] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:50 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:32:52 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@81.210] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@81.211] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:53 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@84.212] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@84.213] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:56 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:32:57 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@87.214] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@87.215] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:32:59 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@90.215] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@90.217] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:02 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:33:02 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@93.217] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@93.219] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:05 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:33:07 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@96.219] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@96.221] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:08 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@99.221] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@99.222] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:11 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:33:12 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@102.223] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@102.224] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:14 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@105.225] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@105.226] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:17 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:33:17 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@108.231] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@108.232] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:20 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:33:22 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@111.232] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@111.233] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:23 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@114.234] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@114.235] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:26 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:33:27 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@117.235] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@117.236] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:29 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@120.236] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@120.238] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:32 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:33:32 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@123.238] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@123.240] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:35 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:33:37 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@126.240] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@126.242] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:38 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@129.242] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@129.243] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:41 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:33:42 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@132.243] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@132.244] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:44 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@135.245] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@135.246] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:47 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:33:47 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@138.246] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@138.248] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:50 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:33:52 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@141.248] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@141.249] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:53 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@144.250] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@144.251] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:56 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:33:57 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@147.252] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@147.253] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:33:59 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@150.253] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@150.254] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:02 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:34:02 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@153.255] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@153.256] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:05 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:34:07 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@156.257] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@156.258] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:08 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@159.258] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@159.260] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:11 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:34:12 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@162.260] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@162.262] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:14 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@165.262] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@165.264] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:17 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:34:17 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@168.264] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@168.265] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:20 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:34:22 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@171.266] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@171.267] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:23 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@174.268] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@174.269] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:26 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:34:27 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@177.269] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@177.270] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:29 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@180.271] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@180.272] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:32 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:34:32 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@183.273] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@183.274] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:35 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:34:37 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@186.274] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@186.275] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:38 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@189.275] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@189.276] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:41 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:34:42 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@192.276] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@192.277] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:44 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@195.278] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@195.279] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:47 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:34:47 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@198.280] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@198.281] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:50 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:34:52 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@201.281] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@201.283] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:53 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@204.283] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@204.285] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:56 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:34:57 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@207.285] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@207.287] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:34:59 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@210.287] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@210.289] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:02 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:35:02 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@213.289] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@213.290] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:05 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:35:07 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@216.291] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@216.292] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:08 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@219.293] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@219.294] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:11 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:35:12 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@222.295] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@222.296] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:14 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@225.297] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@225.298] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:17 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:35:17 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@228.298] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@228.300] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:20 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:35:22 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@231.300] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@231.302] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:23 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@234.302] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@234.304] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:26 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:35:27 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@237.304] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@237.306] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:29 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@240.306] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@240.307] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:32 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:35:32 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@243.308] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@243.309] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:35 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:35:37 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@246.310] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@246.311] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:38 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@249.312] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@249.313] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:41 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:35:42 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@252.313] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@252.315] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:44 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@255.315] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@255.317] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:47 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:35:47 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@258.317] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@258.319] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:50 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:35:52 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@261.319] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@261.321] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:53 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@264.321] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@264.323] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:56 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:35:57 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@267.323] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@267.324] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:35:59 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@270.325] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@270.326] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:02 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:36:02 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@273.327] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@273.328] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:05 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:36:07 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@276.329] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@276.330] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:08 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@279.331] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@279.332] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:11 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:36:12 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@282.332] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@282.334] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:14 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@285.334] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@285.336] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:17 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:36:17 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@288.336] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@288.338] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:20 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:36:22 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@291.338] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@291.340] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:23 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@294.340] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@294.341] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:26 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:36:27 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@297.342] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@297.343] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:29 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@300.344] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@300.345] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:32 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:36:32 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@303.346] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@303.347] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:35 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:36:37 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@306.347] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@306.349] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:38 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@309.349] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@309.351] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:41 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:36:42 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@312.351] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@312.353] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:44 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@315.353] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@315.355] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:47 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:36:47 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@318.355] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@318.357] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:50 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:36:52 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@321.357] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@321.359] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:53 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@324.359] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@324.360] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:56 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:36:57 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@327.361] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@327.362] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:36:59 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@330.363] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@330.364] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:37:02 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:37:02 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@333.365] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@333.366] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:37:05 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:37:07 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[ WARN:0@336.366] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] Not a video capture device.
+[video4linux2,v4l2 @ 0x7fff60001a90] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@336.368] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-27 00:37:08 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-27 00:37:12 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:37:17 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:37:22 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:37:27 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:37:32 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:37:37 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:37:42 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:37:47 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:37:52 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:37:57 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:38:02 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:38:07 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:38:12 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:38:17 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:38:22 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:38:27 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:38:32 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:38:37 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:38:42 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:38:47 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:38:52 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:38:57 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:39:02 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:39:07 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:39:12 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:39:17 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:39:23 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:39:28 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+[2026-12-27 00:39:30] STOP PID=2955
+2026-12-27 00:39:30 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0
+[2026-12-27 00:39:31] STOPPED PID=2955
+[2026-12-27 00:39:35] START mode=gui config=config/settings.yaml python=/home/pi/RTQI_SW/.venv/bin/python
+[2026-12-27 00:39:36] STARTED PID=4776 mode=gui
+2026-12-27 00:39:42 | WARNING | MainThread     | rtqi.detector | Model weights not found at 'data/models/yolo11n_pothole.pt' (backend=pytorch). Running in dry-run mode (0 detections) until YOLO11n pothole weights (.pt / .onnx / _ncnn_model) are placed there.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+[2026-12-27 00:44:48] STOP PID=4776
+[2026-12-27 00:44:49] STOPPED PID=4776
+[2026-12-27 00:44:50] STOP requested (not running)
+[2026-12-27 00:44:54] START mode=gui config=config/settings.yaml python=/home/pi/RTQI_SW/.venv/bin/python
+[2026-12-27 00:44:55] STARTED PID=5303 mode=gui
+2026-12-27 00:44:57 | WARNING | MainThread     | rtqi.detector | Model weights not found at 'data/models/yolo11n_pothole.pt' (backend=pytorch). Running in dry-run mode (0 detections) until YOLO11n pothole weights (.pt / .onnx / _ncnn_model) are placed there.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+[2026-12-27 00:45:36] STOP PID=5303
+[2026-12-27 00:45:37] STOPPED PID=5303
+[2026-12-27 00:46:02] START mode=headless config=config/settings.rpi5.yaml python=/home/pi/RTQI_SW/.venv/bin/python
+2026-12-27 00:46:02 | WARNING | MainThread     | rtqi.gps | GPS serial unavailable ([Errno 2] could not open port /dev/ttyAMA0: [Errno 2] No such file or directory: '/dev/ttyAMA0'); using last known fix.
+2026-12-27 00:46:02 | WARNING | MainThread     | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:46:02 | WARNING | MainThread     | rtqi.detector | Model weights not found at 'data/models/yolo11n_pothole_ncnn_model' (backend=ncnn). Running in dry-run mode (0 detections) until YOLO11n pothole weights (.pt / .onnx / _ncnn_model) are placed there.
+2026-12-27 00:46:02 | INFO    | MainThread     | rtqi | Starting RTQI_SW in headless mode...
+2026-12-27 00:46:02 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=6)
+[2026-12-27 00:46:03] STARTED PID=5513 mode=headless
+2026-12-27 00:46:07 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:46:12 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:46:17 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:46:22 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:46:27 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:46:32 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:46:37 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:46:42 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:46:47 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:46:52 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:46:57 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:47:02 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: '/dev/i2c-1'); returning fallback reading.
+2026-12-27 00:47:07 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 11] Resource temporarily unavailable); returning fallback reading.
+2026-12-27 00:47:12 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 11] Resource temporarily unavailable); returning fallback reading.
+2026-12-27 00:47:17 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 11] Resource temporarily unavailable); returning fallback reading.
+2026-12-27 00:47:22 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 11] Resource temporarily unavailable); returning fallback reading.
+2026-12-27 00:47:25 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0
+[2026-12-27 11:33:44] START mode=gui config=config/settings.yaml python=/home/pi/RTQI_SW/.venv/bin/python
+[2026-12-27 11:33:45] STARTED PID=2521 mode=gui
+2026-12-27 11:33:51 | WARNING | MainThread     | rtqi.detector | Model weights not found at 'data/models/yolo11n_pothole.pt' (backend=pytorch). Running in dry-run mode (0 detections) until YOLO11n pothole weights (.pt / .onnx / _ncnn_model) are placed there.
+2026-12-27 11:34:27 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=7)
+[2026-12-27 13:29:13] START mode=gui config=config/settings.yaml python=/home/pi/RTQI_SW/.venv/bin/python
+[2026-12-27 13:29:14] STARTED PID=2311 mode=gui
+2026-12-27 13:29:20 | WARNING | MainThread     | rtqi.detector | Model weights not found at 'data/models/yolo11n_pothole.pt' (backend=pytorch). Running in dry-run mode (0 detections) until YOLO11n pothole weights (.pt / .onnx / _ncnn_model) are placed there.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+[2026-12-27 15:14:27] RESTART requested mode=gui config=config/settings.yaml
+[2026-12-27 15:14:27] STOP PID=2311
+[2026-12-27 15:14:28] STOPPED PID=2311
+[2026-12-27 15:14:29] START mode=gui config=config/settings.yaml python=/home/pi/RTQI_SW/.venv/bin/python
+[2026-12-27 15:14:30] STARTED PID=2696 mode=gui
+2026-12-27 15:14:32 | WARNING | MainThread     | rtqi.detector | Model weights not found at 'data/models/yolo11n_pothole.pt' (backend=pytorch). Running in dry-run mode (0 detections) until YOLO11n pothole weights (.pt / .onnx / _ncnn_model) are placed there.
+2026-12-27 15:14:41 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=8)
+2026-12-28 09:29:25 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0
+[2026-12-28 09:32:22] RESTART requested mode=gui config=config/settings.yaml
+[2026-12-28 09:32:22] STOP requested (not running)
+[2026-12-28 09:32:23] START mode=gui config=config/settings.yaml python=/home/pi/RTQI_SW/.venv/bin/python
+[2026-12-28 09:32:24] STARTED PID=5519 mode=gui
+2026-12-28 09:32:25 | WARNING | MainThread     | rtqi.detector | Model weights not found at 'data/models/yolo11n_pothole.pt' (backend=pytorch). Running in dry-run mode (0 detections) until YOLO11n pothole weights (.pt / .onnx / _ncnn_model) are placed there.
+2026-12-28 09:32:30 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=9)
+2026-12-28 09:34:13 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0
+[2026-12-28 11:41:37] RESTART requested mode=gui config=config/settings.yaml
+[2026-12-28 11:41:37] STOP requested (not running)
+[2026-12-28 11:41:38] START mode=gui config=config/settings.yaml python=/home/pi/RTQI_SW/.venv/bin/python
+[2026-12-28 11:41:39] STARTED PID=17048 mode=gui
+2026-12-28 11:41:42 | WARNING | MainThread     | rtqi.detector | Model weights not found at 'data/models/yolo11n_pothole.pt' (backend=pytorch). Running in dry-run mode (0 detections) until YOLO11n pothole weights (.pt / .onnx / _ncnn_model) are placed there.
+2026-12-28 11:41:46 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=10)
+[2026-12-29 05:40:38] START mode=headless config=config/settings.rpi5.yaml python=/home/pi/RTQI_SW/V3/.venv/bin/python
+2026-12-29 05:40:38 | INFO    | MainThread     | rtqi.gps | Connected to GPS serial port /dev/ttyAMA0
+2026-12-29 05:40:38 | WARNING | MainThread     | rtqi.imu | I2C IMU unavailable ([Errno 11] Resource temporarily unavailable); returning fallback reading.
+[2026-12-29 05:40:39] STARTED PID=38635 mode=headless
+2026-12-29 05:40:40 | INFO    | MainThread     | rtqi.detector | Loading YOLO11n model from data/models/yolo11n_pothole_ncnn_model (backend=ncnn, imgsz=416)
+2026-12-29 05:40:40 | INFO    | MainThread     | rtqi | Starting RTQI_SW in headless mode...
+2026-12-29 05:40:40 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=11)
+[ WARN:0@2.008] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7ffebc0018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffebc0018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffebc0018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffebc0018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffebc0018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffebc0018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffebc0018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffebc0018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffebc0018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffebc0018c0] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@2.041] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-29 05:40:40 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[2026-12-29 05:40:43] STOP PID=38635
+[ WARN:0@5.043] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7ffebc0018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffebc0018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffebc0018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffebc0018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffebc0018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffebc0018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffebc0018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffebc0018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffebc0018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffebc0018c0] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@5.044] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-29 05:40:43 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 11] Resource temporarily unavailable); returning fallback reading.
+2026-12-29 05:40:44 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0
+[2026-12-29 05:40:45] STOPPED PID=38635
+[2026-12-29 05:45:52] RESTART requested mode=gui config=config/settings.yaml
+[2026-12-29 05:45:52] STOP requested (not running)
+[2026-12-29 05:45:53] START mode=gui config=config/settings.yaml python=/home/pi/RTQI_SW/V3/.venv/bin/python
+[2026-12-29 05:45:54] STARTED PID=39231 mode=gui
+2026-12-29 05:45:56 | INFO    | MainThread     | rtqi.detector | Loading YOLO11n model from data/models/yolo11n_pothole_ncnn_model (backend=ncnn, imgsz=416)
+[ WARN:0@5.915] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+2026-12-29 05:45:59 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=12)
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@5.917] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-29 05:45:59 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@8.918] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@8.920] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-29 05:46:02 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@11.920] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@11.922] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-29 05:46:05 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+[ WARN:0@14.923] global cap_v4l.cpp:915 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] Not a video capture device.
+[video4linux2,v4l2 @ 0x7ffeb00018c0] ioctl(VIDIOC_G_INPUT): Inappropriate ioctl for device
+[ERROR:0@14.924] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+2026-12-29 05:46:08 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0
+2026-12-29 05:49:57 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=13)
+Loading data/models/yolo11n_pothole_ncnn_model for NCNN inference...
+2026-12-29 05:50:17 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0
+2026-12-29 05:50:32 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=14)
+Loading data/models/yolo11n_pothole_ncnn_model for NCNN inference...
+2026-12-29 05:50:35 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0
+[2026-12-29 06:04:34] START mode=headless config=config/settings.rpi5.yaml python=/home/pi/RTQI_SW/V3/.venv/bin/python
+2026-12-29 06:04:34 | INFO    | MainThread     | rtqi.gps | Connected to GPS serial port /dev/ttyAMA0
+2026-12-29 06:04:34 | WARNING | MainThread     | rtqi.imu | I2C IMU unavailable ([Errno 11] Resource temporarily unavailable); returning fallback reading.
+[2026-12-29 06:04:35] STARTED PID=41628 mode=headless config=config/settings.rpi5.yaml
+2026-12-29 06:04:36 | INFO    | MainThread     | rtqi.detector | Loading YOLO11n model from data/models/yolo11n_pothole_ncnn_model (backend=ncnn, imgsz=416)
+2026-12-29 06:04:36 | INFO    | MainThread     | rtqi | Starting RTQI_SW in headless mode...
+2026-12-29 06:04:36 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=15)
+Loading data/models/yolo11n_pothole_ncnn_model for NCNN inference...
+[2026-12-29 06:04:38] RESTART requested mode=headless config=config/settings.rpi5.yaml
+[2026-12-29 06:04:38] STOP PID=41628
+2026-12-29 06:04:39 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 11] Resource temporarily unavailable); returning fallback reading.
+2026-12-29 06:04:39 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0
+[2026-12-29 06:04:40] STOPPED PID=41628
+[2026-12-29 06:04:41] START mode=headless config=config/settings.rpi5.yaml python=/home/pi/RTQI_SW/V3/.venv/bin/python
+2026-12-29 06:04:42 | INFO    | MainThread     | rtqi.gps | Connected to GPS serial port /dev/ttyAMA0
+2026-12-29 06:04:42 | WARNING | MainThread     | rtqi.imu | I2C IMU unavailable ([Errno 11] Resource temporarily unavailable); returning fallback reading.
+[2026-12-29 06:04:43] STARTED PID=41682 mode=headless config=config/settings.rpi5.yaml
+2026-12-29 06:04:43 | INFO    | MainThread     | rtqi.detector | Loading YOLO11n model from data/models/yolo11n_pothole_ncnn_model (backend=ncnn, imgsz=416)
+2026-12-29 06:04:43 | INFO    | MainThread     | rtqi | Starting RTQI_SW in headless mode...
+2026-12-29 06:04:44 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=16)
+Loading data/models/yolo11n_pothole_ncnn_model for NCNN inference...
+[2026-12-29 06:04:46] STOP PID=41682
+2026-12-29 06:04:47 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0
+[2026-12-29 06:04:48] STOPPED PID=41682

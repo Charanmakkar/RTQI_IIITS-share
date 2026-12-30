@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPi5 HAT V4 — Config, DTS &amp; Fab Info · RTQI Docs</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="rtqi-master-bridge" aria-label="RTQI Master Hub navigation">
+  <div class="rtqi-master-bridge-inner">
+    <div class="rtqi-bridge-links">
+      <span class="rtqi-bridge-label">RTQI_IIITS Hub</span>
+      <a class="bridge-home" href="../../index.html">← Master Home</a>
+    </div>
+    <div class="rtqi-bridge-links">
+      <a href="../../sw-portal/index.html">SW Portal</a>
+      <a href="../../pages/evaluation.html">RPi 5 vs Jetson</a>
+      <a href="../../pages/rpi5-4gb-plan.html">RPi 5 (4 GB)</a>
+      <a href="../../pages/hardware.html">RPi5_HAT Gallery</a>
+      <a href="../../pages/budget.html">Budget (INR)</a>
+      <a href="../../pages/reports.html">All Docs</a>
+    </div>
+  </div>
+</nav>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">RTQI HW</span>
+      <span>Hardware Portal</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li class="nav-item"><a class="nav-link" href="../index.html">Overview</a></li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn active" type="button">Hardware ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5 HAT V4 — Low-Cost (6)</div>
+          <a href="../pages/rpi5-hat-v4.html">V4 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v4-hardware-review.html">V4 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v4-bringup-guide.html">V4 14 Test Pads &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v4-verification.html">V4 KiCad Verification (21/21)</a>
+          <a href="../pages/rpi5-hat-v4-bom-budget.html">V4 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v4-config-fab.html">V4 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">RPi5 HAT V3 — Isolated (6)</div>
+          <a href="../pages/rpi5-hat-v3.html">V3 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v3-hardware-review.html">V3 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v3-bringup-guide.html">V3 60 Test Points &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v3-verification.html">V3 KiCad Verification (23/23)</a>
+          <a href="../pages/rpi5-hat-v3-bom-budget.html">V3 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v3-config-fab.html">V3 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">HW Portal Core (6)</div>
+          <a href="../pages/hardware-discovery.html">Phase 0 Hardware Discovery</a>
+          <a href="../pages/hardware-review.html">Rev2_Prod Hardware Review</a>
+          <a href="../pages/schematic-circuit-analysis.html">Schematic &amp; DNP Analysis</a>
+          <a href="../pages/pcb-mechanical-fit.html">PCB Dimensions &amp; Jetson Fit</a>
+          <a href="../pages/jetson-bringup.html">Jetson Nano B01 Bring-up</a>
+          <a href="../pages/migration.html">Pi to Jetson Migration</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Architecture ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Portal Architecture (3)</div>
+          <a href="../pages/architecture.html">System Architecture</a>
+          <a href="../pages/srs-hrs.html">SRS &amp; HRS Specification</a>
+          <a href="../pages/diagrams.html">Diagrams &amp; Studio Renders</a>
+          <div class="nav-dropdown-group">Full Web Editions (2)</div>
+          <a href="../../pages/docs/planning/pothole-detection-system-engineering-documentation.html">Full Engineering Spec (Web)</a>
+          <a href="../../pages/docs/planning/pothole-detection-system-technical-workbook.html">29-Sheet Workbook (Formula-Eval)</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Delivery ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Execution &amp; Data (3)</div>
+          <a href="../pages/roadmap.html">14-Stage Roadmap &amp; Status</a>
+          <a href="../pages/execution-guide.html">Project Execution Guide</a>
+          <a href="../pages/workbook.html">Technical Workbook (29 Sheets)</a>
+          <div class="nav-dropdown-group">Costing &amp; Planning</div>
+          <a href="../../pages/budget.html">Budget &amp; Costing (INR)</a>
+          <a href="../../pages/planning.html">Planning &amp; Roadmap Summary</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">RPi5 Docs ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5_HAT Engineering (14)</div>
+          <a href="../../pages/docs/hardware/rpi5-hardware-review.html">RPi 5 Hardware Design Review</a>
+          <a href="../../pages/docs/hardware/rpi5-bringup.html">RPi 5 HAT Bring-Up Guide</a>
+          <a href="../../pages/docs/hardware/jetson-to-rpi5-migration.html">Jetson → RPi 5 Migration Matrix</a>
+          <a href="../../pages/docs/hardware/schematic-circuit-analysis.html">Schematic Circuit Analysis &amp; DNP</a>
+          <a href="../../pages/docs/hardware/test-report-and-poc.html">Hardware Test Report &amp; POC</a>
+          <a href="../../pages/docs/hardware/circuit-test-results.html">Circuit Test Results (23/25 · 2 Warn)</a>
+          <a href="../../pages/docs/hardware/final-integrity-report.html">Final Board Integrity (10/10)</a>
+          <a href="../../pages/docs/hardware/build-2layer-report.html">2-Layer PCB Build Report</a>
+          <a href="../../pages/docs/hardware/upgrade-v2-report.html">HAT Design Upgrade v2 Report</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-bom.html">RPi5_HAT Rev1 BOM (98 Rows)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-cpl.html">RPi5_HAT Pick &amp; Place (CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-poc.html">RPi5_HAT Driver POC (Python)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-dts.html">RPi5_HAT Device Tree Overlay</a>
+          <a href="../../pages/docs/hardware/eeprom-settings.html">CAT24C32 EEPROM Settings</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">3D &amp; Archive ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Interactive 3D Viewers (4)</div>
+          <a href="../3D/RTQI_RPi5_V4_3D_Viewer.html">V4 3D Viewer (Low-Cost)</a>
+          <a href="../3D/RTQI_RPi5_V3_3D_Viewer.html">V3 3D Viewer (Isolated)</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">Rev2 Std 3D Viewer</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Rev2 Zoned 3D Viewer</a>
+          <div class="nav-dropdown-group">Jetson HAT Archive (8)</div>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-bom-xlsx.html">Production BOM (Rev2 XLSX)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-bom.html">KiCad BOM (Rev2_Prod)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-pick-place.html">Pick &amp; Place (Rev2 CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-schematic-pdf.html">A3 Schematic Data</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-drc-report.html">Altium DRC Report</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-drc.html">KiCad DRC Evidence</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-npth-drill.html">NPTH Mounting Holes (Drill)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-fidelity-audit.html">Net Fidelity Audit</a>
+        </div>
+      </li>
+    </ul>
+    <div class="header-actions">
+      <button class="search-trigger" id="search-trigger" type="button">Search <span class="kbd-hint">Ctrl+K</span></button>
+      <button class="theme-toggle" id="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">Dark Mode</button>
+      <button class="menu-toggle" id="menu-toggle" type="button">Menu</button>
+    </div>
+  </div>
+</header>
+<div class="doc-layout">
+  <aside class="doc-sidebar" aria-label="On this page">
+    <div class="sidebar-heading">On This Page</div>
+    <ul class="toc-list">
+<li class="toc-h2"><a href="#config-txt">config.txt Snippet</a></li>
+<li class="toc-h2"><a href="#dts-overlay">Device Tree Overlay (.dts)</a></li>
+<li class="toc-h2"><a href="#board-info">Fabrication Specification</a></li>
+<li class="toc-h2"><a href="#npth-drill">NPTH Mounting Holes</a></li>
+    </ul>
+  </aside>
+  <main class="doc-main" id="main-content" tabindex="-1">
+    <div class="doc-toolbar">
+      <div class="breadcrumbs"><a href="../index.html">HW Portal</a> / <a href="rpi5-hat-v4.html">RPi5 HAT V4</a> / Config, DTS &amp; Fab Info</div>
+      <button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
+    <h1>RPi 5 Config, DTS Overlay &amp; Fabrication Info — V4</h1>
+    <nav class="portal-context-nav" aria-label="RPi5 HAT V4 navigation"><div class="pcn-links"><span class="pcn-label">RPi5 HAT V4</span><a class="pcn-pill" href="rpi5-hat-v4.html">Overview &amp; 3D</a><a class="pcn-pill" href="rpi5-hat-v4-hardware-review.html">HW Review</a><a class="pcn-pill" href="rpi5-hat-v4-bringup-guide.html">14 TPs &amp; Bring-Up</a><a class="pcn-pill" href="rpi5-hat-v4-verification.html">Verification (21/21)</a><a class="pcn-pill" href="rpi5-hat-v4-bom-budget.html">BOM &amp; Budget</a><a class="pcn-pill pcn-primary" href="rpi5-hat-v4-config-fab.html" aria-current="page">Config &amp; DTS</a><a class="pcn-pill" href="../3D/RTQI_RPi5_V4_3D_Viewer.html">Interactive 3D ↗</a><a class="pcn-pill" href="rpi5-hat-v3.html">← Compare V3</a></div></nav>
+<div class="rtqi-alert rtqi-alert-important" role="note"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><div class="callout-content"><span class="callout-label">No HAT+ ID EEPROM &amp; No Isolation in V4</span>Paste the snippet below under <code>[all]</code> in <code>/boot/firmware/config.txt</code> for <code>NEO-F10N</code> UART0, <code>ISM330DHCX</code> SPI0 (up to 10 MHz, no magnetometer), and <code>pps-gpio</code> on GPIO12 — or optionally compile <code>rtqi-rpi5-v4.dts</code>.</div></div>
+<h2 id="config-txt">1. Raspberry Pi 5 <code>/boot/firmware/config.txt</code> Snippet</h2>
+<pre><code id="v4-cfg-code"># RTQI RPi5 HAT V4 — Raspberry Pi 5 /boot/firmware/config.txt snippet
+# (No HAT+ ID EEPROM &amp; no isolation — paste under [all] in /boot/firmware/config.txt)
+
+[all]
+# 1. Enable RP1 UART0 on header pins 8/10 (GPIO14/GPIO15 -&gt; /dev/ttyAMA0) for NEO-F10N GNSS
+#    NOTE: Do NOT rely on enable_uart=1 alone on RPi5 — that only enables the 3-pin debug UART!
+dtparam=uart0=on
+
+# 2. Enable SPI0 (/dev/spidev0.0, mode 3) for ISM330DHCX 6-axis IMU (no magnetometer in V4!)
+#    Direct 3.3V RP1 wiring supports up to 10 MHz cleanly.
+dtparam=spi=on
+
+# 3. Enable kernel PPS-GPIO on GPIO12 (physical pin 32 -&gt; /dev/pps0) for GNSS 1PPS
+dtoverlay=pps-gpio,gpiopin=12
+
+# 4. ONLY for Mode B (11-24V battery powering RPi5 via JP1=CLOSED &amp; USB-C UNPLUGGED!):
+#    Uncomment to unlock full 1.6 A USB port budget (only when powered from 5.10V/5A AP64501 buck!)
+# usb_max_current_enable=1
+
+# Quick verification after reboot:
+#   ls -l /dev/ttyAMA0 /dev/spidev0.0 /dev/pps0
+#   sudo ppstest /dev/pps0
+#   vcgencmd get_throttled   # expect 0x0
+</code></pre>
+<h2 id="dts-overlay">2. Minimal Device Tree Overlay (<code>rtqi-rpi5-v4.dts</code>)</h2>
+<pre><code id="v4-dts-code">// RTQI RPi5 HAT V4 — Minimal Device Tree Overlay (No EEPROM, No Isolation, No MAG)
+// Compile (optional): dtc -@ -I dts -O dtb -o rtqi-rpi5-v4.dtbo rtqi-rpi5-v4.dts
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = &quot;brcm,bcm2712&quot;;
+
+    fragment@0 {
+        target = &lt;&amp;uart0&gt;;
+        __overlay__ {
+            status = &quot;okay&quot;;
+        };
+    };
+
+    fragment@1 {
+        target = &lt;&amp;spi0&gt;;
+        __overlay__ {
+            status = &quot;okay&quot;;
+            spidev@0 {
+                status = &quot;okay&quot;;
+                spi-max-frequency = &lt;10000000&gt;;
+            };
+        };
+    };
+
+    fragment@2 {
+        target-path = &quot;/&quot;;
+        __overlay__ {
+            pps: pps_gnss {
+                compatible = &quot;pps-gpio&quot;;
+                gpios = &lt;&amp;rp1_gpio 12 0&gt;;
+                assert-rising-edge;
+                status = &quot;okay&quot;;
+            };
+        };
+    };
+};
+</code></pre>
+<h2 id="board-info">3. Fabrication Specification (<code>RTQI_RPi5_V4_BoardInfo.txt</code>)</h2>
+<pre><code id="v4-brd-code">RTQI RPi5 HAT V4 — Fabrication Specification (Ultra-Simple, Low Cost)
+========================================================================
+Board Name      : RTQI_RPi5_V4 (Rev V4.0)
+Dimensions      : 65.0 x 56.0 mm (R=3.0 mm corners + 16.0 x 3.0 mm FPC slot @ x=41.0..57.0)
+Layer Count     : 2 LAYERS ONLY (F.Cu + B.Cu — single unified GND plane!)
+Board Thickness : 1.60 mm (+/- 10%) FR-4 Tg150+ (er = 4.4)
+Copper Weight   : 1 oz (35 um) BASELINE (lowest cost! 5A traces routed 2.2-2.5 mm &gt;= 1.82 mm min)
+Surface Finish  : Lead-Free HASL (ultra-budget baseline; ENIG optional for LGA-14 stencil flatness)
+Solder Mask     : Green LPI, White silkscreen (both sides)
+Min Trace/Space : 0.15 mm / 0.15 mm (6/6 mil); RF CPWG W=0.95 mm, S=0.25 mm (50.24 Ohm @ 1 oz Cu)
+Min Drill       : 0.30 mm via / 0.60 mm pad; 4x M2.5 = 2.75 mm NPTH
+Isolation       : NONE (unified GND; 10x 100R RP1 GPIO series protection resistors)
+Pre-Fab Handoff : 100% programmatically routed (44/44 nets, 0 unrouted airwires). Open in KiCad 9/10,
+                  press &#x27;B&#x27; to refill unified GND zones, run live KiCad DRC/ERC (note low-current
+                  sense/LED/TP taps on Power_HighCurrent nets are 0.45-1.00 mm while 5A main trunks
+                  are 1.85-2.50 mm), then export full production Gerbers + PTH/NPTH drills.
+</code></pre>
+<h2 id="npth-drill">4. NPTH Mounting Hole Drill File (<code>RTQI_RPi5_V4-NPTH.drl</code>)</h2>
+<p>Excellon Metric, <code>4× Ø2.75 mm</code> M2.5 mounting holes (<code>65.0 × 56.0 mm</code> outline).</p>
+<pre><code id="v4-drl-code">M48
+; RTQI_RPi5_V4 NPTH Mounting Holes (Excellon Metric)
+METRIC,TZ
+FMAT,2
+T1C2.750
+%
+G90
+G05
+T1
+X3.500Y52.500
+X61.500Y52.500
+X3.500Y3.500
+X61.500Y3.500
+T0
+M30
+</code></pre>
+    <nav class="page-pager" aria-label="RPi5 HAT V4 page navigation"><a class="pager-link" href="rpi5-hat-v4-bom-budget.html"><span class="pager-dir">← Previous V4 Page</span><span class="pager-title">V4 BOM, CPL &amp; INR Budget</span></a><a class="pager-link" style="text-align:right;margin-left:auto;" href="../3D/RTQI_RPi5_V4_3D_Viewer.html"><span class="pager-dir">Interactive 3D →</span><span class="pager-title">V4 WebGL2 3D PCB Viewer</span></a></nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div>RTQI RPi5 HAT V4 (Rev V4.0 · 2-Layer Low-Cost Non-Isolated · 100% Routed) · HW Engineering Documentation Portal · <a href="../index.html">HW Portal Home</a> · <a href="../../index.html">Master Hub</a></div>
+</footer>
+<script src="../../assets/js/search-index.js"></script>
+<script src="../../assets/js/nav-tree.js"></script>
+<script src="../../assets/js/portal-core.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

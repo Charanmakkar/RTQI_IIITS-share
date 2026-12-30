@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14-Stage Roadmap &amp; Status Register · RTQI Docs</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="rtqi-master-bridge" aria-label="RTQI Master Hub navigation">
+  <div class="rtqi-master-bridge-inner">
+    <div class="rtqi-bridge-links">
+      <span class="rtqi-bridge-label">RTQI_IIITS Hub</span>
+      <a class="bridge-home" href="../../index.html">← Master Home</a>
+    </div>
+    <div class="rtqi-bridge-links">
+      <a href="../../sw-portal/index.html">SW Portal</a>
+      <a href="../../pages/evaluation.html">RPi 5 vs Jetson</a>
+      <a href="../../pages/rpi5-4gb-plan.html">RPi 5 (4 GB)</a>
+      <a href="../../pages/hardware.html">RPi5_HAT Gallery</a>
+      <a href="../../pages/budget.html">Budget (INR)</a>
+      <a href="../../pages/reports.html">All Docs</a>
+    </div>
+  </div>
+</nav>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">RTQI HW</span>
+      <span>Hardware Portal</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li class="nav-item"><a class="nav-link" href="../index.html">Overview</a></li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Hardware ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5 HAT V4 — Low-Cost (6)</div>
+          <a href="../pages/rpi5-hat-v4.html">V4 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v4-hardware-review.html">V4 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v4-bringup-guide.html">V4 14 Test Pads &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v4-verification.html">V4 KiCad Verification (21/21)</a>
+          <a href="../pages/rpi5-hat-v4-bom-budget.html">V4 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v4-config-fab.html">V4 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">RPi5 HAT V3 — Isolated (6)</div>
+          <a href="../pages/rpi5-hat-v3.html">V3 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v3-hardware-review.html">V3 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v3-bringup-guide.html">V3 60 Test Points &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v3-verification.html">V3 KiCad Verification (23/23)</a>
+          <a href="../pages/rpi5-hat-v3-bom-budget.html">V3 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v3-config-fab.html">V3 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">HW Portal Core (6)</div>
+          <a href="../pages/hardware-discovery.html">Phase 0 Hardware Discovery</a>
+          <a href="../pages/hardware-review.html">Rev2_Prod Hardware Review</a>
+          <a href="../pages/schematic-circuit-analysis.html">Schematic &amp; DNP Analysis</a>
+          <a href="../pages/pcb-mechanical-fit.html">PCB Dimensions &amp; Jetson Fit</a>
+          <a href="../pages/jetson-bringup.html">Jetson Nano B01 Bring-up</a>
+          <a href="../pages/migration.html">Pi to Jetson Migration</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Architecture ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Portal Architecture (3)</div>
+          <a href="../pages/architecture.html">System Architecture</a>
+          <a href="../pages/srs-hrs.html">SRS &amp; HRS Specification</a>
+          <a href="../pages/diagrams.html">Diagrams &amp; Studio Renders</a>
+          <div class="nav-dropdown-group">Full Web Editions (2)</div>
+          <a href="../../pages/docs/planning/pothole-detection-system-engineering-documentation.html">Full Engineering Spec (Web)</a>
+          <a href="../../pages/docs/planning/pothole-detection-system-technical-workbook.html">29-Sheet Workbook (Formula-Eval)</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn active" type="button">Delivery ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Execution &amp; Data (3)</div>
+          <a href="../pages/roadmap.html" class="active" aria-current="page">14-Stage Roadmap &amp; Status</a>
+          <a href="../pages/execution-guide.html">Project Execution Guide</a>
+          <a href="../pages/workbook.html">Technical Workbook (29 Sheets)</a>
+          <div class="nav-dropdown-group">Costing &amp; Planning</div>
+          <a href="../../pages/budget.html">Budget &amp; Costing (INR)</a>
+          <a href="../../pages/planning.html">Planning &amp; Roadmap Summary</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">RPi5 Docs ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5_HAT Engineering (14)</div>
+          <a href="../../pages/docs/hardware/rpi5-hardware-review.html">RPi 5 Hardware Design Review</a>
+          <a href="../../pages/docs/hardware/rpi5-bringup.html">RPi 5 HAT Bring-Up Guide</a>
+          <a href="../../pages/docs/hardware/jetson-to-rpi5-migration.html">Jetson → RPi 5 Migration Matrix</a>
+          <a href="../../pages/docs/hardware/schematic-circuit-analysis.html">Schematic Circuit Analysis &amp; DNP</a>
+          <a href="../../pages/docs/hardware/test-report-and-poc.html">Hardware Test Report &amp; POC</a>
+          <a href="../../pages/docs/hardware/circuit-test-results.html">Circuit Test Results (23/25 · 2 Warn)</a>
+          <a href="../../pages/docs/hardware/final-integrity-report.html">Final Board Integrity (10/10)</a>
+          <a href="../../pages/docs/hardware/build-2layer-report.html">2-Layer PCB Build Report</a>
+          <a href="../../pages/docs/hardware/upgrade-v2-report.html">HAT Design Upgrade v2 Report</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-bom.html">RPi5_HAT Rev1 BOM (98 Rows)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-cpl.html">RPi5_HAT Pick &amp; Place (CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-poc.html">RPi5_HAT Driver POC (Python)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-dts.html">RPi5_HAT Device Tree Overlay</a>
+          <a href="../../pages/docs/hardware/eeprom-settings.html">CAT24C32 EEPROM Settings</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">3D &amp; Archive ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Interactive 3D Viewers (4)</div>
+          <a href="../3D/RTQI_RPi5_V4_3D_Viewer.html">V4 3D Viewer (Low-Cost)</a>
+          <a href="../3D/RTQI_RPi5_V3_3D_Viewer.html">V3 3D Viewer (Isolated)</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">Rev2 Std 3D Viewer</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Rev2 Zoned 3D Viewer</a>
+          <div class="nav-dropdown-group">Jetson HAT Archive (8)</div>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-bom-xlsx.html">Production BOM (Rev2 XLSX)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-bom.html">KiCad BOM (Rev2_Prod)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-pick-place.html">Pick &amp; Place (Rev2 CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-schematic-pdf.html">A3 Schematic Data</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-drc-report.html">Altium DRC Report</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-drc.html">KiCad DRC Evidence</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-npth-drill.html">NPTH Mounting Holes (Drill)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-fidelity-audit.html">Net Fidelity Audit</a>
+        </div>
+      </li>
+    </ul>
+    <div class="header-actions">
+      <button class="search-trigger" id="search-trigger" type="button">Search <span class="kbd-hint">Ctrl+K</span></button>
+      <button class="theme-toggle" id="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">Dark Mode</button>
+      <button class="menu-toggle" id="menu-toggle" type="button">Menu</button>
+    </div>
+  </div>
+</header>
+  <div class="doc-layout">
+<aside class="doc-sidebar">
+  <div class="sidebar-heading">On This Page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#1-dependency-aware-project-schedule">1. Dependency-Aware Project Schedule</a></li>
+<li class="toc-h2"><a href="#2-complete-14-stage-implementation-roadmap-section-19">2. Complete 14-Stage Implementation Roadmap (Section 19)</a></li>
+<li class="toc-h3"><a href="#stage-1-discovery">Stage 1: Discovery</a></li>
+<li class="toc-h3"><a href="#stage-2-requirements">Stage 2: Requirements</a></li>
+<li class="toc-h3"><a href="#stage-3-architecture">Stage 3: Architecture</a></li>
+<li class="toc-h3"><a href="#stage-4-hardware-integration-bench-hardware-required">Stage 4: Hardware Integration *(Bench Hardware Required)*</a></li>
+<li class="toc-h3"><a href="#stage-5-jetson-environment">Stage 5: Jetson Environment</a></li>
+<li class="toc-h3"><a href="#stage-6-ai-model">Stage 6: AI Model</a></li>
+<li class="toc-h3"><a href="#stage-7-edge-application">Stage 7: Edge Application</a></li>
+<li class="toc-h3"><a href="#stage-8-local-storage-offline-sync">Stage 8: Local Storage &amp; Offline Sync</a></li>
+<li class="toc-h3"><a href="#stage-9-server-database">Stage 9: Server &amp; Database</a></li>
+<li class="toc-h3"><a href="#stage-10-apis">Stage 10: APIs</a></li>
+<li class="toc-h3"><a href="#stage-11-dashboard">Stage 11: Dashboard</a></li>
+<li class="toc-h3"><a href="#stage-12-integration">Stage 12: Integration</a></li>
+<li class="toc-h3"><a href="#stage-13-field-trials-physical-vehicle-hardware-required">Stage 13: Field Trials *(Physical Vehicle &amp; Hardware Required)*</a></li>
+<li class="toc-h3"><a href="#stage-14-production-deployment">Stage 14: Production Deployment</a></li>
+<li class="toc-h2"><a href="#3-project-status-register-section-26">3. Project Status Register (Section 26)</a></li>
+<li class="toc-h2"><a href="#4-engineering-decision-log">4. Engineering Decision Log</a></li>
+<li class="toc-h2"><a href="#5-unresolved-issues-action-items">5. Unresolved Issues &amp; Action Items</a></li></ul>
+</aside>
+<main class="doc-main" id="main-content" tabindex="-1">
+  <div class="doc-toolbar"><div class="breadcrumbs"><a href="../index.html">Home</a> / Delivery / 14-Stage Roadmap &amp; Status Register</div><button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button></div>
+  <h1 id="14-stage-implementation-roadmap-status-register-decision-log-roadmap-and-statusmd">14-Stage Implementation Roadmap, Status Register &amp; Decision Log (<code>ROADMAP_AND_STATUS.md</code>)</h1>
+<!-- RTQI_VISUAL_ENHANCEMENT_START -->
+<div class="visual-section">
+  <h2>14-Stage Delivery Schedule &amp; Status</h2>
+  <div class="gantt-card">
+    <div class="gantt-row"><div><strong>Stage 1 · Discovery & Pinout</strong></div><div class="gantt-track"><div class="gantt-bar done" style="left:0%;width:12%;"></div></div><div><span class="badge badge-ok">Complete</span></div></div><div class="gantt-row"><div><strong>Stage 2 · SRS & HRS</strong></div><div class="gantt-track"><div class="gantt-bar done" style="left:8%;width:12%;"></div></div><div><span class="badge badge-ok">Complete</span></div></div><div class="gantt-row"><div><strong>Stage 3 · System Architecture</strong></div><div class="gantt-track"><div class="gantt-bar done" style="left:16%;width:12%;"></div></div><div><span class="badge badge-ok">Complete</span></div></div><div class="gantt-row"><div><strong>Stage 4 · Hardware Bench</strong></div><div class="gantt-track"><div class="gantt-bar blocked" style="left:12%;width:16%;"></div></div><div><span class="badge badge-warn">Hardware Req</span></div></div><div class="gantt-row"><div><strong>Stage 5 · Jetson OS & Pinmux</strong></div><div class="gantt-track"><div class="gantt-bar blocked" style="left:24%;width:12%;"></div></div><div><span class="badge badge-warn">Hardware Req</span></div></div><div class="gantt-row"><div><strong>Stage 6 · AI Model & TensorRT</strong></div><div class="gantt-track"><div class="gantt-bar done" style="left:28%;width:18%;"></div></div><div><span class="badge badge-ok">SW Ready</span></div></div><div class="gantt-row"><div><strong>Stage 7 · Edge Application</strong></div><div class="gantt-track"><div class="gantt-bar done" style="left:28%;width:18%;"></div></div><div><span class="badge badge-ok">Tested (SW)</span></div></div><div class="gantt-row"><div><strong>Stage 8 · SQLite WAL & Sync</strong></div><div class="gantt-track"><div class="gantt-bar done" style="left:42%;width:14%;"></div></div><div><span class="badge badge-ok">Tested (SW)</span></div></div><div class="gantt-row"><div><strong>Stage 9 · Server & PostGIS</strong></div><div class="gantt-track"><div class="gantt-bar done" style="left:28%;width:16%;"></div></div><div><span class="badge badge-ok">Tested (SW)</span></div></div><div class="gantt-row"><div><strong>Stage 10 · FastAPI REST APIs</strong></div><div class="gantt-track"><div class="gantt-bar done" style="left:40%;width:14%;"></div></div><div><span class="badge badge-ok">Tested (SW)</span></div></div><div class="gantt-row"><div><strong>Stage 11 · GIS Web Dashboard</strong></div><div class="gantt-track"><div class="gantt-bar done" style="left:50%;width:16%;"></div></div><div><span class="badge badge-ok">Tested (SW)</span></div></div><div class="gantt-row"><div><strong>Stage 12 · E2E Integration</strong></div><div class="gantt-track"><div class="gantt-bar done" style="left:64%;width:14%;"></div></div><div><span class="badge badge-ok">78 Passed</span></div></div><div class="gantt-row"><div><strong>Stage 13 · Vehicle Field Trials</strong></div><div class="gantt-track"><div class="gantt-bar blocked" style="left:78%;width:14%;"></div></div><div><span class="badge badge-warn">Hardware Req</span></div></div><div class="gantt-row"><div><strong>Stage 14 · Prod Deployment</strong></div><div class="gantt-track"><div class="gantt-bar blocked" style="left:90%;width:10%;"></div></div><div><span class="badge badge-warn">Hardware Req</span></div></div>
+  </div>
+</div>
+<!-- RTQI_VISUAL_ENHANCEMENT_END -->
+
+<p><strong>Project:</strong> AI-Powered Pothole Detection, Geo-Tagging &amp; Monitoring System (<code>RTQI_pcb</code>) <strong>Scope:</strong> Section 19 (14 Stages × 13 Required Subsections), Dependency Schedule &amp; Section 26 Registers <strong>Integrity Rule:</strong> <code>Implemented</code>, <code>Tested</code>, and <code>Verified</code> are strictly distinct statuses. Hardware-dependent stages remain <code>Blocked</code> / <code>Not Executed on Hardware</code> until physical bench and vehicle tests are executed.</p>
+<hr>
+<h2 id="1-dependency-aware-project-schedule">1. Dependency-Aware Project Schedule</h2>
+<pre><code class="language-mermaid">gantt
+    title RTQI 14-Stage Engineering Delivery Schedule
+    dateFormat  YYYY-MM-DD
+    section Phase A: Discovery &amp; Design
+    Stage 1 Discovery &amp; Pinout       :s1, 2026-12-19, 2d
+    Stage 2 SRS &amp; HRS                :s2, after s1, 2d
+    Stage 3 System Architecture      :s3, after s2, 2d
+    section Phase B: Hardware &amp; OS (Bench)
+    Stage 4 Hardware Integration     :s4, after s1, 4d
+    Stage 5 Jetson Environment       :s5, after s4, 2d
+    section Phase C: AI &amp; Edge Software
+    Stage 6 AI Model &amp; Export        :s6, after s3, 5d
+    Stage 7 Edge Application         :s7, after s3, 5d
+    Stage 8 Local SQLite &amp; Sync      :s8, after s7, 3d
+    section Phase D: Server, API &amp; UI
+    Stage 9 Server &amp; Database        :s9, after s3, 4d
+    Stage 10 REST APIs               :s10, after s9, 3d
+    Stage 11 Web Dashboard           :s11, after s10, 4d
+    section Phase E: Validation &amp; Release
+    Stage 12 E2E Software &amp; Stack    :s12, after s8 s11, 3d
+    Stage 13 Vehicle Field Trials    :s13, after s5 s6 s12, 5d
+    Stage 14 Production Deployment   :s14, after s13, 2d</code></pre>
+<hr>
+<h2 id="2-complete-14-stage-implementation-roadmap-section-19">2. Complete 14-Stage Implementation Roadmap (Section 19)</h2>
+<h3 id="stage-1-discovery">Stage 1: Discovery</h3>
+<ol>
+<li><strong>Objective:</strong> Complete hardware inventory (<code>Rev2_Prod</code> BOM + Jetson B01), PCB netlist reverse engineering (<code>J6</code>↔<code>J41</code> physical vs logical GPIO), risk register, and missing-hardware list.</li>
+<li><strong>Prerequisites:</strong> Access to Altium outputs, BOM CSV, KiCad netlist XML, and existing <code>docs/hardware-review.md</code>.</li>
+<li><strong>Required Hardware:</strong> None required for CAD/BOM audit; physical PCB + Jetson + multimeter required before Stage 4.</li>
+<li><strong>Required Software:</strong> Text/XML/CSV inspection tools, KiCad/Altium viewers.</li>
+<li><strong>Installation Commands:</strong> <code>python --version</code> (stdlib <code>xml.etree.ElementTree</code> parses <code>schematic-netlist.xml</code>).</li>
+<li><strong>Configuration:</strong> Apply classification labels (<code>CONFIRMED</code>, <code>PROBABLE</code>, <code>UNVERIFIED / MISSING</code>).</li>
+<li><strong>Files to Create:</strong> <code>docs/PHASE0_HARDWARE_DISCOVERY.md</code>.</li>
+<li><strong>Entrypoint / Module Summary:</strong> Discovery &amp; pinout specification covering all 103 PCB designators and 40 header pins.</li>
+<li><strong>Expected Output:</strong> Traceable BOM inventory, 40-pin physical/logical GPIO table, connection matrix, compatibility report, and open questions.</li>
+<li><strong>Testing Instructions:</strong> Cross-check every pin in <code>PHASE0_HARDWARE_DISCOVERY.md</code> against <code>schematic-netlist.xml</code> and <code>RTQI_Jetson_HAT_Rev2_Prod_BOM.csv</code>.</li>
+<li><strong>Troubleshooting:</strong> Resolve any <code>Rev2_Prod</code> vs <code>V3</code> pin discrepancies (<code>pins 11, 12, 33, 36, 37</code>) by checking PCB silkscreen.</li>
+<li><strong>Completion Criteria:</strong> Zero fabricated specs; all unverified external peripherals explicitly flagged.</li>
+<li><strong>Dependencies for Next Stage:</strong> Stage 1 findings feed Stage 2 HRS and Stage 4 bench safety checklist.</li>
+</ol>
+<hr>
+<h3 id="stage-2-requirements">Stage 2: Requirements</h3>
+<ol>
+<li><strong>Objective:</strong> Establish formal Functional (<code>FR-*</code>), Non-Functional (<code>NFR-*</code>), and Hardware (<code>HR-*</code>) specifications, use cases, acceptance criteria, and Requirement Traceability Matrix (RTM).</li>
+<li><strong>Prerequisites:</strong> Stage 1 complete.</li>
+<li><strong>Required Hardware:</strong> None.</li>
+<li><strong>Required Software:</strong> Markdown/schema editor.</li>
+<li><strong>Installation Commands:</strong> N/A (documentation deliverable).</li>
+<li><strong>Configuration:</strong> Align all enum strings and identifier names with <code>SPEC.md</code> §2.</li>
+<li><strong>Files to Create:</strong> <code>docs/SRS_HRS.md</code>.</li>
+<li><strong>Entrypoint / Module Summary:</strong> Formal specification (<code>FR-001</code>..<code>FR-038</code>, <code>NFR-001</code>..<code>NFR-025</code>, <code>HR-001</code>..<code>HR-013</code>, <code>UC-001</code>..<code>UC-008</code>, RTM).</li>
+<li><strong>Expected Output:</strong> Complete traceable requirements baseline linking every requirement to module, source file, and test case.</li>
+<li><strong>Testing Instructions:</strong> Audit RTM coverage against planned <code>edge/</code>, <code>server/</code>, <code>dashboard/</code>, and <code>tests/</code> modules.</li>
+<li><strong>Troubleshooting:</strong> Reconcile conflicting terminology (e.g., <code>Detection_Event</code> vs <code>Pothole_Entity</code>) before Stage 3.</li>
+<li><strong>Completion Criteria:</strong> 100% of Section 5 categories assigned unique IDs and acceptance criteria.</li>
+<li><strong>Dependencies for Next Stage:</strong> Stage 2 defines constraints for Stage 3 architecture.</li>
+</ol>
+<hr>
+<h3 id="stage-3-architecture">Stage 3: Architecture</h3>
+<ol>
+<li><strong>Objective:</strong> Design the 5-layer architecture, technology decision matrix, Native-vs-Docker evaluation, CV/AI/GPS/Sync/DB/API designs, security threat model, and editable architecture diagrams.</li>
+<li><strong>Prerequisites:</strong> Stages 1 and 2 complete.</li>
+<li><strong>Required Hardware:</strong> None.</li>
+<li><strong>Required Software:</strong> Python <code>matplotlib</code> + <code>Pillow</code> (for rendering diagrams), Mermaid/Draw.io viewers.</li>
+<li><strong>Installation Commands:</strong> <code>python -m pip install --user matplotlib pillow</code></li>
+<li><strong>Configuration:</strong> Standardize UTC timestamps, UUIDv4 keys, 11 server tables, 4 edge SQLite tables, and <code>/api/v1/*</code> contracts.</li>
+<li><strong>Files to Create:</strong> <code>docs/SYSTEM_ARCHITECTURE.md</code>, <code>diagrams/*.mmd</code>, <code>diagrams/*.drawio</code>, <code>diagrams/rendered/*.png</code>, <code>scripts/render_diagrams.py</code>.</li>
+<li><strong>Entrypoint / Module Summary:</strong> <code>scripts/render_diagrams.py</code> generates PNG renders for all 8 architecture diagrams.</li>
+<li><strong>Expected Output:</strong> Consistent <code>.mmd</code>, <code>.drawio</code>, and 200+ DPI <code>.png</code> diagrams matching <code>SYSTEM_ARCHITECTURE.md</code>.</li>
+<li><strong>Testing Instructions:</strong> Run <code>python scripts/render_diagrams.py</code> and verify all 8 PNG outputs exist and are non-empty.</li>
+<li><strong>Troubleshooting:</strong> Ensure Mermaid syntax avoids unescaped special characters; keep XML valid in <code>.drawio</code> (<code>mxfile</code>).</li>
+<li><strong>Completion Criteria:</strong> All 8 diagrams consistent with <code>SPEC.md</code> and Stage 2 requirements.</li>
+<li><strong>Dependencies for Next Stage:</strong> Architecture freezes interfaces for parallel Stages 6, 7, and 9.</li>
+</ol>
+<hr>
+<h3 id="stage-4-hardware-integration-bench-hardware-required">Stage 4: Hardware Integration <em>(Bench Hardware Required)</em></h3>
+<ol>
+<li><strong>Objective:</strong> Perform unpowered continuity/polarity inspection, standalone HAT rail bring-up (<code>TP5</code>/<code>TP7</code>/<code>TP8</code>), mated stack dual-supply testing, and sensor identity verification (<code>U4</code> DS3231, <code>U2</code> ISM330DHCX, <code>U3</code> IIS2MDC, <code>U1</code> NEO-F10N + 1PPS, camera, PSU).</li>
+<li><strong>Prerequisites:</strong> Stage 1 pre-power-on checklist; physical Jetson Nano B01, <code>Rev2_Prod</code> HAT, bench PSU (<code>12.5 V</code>), Jetson <code>5 V/4 A</code> PSU, L1/L5 antenna, camera.</li>
+<li><strong>Required Hardware:</strong> Multimeter/oscilloscope, Jetson Nano B01, <code>RTQI_Jetson_HAT Rev2_Prod</code>, J3/J4 power source, antenna, UVC/CSI camera.</li>
+<li><strong>Required Software:</strong> <code>i2c-tools</code>, <code>lsof</code>, <code>v4l-utils</code>, <code>examples/rtqi_hat.py</code>.</li>
+<li><strong>Installation Commands:</strong> <code>sudo apt-get update &amp;&amp; sudo apt-get install -y i2c-tools lsof v4l-utils</code></li>
+<li><strong>Configuration:</strong> Keep <code>J5</code> <strong>OPEN</strong> and <code>J2</code> <strong>OPEN</strong>; run <code>sudo /opt/nvidia/jetson-io/jetson-io.py</code> to enable SPI0 (<code>pins 19,21,23,24</code>); stop <code>nvgetty.service</code>.</li>
+<li><strong>Files to Create:</strong> Bench measurement log (recorded into Stage 4 test results; hardware verification script already in <code>examples/rtqi_hat.py</code>).</li>
+<li><strong>Entrypoint / Module Summary:</strong> <code>examples/rtqi_hat.py</code> subcommands <code>rtc</code>, <code>imu</code>, <code>gnss</code>, <code>pps</code>.</li>
+<li><strong>Expected Output:</strong> <code>TP7 ≈ 5.00 V</code>, <code>TP8 ≈ 3.30 V</code>, <code>WHO_AM_I</code> <code>0x6B</code> &amp; <code>0x40</code>, RTC UTC, checksum-valid NMEA, ~1.000 s PPS edges, <code>/dev/video*</code> enumeration.</li>
+<li><strong>Testing Instructions:</strong> Execute <code>docs/jetson-bringup.md</code> sequence step-by-step and record measured voltages/currents.</li>
+<li><strong>Troubleshooting:</strong> No buck output → check <code>V_BUS &gt; 11.4 V</code>; SPI fails → verify <code>Jetson-IO</code> reboot; garbled UART → stop <code>nvgetty</code>.</li>
+<li><strong>Completion Criteria:</strong> All bench electrical/sensor checks pass and are logged (never mark <code>Verified</code> before running on physical hardware).</li>
+<li><strong>Dependencies for Next Stage:</strong> Qualified hardware stack unlocks Stage 5 and Stage 13.</li>
+</ol>
+<hr>
+<h3 id="stage-5-jetson-environment">Stage 5: Jetson Environment</h3>
+<ol>
+<li><strong>Objective:</strong> Provision JetPack 4.6.6 (<code>L4T R32.7.6</code>), system packages, Python 3.6.9 dependencies, persistent <code>nvgetty</code> disablement, <code>Jetson-IO</code> DT overlay, and user permissions (<code>gpio</code>, <code>i2c</code>, <code>spi</code>, <code>dialout</code>, <code>video</code>).</li>
+<li><strong>Prerequisites:</strong> Stage 4 bench verification passed.</li>
+<li><strong>Required Hardware:</strong> Jetson Nano B01 + ≥64 GB microSD.</li>
+<li><strong>Required Software:</strong> JetPack 4.6.6, Python 3.6.9, OpenCV (system GStreamer build), TensorRT 8.2.x, <code>pip</code> deps (<code>edge/requirements.txt</code>).</li>
+<li><strong>Installation Commands:</strong></li>
+</ol>
+<pre><code class="language-bash">   sudo apt-get update &amp;&amp; sudo apt-get install -y python3-pip python3-dev build-essential i2c-tools v4l-utils libjpeg-dev zlib1g-dev
+   sudo systemctl disable --now nvgetty.service
+   sudo usermod -aG dialout,i2c,spi,gpio,video $USER
+   bash edge/scripts/install_jetson.sh</code></pre>
+<ol>
+<li><strong>Configuration:</strong> <code>/etc/rtqi-edge/edge.env</code> and <code>/etc/rtqi-edge/edge.yaml</code> (from <code>edge/config/edge.example.yaml</code>).</li>
+<li><strong>Files to Create:</strong> <code>edge/scripts/install_jetson.sh</code>, <code>edge/requirements.txt</code>, <code>edge/config/edge.example.yaml</code>, <code>edge/.env.example</code>, <code>edge/systemd/rtqi-edge.service</code>.</li>
+<li><strong>Entrypoint / Module Summary:</strong> Environment bootstrap &amp; <code>edge/systemd/rtqi-edge.service</code> systemd unit.</li>
+<li><strong>Expected Output:</strong> <code>python3 -c &quot;import cv2, spidev, smbus2, serial, Jetson.GPIO&quot;</code> succeeds under service user; <code>nvpmodel -m 0</code> + <code>jetson_clocks</code> active.</li>
+<li><strong>Testing Instructions:</strong> Run <code>python3 examples/rtqi_hat.py --help</code> and <code>v4l2-ctl --list-devices</code>.</li>
+<li><strong>Troubleshooting:</strong> <code>PermissionError</code> on <code>/dev/spidev0.0</code> or <code>/dev/ttyTHS1</code> → verify group membership and re-login/udev rules.</li>
+<li><strong>Completion Criteria:</strong> Reproducible native environment ready for <code>edge/main.py</code>.</li>
+<li><strong>Dependencies for Next Stage:</strong> Required for running <code>edge/</code> on physical Jetson in Stage 13.</li>
+</ol>
+<hr>
+<h3 id="stage-6-ai-model">Stage 6: AI Model</h3>
+<ol>
+<li><strong>Objective:</strong> Prepare sequence-grouped pothole datasets, train YOLOv8n/YOLO11n on workstation GPU, export ONNX (<code>opset=12</code>), generate TensorRT FP16 build commands, and run repeatable evaluation metrics.</li>
+<li><strong>Prerequisites:</strong> Stage 3 architecture.</li>
+<li><strong>Required Hardware:</strong> Training workstation with NVIDIA GPU (≥8 GB VRAM recommended) for training; Jetson Nano for on-device <code>trtexec</code> compilation.</li>
+<li><strong>Required Software:</strong> Python 3.10+, PyTorch, Ultralytics, ONNX, <code>onnxruntime</code>, <code>numpy</code>, <code>Pillow</code>, <code>PyYAML</code>.</li>
+<li><strong>Installation Commands:</strong> <code>python -m pip install --user ultralytics onnx onnxruntime pyyaml numpy pillow</code> (on training workstation).</li>
+<li><strong>Configuration:</strong> <code>edge/models/model_manifest.yaml</code> (records <code>version_tag</code>, <code>input_size</code>, <code>classes</code>, <code>sha256</code>, <code>calibration_status</code>).</li>
+<li><strong>Files to Create:</strong> <code>edge/models/model_manifest.yaml</code>, <code>edge/tools/prepare_dataset.py</code>, <code>edge/tools/train_model.py</code>, <code>edge/tools/export_onnx.py</code>, <code>edge/tools/evaluate_model.py</code>.</li>
+<li><strong>Entrypoint / Module Summary:</strong> CLI tools for leakage-free dataset splitting, training wrapper, ONNX/TRT export, and offline evaluation.</li>
+<li><strong>Expected Output:</strong> Verified train/val/test split (zero shared <code>recording_id</code> across splits), exported <code>.onnx</code> + <code>trtexec</code> command, evaluation report (<code>Precision</code>, <code>Recall</code>, <code>F1</code>, <code>mAP@50</code>, <code>mAP@50:95</code>, FPS, latency).</li>
+<li><strong>Testing Instructions:</strong> Run <code>python -m pytest tests/edge/test_edge_units.py -k &quot;ai_tools&quot; -v</code> on synthetic datasets/predictions to verify leakage guard &amp; metric math offline.</li>
+<li><strong>Troubleshooting:</strong> TensorRT FP16 engine files are GPU-architecture-specific; always compile <code>.onnx</code> → <code>.engine</code> on the target Jetson Nano, never on an x86 workstation.</li>
+<li><strong>Completion Criteria:</strong> Tooling tested offline; real weights flagged <code>UNVERIFIED / MISSING</code> until municipal dataset training completes.</li>
+<li><strong>Dependencies for Next Stage:</strong> Provides model artifact/manifest consumed by Stage 7 <code>AIInferenceEngine</code>.</li>
+</ol>
+<hr>
+<h3 id="stage-7-edge-application">Stage 7: Edge Application</h3>
+<ol>
+<li><strong>Objective:</strong> Implement all 15 modular edge components (<code>edge/rtqi_edge/*.py</code>) + <code>hat_sensors.py</code> + <code>edge/main.py</code> strictly compatible with Python 3.6.9 and testable via mock adapters.</li>
+<li><strong>Prerequisites:</strong> Stage 3 architecture.</li>
+<li><strong>Required Hardware:</strong> None for software unit/integration testing; Jetson + HAT + camera for hardware mode.</li>
+<li><strong>Required Software:</strong> Python 3.6.9+ (tested on Windows Python 3.13 &amp; Jetson 3.6.9), <code>numpy</code>, <code>Pillow</code>, <code>PyYAML</code>, <code>requests</code>.</li>
+<li><strong>Installation Commands:</strong> <code>python -m pip install --user -r edge/requirements.txt</code></li>
+<li><strong>Configuration:</strong> <code>edge/config/edge.example.yaml</code>, <code>edge/.env.example</code>.</li>
+<li><strong>Files to Create:</strong> <code>edge/main.py</code>, <code>edge/rtqi_edge/__init__.py</code>, <code>edge/rtqi_edge/camera_manager.py</code>, <code>edge/rtqi_edge/frame_processor.py</code>, <code>edge/rtqi_edge/ai_inference.py</code>, <code>edge/rtqi_edge/detection_tracker.py</code>, <code>edge/rtqi_edge/detection_validator.py</code>, <code>edge/rtqi_edge/gps_manager.py</code>, <code>edge/rtqi_edge/time_sync.py</code>, <code>edge/rtqi_edge/evidence_manager.py</code>, <code>edge/rtqi_edge/event_manager.py</code>, <code>edge/rtqi_edge/hat_sensors.py</code>, <code>edge/rtqi_edge/health_monitor.py</code>, <code>edge/rtqi_edge/logging_manager.py</code>, <code>edge/rtqi_edge/config_manager.py</code>, <code>edge/README.md</code>.</li>
+<li><strong>Entrypoint / Module Summary:</strong> <code>python3 edge/main.py --config edge/config/edge.example.yaml</code> (or <code>--mock --once --no-sync</code>) runs capture → inference → tracking → validation/severity → GPS sync → evidence → local DB.</li>
+<li><strong>Expected Output:</strong> Confirmed potholes emit 1 deduplicated <code>Detection_Event</code> per pass + 3 JPEG evidence files + SHA-256 checksums.</li>
+<li><strong>Testing Instructions:</strong> <code>python -m pytest tests/edge/ -v</code> (includes AST Python 3.6.9 syntax/stdlib scan).</li>
+<li><strong>Troubleshooting:</strong> Any Python 3.7+ API (<code>time.monotonic_ns</code>, <code>dataclasses</code>, <code>fromisoformat</code>) will fail the AST gate test; use Stage 7 helpers.</li>
+<li><strong>Completion Criteria:</strong> All edge module tests and Python 3.6.9 AST checks pass.</li>
+<li><strong>Dependencies for Next Stage:</strong> Feeds Stage 8 local persistence and upload queue.</li>
+</ol>
+<hr>
+<h3 id="stage-8-local-storage-offline-sync">Stage 8: Local Storage &amp; Offline Sync</h3>
+<ol>
+<li><strong>Objective:</strong> Implement SQLite <code>WAL</code> persistence (<code>edge/rtqi_edge/local_db.py</code>, <code>edge/sql/init_edge.sql</code>), resilient upload worker (<code>edge/rtqi_edge/upload_queue.py</code>), HTTPS client (<code>edge/rtqi_edge/server_client.py</code>), crash recovery, and FIFO completed-only pruning.</li>
+<li><strong>Prerequisites:</strong> Stage 7 event/evidence contracts.</li>
+<li><strong>Required Hardware:</strong> None for software tests.</li>
+<li><strong>Required Software:</strong> Python <code>sqlite3</code> (stdlib), <code>requests</code>.</li>
+<li><strong>Installation Commands:</strong> <code>sqlite3 --version</code> (stdlib <code>sqlite3</code> in Python).</li>
+<li><strong>Configuration:</strong> <code>base_backoff_sec</code>, <code>max_backoff_sec</code>, <code>high_watermark_pct</code> (<code>80</code>), <code>batch_size</code>.</li>
+<li><strong>Files to Create:</strong> <code>edge/sql/init_edge.sql</code>, <code>edge/rtqi_edge/local_db.py</code>, <code>edge/rtqi_edge/upload_queue.py</code>, <code>edge/rtqi_edge/server_client.py</code>.</li>
+<li><strong>Entrypoint / Module Summary:</strong> <code>UploadQueueManager.process_once()</code> drains pending events, evidence uploads, and GPS batches idempotently.</li>
+<li><strong>Expected Output:</strong> <code>event_synced</code> transitions to <code>completed</code> only after all 3 evidence files ACK; power-loss simulation recovers <code>uploading</code> rows; FIFO pruner preserves unsynced items.</li>
+<li><strong>Testing Instructions:</strong> <code>python -m pytest tests/edge/test_edge_outbox_recovery.py -v</code>.</li>
+<li><strong>Troubleshooting:</strong> <code>database is locked</code> → verify <code>WAL</code> mode and <code>busy_timeout=5000</code> on every SQLite connection.</li>
+<li><strong>Completion Criteria:</strong> Offline outbox, exponential backoff, crash recovery, and FIFO pruning pass automated tests.</li>
+<li><strong>Dependencies for Next Stage:</strong> Requires Stage 10 API endpoints for end-to-end integration.</li>
+</ol>
+<hr>
+<h3 id="stage-9-server-database">Stage 9: Server &amp; Database</h3>
+<ol>
+<li><strong>Objective:</strong> Build FastAPI application core, SQLAlchemy 2.0 models for all 11 tables, Alembic migrations, PostgreSQL init SQL, PBKDF2-SHA256 user/device auth, 4-role RBAC, rate limiter, and secure filesystem evidence storage.</li>
+<li><strong>Prerequisites:</strong> Stage 3 DB &amp; security architecture.</li>
+<li><strong>Required Hardware:</strong> Central server host (or dev workstation).</li>
+<li><strong>Required Software:</strong> Python 3.10+, FastAPI, Uvicorn, SQLAlchemy <code>&gt;=2.0</code>, Alembic, PyJWT, Pillow, ReportLab, OpenPyXL, PostgreSQL 15+ (prod) / SQLite (dev).</li>
+<li><strong>Installation Commands:</strong> <code>python -m pip install --user -r server/requirements.txt</code></li>
+<li><strong>Configuration:</strong> <code>server/.env.example</code> (<code>DATABASE_URL</code>, <code>JWT_SECRET_KEY</code>, <code>EVIDENCE_STORAGE_ROOT</code>, <code>INIT_ADMIN_USERNAME</code>, <code>INIT_ADMIN_PASSWORD</code>).</li>
+<li><strong>Files to Create:</strong> <code>server/app/main.py</code>, <code>server/app/{config,database,models,schemas,security,bootstrap,cli}.py</code>, <code>server/alembic/*</code>, <code>server/sql/{init_postgres,sample_queries,seed_demo}.sql</code>, <code>server/scripts/{install_server,backup_db,restore_db}.sh</code>.</li>
+<li><strong>Entrypoint / Module Summary:</strong> <code>python -m app.cli seed-admin</code> &amp; <code>uvicorn app.main:app --host 127.0.0.1 --port 8000</code>.</li>
+<li><strong>Expected Output:</strong> All 11 tables created cleanly via Alembic on both SQLite and PostgreSQL; initial admin seeded idempotently.</li>
+<li><strong>Testing Instructions:</strong> <code>python -m pytest tests/server/test_schema_and_migrations.py -v</code>.</li>
+<li><strong>Troubleshooting:</strong> Check <code>DATABASE_URL</code> driver (<code>sqlite:///</code> vs <code>postgresql+psycopg2://</code>); verify <code>EVIDENCE_STORAGE_ROOT</code> is writable.</li>
+<li><strong>Completion Criteria:</strong> Schema, migrations, auth, RBAC, and storage path/magic-byte guards pass automated tests.</li>
+<li><strong>Dependencies for Next Stage:</strong> Provides persistence &amp; auth foundation for Stage 10 APIs.</li>
+</ol>
+<hr>
+<h3 id="stage-10-apis">Stage 10: APIs</h3>
+<ol>
+<li><strong>Objective:</strong> Implement all <code>/api/v1/*</code> REST routes, idempotent event/batch/GPS ingestion, two-tier spatial/track association, concurrency-safe <code>pothole_code</code>, unknown <code>model_version_tag</code> auto-registration, evidence retry/409 handling, analytics, exports, and synchronized <code>server/openapi.json</code>.</li>
+<li><strong>Prerequisites:</strong> Stage 9 complete.</li>
+<li><strong>Required Hardware:</strong> None.</li>
+<li><strong>Required Software:</strong> Same as Stage 9 (<code>httpx</code> for FastAPI <code>TestClient</code>).</li>
+<li><strong>Installation Commands:</strong> <code>python -m pip install --user httpx pytest</code></li>
+<li><strong>Configuration:</strong> <code>ASSOCIATION_RADIUS_M=8.0</code>, <code>HEARTBEAT_OFFLINE_THRESHOLD_SEC=120</code>, <code>MAX_EVIDENCE_UPLOAD_BYTES=10485760</code>.</li>
+<li><strong>Files to Create:</strong> <code>server/app/routers/{auth,devices,detections,potholes,analytics,exports,system}.py</code>, <code>server/app/schemas.py</code>, <code>server/app/services/{association,evidence_store,analytics,audit,exports}.py</code>, <code>server/openapi.json</code>.</li>
+<li><strong>Entrypoint / Module Summary:</strong> Versioned FastAPI router <code>/api/v1/*</code> + static <code>server/openapi.json</code> snapshot.</li>
+<li><strong>Expected Output:</strong> All ingestion, RBAC, merge/split, analytics, and CSV/XLSX/PDF/ZIP export endpoints operational and matching <code>openapi.json</code>.</li>
+<li><strong>Testing Instructions:</strong> <code>python -m pytest tests/server/ -v</code>.</li>
+<li><strong>Troubleshooting:</strong> If <code>openapi.json</code> parity test fails, regenerate snapshot from <code>app.openapi()</code> via <code>cd server &amp;&amp; python -m app.cli export-openapi</code>.</li>
+<li><strong>Completion Criteria:</strong> 100% of API, idempotency, RBAC, security, and OpenAPI parity tests pass.</li>
+<li><strong>Dependencies for Next Stage:</strong> Supplies live APIs consumed by Stage 11 Web Dashboard.</li>
+</ol>
+<hr>
+<h3 id="stage-11-dashboard">Stage 11: Dashboard</h3>
+<ol>
+<li><strong>Objective:</strong> Build responsive GIS web dashboard (<code>dashboard/</code>) with JWT login, 10 KPI cards, Leaflet map (clustering, heatmap, status markers, filters, search, unlocated pothole panel), Bearer-blob evidence gallery, management actions, Chart.js analytics, device health view, and export UI.</li>
+<li><strong>Prerequisites:</strong> Stage 10 APIs complete.</li>
+<li><strong>Required Hardware:</strong> None.</li>
+<li><strong>Required Software:</strong> Modern browser + FastAPI <code>StaticFiles</code> (zero Node/npm).</li>
+<li><strong>Installation Commands:</strong> Served automatically by FastAPI at <code>/</code> when <code>dashboard/</code> exists.</li>
+<li><strong>Configuration:</strong> Relative <code>/api/v1</code> base URL; optional offline tile fallback toggle.</li>
+<li><strong>Files to Create:</strong> <code>dashboard/index.html</code>, <code>dashboard/css/styles.css</code>, <code>dashboard/js/{api,app,map,pothole_detail,analytics,devices}.js</code>.</li>
+<li><strong>Entrypoint / Module Summary:</strong> <code>dashboard/index.html</code> mounted at <code>/</code> by <code>server/app/main.py</code>.</li>
+<li><strong>Expected Output:</strong> Interactive map, unlocated list, Bearer-blob image modal, role-aware action buttons, charts, and exports.</li>
+<li><strong>Testing Instructions:</strong> <code>python -m pytest tests/frontend/test_dashboard_static.py -v</code>.</li>
+<li><strong>Troubleshooting:</strong> If images show broken icons, verify <code>fetch()</code> passes <code>Authorization: Bearer</code> header and converts response to <code>URL.createObjectURL(blob)</code>.</li>
+<li><strong>Completion Criteria:</strong> All dashboard static, DOM ID, Bearer-blob, unlocated-filter, and JS syntax checks pass.</li>
+<li><strong>Dependencies for Next Stage:</strong> Enables Stage 12 end-to-end integration testing.</li>
+</ol>
+<hr>
+<h3 id="stage-12-integration">Stage 12: Integration</h3>
+<ol>
+<li><strong>Objective:</strong> Execute full software end-to-end tests across Edge → SQLite WAL → Server API → Server DB/Storage → Dashboard + Master DOCX/XLSX deliverables (<code>Gate 1</code>).</li>
+<li><strong>Prerequisites:</strong> Stages 7, 8, 9, 10, 11 (and M6 deliverables) complete.</li>
+<li><strong>Required Hardware:</strong> None for Gate 1 software integration; bench stack optional.</li>
+<li><strong>Required Software:</strong> Full test suite (<code>pytest</code>, <code>httpx</code>, <code>python-docx</code>, <code>openpyxl</code>, <code>matplotlib</code>, <code>Pillow</code>).</li>
+<li><strong>Installation Commands:</strong> <code>python -m pip install --user pytest httpx python-docx openpyxl reportlab pyjwt python-multipart matplotlib pillow</code></li>
+<li><strong>Configuration:</strong> Isolated temp SQLite DBs and temp <code>EVIDENCE_STORAGE_ROOT</code> via <code>pytest</code> fixtures.</li>
+<li><strong>Files to Create:</strong> <code>pytest.ini</code>, <code>tests/conftest.py</code>, <code>tests/edge/{test_edge_units,test_edge_outbox_recovery,test_python36_compat}.py</code>, <code>tests/server/{test_api_rbac_and_auth,test_ingestion_association_exports,test_schema_and_migrations}.py</code>, <code>tests/frontend/test_dashboard_static.py</code>, <code>tests/deliverables/{test_diagrams_quality,test_docs_and_workbooks}.py</code>, <code>tests/integration/test_edge_to_server_sync.py</code>, <code>tests/hardware/test_hardware_placeholders.py</code>.</li>
+<li><strong>Entrypoint / Module Summary:</strong> <code>python -m pytest -v --tb=short</code>.</li>
+<li><strong>Expected Output:</strong> Exit code <code>0</code>; edge → server → query → export → crash-recovery → offline-sync verified end-to-end.</li>
+<li><strong>Testing Instructions:</strong> Run <code>python -m pytest -v --tb=short</code>.</li>
+<li><strong>Troubleshooting:</strong> Inspect test fixture isolation if SQLite files remain locked on Windows (close connections explicitly).</li>
+<li><strong>Completion Criteria:</strong> Gate 1 passes with 0 failures; hardware-only tests clearly separated under <code>hardware</code> marker.</li>
+<li><strong>Dependencies for Next Stage:</strong> Software verified before installing onto vehicle hardware for Stage 13.</li>
+</ol>
+<hr>
+<h3 id="stage-13-field-trials-physical-vehicle-hardware-required">Stage 13: Field Trials <em>(Physical Vehicle &amp; Hardware Required)</em></h3>
+<ol>
+<li><strong>Objective:</strong> Install Jetson + <code>Rev2_Prod</code> HAT + camera + L1/L5 antenna + power system into test vehicle; validate detection precision/recall, GPS sync accuracy, offline/online transitions, power/thermals, and vibration durability on real roads.</li>
+<li><strong>Prerequisites:</strong> Stages 4, 5, 6 (trained weights), and 12 complete.</li>
+<li><strong>Required Hardware:</strong> Test vehicle, complete edge hardware stack, Central Server on LAN/LTE.</li>
+<li><strong>Required Software:</strong> Production <code>edge/</code> + TensorRT <code>.engine</code> + <code>server/</code> + <code>dashboard/</code>.</li>
+<li><strong>Installation Commands:</strong> <code>sudo systemctl enable --now rtqi-edge.service</code></li>
+<li><strong>Configuration:</strong> Calibrate camera intrinsics (<code>K</code>, <code>dist_coeffs</code>), road homography <code>H_road_plane</code>, and magnetometer offsets in mounted vehicle.</li>
+<li><strong>Files to Create:</strong> Field trial calibration YAML + signed field acceptance report.</li>
+<li><strong>Entrypoint / Module Summary:</strong> <code>rtqi-edge.service</code> running live road-inspection trips.</li>
+<li><strong>Expected Output:</strong> Sustained ≥10–15 FPS, &lt;10 m GPS geo-tag error, zero lost detections across cellular dead zones, safe thermal margin (&lt;80 °C SoC).</li>
+<li><strong>Testing Instructions:</strong> Drive standardized test routes at 20/40/60 km/h across day/dusk/shadowed roads; compare logged potholes against ground-truth survey.</li>
+<li><strong>Troubleshooting:</strong> Motion blur at 60 km/h → shorten camera shutter exposure; GPS multipath → relocate antenna to roof ground plane.</li>
+<li><strong>Completion Criteria:</strong> Field trial KPIs signed off; transitions hardware requirements from <code>Tested</code> to <code>Verified</code>.</li>
+<li><strong>Dependencies for Next Stage:</strong> Required before municipal production rollout in Stage 14.</li>
+</ol>
+<hr>
+<h3 id="stage-14-production-deployment">Stage 14: Production Deployment</h3>
+<ol>
+<li><strong>Objective:</strong> Harden Nginx HTTPS/TLS, systemd services, automated encrypted backups, log rotation, monitoring alerts, and ongoing maintenance cadence.</li>
+<li><strong>Prerequisites:</strong> Stages 12 &amp; 13 complete.</li>
+<li><strong>Required Hardware:</strong> Production Central Local Server + hardened vehicle Jetson fleet.</li>
+<li><strong>Required Software:</strong> Nginx, OpenSSL, <code>pg_dump</code>/<code>sqlite3</code>, <code>logrotate</code>, <code>systemd</code>.</li>
+<li><strong>Installation Commands:</strong> <code>bash server/scripts/install_server.sh</code> + <code>docs/PROJECT_EXECUTION_GUIDE.md</code> Guides A–G.</li>
+<li><strong>Configuration:</strong> Production <code>.env</code> secrets (<code>chmod 600</code> <code>/opt/rtqi/server/.env</code> &amp; <code>/etc/rtqi-edge/edge.env</code>), firewall (<code>ufw</code> allow <code>443/tcp</code>, <code>22/tcp</code>), <code>BACKUP_PASSPHRASE</code>.</li>
+<li><strong>Files to Create:</strong> <code>docs/PROJECT_EXECUTION_GUIDE.md</code>, <code>server/deploy/nginx.conf.example</code>, <code>server/systemd/rtqi-server.service</code>, <code>edge/systemd/rtqi-edge.service</code>, <code>server/scripts/backup_db.sh</code>, <code>server/scripts/restore_db.sh</code>.</li>
+<li><strong>Entrypoint / Module Summary:</strong> Automated <code>systemd</code> services + cron/timer backup &amp; health monitoring.</li>
+<li><strong>Expected Output:</strong> Reboot-resilient HTTPS server, automated encrypted daily DB+evidence backups, active fleet monitoring.</li>
+<li><strong>Testing Instructions:</strong> Perform full server/Jetson reboot drill, restore backup into staging DB, and verify HTTPS endpoints.</li>
+<li><strong>Troubleshooting:</strong> Check <code>journalctl -u rtqi-server -u nginx</code> and <code>/api/v1/system/health</code>.</li>
+<li><strong>Completion Criteria:</strong> Backup restore drill verified, TLS validated, maintenance schedule active.</li>
+<li><strong>Dependencies for Next Stage:</strong> Operational steady state (continuous maintenance per <code>PROJECT_EXECUTION_GUIDE.md</code>).</li>
+</ol>
+<hr>
+<h2 id="3-project-status-register-section-26">3. Project Status Register (Section 26)</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Task</th><th>Status</th><th>Dependency</th><th>Evidence</th><th>Remarks</th></tr></thead><tbody><tr><td><code>M1-01</code></td><td>Phase 0 Hardware Discovery &amp; Pinout (<code>docs/PHASE0_HARDWARE_DISCOVERY.md</code>)</td><td><code>Tested</code></td><td>Repo BOM/netlist/docs</td><td><code>docs/PHASE0_HARDWARE_DISCOVERY.md</code>, <code>tests/deliverables/test_docs_and_workbooks.py</code></td><td>Software/doc checks pass; physical bench &amp; external HW remain <code>UNVERIFIED</code>.</td></tr><tr><td><code>M1-02</code></td><td>Formal SRS &amp; HRS + RTM (<code>docs/SRS_HRS.md</code>)</td><td><code>Tested</code></td><td><code>M1-01</code></td><td><code>docs/SRS_HRS.md</code>, <code>tests/deliverables/test_docs_and_workbooks.py</code></td><td>Traceability links all FR/NFR/HR to implemented paths &amp; tests.</td></tr><tr><td><code>M1-03</code></td><td>System Architecture &amp; Security Model (<code>docs/SYSTEM_ARCHITECTURE.md</code>)</td><td><code>Tested</code></td><td><code>M1-02</code></td><td><code>docs/SYSTEM_ARCHITECTURE.md</code>, <code>tests/deliverables/test_docs_and_workbooks.py</code></td><td>Native vs Docker, AI, Sync, DB, Threat Model verified against codebase.</td></tr><tr><td><code>M1-04</code></td><td>14-Stage Roadmap &amp; Registers (<code>docs/ROADMAP_AND_STATUS.md</code>)</td><td><code>Tested</code></td><td><code>M1-03</code></td><td><code>docs/ROADMAP_AND_STATUS.md</code>, <code>tests/deliverables/test_docs_and_workbooks.py</code></td><td>All 14 stages × 13 subsections and status register synchronized.</td></tr><tr><td><code>M1-05</code></td><td>Execution Guide &amp; Install Guides A–G (<code>docs/PROJECT_EXECUTION_GUIDE.md</code>)</td><td><code>Tested</code></td><td><code>M1-03</code></td><td><code>docs/PROJECT_EXECUTION_GUIDE.md</code>, <code>tests/deliverables/test_docs_and_workbooks.py</code></td><td>Aligned with <code>edge/</code>, <code>server/</code>, <code>dashboard/</code>, Nginx/TLS &amp; backup scripts.</td></tr><tr><td><code>M2-01</code></td><td>8 Editable Architecture Diagrams (<code>.mmd</code>, <code>.drawio</code>, <code>.png</code>)</td><td><code>Tested</code></td><td><code>M1-03</code></td><td><code>diagrams/*.mmd</code>, <code>diagrams/*.drawio</code>, <code>diagrams/rendered/*.png</code>, <code>scripts/render_diagrams.py</code></td><td>Verified via <code>tests/deliverables/test_diagrams_quality.py</code>.</td></tr><tr><td><code>M3-01</code></td><td>Edge 15+1 Modules, AI Tools &amp; SQLite WAL (<code>edge/</code>)</td><td><code>Tested</code></td><td><code>M1-03</code></td><td><code>edge/rtqi_edge/*.py</code>, <code>edge/main.py</code>, <code>edge/tools/*.py</code>, <code>tests/edge/*.py</code></td><td>Python 3.6.9 AST, unit, and WAL recovery tests pass; HW mode pending Stage 4/5.</td></tr><tr><td><code>M4-01</code></td><td>FastAPI Server, 11-Table DB, Alembic &amp; Exports (<code>server/</code>)</td><td><code>Tested</code></td><td><code>M1-03</code></td><td><code>server/app/**</code>, <code>server/alembic/**</code>, <code>server/openapi.json</code>, <code>tests/server/*.py</code></td><td>Schema, OpenAPI parity, RBAC, ingestion, association &amp; exports pass.</td></tr><tr><td><code>M5-01</code></td><td>Web GIS Dashboard (<code>dashboard/</code>)</td><td><code>Tested</code></td><td><code>M4-01</code></td><td><code>dashboard/index.html</code>, <code>dashboard/css/styles.css</code>, <code>dashboard/js/*.js</code></td><td>Verified via <code>tests/frontend/test_dashboard_static.py</code>.</td></tr><tr><td><code>M6-01</code></td><td>Master DOCX (34 Sections) &amp; XLSX (29 Sheets) (<code>deliverables/</code>)</td><td><code>Tested</code></td><td><code>M1</code>–<code>M5</code></td><td><code>deliverables/*.{docx,xlsx}</code>, <code>scripts/build_{docx,xlsx}.py</code></td><td>Verified via <code>tests/deliverables/test_docs_and_workbooks.py</code>.</td></tr><tr><td><code>M7-01</code></td><td>Comprehensive Software Automated Test Suite (<code>tests/</code>)</td><td><code>Tested</code></td><td><code>M3</code>–<code>M6</code></td><td><code>tests/{edge,server,frontend,integration,deliverables}/*.py</code></td><td>Gate 1 software suite passes; <code>tests/hardware/test_hardware_placeholders.py</code> skipped.</td></tr><tr><td><code>HW-01</code></td><td>Bench Electrical, Stack, Sensor &amp; Camera Bring-Up (Stage 4–5)</td><td><code>Blocked</code></td><td>Physical Jetson+HAT+Camera+Antenna</td><td><code>docs/jetson-bringup.md</code>, <code>tests/hardware/test_hardware_placeholders.py</code></td><td><strong>Not Executed on Hardware</strong>; awaiting user bench confirmation.</td></tr><tr><td><code>HW-02</code></td><td>Custom Pothole Dataset &amp; Model Weight Training (Stage 6)</td><td><code>Blocked</code></td><td>Labeled road dataset + GPU</td><td><code>edge/tools/*.py</code></td><td>Real weights <code>UNVERIFIED / MISSING</code>; mock/ONNX seam tested.</td></tr><tr><td><code>HW-03</code></td><td>Vehicle Field Trials &amp; Production Cutover (Stages 13–14)</td><td><code>Not Started</code></td><td><code>HW-01</code>, <code>HW-02</code>, <code>M7-01</code></td><td>—</td><td>Requires physical vehicle testing.</td></tr></tbody></table></div>
+<hr>
+<h2 id="4-engineering-decision-log">4. Engineering Decision Log</h2>
+<div class="table-wrap"><table><thead><tr><th>Decision ID</th><th>Area</th><th>Decision</th><th>Rationale</th><th>Alternatives Rejected</th></tr></thead><tbody><tr><td><code>DEC-001</code></td><td>Edge Runtime</td><td>**Native <code>systemd</code> + Python 3.6.9** on Jetson Nano B01</td><td>Avoids 150–300 MB container RAM overhead on 4 GB Nano and simplifies SPI/I²C/UART/GPIO/CSI hardware access on EOL JetPack 4.6.6.</td><td>Docker (<code>nvidia-l4t</code>), Snap</td></tr><tr><td><code>DEC-002</code></td><td>Edge Storage</td><td>**SQLite (<code>WAL</code> mode)** local outbox</td><td>Embedded ACID storage (not MySQL Lite); crash-safe atomic transactions with zero daemon overhead.</td><td>JSON flat files, MariaDB on edge</td></tr><tr><td><code>DEC-003</code></td><td>Server Stack</td><td><strong>FastAPI + SQLAlchemy 2.0 + Alembic + PostgreSQL 15+ (prod) / SQLite (dev)</strong></td><td>Strict Pydantic validation, auto OpenAPI, zero-setup SQLite test parity, strong PostgreSQL concurrency/indexing.</td><td>Flask + raw SQL, Node.js</td></tr><tr><td><code>DEC-004</code></td><td>Frontend Stack</td><td><strong>Vanilla HTML5/CSS3/ES6 + Leaflet + Chart.js</strong></td><td>Zero Node/npm build toolchain dependency; lightweight static serving from FastAPI <code>/</code>.</td><td>React/Vite SPA</td></tr><tr><td><code>DEC-005</code></td><td>Auth &amp; Crypto</td><td>**PBKDF2-SHA256 (<code>hashlib</code>) + PyJWT + <code>Bearer</code> headers**</td><td>Avoids C-extension <code>bcrypt</code> compatibility issues on Python 3.13; prevents JWT leakage by banning query-string tokens on evidence URLs.</td><td>Query-param tokens, <code>passlib[bcrypt]</code></td></tr><tr><td><code>DEC-006</code></td><td>Data Model</td><td>**Separate <code>Detection_Event</code> vs <code>Pothole_Entity</code> + decoupled <code>SeverityEstimator</code>**</td><td>Prevents 1 frame = 1 physical pothole inflation; prevents merging side-by-side potholes; never equates model confidence to physical severity.</td><td>Single flat detections table</td></tr><tr><td><code>DEC-007</code></td><td>Hardware Safety</td><td>**Keep <code>J5</code> OPEN &amp; pins <code>11/12/15</code> undriven during bring-up**</td><td>Prevents dual-5 V rail shorting and host-to-unpowered-IC leakage before bench qualification.</td><td>Bridging <code>J5</code> at first power</td></tr></tbody></table></div>
+<hr>
+<h2 id="5-unresolved-issues-action-items">5. Unresolved Issues &amp; Action Items</h2>
+<div class="table-wrap"><table><thead><tr><th>Issue ID</th><th>Category</th><th>Description</th><th>Owner</th><th>Target Resolution Stage</th></tr></thead><tbody><tr><td><code>ISSUE-001</code></td><td>Hardware</td><td>Exact camera make/model, USB UVC vs MIPI CSI-2 interface, resolution/FPS, FOV, and mounting geometry unspecified.</td><td>Project Owner</td><td>Stage 4 / 13</td></tr><tr><td><code>ISSUE-002</code></td><td>Hardware</td><td>Exact L1/L5 GNSS antenna model/gain/DC-bias compatibility and CR2032 (<code>BT1</code>) fitted status unconfirmed.</td><td>Project Owner</td><td>Stage 4</td></tr><tr><td><code>ISSUE-003</code></td><td>Power</td><td>Choice of power source (<code>PB2030IN</code> 15 V PD vs <code>PB200LZM</code> 5 V-only vs 3S/4S battery) and whether <code>J5</code> single-supply mode will be qualified.</td><td>Project Owner</td><td>Stage 4</td></tr><tr><td><code>ISSUE-004</code></td><td>Hardware</td><td>Physical Jetson Nano B01 serial, microSD size/endurance, JetPack L4T build, and Linux sysfs GPIO offsets for pins <code>7,11,12,15,29,31,32</code> unverified.</td><td>Embedded Eng</td><td>Stage 4 / 5</td></tr><tr><td><code>ISSUE-005</code></td><td>KiCad Port</td><td><code>KiCad_Conversion</code> has 16 ERC and 340 DRC findings (courtyards/starved thermals); native Altium <code>Rev2_Prod</code> is clean. Do not fab KiCad export without fixing rules.</td><td>PCB Eng</td><td>Pre-next PCB spin</td></tr><tr><td><code>ISSUE-006</code></td><td>AI/ML</td><td>Custom municipal pothole dataset and trained <code>.onnx</code>/<code>.engine</code> weights not yet supplied; software ships with deterministic mock/ONNX seam.</td><td>AI/ML Eng</td><td>Stage 6</td></tr></tbody></table></div>
+
+  <nav class="page-pager" aria-label="Page navigation"><a class="pager-link" href="diagrams.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Architecture Diagrams (8)</span></a><a class="pager-link" href="execution-guide.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Project Execution Guide</span></a></nav>
+</main>
+</div>
+  <footer class="site-footer">
+  <div>RTQI Jetson HAT (Rev2_Prod) &amp; AI Pothole Detection System · Engineering Documentation Portal</div>
+</footer>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
+  <img id="lightbox-img" src="" alt="Preview">
+</div>
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search Documentation">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span>Search:</span>
+      <input id="search-input" type="search" placeholder="Type to search pages and sections (Esc to close)...">
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<script src="../../assets/js/search-index.js"></script>
+  <script src="../../assets/js/nav-tree.js"></script>
+  <script src="../../assets/js/portal-core.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

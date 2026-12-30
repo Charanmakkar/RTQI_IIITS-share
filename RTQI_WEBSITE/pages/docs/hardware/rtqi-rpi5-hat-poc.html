@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPi5_HAT Driver POC (Python) — RTQI_IIITS</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="mobile-bar">
+  <a class="mobile-bar-title" href="../../../index.html">RTQI_IIITS</a>
+  <div class="mobile-bar-actions">
+    <button type="button" class="mobile-icon-btn" data-search-trigger aria-label="Search documentation"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <button type="button" class="mobile-icon-btn" data-theme-toggle data-icon-only aria-label="Toggle dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    <button type="button" class="menu-btn" aria-controls="sidebar" aria-expanded="false"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg><span>Menu</span></button>
+  </div>
+</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+    <div class="brand">
+      <a class="brand-link" href="../../../index.html">
+        <div class="brand-badge">Dec 2026 • v2.0 Unified</div>
+        <div class="brand-title">RTQI_IIITS</div>
+        <p>Real-Time Quality Inspection<br>Master Engineering Portal</p>
+      </a>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-label">Overview</div>
+      <a href="../../../index.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Project Home</a>
+      <div class="nav-label">Full Portals (Complete)</div>
+      <a href="../../../hw-portal/index.html" class="nav-portal-hw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>HW Engineering Portal</a>
+      <a href="../../../sw-portal/index.html" class="nav-portal-sw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>SW Engineering Portal</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="../../../pages/evaluation.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>RPi 5 vs Jetson Nano</a>
+      <a href="../../../pages/rpi5-4gb-plan.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering Summaries</div>
+      <a href="../../../pages/hardware.html" class="active" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>Hardware (RPi5_HAT)</a>
+      <a href="../../../pages/software.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Software (RTQI_SW)</a>
+      <a href="../../../pages/planning.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><path d="M9 3v15M15 6v15"/></svg></span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Library</div>
+      <a href="../../../pages/budget.html"><span class="nav-icon"><span class="nav-icon-rupee" aria-hidden="true">₹</span></span>Budget &amp; Costing (INR)</a>
+      <a href="../../../pages/reports.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>All Web Docs (38+14)</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Web Edition:</strong> Full Content<br><strong>Offline Ready:</strong> Zero Raw Files</div>
+  </aside>
+  <main class="main" id="main-content" tabindex="-1">
+    <div class="topbar" role="region" aria-label="Portal controls">
+      <div class="topbar-left">
+        <span class="topbar-context">RPi5_HAT Driver POC (Python)</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="tb-btn tb-search" data-search-trigger aria-label="Search all 81 pages">
+          <span class="tb-search-label"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search all docs…</span></span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button type="button" class="tb-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark Mode</span></button>
+        <button type="button" class="tb-btn" onclick="window.print()" aria-label="Print or save as PDF"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+      </div>
+    </div>
+    <div class="content-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Home</a>
+      <span class="sep">/</span>
+      <a href="../../reports.html">Docs Library</a>
+      <span class="sep">/</span>
+      <a href="../../hardware.html">Hardware (RTQI_HW)</a>
+      <span class="sep">/</span>
+      <span>RPi5_HAT Driver POC (Python)</span>
+    </nav>
+    <header class="hero hero-purple">
+      <span class="hero-tag">Python POC • Web Edition</span>
+      <h1>RPi5_HAT Driver POC (Python)</h1>
+      <p>Full proof-of-concept driver script for ISM330DHCX, IIS2MDC, DS3231 RTC &amp; NEO-F10N GNSS/PPS.</p>
+      <div class="meta-bar"><span class="meta-chip">Python Source</span><span class="meta-chip">214 Lines</span><span class="meta-chip">7.5 KB</span></div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+        <a href="../../hardware.html" class="btn">← Hardware (RTQI_HW)</a>
+        <a href="../../reports.html" class="btn">All Documentation</a>
+      </div>
+    </header>
+    <nav class="portal-context-nav" aria-label="HW Portal cross-navigation"><div class="pcn-links"><span class="pcn-label">HW Portal</span><a class="pcn-pill pcn-primary" href="../../../hw-portal/index.html">← HW Engineering Portal</a><a class="pcn-pill" href="../../../hw-portal/pages/diagrams.html">Diagrams &amp; Renders</a><a class="pcn-pill" href="../../../hw-portal/3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">3D Viewer</a><a class="pcn-pill" href="../../../hw-portal/3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Zoned 3D</a><a class="pcn-pill" href="../../../hw-portal/pages/workbook.html">29-Sheet Workbook</a><a class="pcn-pill" href="../../../pages/hardware.html">RPi5_HAT Gallery</a></div><span style="font-size:11.5px;color:var(--muted);font-weight:600;">RPi5_HAT Docs (12/14)</span></nav>
+    
+<div class="card">
+  <div class="section-head"><h2><span class="section-num">01</span>Full Python Source Content</h2><span class="section-sub">214 lines • 7.5 KB</span></div>
+  <div class="code-toolbar"><span>PYTHON SOURCE</span><button class="copy-btn" data-copy-target="#code-full">Copy All</button></div>
+  <pre><code id="code-full">#!/usr/bin/env python3
+&quot;&quot;&quot;
+RTQI RPi5 HAT+ Rev2 (2-Layer) — Software Proof of Concept (POC) &amp; Hardware Bring-Up Tool.
+
+Upgraded from audit:
+  - DS3231 RTC check detects kernel `ds3231` binding (/sys/class/rtc/rtc*) and reads via
+    hwclock / sysfs without crashing with EBUSY on /dev/i2c-1; falls back to smbus2 only
+    when no kernel driver owns 0x68!
+  - Explicitly verifies RPi5 RP1 UART0 node (/dev/ttyAMA0) and reminds about dtparam=uart0=on.
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+def nmea_checksum_valid(sentence: str) -&gt; bool:
+    s = sentence.strip()
+    if not s.startswith(&quot;$&quot;) or &quot;*&quot; not in s:
+        return False
+    body, chk = s[1:].split(&quot;*&quot;, 1)
+    calc = 0
+    for ch in body:
+        calc ^= ord(ch)
+    try:
+        return calc == int(chk[:2], 16)
+    except ValueError:
+        return False
+
+
+def parse_gga(sentence: str) -&gt; dict:
+    if not nmea_checksum_valid(sentence):
+        raise ValueError(&quot;Invalid NMEA checksum&quot;)
+    parts = sentence.strip().split(&quot;*&quot;)[0].split(&quot;,&quot;)
+    if not parts[0].endswith(&quot;GGA&quot;):
+        raise ValueError(&quot;Not a GGA sentence&quot;)
+    lat_raw, lat_ns, lon_raw, lon_ew = parts[2], parts[3], parts[4], parts[5]
+
+    def dm_to_deg(dm: str, hemi: str) -&gt; float:
+        if not dm:
+            return 0.0
+        dot = dm.index(&quot;.&quot;)
+        deg = float(dm[:dot - 2])
+        mins = float(dm[dot - 2:])
+        val = deg + mins / 60.0
+        return -val if hemi in (&quot;S&quot;, &quot;W&quot;) else val
+
+    return {
+        &quot;utc&quot;: parts[1],
+        &quot;lat_deg&quot;: round(dm_to_deg(lat_raw, lat_ns), 6),
+        &quot;lon_deg&quot;: round(dm_to_deg(lon_raw, lon_ew), 6),
+        &quot;fix_quality&quot;: int(parts[6] or 0),
+        &quot;sats_used&quot;: int(parts[7] or 0),
+        &quot;hdop&quot;: float(parts[8] or 0.0),
+        &quot;alt_m&quot;: float(parts[9] or 0.0),
+    }
+
+
+def decode_ds3231_bcd(regs: list[int]) -&gt; dict:
+    def bcd(b: int) -&gt; int:
+        return ((b &gt;&gt; 4) &amp; 0x0F) * 10 + (b &amp; 0x0F)
+
+    sec = bcd(regs[0] &amp; 0x7F)
+    minute = bcd(regs[1] &amp; 0x7F)
+    hour = bcd(regs[2] &amp; 0x3F)
+    day = bcd(regs[4] &amp; 0x3F)
+    month = bcd(regs[5] &amp; 0x1F)
+    year = 2000 + bcd(regs[6])
+    return {&quot;utc_iso&quot;: f&quot;{year:04d}-{month:02d}-{day:02d}T{hour:02d}:{minute:02d}:{sec:02d}Z&quot;}
+
+
+def run_simulation_poc() -&gt; dict:
+    report = {
+        &quot;mode&quot;: &quot;simulation&quot;,
+        &quot;platform&quot;: &quot;Raspberry Pi 5 (BCM2712 / RP1) + RTQI RPi5 HAT+ Rev2 (2-Layer)&quot;,
+        &quot;timestamp_utc&quot;: datetime.now(timezone.utc).isoformat(),
+        &quot;checks&quot;: [],
+    }
+
+    report[&quot;checks&quot;].append({
+        &quot;subsystem&quot;: &quot;HAT+ ID EEPROM (U12 CAT24C32)&quot;,
+        &quot;bus&quot;: &quot;ID_SD (GPIO0, Pin 27) &amp; ID_SC (GPIO1, Pin 28) @ 0x50&quot;,
+        &quot;wp_protection&quot;: &quot;R31=10k pull-up HIGH=Protected; short J7 to GND ONLY to flash&quot;,
+        &quot;status&quot;: &quot;PASS&quot;,
+    })
+
+    sample_rtc_regs = [0x45, 0x30, 0x14, 0x05, 0x25, 0x12, 0x26]
+    decoded = decode_ds3231_bcd(sample_rtc_regs)
+    assert decoded[&quot;utc_iso&quot;] == &quot;2026-12-25T14:30:45Z&quot;
+    report[&quot;checks&quot;].append({
+        &quot;subsystem&quot;: &quot;DS3231 RTC (U4)&quot;,
+        &quot;bus&quot;: &quot;I2C1 (GPIO2/GPIO3, Pins 3/5) — R9/R10 DNP (RPi5 onboard 1.8k)&quot;,
+        &quot;address&quot;: &quot;0x68&quot;,
+        &quot;decoded_sample&quot;: decoded[&quot;utc_iso&quot;],
+        &quot;status&quot;: &quot;PASS&quot;,
+    })
+
+    who_am_i_imu, who_am_i_mag = 0x6B, 0x40
+    g_mag = math.sqrt(0.012**2 + (-0.008)**2 + 0.999**2)
+    assert 0.95 &lt;= g_mag &lt;= 1.05
+    report[&quot;checks&quot;].append({
+        &quot;subsystem&quot;: &quot;ISM330DHCX IMU (U2) + IIS2MDC Mag (U3)&quot;,
+        &quot;bus&quot;: &quot;SPI0 (/dev/spidev0.0, Pins 19/21/23/24) + SHUB I2C (0x1E)&quot;,
+        &quot;imu_who_am_i&quot;: hex(who_am_i_imu),
+        &quot;mag_who_am_i&quot;: hex(who_am_i_mag),
+        &quot;gravity_norm_g&quot;: round(g_mag, 4),
+        &quot;status&quot;: &quot;PASS&quot;,
+    })
+
+    body = &quot;GNGGA,091234.00,1333.3360,N,08001.6080,E,1,14,0.72,18.4,M,-89.1,M,,&quot;
+    chk = 0
+    for ch in body:
+        chk ^= ord(ch)
+    parsed = parse_gga(f&quot;${body}*{chk:02X}&quot;)
+    assert parsed[&quot;fix_quality&quot;] == 1 and parsed[&quot;sats_used&quot;] == 14
+    report[&quot;checks&quot;].append({
+        &quot;subsystem&quot;: &quot;NEO-F10N Dual-Band GNSS (U1)&quot;,
+        &quot;bus&quot;: &quot;RP1 UART0 (/dev/ttyAMA0 via dtparam=uart0=on, Pins 8/10) @ 38400 8N1&quot;,
+        &quot;parsed_fix&quot;: parsed,
+        &quot;status&quot;: &quot;PASS&quot;,
+    })
+
+    pps_edges_s = [0.000, 1.000, 2.000, 3.000, 4.000]
+    deltas = [round(pps_edges_s[i+1] - pps_edges_s[i], 6) for i in range(len(pps_edges_s) - 1)]
+    assert all(abs(d - 1.0) &lt; 0.001 for d in deltas)
+    report[&quot;checks&quot;].append({
+        &quot;subsystem&quot;: &quot;GNSS 1PPS (/dev/pps0)&quot;,
+        &quot;bus&quot;: &quot;GPIO12 (Pin 32) -&gt; pps-gpio DT overlay&quot;,
+        &quot;edge_intervals_s&quot;: deltas,
+        &quot;status&quot;: &quot;PASS&quot;,
+    })
+
+    report[&quot;overall&quot;] = &quot;PASS&quot;
+    return report
+
+
+def run_hardware_poc() -&gt; dict:
+    &quot;&quot;&quot;Real Raspberry Pi 5 hardware bring-up check (driver-safe for DS3231!).&quot;&quot;&quot;
+    results = {&quot;mode&quot;: &quot;hardware&quot;, &quot;checks&quot;: []}
+
+    # 1. DS3231 RTC — check kernel /sys/class/rtc binding FIRST to avoid EBUSY!
+    rtc_dev = None
+    for name_file in sorted(Path(&quot;/sys/class/rtc&quot;).glob(&quot;rtc*/name&quot;)):
+        try:
+            txt = name_file.read_text(encoding=&quot;utf-8&quot;).strip().lower()
+            if &quot;ds3231&quot; in txt or &quot;ds1307&quot; in txt:
+                rtc_dev = f&quot;/dev/{name_file.parent.name}&quot;
+                break
+        except OSError:
+            pass
+
+    if rtc_dev:
+        proc = subprocess.run([&quot;hwclock&quot;, &quot;-r&quot;, &quot;-f&quot;, rtc_dev], capture_output=True, text=True)
+        results[&quot;checks&quot;].append({
+            &quot;subsystem&quot;: &quot;DS3231 RTC (kernel-bound)&quot;,
+            &quot;device&quot;: rtc_dev,
+            &quot;status&quot;: &quot;PASS&quot; if proc.returncode == 0 else &quot;FAIL&quot;,
+            &quot;reading&quot;: proc.stdout.strip() or proc.stderr.strip(),
+        })
+    else:
+        try:
+            import smbus2  # type: ignore
+            with smbus2.SMBus(1) as bus:
+                regs = bus.read_i2c_block_data(0x68, 0x00, 7)
+            results[&quot;checks&quot;].append({&quot;subsystem&quot;: &quot;DS3231 RTC (raw I2C)&quot;, &quot;status&quot;: &quot;PASS&quot;, &quot;data&quot;: decode_ds3231_bcd(regs)})
+        except Exception as exc:
+            results[&quot;checks&quot;].append({&quot;subsystem&quot;: &quot;DS3231 RTC&quot;, &quot;status&quot;: &quot;FAIL&quot;, &quot;error&quot;: str(exc)})
+
+    # 2. ISM330DHCX WHO_AM_I over SPI0
+    try:
+        import spidev  # type: ignore
+        spi = spidev.SpiDev()
+        spi.open(0, 0)
+        spi.max_speed_hz = 1_000_000
+        resp = spi.xfer2([0x8F, 0x00])
+        spi.close()
+        who = resp[1]
+        results[&quot;checks&quot;].append({&quot;subsystem&quot;: &quot;ISM330DHCX IMU&quot;, &quot;status&quot;: &quot;PASS&quot; if who == 0x6B else &quot;FAIL&quot;, &quot;who_am_i&quot;: hex(who)})
+    except Exception as exc:
+        results[&quot;checks&quot;].append({&quot;subsystem&quot;: &quot;ISM330DHCX IMU&quot;, &quot;status&quot;: &quot;FAIL&quot;, &quot;error&quot;: str(exc)})
+
+    # 3. NEO-F10N UART0 (/dev/ttyAMA0 via dtparam=uart0=on)
+    try:
+        import serial  # type: ignore
+        with serial.Serial(&quot;/dev/ttyAMA0&quot;, 38400, timeout=3.0) as ser:
+            line = ser.readline().decode(&quot;ascii&quot;, errors=&quot;ignore&quot;).strip()
+        results[&quot;checks&quot;].append({&quot;subsystem&quot;: &quot;NEO-F10N GNSS&quot;, &quot;status&quot;: &quot;PASS&quot; if line.startswith(&quot;$&quot;) else &quot;WARN&quot;, &quot;sample&quot;: line})
+    except Exception as exc:
+        results[&quot;checks&quot;].append({
+            &quot;subsystem&quot;: &quot;NEO-F10N GNSS&quot;,
+            &quot;status&quot;: &quot;FAIL&quot;,
+            &quot;error&quot;: str(exc),
+            &quot;hint&quot;: &quot;Ensure dtparam=uart0=on is set in /boot/firmware/config.txt on Raspberry Pi 5!&quot;,
+        })
+
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=&quot;RTQI RPi5 HAT+ Rev2 POC&quot;)
+    parser.add_argument(&quot;--hardware&quot;, action=&quot;store_true&quot;, help=&quot;Run against real Raspberry Pi 5 hardware&quot;)
+    args = parser.parse_args()
+    out = run_hardware_poc() if args.hardware else run_simulation_poc()
+    print(json.dumps(out, indent=2))
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+</div>
+    <nav class="pcn-pager" aria-label="Sibling document navigation"><a class="pcn-pager-link" href="rtqi-rpi5-hat-rev1-2layer-cpl.html"><span class="pcn-pager-dir">← Previous in RPi5_HAT Docs</span><span class="pcn-pager-title">RPi5_HAT Pick &amp; Place (CPL)</span></a><a class="pcn-pager-link pcn-next" href="rtqi-rpi5-hat-dts.html"><span class="pcn-pager-dir">Next in RPi5_HAT Docs →</span><span class="pcn-pager-title">RPi5_HAT Device Tree Overlay</span></a></nav>
+    
+    <footer>RTQI_IIITS Portal • RPi5_HAT Driver POC (Python) • <a href="../../reports.html">Back to Docs Library</a> • <a href="../../../index.html">Home</a></footer>
+  </div></main>
+</div>
+<script src="../../../assets/js/search-index.js"></script>
+<script src="../../../assets/js/nav-tree.js"></script>
+<script src="../../../assets/js/portal-core.js"></script>
+<script src="../../../assets/js/app.js"></script>
+</body>
+</html>

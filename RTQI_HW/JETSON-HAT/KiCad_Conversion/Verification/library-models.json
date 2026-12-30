@@ -1,0 +1,1490 @@
+[
+  {
+    "source": "Component_Lib/0452005.MRL/FUSC6127X294N.PcbLib",
+    "record": 0,
+    "original_name": "0452005.MRL.stp",
+    "source_id": "{F5C5FFB1-A6F9-49BD-A02B-AF27DE40054D}",
+    "bytes": 125152,
+    "output": "Libraries/Component_Lib/0452005.MRL/FUSC6127X294N.3dshapes/00-0452005.MRL.stp",
+    "sha256": "ab5b7762ffad081babeef11c153cc955c4ddeaa10d2ab3571cc84d3e374c2cec",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{F5C5FFB1-A6F9-49BD-A02B-AF27DE40054D}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "520000",
+      "CHECKSUM": "-1661158654",
+      "NAME": "0452005.MRL.stp"
+    },
+    "native_footprints": [
+      "FUSC6127X294N"
+    ]
+  },
+  {
+    "source": "Component_Lib/1729131/1729131.IntLib",
+    "record": 0,
+    "original_name": "step_temp.STEP",
+    "source_id": "{2000A0C2-3DAF-4C9A-8119-F5655B567DF6}",
+    "bytes": 479530,
+    "output": "Libraries/Component_Lib/1729131/1729131.IntLib/1729131.3dshapes/00-step_temp.STEP",
+    "sha256": "6c37bac08d48185c6e76d19b90b5083913a9fb190d949cdaa3bce4e76ff91d7a",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{2000A0C2-3DAF-4C9A-8119-F5655B567DF6}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "1253682534",
+      "NAME": "step_temp.STEP"
+    },
+    "native_footprints": [
+      "PHOENIX_1729131"
+    ]
+  },
+  {
+    "source": "Component_Lib/1729131/PHOENIX_1729131.PcbLib",
+    "record": 0,
+    "original_name": "step_temp.STEP",
+    "source_id": "{2000A0C2-3DAF-4C9A-8119-F5655B567DF6}",
+    "bytes": 479530,
+    "output": "Libraries/Component_Lib/1729131/PHOENIX_1729131.3dshapes/00-step_temp.STEP",
+    "sha256": "6c37bac08d48185c6e76d19b90b5083913a9fb190d949cdaa3bce4e76ff91d7a",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{2000A0C2-3DAF-4C9A-8119-F5655B567DF6}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "1253682534",
+      "NAME": "step_temp.STEP"
+    },
+    "native_footprints": [
+      "PHOENIX_1729131"
+    ]
+  },
+  {
+    "source": "Component_Lib/2309413-1.IntLib",
+    "record": 0,
+    "original_name": "step_temp.STEP",
+    "source_id": "{204A283D-15DC-49A0-BE71-A58AFFC34686}",
+    "bytes": 6703101,
+    "output": "Libraries/Component_Lib/2309413-1.IntLib/2309413-1.3dshapes/00-step_temp.STEP",
+    "sha256": "80bd817c665a78e7fdc74d430491c68acba629e50badedb3cf52bbd2212cdae5",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{204A283D-15DC-49A0-BE71-A58AFFC34686}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "684328321",
+      "NAME": "step_temp.STEP"
+    },
+    "native_footprints": [
+      "TE_2309413-1"
+    ]
+  },
+  {
+    "source": "Component_Lib/EEEFK1J470P/CAP_EEEFK1J470P.PcbLib",
+    "record": 0,
+    "original_name": "step_temp.STEP",
+    "source_id": "{9EE68C51-86F4-4162-9E12-D9CFE8F8F1C5}",
+    "bytes": 231868,
+    "output": "Libraries/Component_Lib/EEEFK1J470P/CAP_EEEFK1J470P.3dshapes/00-step_temp.STEP",
+    "sha256": "34f08f8a55b5da1d1571cf83428cabdf29365daa54164a90ddee8e6a60dc42ef",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9EE68C51-86F4-4162-9E12-D9CFE8F8F1C5}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "-1665442232",
+      "NAME": "step_temp.STEP"
+    },
+    "native_footprints": [
+      "CAP_EEEFK1J470P"
+    ]
+  },
+  {
+    "source": "Component_Lib/EEEFK1J470P/EEEFK1J470P.IntLib",
+    "record": 0,
+    "original_name": "step_temp.STEP",
+    "source_id": "{9EE68C51-86F4-4162-9E12-D9CFE8F8F1C5}",
+    "bytes": 231868,
+    "output": "Libraries/Component_Lib/EEEFK1J470P/EEEFK1J470P.IntLib/EEEFK1J470P.3dshapes/00-step_temp.STEP",
+    "sha256": "34f08f8a55b5da1d1571cf83428cabdf29365daa54164a90ddee8e6a60dc42ef",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9EE68C51-86F4-4162-9E12-D9CFE8F8F1C5}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "-1665442232",
+      "NAME": "step_temp.STEP"
+    },
+    "native_footprints": [
+      "CAP_EEEFK1J470P"
+    ]
+  },
+  {
+    "source": "Component_Lib/ESQ-120-XX-X-D-XX/SAMTEC_ESQ-120-XX-X-D-XX.PcbLib",
+    "record": 0,
+    "original_name": "esq-120-44-g-d.stp",
+    "source_id": "{9AC663E1-741E-42DD-8F68-E6C6668D78F9}",
+    "bytes": 6930447,
+    "output": "Libraries/Component_Lib/ESQ-120-XX-X-D-XX/SAMTEC_ESQ-120-XX-X-D-XX.3dshapes/00-esq-120-44-g-d.stp",
+    "sha256": "c3eab0852e145d83fcb21cb7ecc1c56bb6eceb5ef5e3e05891cc7592625969fe",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9AC663E1-741E-42DD-8F68-E6C6668D78F9}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "180.000",
+      "DZ": "4020000",
+      "CHECKSUM": "-474881517",
+      "NAME": "esq-120-44-g-d.stp"
+    },
+    "native_footprints": [
+      "SAMTEC_ESQ-120-XX-X-D-XX"
+    ]
+  },
+  {
+    "source": "Component_Lib/GRM188R71A225KE15D/CAPC1608X90N.PcbLib",
+    "record": 0,
+    "original_name": "step_temp.STEP",
+    "source_id": "{DF6CC92C-66D9-435E-BE8B-50E133F9E82F}",
+    "bytes": 93855,
+    "output": "Libraries/Component_Lib/GRM188R71A225KE15D/CAPC1608X90N.3dshapes/00-step_temp.STEP",
+    "sha256": "61c70ccada9f39d0600e96196a8606bc5e930fb5759f1a2dd7170138562d6017",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{DF6CC92C-66D9-435E-BE8B-50E133F9E82F}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "59668796",
+      "NAME": "step_temp.STEP"
+    },
+    "native_footprints": [
+      "CAPC1608X90N"
+    ]
+  },
+  {
+    "source": "Component_Lib/GRM188R71A225KE15D/GRM188R71A225KE15D.IntLib",
+    "record": 0,
+    "original_name": "step_temp.STEP",
+    "source_id": "{DF6CC92C-66D9-435E-BE8B-50E133F9E82F}",
+    "bytes": 93855,
+    "output": "Libraries/Component_Lib/GRM188R71A225KE15D/GRM188R71A225KE15D.IntLib/GRM188R71A225KE15D.3dshapes/00-step_temp.STEP",
+    "sha256": "61c70ccada9f39d0600e96196a8606bc5e930fb5759f1a2dd7170138562d6017",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{DF6CC92C-66D9-435E-BE8B-50E133F9E82F}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "59668796",
+      "NAME": "step_temp.STEP"
+    },
+    "native_footprints": [
+      "CAPC1608X90N"
+    ]
+  },
+  {
+    "source": "Component_Lib/LTST-C191KFKT/LEDC1608X55N.PcbLib",
+    "record": 0,
+    "original_name": "step_temp.STEP",
+    "source_id": "{0ACABAD5-E73E-4B00-8F16-28C904348C69}",
+    "bytes": 184960,
+    "output": "Libraries/Component_Lib/LTST-C191KFKT/LEDC1608X55N.3dshapes/00-step_temp.STEP",
+    "sha256": "bdaa295c92ff5d4d87d41d278ac36e9f74fda811fd90759a9e971f2b9bb1abef",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{0ACABAD5-E73E-4B00-8F16-28C904348C69}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "90.000",
+      "DZ": "0",
+      "CHECKSUM": "1386764153",
+      "NAME": "step_temp.STEP"
+    },
+    "native_footprints": [
+      "LEDC1608X55N"
+    ]
+  },
+  {
+    "source": "Component_Lib/LTST-C191KFKT/LTST-C191KFKT.IntLib",
+    "record": 0,
+    "original_name": "step_temp.STEP",
+    "source_id": "{0ACABAD5-E73E-4B00-8F16-28C904348C69}",
+    "bytes": 184960,
+    "output": "Libraries/Component_Lib/LTST-C191KFKT/LTST-C191KFKT.IntLib/LTST-C191KFKT.3dshapes/00-step_temp.STEP",
+    "sha256": "bdaa295c92ff5d4d87d41d278ac36e9f74fda811fd90759a9e971f2b9bb1abef",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{0ACABAD5-E73E-4B00-8F16-28C904348C69}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "1386764153",
+      "NAME": "step_temp.STEP"
+    },
+    "native_footprints": [
+      "LEDC1608X55N"
+    ]
+  },
+  {
+    "source": "Component_Lib/NEO-F10N-00B/NEOF10N00B.PcbLib",
+    "record": 0,
+    "original_name": "NEO-F10N-00B.stp",
+    "source_id": "{9D1B237E-E0E5-4DF1-9070-289E5B68EA64}",
+    "bytes": 985968,
+    "output": "Libraries/Component_Lib/NEO-F10N-00B/NEOF10N00B.3dshapes/00-NEO-F10N-00B.stp",
+    "sha256": "873d7f1035d46e5f971e08248efb316b3660df76b961261095ec2b7eecb44539",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9D1B237E-E0E5-4DF1-9070-289E5B68EA64}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "-426410154",
+      "NAME": "NEO-F10N-00B.stp"
+    },
+    "native_footprints": [
+      "NEOF10N00B"
+    ]
+  },
+  {
+    "source": "Component_Lib/RC0603FR-07560KL/RC0603FR-07560KL.IntLib",
+    "record": 0,
+    "original_name": "step_temp.STEP",
+    "source_id": "{CBB25705-069A-4A06-8B8B-70E978512151}",
+    "bytes": 86438,
+    "output": "Libraries/Component_Lib/RC0603FR-07560KL/RC0603FR-07560KL.IntLib/RC0603FR-07560KL.3dshapes/00-step_temp.STEP",
+    "sha256": "c726061db905088ee5991642d9bb68a8caeb3826ad07b43d7b90d21acd5385fb",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{CBB25705-069A-4A06-8B8B-70E978512151}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "-1486548402",
+      "NAME": "step_temp.STEP"
+    },
+    "native_footprints": [
+      "RESC1608X55N"
+    ]
+  },
+  {
+    "source": "Component_Lib/RC0603FR-07560KL/RESC1608X55N.PcbLib",
+    "record": 0,
+    "original_name": "step_temp.STEP",
+    "source_id": "{CBB25705-069A-4A06-8B8B-70E978512151}",
+    "bytes": 86438,
+    "output": "Libraries/Component_Lib/RC0603FR-07560KL/RESC1608X55N.3dshapes/00-step_temp.STEP",
+    "sha256": "c726061db905088ee5991642d9bb68a8caeb3826ad07b43d7b90d21acd5385fb",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{CBB25705-069A-4A06-8B8B-70E978512151}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "-1486548402",
+      "NAME": "step_temp.STEP"
+    },
+    "native_footprints": [
+      "RESC1608X55N"
+    ]
+  },
+  {
+    "source": "Component_Lib/SRP7050TA-6R8M/INDPM7366X500N.PcbLib",
+    "record": 0,
+    "original_name": "SRP7050TA-6R8M.stp",
+    "source_id": "{1DC64224-C19B-4CDD-87DE-1B098B534C4F}",
+    "bytes": 320224,
+    "output": "Libraries/Component_Lib/SRP7050TA-6R8M/INDPM7366X500N.3dshapes/00-SRP7050TA-6R8M.stp",
+    "sha256": "1c44931c4a1a5bb20c6e93eeafab6bb4081145dc5cf20c474f703f31802d37af",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{1DC64224-C19B-4CDD-87DE-1B098B534C4F}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "180.000",
+      "DZ": "0",
+      "CHECKSUM": "-84141104",
+      "NAME": "SRP7050TA-6R8M.stp"
+    },
+    "native_footprints": [
+      "INDPM7366X500N"
+    ]
+  },
+  {
+    "source": "Component_Lib/SSQ-120-02-G-D/SAMTEC_SSQ-120-02-G-D.PcbLib",
+    "record": 0,
+    "original_name": "SSQ-120-02-G-D.stp",
+    "source_id": "{4DE62EB1-ABC0-402E-B204-E052AA47AC3E}",
+    "bytes": 775323,
+    "output": "Libraries/Component_Lib/SSQ-120-02-G-D/SAMTEC_SSQ-120-02-G-D.3dshapes/00-SSQ-120-02-G-D.stp",
+    "sha256": "1137f598b8435e04a1898d614af8fbdad0939dc72a4e1282293f27c904650bbf",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{4DE62EB1-ABC0-402E-B204-E052AA47AC3E}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "1190791064",
+      "NAME": "SSQ-120-02-G-D.stp"
+    },
+    "native_footprints": [
+      "SAMTEC_SSQ-120-02-G-D"
+    ]
+  },
+  {
+    "source": "Component_Lib/XT30PW-M/AMASS_XT30PW-M.PcbLib",
+    "record": 0,
+    "original_name": "step_temp.STEP",
+    "source_id": "{4523DA6E-AC56-4614-AFE0-10C300886BFE}",
+    "bytes": 780466,
+    "output": "Libraries/Component_Lib/XT30PW-M/AMASS_XT30PW-M.3dshapes/00-step_temp.STEP",
+    "sha256": "8d503f92f9a79ceb5c7c2edea1f45ed92a7a1d3fd24ebe6179f6de88b64e38ed",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{4523DA6E-AC56-4614-AFE0-10C300886BFE}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "-1509351360",
+      "NAME": "step_temp.STEP"
+    },
+    "native_footprints": [
+      "AMASS_XT30PW-M"
+    ]
+  },
+  {
+    "source": "Component_Lib/XT30PW-M.IntLib",
+    "record": 0,
+    "original_name": "step_temp.STEP",
+    "source_id": "{4523DA6E-AC56-4614-AFE0-10C300886BFE}",
+    "bytes": 780466,
+    "output": "Libraries/Component_Lib/XT30PW-M.IntLib/XT30PW-M.3dshapes/00-step_temp.STEP",
+    "sha256": "8d503f92f9a79ceb5c7c2edea1f45ed92a7a1d3fd24ebe6179f6de88b64e38ed",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{4523DA6E-AC56-4614-AFE0-10C300886BFE}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "-1509351360",
+      "NAME": "step_temp.STEP"
+    },
+    "native_footprints": [
+      "AMASS_XT30PW-M"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 0,
+    "original_name": "NEO-F10N-00B.stp",
+    "source_id": "{9C9E51B6-C4A3-46EB-A7E6-56A709F2DFC7}",
+    "bytes": 985968,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/00-NEO-F10N-00B.stp",
+    "sha256": "873d7f1035d46e5f971e08248efb316b3660df76b961261095ec2b7eecb44539",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9C9E51B6-C4A3-46EB-A7E6-56A709F2DFC7}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "-426410154",
+      "NAME": "NEO-F10N-00B.stp"
+    },
+    "native_footprints": [
+      "NEOF10N00B"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 1,
+    "original_name": "61300211121.stp",
+    "source_id": "{6BEA322F-78C7-47A7-957E-30E87D2D341E}",
+    "bytes": 108298,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/01-61300211121.stp",
+    "sha256": "16385651fc3faa1dc7a979731b29259ee0d8ca4a676c2b0a994e4d8198de03c3",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{6BEA322F-78C7-47A7-957E-30E87D2D341E}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "511811",
+      "CHECKSUM": "-600597373",
+      "NAME": "61300211121.stp"
+    },
+    "native_footprints": [
+      "61300211121"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 2,
+    "original_name": "61300421121.stp",
+    "source_id": "{F2B2E180-0970-47EB-8323-E3542DF9E98E}",
+    "bytes": 129761,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/02-61300421121.stp",
+    "sha256": "c5c333ed43ce85f952e0f55ad2f3b2787139b54ff3293cecab533b97dc3b76d9",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{F2B2E180-0970-47EB-8323-E3542DF9E98E}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "519685",
+      "CHECKSUM": "-1040613241",
+      "NAME": "61300421121.stp"
+    },
+    "native_footprints": [
+      "61300421121"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 3,
+    "original_name": "step_temp.STEP",
+    "source_id": "{DF6CC92C-66D9-435E-BE8B-50E133F9E82F}",
+    "bytes": 93855,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/03-step_temp.STEP",
+    "sha256": "61c70ccada9f39d0600e96196a8606bc5e930fb5759f1a2dd7170138562d6017",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{DF6CC92C-66D9-435E-BE8B-50E133F9E82F}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "59668796",
+      "NAME": "step_temp.STEP"
+    },
+    "native_footprints": [
+      "CAPC1608X90N"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 4,
+    "original_name": "Cap_Murata_GRM32ER71H106KA12L_eec.STEP",
+    "source_id": "{E3ACA026-EA6C-4590-BC3E-25511DF38EA2}",
+    "bytes": 348062,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/04-Cap_Murata_GRM32ER71H106KA12L_eec.STEP",
+    "sha256": "c8b830956e94b547f9bc060bf3314ea33e68d8be6747103a4b4674c3c46fe964",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{E3ACA026-EA6C-4590-BC3E-25511DF38EA2}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "-879862853",
+      "NAME": "Cap_Murata_GRM32ER71H106KA12L_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-GRM32-MFG"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 5,
+    "original_name": "step_temp.STEP",
+    "source_id": "{0ACABAD5-E73E-4B00-8F16-28C904348C69}",
+    "bytes": 184960,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/05-step_temp.STEP",
+    "sha256": "bdaa295c92ff5d4d87d41d278ac36e9f74fda811fd90759a9e971f2b9bb1abef",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{0ACABAD5-E73E-4B00-8F16-28C904348C69}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "90.000",
+      "DZ": "0",
+      "CHECKSUM": "1386764153",
+      "NAME": "step_temp.STEP"
+    },
+    "native_footprints": [
+      "LEDC1608X55N"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 6,
+    "original_name": "step_temp.STEP",
+    "source_id": "{CBB25705-069A-4A06-8B8B-70E978512151}",
+    "bytes": 86438,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/06-step_temp.STEP",
+    "sha256": "c726061db905088ee5991642d9bb68a8caeb3826ad07b43d7b90d21acd5385fb",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{CBB25705-069A-4A06-8B8B-70E978512151}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "-1486548402",
+      "NAME": "step_temp.STEP"
+    },
+    "native_footprints": [
+      "RESC1608X55N"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 7,
+    "original_name": "Batt_Keystone_3034TR_eec.STEP",
+    "source_id": "{E92553A5-B3E4-434F-A2E1-1B693D7AA6FE}",
+    "bytes": 178083,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/07-Batt_Keystone_3034TR_eec.STEP",
+    "sha256": "a2f9437a5422ed26bbf67fdcdad0d939a1148c6beea376f8349ad5ff96d55e73",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{E92553A5-B3E4-434F-A2E1-1B693D7AA6FE}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "1653100678",
+      "NAME": "Batt_Keystone_3034TR_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-3034TR-MFG"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 8,
+    "original_name": "CAPC1608X09M.step",
+    "source_id": "{3BFEF765-576D-4665-9191-FF164B15FBF3}",
+    "bytes": 142337,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/08-CAPC1608X09M.step",
+    "sha256": "6d9a654b3b0908322bdc42462cf2f453fc662e2e8a01455b4086bc971c515dd3",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{3BFEF765-576D-4665-9191-FF164B15FBF3}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "1720865240",
+      "NAME": "CAPC1608X09M.step"
+    },
+    "native_footprints": [
+      "CAPC1608X90X35ML10T15",
+      "FP-CL10-IPC_C"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 9,
+    "original_name": "0452005.MRL.stp",
+    "source_id": "{F5C5FFB1-A6F9-49BD-A02B-AF27DE40054D}",
+    "bytes": 125152,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/09-0452005.MRL.stp",
+    "sha256": "ab5b7762ffad081babeef11c153cc955c4ddeaa10d2ab3571cc84d3e374c2cec",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{F5C5FFB1-A6F9-49BD-A02B-AF27DE40054D}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "520000",
+      "CHECKSUM": "-1661158654",
+      "NAME": "0452005.MRL.stp"
+    },
+    "native_footprints": [
+      "FUSC6127X294N"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 10,
+    "original_name": "step_temp.STEP",
+    "source_id": "{4523DA6E-AC56-4614-AFE0-10C300886BFE}",
+    "bytes": 780466,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/10-step_temp.STEP",
+    "sha256": "8d503f92f9a79ceb5c7c2edea1f45ed92a7a1d3fd24ebe6179f6de88b64e38ed",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{4523DA6E-AC56-4614-AFE0-10C300886BFE}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "-1509351360",
+      "NAME": "step_temp.STEP"
+    },
+    "native_footprints": [
+      "AMASS_XT30PW-M"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 11,
+    "original_name": "SRP7050TA-6R8M.stp",
+    "source_id": "{1DC64224-C19B-4CDD-87DE-1B098B534C4F}",
+    "bytes": 320224,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/11-SRP7050TA-6R8M.stp",
+    "sha256": "1c44931c4a1a5bb20c6e93eeafab6bb4081145dc5cf20c474f703f31802d37af",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{1DC64224-C19B-4CDD-87DE-1B098B534C4F}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "180.000",
+      "DZ": "0",
+      "CHECKSUM": "-84141104",
+      "NAME": "SRP7050TA-6R8M.stp"
+    },
+    "native_footprints": [
+      "INDPM7366X500N"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 12,
+    "original_name": "step_temp.STEP",
+    "source_id": "{9EE68C51-86F4-4162-9E12-D9CFE8F8F1C5}",
+    "bytes": 231868,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/12-step_temp.STEP",
+    "sha256": "34f08f8a55b5da1d1571cf83428cabdf29365daa54164a90ddee8e6a60dc42ef",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9EE68C51-86F4-4162-9E12-D9CFE8F8F1C5}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "-1665442232",
+      "NAME": "step_temp.STEP"
+    },
+    "native_footprints": [
+      "CAP_EEEFK1J470P"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 13,
+    "original_name": "SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm.step",
+    "source_id": "{5170CBCB-B048-471C-9B92-7E61E92A75AE}",
+    "bytes": 153600,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/13-SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm.step",
+    "sha256": "3623be00464827bd6d94a12acf96d5923399b878c328184fa76e1ecbc0a63bc2",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{5170CBCB-B048-471C-9B92-7E61E92A75AE}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "818846488",
+      "NAME": "SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm.step"
+    },
+    "native_footprints": [
+      "ESSOP-10_CH224K"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 14,
+    "original_name": "SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm.step",
+    "source_id": "{E32C244D-2296-468A-ACEE-8D4D23CC66DE}",
+    "bytes": 153600,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/14-SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm.step",
+    "sha256": "3623be00464827bd6d94a12acf96d5923399b878c328184fa76e1ecbc0a63bc2",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{E32C244D-2296-468A-ACEE-8D4D23CC66DE}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "818846488",
+      "NAME": "SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm.step"
+    },
+    "native_footprints": [
+      "ESSOP-10_CH224K"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 15,
+    "original_name": "IC_Texas_Instruments_SN65LVDT2DBVT_eec.STEP",
+    "source_id": "{3F10FB8B-8F38-45B3-A0BA-B98B08FB0576}",
+    "bytes": 913786,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/15-IC_Texas_Instruments_SN65LVDT2DBVT_eec.STEP",
+    "sha256": "ccab3ce4c7bda069db4e9819a28e11dd3727cce064652d8ade96f73c45158093",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{3F10FB8B-8F38-45B3-A0BA-B98B08FB0576}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "364848068",
+      "NAME": "IC_Texas_Instruments_SN65LVDT2DBVT_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-DBV0005A-MFG"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 16,
+    "original_name": "IC_Texas_Instruments_LM74700QDBVRQ1_eec.STEP",
+    "source_id": "{4DC1C330-5320-4B1F-B8FB-FDEBAC2E0AD6}",
+    "bytes": 973304,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/16-IC_Texas_Instruments_LM74700QDBVRQ1_eec.STEP",
+    "sha256": "a34a774b5ade9106cfbe32d93eeff9c2a46dc34674b0cdb10cb09a0fbb6f5074",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{4DC1C330-5320-4B1F-B8FB-FDEBAC2E0AD6}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "90.000",
+      "DZ": "0",
+      "CHECKSUM": "-2077667190",
+      "NAME": "IC_Texas_Instruments_LM74700QDBVRQ1_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-DBV0006A-IPC_A",
+      "FP-DBV0006A-MFG"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 17,
+    "original_name": "Diode_Littelfuse_Inc_PESD0402-140_eec.STEP",
+    "source_id": "{F9C5CEC0-7F26-409C-9319-320CF92B77E6}",
+    "bytes": 49634,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/17-Diode_Littelfuse_Inc_PESD0402-140_eec.STEP",
+    "sha256": "f2c200301ecc62a4f138f9b380e24ccccf57f7452373d74c73c6646b7f4c77ab",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{F9C5CEC0-7F26-409C-9319-320CF92B77E6}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "771843814",
+      "NAME": "Diode_Littelfuse_Inc_PESD0402-140_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-PESD0402-MFG"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 18,
+    "original_name": "Res_Yageo_RC0603FR-0724K9L_eec.STEP",
+    "source_id": "{47CDE83F-6010-4B69-B9AB-B0C62C38B03C}",
+    "bytes": 168178,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/18-Res_Yageo_RC0603FR-0724K9L_eec.STEP",
+    "sha256": "a0da62bae8d44c0674d1233f083ba23edab8e0c5da828a8f3bd23d67d5fc9d73",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{47CDE83F-6010-4B69-B9AB-B0C62C38B03C}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "1316791153",
+      "NAME": "Res_Yageo_RC0603FR-0724K9L_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-RC_L0603-MFG"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 19,
+    "original_name": "IC_Texas_Instruments_LM76002RNPT_eec.STEP",
+    "source_id": "{457E85BF-7CB4-4C7B-84E2-9F1BCA7B7BE6}",
+    "bytes": 1420906,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/19-IC_Texas_Instruments_LM76002RNPT_eec.STEP",
+    "sha256": "f1fc94077bcdd66ca2233c8002e6208ea6765032fda1dd66cbbda05aa7c65167",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{457E85BF-7CB4-4C7B-84E2-9F1BCA7B7BE6}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "-1145459229",
+      "NAME": "IC_Texas_Instruments_LM76002RNPT_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-RNP0030A-MFG"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 20,
+    "original_name": "USB4105-GF-A--3DModel-STEP-510211.STEP",
+    "source_id": "{44F5037A-2F41-48B0-9FC9-9DDAA051C075}",
+    "bytes": 2201658,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/20-USB4105-GF-A--3DModel-STEP-510211.STEP",
+    "sha256": "667e590caeaca49193e1adc6a9f3f1cbcb539c1f24664c85091d3e8cbd12bb70",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{44F5037A-2F41-48B0-9FC9-9DDAA051C075}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "2039322026",
+      "NAME": "USB4105-GF-A--3DModel-STEP-510211.STEP"
+    },
+    "native_footprints": [
+      "GCT_USB4105-GF-A"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 21,
+    "original_name": "RES0402.step",
+    "source_id": "{9FFC2D19-7105-4317-9E53-7D063D048F69}",
+    "bytes": 118259,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/21-RES0402.step",
+    "sha256": "dd6444d7b48484d0a62bc84bc114d48e669a46a20f009ec0f9b8acea9b44ad53",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9FFC2D19-7105-4317-9E53-7D063D048F69}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "1367106322",
+      "NAME": "RES0402.step"
+    },
+    "native_footprints": [
+      "RESC0402(1005)_L"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 22,
+    "original_name": "Diode_Littelfuse_Inc_5_0SMDJ36CA_eec.STEP",
+    "source_id": "{74D90896-85B7-4321-A48A-9BB06003CF2D}",
+    "bytes": 509187,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/22-Diode_Littelfuse_Inc_5_0SMDJ36CA_eec.STEP",
+    "sha256": "10327ed21ad30c404a73f8adc3f3b1609ed0922445f1c765e2296570628dc4db",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{74D90896-85B7-4321-A48A-9BB06003CF2D}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "-1224368872",
+      "NAME": "Diode_Littelfuse_Inc_5_0SMDJ36CA_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-5_0SMDJ-CA-MFG"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 23,
+    "original_name": "CAPC1005X60N EIA 0402.STEP",
+    "source_id": "{8277FFD0-873C-43AA-8AD9-C6AF1FED7D7F}",
+    "bytes": 86967,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/23-CAPC1005X60N EIA 0402.STEP",
+    "sha256": "fe131e61e9e2630b36cd7c2920833a38d3c4f0de62590ec0b43511af3ab1a639",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{8277FFD0-873C-43AA-8AD9-C6AF1FED7D7F}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "-153546518",
+      "NAME": "CAPC1005X60N EIA 0402.STEP"
+    },
+    "native_footprints": [
+      "CAPC0402(1005)60_L"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 24,
+    "original_name": "CAPC2012X145N EIA 0805.STEP",
+    "source_id": "{DDF6578A-3861-469E-ACF1-90643CA38418}",
+    "bytes": 86828,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/24-CAPC2012X145N EIA 0805.STEP",
+    "sha256": "cd0efd1b647ef37fa0ca65df9df6f1e4c6565482f69b967afbebeaf76603b05c",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{DDF6578A-3861-469E-ACF1-90643CA38418}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "-258790336",
+      "NAME": "CAPC2012X145N EIA 0805.STEP"
+    },
+    "native_footprints": [
+      "CAPC0805(2012)145_L"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 25,
+    "original_name": "Ind_Murata_LQG15HN39NJ02D_eec.STEP",
+    "source_id": "{88BF3773-438B-4CEE-959C-F0CC0B7679DB}",
+    "bytes": 350781,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/25-Ind_Murata_LQG15HN39NJ02D_eec.STEP",
+    "sha256": "9fb923f7934b957d8ea0de0aa403aa8d17eb124ce33ccc30c20912726ffbb07b",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{88BF3773-438B-4CEE-959C-F0CC0B7679DB}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "437792912",
+      "NAME": "Ind_Murata_LQG15HN39NJ02D_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-LQG15HH_02-IPC_B"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 26,
+    "original_name": "TSW-106-07-X-S.step",
+    "source_id": "{94FDD038-5814-4429-95FD-DB1BFD162B7C}",
+    "bytes": 667971,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/26-TSW-106-07-X-S.step",
+    "sha256": "0b78670ca55a28dd3aeb5474d7fb3b84fd18493e56a2bd97936c1f8708b330b1",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{94FDD038-5814-4429-95FD-DB1BFD162B7C}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "1256996534",
+      "NAME": "TSW-106-07-X-S.step"
+    },
+    "native_footprints": [
+      "SMTC-TSW-106-07-X-S"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 27,
+    "original_name": "Res_Vishay_CRCW08053R00FKEAHP_eec.STEP",
+    "source_id": "{3F223EAE-7E45-4CA9-9DD3-C88253F55453}",
+    "bytes": 226345,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/27-Res_Vishay_CRCW08053R00FKEAHP_eec.STEP",
+    "sha256": "167accc082aa4fabfb2ebe27fbe23c308b1cdf808575f7f4d07fbe8fbf0ecc5d",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{3F223EAE-7E45-4CA9-9DD3-C88253F55453}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "19685",
+      "CHECKSUM": "-1960975952",
+      "NAME": "Res_Vishay_CRCW08053R00FKEAHP_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-CRCW0805-HPe3-MFG"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 28,
+    "original_name": "Cap_Murata_GRM1552C1H271GA01J_eec.STEP",
+    "source_id": "{E4C50B18-E656-4451-AB39-41E699C3B399}",
+    "bytes": 624596,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/28-Cap_Murata_GRM1552C1H271GA01J_eec.STEP",
+    "sha256": "ec206fc0adc2fde6ddf3cf3ae5ef4db6a93ba4b311a1302dac2be8f3526a8eda",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{E4C50B18-E656-4451-AB39-41E699C3B399}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "-1796474193",
+      "NAME": "Cap_Murata_GRM1552C1H271GA01J_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-GRM155-0_05-IPC_C"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 29,
+    "original_name": "Diode_Lite-On_LTST-C191KGKT_eec.STEP",
+    "source_id": "{9644509A-6836-47AD-ABEC-26E3D60813FD}",
+    "bytes": 216131,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/29-Diode_Lite-On_LTST-C191KGKT_eec.STEP",
+    "sha256": "9be8ac95f5786dca6e210945d6a9bfc3d29fec45391e5bee7694f0b3e911ed26",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9644509A-6836-47AD-ABEC-26E3D60813FD}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "1264557526",
+      "NAME": "Diode_Lite-On_LTST-C191KGKT_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-LTST-C191KGKT-MFG"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 30,
+    "original_name": "CAPC1005X06L.step",
+    "source_id": "{088A2CA7-A075-4952-AA8F-B8600AC72C4E}",
+    "bytes": 142331,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/30-CAPC1005X06L.step",
+    "sha256": "06279e6ebc34d4f1a5703ec7ca771fd3ce117b9f2f008721e7d2b50761474027",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{088A2CA7-A075-4952-AA8F-B8600AC72C4E}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "1573538229",
+      "NAME": "CAPC1005X06L.step"
+    },
+    "native_footprints": [
+      "CAPC1005X56X25LL10T15"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 31,
+    "original_name": "CAPC1608X09N.step",
+    "source_id": "{9BBD2D81-CEDA-421F-8A9E-4A1793983EE7}",
+    "bytes": 142341,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/31-CAPC1608X09N.step",
+    "sha256": "574f107a95f7f40e805912ca24b54789672cd0d5640c596f3565181511795f8c",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9BBD2D81-CEDA-421F-8A9E-4A1793983EE7}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "1753088229",
+      "NAME": "CAPC1608X09N.step"
+    },
+    "native_footprints": [
+      "CAPC1608X90X40NL10T20"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 32,
+    "original_name": "RESC1608X06N.step",
+    "source_id": "{2D46E034-BDE7-4706-BA9F-39BEF2EF1B52}",
+    "bytes": 71439,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/32-RESC1608X06N.step",
+    "sha256": "9e2c6fb512c6f3b47a3d42f5a41984db903121ada0549e83a823dbda8519b7fb",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{2D46E034-BDE7-4706-BA9F-39BEF2EF1B52}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "-646025558",
+      "NAME": "RESC1608X06N.step"
+    },
+    "native_footprints": [
+      "RESC1608X55X25LL10T15",
+      "RESC1608X55X25ML10T15"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 33,
+    "original_name": "R_1206_3216Metric.step",
+    "source_id": "{7C7F653B-C69D-483B-9B5B-46CC640E92FD}",
+    "bytes": 40414,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/33-R_1206_3216Metric.step",
+    "sha256": "f5d1ea5c47935091292bd1c6c698e0df88d3d4bbf92bf66b4c97e49df5be9ebc",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{7C7F653B-C69D-483B-9B5B-46CC640E92FD}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "180.000",
+      "DZ": "0",
+      "CHECKSUM": "-611089077",
+      "NAME": "R_1206_3216Metric.step"
+    },
+    "native_footprints": [
+      "RESC3116X70X50ML13T20"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 34,
+    "original_name": "CAPC2012X14N.step",
+    "source_id": "{9A101139-AA58-4383-B05E-07B815929FBF}",
+    "bytes": 142260,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/34-CAPC2012X14N.step",
+    "sha256": "3bac1fa5558fa52da1c81dc151b65af02e8b3f9338d6d324adb2452a448018da",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9A101139-AA58-4383-B05E-07B815929FBF}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "1040104890",
+      "NAME": "CAPC2012X14N.step"
+    },
+    "native_footprints": [
+      "CAPC2013X135X45NL10T25"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 35,
+    "original_name": "FBead_Murata_BLM18EG221SN1D_eec.STEP",
+    "source_id": "{C729E9C7-54BF-4F16-B58B-F01890093A66}",
+    "bytes": 624914,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/35-FBead_Murata_BLM18EG221SN1D_eec.STEP",
+    "sha256": "5316e9503debf903e19fe923d5105ad1834eee0adc368835a690f9875a6c157a",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{C729E9C7-54BF-4F16-B58B-F01890093A66}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "1571794995",
+      "NAME": "FBead_Murata_BLM18EG221SN1D_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-BLM18-0_15-t0_8-MFG"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 36,
+    "original_name": "Trans_Vishay_SQJA60EP-T1_GE3_eec.STEP",
+    "source_id": "{A94277C7-5379-4D13-827C-281365FD8A31}",
+    "bytes": 861747,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/36-Trans_Vishay_SQJA60EP-T1_GE3_eec.STEP",
+    "sha256": "c417a1fd947a24c1d5840cf8e4843d38e9ee4dc5258ebe91bd6aa5ba92166f4f",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{A94277C7-5379-4D13-827C-281365FD8A31}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "1588071110",
+      "NAME": "Trans_Vishay_SQJA60EP-T1_GE3_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-T16-0221-SINGLE-MFG"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 37,
+    "original_name": "Conn_HIROSE_U_FL-R-SMT-1_10_eec.STEP",
+    "source_id": "{A0A4DEB1-CA75-4D3F-88D1-8EF51C340B7B}",
+    "bytes": 313091,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/37-Conn_HIROSE_U_FL-R-SMT-1_10_eec.STEP",
+    "sha256": "566e985e8dce23d6de2f2000dd9d911be4a30c9c86bb259c3372a2cf362b62ef",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{A0A4DEB1-CA75-4D3F-88D1-8EF51C340B7B}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "1740744660",
+      "NAME": "Conn_HIROSE_U_FL-R-SMT-1_10_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-U_FL-R-SMT-1_10-MFG"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 38,
+    "original_name": "IC_STMicroelectronics_IIS2MDCTR_eec.STEP",
+    "source_id": "{52CC38D9-D50E-4E4F-ABE2-815E7EFAC372}",
+    "bytes": 178049,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/38-IC_STMicroelectronics_IIS2MDCTR_eec.STEP",
+    "sha256": "db66a805a1d7e92b6236ffaea175cc0a245fe72226a31847e6290d9d17561fe4",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{52CC38D9-D50E-4E4F-ABE2-815E7EFAC372}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "1395374172",
+      "NAME": "IC_STMicroelectronics_IIS2MDCTR_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-LGA-12-DM00170568-MFG"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 39,
+    "original_name": "esq-120-44-g-d.stp",
+    "source_id": "{9AC663E1-741E-42DD-8F68-E6C6668D78F9}",
+    "bytes": 6930447,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/39-esq-120-44-g-d.stp",
+    "sha256": "c3eab0852e145d83fcb21cb7ecc1c56bb6eceb5ef5e3e05891cc7592625969fe",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9AC663E1-741E-42DD-8F68-E6C6668D78F9}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "180.000",
+      "DZ": "4010000",
+      "CHECKSUM": "-474881517",
+      "NAME": "esq-120-44-g-d.stp"
+    },
+    "native_footprints": [
+      "SAMTEC_ESQ-120-XX-X-D-XX"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 40,
+    "original_name": "IC_STMicroelectronics_LSM6DSRTR_eec.STEP",
+    "source_id": "{18698823-C979-484C-A19F-64EDFECC07B6}",
+    "bytes": 251270,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/40-IC_STMicroelectronics_LSM6DSRTR_eec.STEP",
+    "sha256": "17294b898ac5088dfbaab34472b3fc06be0187330cd6c4def55745ea0fa78f04",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{18698823-C979-484C-A19F-64EDFECC07B6}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "-1521232655",
+      "NAME": "IC_STMicroelectronics_LSM6DSRTR_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-LGA-14L-DM00249496-MFG"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 41,
+    "original_name": "Cap_Murata_GRM188R61E225KA12D_eec.STEP",
+    "source_id": "{A5037A3F-A0EB-466D-8623-E51F5CD05735}",
+    "bytes": 357308,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/41-Cap_Murata_GRM188R61E225KA12D_eec.STEP",
+    "sha256": "5f1ec1139b23e945867fa5d52d4623c0126926bbb6d3fb9078ff186c38f87e7b",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{A5037A3F-A0EB-466D-8623-E51F5CD05735}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "-1719686965",
+      "NAME": "Cap_Murata_GRM188R61E225KA12D_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-GRM188-0_1-e0_2_0_5-IPC_B",
+      "FP-GRM188-0_1-e0_2_0_5-MFG"
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "record": 42,
+    "original_name": "Cap_Murata_GRM188R61E225KA12D_eec.STEP",
+    "source_id": "{5279F8B3-1E31-40DE-841C-DEC808CACA9A}",
+    "bytes": 357308,
+    "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.3dshapes/42-Cap_Murata_GRM188R61E225KA12D_eec.STEP",
+    "sha256": "5f1ec1139b23e945867fa5d52d4623c0126926bbb6d3fb9078ff186c38f87e7b",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{5279F8B3-1E31-40DE-841C-DEC808CACA9A}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "-1719686965",
+      "NAME": "Cap_Murata_GRM188R61E225KA12D_eec.STEP"
+    },
+    "native_footprints": [
+      "FP-GRM188-0_1-e0_2_0_5-IPC_B",
+      "FP-GRM188-0_1-e0_2_0_5-MFG"
+    ]
+  },
+  {
+    "source": "Component_Lib/0452005.MRL/0452005.MRL.STEP",
+    "output": "Libraries/Models/External/Component_Lib/0452005.MRL/0452005.MRL.STEP",
+    "bytes": 93638,
+    "sha256": "ceffcb6712f3a1d019f70266ac90cf5dee386660adfba5436ca4d23d2ec1f2a8",
+    "original_name": "0452005.MRL.STEP",
+    "record": "external STEP"
+  },
+  {
+    "source": "Component_Lib/0452005.MRL/3D/0452005.MRL.stp",
+    "output": "Libraries/Models/External/Component_Lib/0452005.MRL/3D/0452005.MRL.stp",
+    "bytes": 125152,
+    "sha256": "ab5b7762ffad081babeef11c153cc955c4ddeaa10d2ab3571cc84d3e374c2cec",
+    "original_name": "0452005.MRL.stp",
+    "record": "external STEP"
+  },
+  {
+    "source": "Component_Lib/196909830-19-esq-120-44-g-d/esq-120-44-g-d.stp",
+    "output": "Libraries/Models/External/Component_Lib/196909830-19-esq-120-44-g-d/esq-120-44-g-d.stp",
+    "bytes": 6930447,
+    "sha256": "c3eab0852e145d83fcb21cb7ecc1c56bb6eceb5ef5e3e05891cc7592625969fe",
+    "original_name": "esq-120-44-g-d.stp",
+    "record": "external STEP"
+  },
+  {
+    "source": "Component_Lib/GRM188R71A225KE15D/GRM188R71A225KE15D.STEP",
+    "output": "Libraries/Models/External/Component_Lib/GRM188R71A225KE15D/GRM188R71A225KE15D.STEP",
+    "bytes": 93855,
+    "sha256": "61c70ccada9f39d0600e96196a8606bc5e930fb5759f1a2dd7170138562d6017",
+    "original_name": "GRM188R71A225KE15D.STEP",
+    "record": "external STEP"
+  },
+  {
+    "source": "Component_Lib/NEO-F10N-00B/3D/NEO-F10N-00B.stp",
+    "output": "Libraries/Models/External/Component_Lib/NEO-F10N-00B/3D/NEO-F10N-00B.stp",
+    "bytes": 985968,
+    "sha256": "873d7f1035d46e5f971e08248efb316b3660df76b961261095ec2b7eecb44539",
+    "original_name": "NEO-F10N-00B.stp",
+    "record": "external STEP"
+  },
+  {
+    "source": "Component_Lib/RC0603FR-07560KL/RC0603FR-07560KL.STEP",
+    "output": "Libraries/Models/External/Component_Lib/RC0603FR-07560KL/RC0603FR-07560KL.STEP",
+    "bytes": 86438,
+    "sha256": "c726061db905088ee5991642d9bb68a8caeb3826ad07b43d7b90d21acd5385fb",
+    "original_name": "RC0603FR-07560KL.STEP",
+    "record": "external STEP"
+  },
+  {
+    "source": "Component_Lib/SRP7050TA-6R8M/3D/SRP7050TA-6R8M.stp",
+    "output": "Libraries/Models/External/Component_Lib/SRP7050TA-6R8M/3D/SRP7050TA-6R8M.stp",
+    "bytes": 320224,
+    "sha256": "1c44931c4a1a5bb20c6e93eeafab6bb4081145dc5cf20c474f703f31802d37af",
+    "original_name": "SRP7050TA-6R8M.stp",
+    "record": "external STEP"
+  },
+  {
+    "source": "Component_Lib/SSQ-120-02-G-D/SSQ-120-02-G-D.stp",
+    "output": "Libraries/Models/External/Component_Lib/SSQ-120-02-G-D/SSQ-120-02-G-D.stp",
+    "bytes": 775323,
+    "sha256": "1137f598b8435e04a1898d614af8fbdad0939dc72a4e1282293f27c904650bbf",
+    "original_name": "SSQ-120-02-G-D.stp",
+    "record": "external STEP"
+  },
+  {
+    "source": "Component_Lib/USB4105-GF-A--3DModel-STEP-510211.STEP",
+    "output": "Libraries/Models/External/Component_Lib/USB4105-GF-A--3DModel-STEP-510211.STEP",
+    "bytes": 2201658,
+    "sha256": "667e590caeaca49193e1adc6a9f3f1cbcb539c1f24664c85091d3e8cbd12bb70",
+    "original_name": "USB4105-GF-A--3DModel-STEP-510211.STEP",
+    "record": "external STEP"
+  },
+  {
+    "source": "Component_Lib/XT30PW-M--3DModel-STEP-269445.STEP",
+    "output": "Libraries/Models/External/Component_Lib/XT30PW-M--3DModel-STEP-269445.STEP",
+    "bytes": 780466,
+    "sha256": "8d503f92f9a79ceb5c7c2edea1f45ed92a7a1d3fd24ebe6179f6de88b64e38ed",
+    "original_name": "XT30PW-M--3DModel-STEP-269445.STEP",
+    "record": "external STEP"
+  }
+]

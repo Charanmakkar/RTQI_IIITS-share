@@ -1,0 +1,23 @@
+# Altium Designer local backups, previews, and logs
+History/
+__Previews/
+Project Logs for */
+*.Zip
+*.zip
+Status Report.Txt
+*.LOG
+*.log
+*.bak
+~$*
+
+# Large generated board 3D CAD exports (export from Altium when needed)
+*/Project Outputs for */*.step
+*/Project Outputs for */*.stp
+*/Project Outputs for */*.STEP
+*/Project Outputs for */*.STP
+
+# OS files
+Desktop.ini
+.DS_Store
+
+**/.history/

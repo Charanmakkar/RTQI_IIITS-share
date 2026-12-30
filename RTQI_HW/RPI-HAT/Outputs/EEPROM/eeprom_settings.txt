@@ -1,0 +1,51 @@
+########################################################################
+# EEPROM settings file for RTQI RPi5 HAT+ Rev2 (U12 CAT24C32WI-GT3 @ 0x50)
+# Format compatible with Raspberry Pi official `eepmake` utility
+#
+# WRITE-PROTECT (J7) POLARITY (Official RPi HAT+ Spec):
+#   - Normal operation: J7 OPEN -> R31 (10k) pulls U12 pin 7 (WP) HIGH = WRITE-PROTECTED.
+#   - Flashing EEPROM:  Short J7 jumper to GND (pulls WP LOW) -> write enabled!
+#
+# Build command on Raspberry Pi 5:
+#   eepmake eeprom_settings.txt rtqi_rpi5_hat.eep rtqi-rpi5-hat.dtbo
+# Flash command (fit J7 jumper to GND while flashing, then REMOVE afterwards!):
+#   sudo eepflash.sh -w -f=rtqi_rpi5_hat.eep -t=24c32
+#
+# When HAT powers RPi5 via J5 shunts, also add to /boot/firmware/config.txt:
+#   usb_max_current_enable=1
+#   dtparam=uart0=on
+########################################################################
+
+product_uuid 00000000-0000-0000-0000-000000000000
+product_id 0x0001
+product_ver 0x0002
+vendor "IIITS - RTQI Hardware"
+product "RTQI RPi5 HAT+ Rev2 2-Layer (GNSS+IMU+MAG+RTC)"
+
+gpio_drive 0
+gpio_slew 0
+gpio_hysteresis 0
+
+# Back-power capability:
+#   0 = board cannot back-power Pi
+#   2 = board CAN back-power Pi (when BOTH J5 shunts are fitted and RPi5 USB-C PD is disconnected!)
+#   Use a 45W+ USB-C PD charger (15V/3A) at J4 for full 5A RPi5 headroom (27W PSU = 4.74A max).
+back_power 2
+
+setgpio 0   ALT0    DEFAULT   # ID_SD  (Pin 27) - HAT+ EEPROM SDA (R29 3.9k pull-up to Pin 1 3V3)
+setgpio 1   ALT0    DEFAULT   # ID_SC  (Pin 28) - HAT+ EEPROM SCL (R30 3.9k pull-up to Pin 1 3V3)
+setgpio 2   ALT3    DEFAULT   # I2C1_SDA (Pin 3) - DS3231 RTC (RPi5 onboard 1.8k; HAT R9 DNP)
+setgpio 3   ALT3    DEFAULT   # I2C1_SCL (Pin 5) - DS3231 RTC (RPi5 onboard 1.8k; HAT R10 DNP)
+setgpio 4   INPUT   UP        # RTC_INT_N (Pin 7) - Open-drain alarm/SQW (R8 100k)
+setgpio 5   INPUT   DOWN      # IMU_INT1 (Pin 29) - ISM330DHCX INT1
+setgpio 6   INPUT   DOWN      # IMU_INT2 (Pin 31) - ISM330DHCX INT2
+setgpio 8   ALT0    UP        # SPI0_CE0_N (Pin 24) - ISM330DHCX CS (R7 100k)
+setgpio 9   ALT0    DEFAULT   # SPI0_MISO  (Pin 21) - ISM330DHCX SDO
+setgpio 10  ALT0    DEFAULT   # SPI0_MOSI  (Pin 19) - ISM330DHCX SDA/SDI
+setgpio 11  ALT0    DEFAULT   # SPI0_SCLK  (Pin 23) - ISM330DHCX SCL/SPC
+setgpio 12  INPUT   DOWN      # GNSS_1PPS  (Pin 32) - NEO-F10N TIMEPULSE (/dev/pps0)
+setgpio 14  ALT4    DEFAULT   # UART0_TXD  (Pin 8)  - NEO-F10N RXD (/dev/ttyAMA0)
+setgpio 15  ALT4    UP        # UART0_RXD  (Pin 10) - NEO-F10N TXD (/dev/ttyAMA0)
+setgpio 17  INPUT   UP        # GNSS_PWR_EN (Pin 11) - Default ON via R25 100k
+setgpio 18  INPUT   UP        # IMU_PWR_EN  (Pin 12) - Default ON via R27 100k
+setgpio 22  INPUT   UP        # GNSS_RST_N  (Pin 15) - Default released

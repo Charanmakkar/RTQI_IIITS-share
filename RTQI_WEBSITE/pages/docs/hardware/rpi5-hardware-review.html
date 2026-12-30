@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPi 5 Hardware Design Review — RTQI_IIITS</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="mobile-bar">
+  <a class="mobile-bar-title" href="../../../index.html">RTQI_IIITS</a>
+  <div class="mobile-bar-actions">
+    <button type="button" class="mobile-icon-btn" data-search-trigger aria-label="Search documentation"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <button type="button" class="mobile-icon-btn" data-theme-toggle data-icon-only aria-label="Toggle dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    <button type="button" class="menu-btn" aria-controls="sidebar" aria-expanded="false"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg><span>Menu</span></button>
+  </div>
+</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+    <div class="brand">
+      <a class="brand-link" href="../../../index.html">
+        <div class="brand-badge">Dec 2026 • v2.0 Unified</div>
+        <div class="brand-title">RTQI_IIITS</div>
+        <p>Real-Time Quality Inspection<br>Master Engineering Portal</p>
+      </a>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-label">Overview</div>
+      <a href="../../../index.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Project Home</a>
+      <div class="nav-label">Full Portals (Complete)</div>
+      <a href="../../../hw-portal/index.html" class="nav-portal-hw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>HW Engineering Portal</a>
+      <a href="../../../sw-portal/index.html" class="nav-portal-sw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>SW Engineering Portal</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="../../../pages/evaluation.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>RPi 5 vs Jetson Nano</a>
+      <a href="../../../pages/rpi5-4gb-plan.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering Summaries</div>
+      <a href="../../../pages/hardware.html" class="active" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>Hardware (RPi5_HAT)</a>
+      <a href="../../../pages/software.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Software (RTQI_SW)</a>
+      <a href="../../../pages/planning.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><path d="M9 3v15M15 6v15"/></svg></span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Library</div>
+      <a href="../../../pages/budget.html"><span class="nav-icon"><span class="nav-icon-rupee" aria-hidden="true">₹</span></span>Budget &amp; Costing (INR)</a>
+      <a href="../../../pages/reports.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>All Web Docs (38+14)</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Web Edition:</strong> Full Content<br><strong>Offline Ready:</strong> Zero Raw Files</div>
+  </aside>
+  <main class="main" id="main-content" tabindex="-1">
+    <div class="topbar" role="region" aria-label="Portal controls">
+      <div class="topbar-left">
+        <span class="topbar-context">RPi 5 Hardware Design Review</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="tb-btn tb-search" data-search-trigger aria-label="Search all 81 pages">
+          <span class="tb-search-label"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search all docs…</span></span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button type="button" class="tb-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark Mode</span></button>
+        <button type="button" class="tb-btn" onclick="window.print()" aria-label="Print or save as PDF"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+      </div>
+    </div>
+    <div class="content-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Home</a>
+      <span class="sep">/</span>
+      <a href="../../reports.html">Docs Library</a>
+      <span class="sep">/</span>
+      <a href="../../hardware.html">Hardware (RTQI_HW)</a>
+      <span class="sep">/</span>
+      <span>RPi 5 Hardware Design Review</span>
+    </nav>
+    <header class="hero">
+      <span class="hero-tag">HW Review • Web Edition</span>
+      <h1>RPi 5 Hardware Design Review</h1>
+      <p>Circuit blocks, power architecture, pin mapping, and electrical safety review for RPi5_HAT Rev1_2Layer.</p>
+      <div class="meta-bar"><span class="meta-chip">50 Lines</span><span class="meta-chip">5.9 KB</span><span class="meta-chip">Full Document</span></div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+        <a href="../../hardware.html" class="btn">← Hardware (RTQI_HW)</a>
+        <a href="../../reports.html" class="btn">All Documentation</a>
+      </div>
+    </header>
+    <nav class="portal-context-nav" aria-label="HW Portal cross-navigation"><div class="pcn-links"><span class="pcn-label">HW Portal</span><a class="pcn-pill pcn-primary" href="../../../hw-portal/index.html">← HW Engineering Portal</a><a class="pcn-pill" href="../../../hw-portal/pages/diagrams.html">Diagrams &amp; Renders</a><a class="pcn-pill" href="../../../hw-portal/3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">3D Viewer</a><a class="pcn-pill" href="../../../hw-portal/3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Zoned 3D</a><a class="pcn-pill" href="../../../hw-portal/pages/workbook.html">29-Sheet Workbook</a><a class="pcn-pill" href="../../../pages/hardware.html">RPi5_HAT Gallery</a></div><span style="font-size:11.5px;color:var(--muted);font-weight:600;">RPi5_HAT Docs (1/14)</span></nav>
+    <div class="card doc-body">
+<h2 id="rtqi-rpi5-hat-hardware-review-2-layer-pcb">RTQI RPi5 HAT+ Hardware Review (2-Layer PCB)</h2>
+<p>The <strong>RTQI RPi5 HAT+ (<code>Rev1_RPi5_2Layer</code>)</strong> is a strict <strong>2-layer FR-4</strong> expansion board designed specifically for the <strong>Raspberry Pi 5</strong> (BCM2712 + RP1 southbridge). It preserves every sensor capability of the original Jetson Nano B01 <code>Rev2_Prod</code> HAT while updating the mechanical outline, mounting holes, FPC cable clearance, HAT+ ID EEPROM, I²C1 pull-ups, buck output voltage, and 50 Ω RF feed for Raspberry Pi 5 compatibility.</p>
+<div class="rtqi-alert rtqi-alert-important" role="note"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><div class="callout-content"><span class="callout-label">IMPORTANT</span><strong>First Bring-Up Rule:</strong> Leave both <code>J5</code> shunts <strong>OPEN</strong>, power the Raspberry Pi 5 through its official 5.1 V / 5 A USB-C PD supply, and verify the HAT rails standalone (15 V USB-C PD at <code>J4</code> or 12.5 V bench supply at <code>J3</code>) before mating the 40-pin header <code>J6</code>.</div></div>
+<h3 id="1-j6-raspberry-pi-5-40-pin-header-map">1. J6 Raspberry Pi 5 40-Pin Header Map</h3>
+<p>All signals connect to the Raspberry Pi 5 <strong>RP1</strong> controller at <strong>3.3 V logic</strong> (strictly <strong>NOT 5 V tolerant</strong>). Pins 27 and 28 are now dedicated to the mandatory <strong>HAT+ ID EEPROM (<code>U12 CAT24C32</code>)</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th>Pin</th><th>RPi5 RP1 Function</th><th>HAT+ Net &amp; Role</th><th>Pin</th><th>RPi5 RP1 Function</th><th>HAT+ Net &amp; Role</th></tr></thead><tbody><tr><td>1</td><td><code>3V3</code></td><td><code>3V3_RPI_HDR</code> (U12 EEPROM &amp; pull-ups only)</td><td>2</td><td><code>5V</code></td><td><code>5V_RPI_HDR</code> via J5</td></tr><tr><td>3</td><td><code>GPIO2 / I2C1_SDA</code></td><td><code>I2C_SDA</code> · U4 DS3231 (<code>R9</code> <strong>DNP</strong>)</td><td>4</td><td><code>5V</code></td><td><code>5V_RPI_HDR</code> via J5</td></tr><tr><td>5</td><td><code>GPIO3 / I2C1_SCL</code></td><td><code>I2C_SCL</code> · U4 DS3231 (<code>R10</code> <strong>DNP</strong>)</td><td>6</td><td><code>GND</code></td><td>GND</td></tr><tr><td>7</td><td><code>GPIO4</code></td><td><code>RTC_INT_N</code> · open-drain alarm (<code>R8</code> 100 kΩ)</td><td>8</td><td><code>GPIO14 / UART0_TXD</code></td><td><code>GNSS_RX_HOST_TX</code> → <code>R4</code> 100 Ω → U1 RXD</td></tr><tr><td>9</td><td><code>GND</code></td><td>GND</td><td>10</td><td><code>GPIO15 / UART0_RXD</code></td><td><code>GNSS_TX_HOST_RX</code> ← <code>R3</code> 100 Ω ← U1 TXD</td></tr><tr><td>11</td><td><code>GPIO17</code></td><td><code>GNSS_PWR_EN</code> · active-high U10 (<code>R25</code> 100 kΩ)</td><td>12</td><td><code>GPIO18</code></td><td><code>IMU_PWR_EN</code> · active-high U11 (<code>R27</code> 100 kΩ)</td></tr><tr><td>13</td><td><code>GPIO27</code></td><td>NC (Spare)</td><td>14</td><td><code>GND</code></td><td>GND</td></tr><tr><td>15</td><td><code>GPIO22</code></td><td><code>GNSS_RST_N</code> · active-low U1 reset</td><td>16</td><td><code>GPIO23</code></td><td>NC (Spare)</td></tr><tr><td>17</td><td><code>3V3</code></td><td>NC</td><td>18</td><td><code>GPIO24</code></td><td>NC (Spare)</td></tr><tr><td>19</td><td><code>GPIO10 / SPI0_MOSI</code></td><td><code>IMU_MOSI</code> → U2 SDA/SDI</td><td>20</td><td><code>GND</code></td><td>GND</td></tr><tr><td>21</td><td><code>GPIO9 / SPI0_MISO</code></td><td><code>IMU_MISO</code> ← U2 SDO</td><td>22</td><td><code>GPIO25</code></td><td>NC (Spare)</td></tr><tr><td>23</td><td><code>GPIO11 / SPI0_SCLK</code></td><td><code>IMU_SCLK</code> → U2 SCL/SPC</td><td>24</td><td><code>GPIO8 / SPI0_CE0_N</code></td><td><code>IMU_CS_N</code> → U2 CS (<code>R7</code> 100 kΩ)</td></tr><tr><td>25</td><td><code>GND</code></td><td>GND</td><td>26</td><td><code>GPIO7 / SPI0_CE1_N</code></td><td>NC (Spare)</td></tr><tr><td><strong>27</strong></td><td><strong><code>GPIO0 / ID_SD</code></strong></td><td><strong><code>HAT_ID_SD</code> · U12 CAT24C32 (<code>R29</code> 3.9 kΩ)</strong></td><td><strong>28</strong></td><td><strong><code>GPIO1 / ID_SC</code></strong></td><td><strong><code>HAT_ID_SC</code> · U12 CAT24C32 (<code>R30</code> 3.9 kΩ)</strong></td></tr><tr><td>29</td><td><code>GPIO5</code></td><td><code>IMU_INT1</code> · U2 INT1</td><td>30</td><td><code>GND</code></td><td>GND</td></tr><tr><td>31</td><td><code>GPIO6</code></td><td><code>IMU_INT2</code> · U2 INT2</td><td>32</td><td><code>GPIO12</code></td><td><code>GNSS_1PPS</code> · U1 TIMEPULSE (<code>R1</code> 100 Ω)</td></tr><tr><td>33</td><td><code>GPIO13</code></td><td>NC (Spare)</td><td>34</td><td><code>GND</code></td><td>GND</td></tr><tr><td>35</td><td><code>GPIO19</code></td><td>NC (Spare)</td><td>36</td><td><code>GPIO16</code></td><td>NC (Spare)</td></tr><tr><td>37</td><td><code>GPIO26</code></td><td>NC (Spare)</td><td>38</td><td><code>GPIO20</code></td><td>NC (Spare)</td></tr><tr><td>39</td><td><code>GND</code></td><td>GND</td><td>40</td><td><code>GPIO21</code></td><td>NC (Spare)</td></tr></tbody></table></div>
+<h3 id="2-critical-rpi5-engineering-findings-fixes-applied">2. Critical RPi5 Engineering Findings &amp; Fixes Applied</h3>
+<ol><li><strong>RPi5 Onboard I²C1 Pull-Ups (<code>R9</code>, <code>R10</code> marked DNP):</strong> Raspberry Pi 5 already includes <strong>1.8 kΩ pull-ups</strong> to 3.3 V on <code>GPIO2</code>/<code>GPIO3</code>. Leaving the Jetson HAT&#x27;s <code>4.7 kΩ</code> pull-ups populated creates <code>1.30 kΩ</code> parallel resistance (<code>2.23 mA</code> sink) AND creates a back-powering path from <code>3V3_SENS</code> into an unpowered Pi 5. Setting <code>R9</code> and <code>R10</code> <strong>DNP</strong> gives clean <code>1.61 mA</code> sink current (<code>t_r = 91.5 ns</code> @ 60 pF) and eliminates back-powering.</li><li><strong>5.10 V Buck Output (<code>R14 = 97.6 kΩ 0.1%</code>):</strong> Upgraded from <code>95.3 kΩ</code> (<code>5.001 V</code>) to <strong><code>97.6 kΩ</code> (<code>AT0603BRD0797K6L</code>)</strong> yielding <strong><code>5.097 V</code> nominal (<code>5.038–5.156 V</code> worst-case)</strong>. This matches the official Raspberry Pi 5 5.1 V supply spec and compensates ~100 mV drop across <code>J5</code>, <code>J6</code>, and 2-layer copper.</li><li><strong>2-Layer FR-4 50 Ω RF CPWG (<code>W = 0.71 mm, S = 0.20 mm</code>):</strong> Reusing the old 4-layer 13 mil trace on a 2-layer <code>H = 1.53 mm</code> FR-4 board would produce <strong><code>126.8 Ω</code> impedance</strong> (severe VSWR mismatch!). Exact elliptic-integral synthesis sets the 2-layer Grounded Coplanar Waveguide to <strong><code>W = 0.71 mm, S = 0.20 mm</code></strong>, giving <strong><code>Z0 = 50.09 Ω</code></strong> (<code>49.1–51.1 Ω</code> across <code>εr = 4.2–4.6</code>) above a solid <code>B.Cu</code> ground plane with stitching vias <code>≤ 3.0 mm</code>.</li><li><strong>Mandatory HAT+ ID EEPROM (<code>U12 CAT24C32WI-GT3</code>):</strong> Enables automatic device-tree overlay loading at boot on Raspberry Pi OS Bookworm via pins 27/28. Powered directly from RPi5 pin 1 (<code>3V3_RPI_HDR</code>) with <code>3.9 kΩ</code> pull-ups (<code>R29</code>/<code>R30</code>), <code>100 nF</code> bypass (<code>C36</code>), <code>1 kΩ</code> WP pull-up (<code>R31</code>), and <code>J7</code> write-protect jumper.</li><li><strong>Thermal &amp; High-Current 2-Layer Copper:</strong> <code>LM76005</code> achieves <strong>93.8% efficiency (<code>Tj = 64.7 °C</code> @ 3 A)</strong> and <strong>91.0% (<code>Tj = 97.5 °C</code> @ 5 A)</strong> at <code>Ta = 40 °C</code>. IPC-2221 minimum width for 5 A / 20 °C rise is <code>1.82 mm</code> (1 oz) or <code>0.91 mm</code> (2 oz). Specifying <strong>2 oz copper</strong> on fabrication is recommended for continuous 5 A RPi5 operation.</li><li><strong>Mechanical &amp; Active Cooler Clearance:</strong> Standard <strong>65.0 × 56.0 mm</strong> outline, <code>R = 3.0 mm</code> corners, <strong>4× M2.5 (2.75 mm) @ 58.0 × 49.0 mm</strong>, and a <strong><code>17.0 × 3.0 mm</code> CSI/DSI/PCIe FPC clearance slot</strong>. Use a <strong>15–16 mm stacking header + standoffs</strong> when installing over the Raspberry Pi 5 Active Cooler.</li></ol>
+<h3 id="3-bench-verification-sequence">3. Bench Verification Sequence</h3>
+<ol><li><strong>Unpowered Inspection:</strong> Verify <code>J5</code> is open, no shorts on <code>5V_SYS</code>, <code>3V3_SENS</code>, <code>V_BUS</code>, <code>J6</code> pin 1 matches orientation, and <code>R9</code>/<code>R10</code> are unpopulated.</li><li><strong>Standalone HAT Power:</strong> Apply 15 V USB-C PD to <code>J4</code> (or 12.5 V current-limited to <code>J3</code>). Confirm <code>TP5 ≈ 15 V</code> (or <code>12.5 V</code>), <code>TP7 = 5.10 V ± 0.06 V</code>, and <code>TP8 = 3.30 V ± 0.05 V</code>.</li><li><strong>Mated Dual-Supply Bring-Up:</strong> Power off both boards, stack onto RPi5 with <code>15–16 mm</code> standoffs, keep <code>J5</code> open, and power RPi5 via its official USB-C PD adapter. Follow <a href="rpi5-bringup.html">rpi5-bringup.md</a>.</li><li><strong>Optional Single-Supply (HAT Powers RPi5):</strong> Only after qualifying <code>5.10 V</code> regulation under sustained 3–5 A dummy load, disconnect RPi5 USB-C PD and install <strong>both</strong> <code>J5</code> across-row shunts (<code>1–2</code> and <code>3–4</code>). Monitor <code>5V_RPI_HDR</code> voltage droop and <code>L2</code>/<code>U6</code> temperature under load.</li></ol>
+</div>
+    <nav class="pcn-pager" aria-label="Sibling document navigation"><a class="pcn-pager-link pcn-next" href="rpi5-bringup.html"><span class="pcn-pager-dir">Next in RPi5_HAT Docs →</span><span class="pcn-pager-title">RPi 5 HAT Bring-Up Guide</span></a></nav>
+    
+    <footer>RTQI_IIITS Portal • RPi 5 Hardware Design Review • <a href="../../reports.html">Back to Docs Library</a> • <a href="../../../index.html">Home</a></footer>
+  </div></main>
+</div>
+<script src="../../../assets/js/search-index.js"></script>
+<script src="../../../assets/js/nav-tree.js"></script>
+<script src="../../../assets/js/portal-core.js"></script>
+<script src="../../../assets/js/app.js"></script>
+</body>
+</html>

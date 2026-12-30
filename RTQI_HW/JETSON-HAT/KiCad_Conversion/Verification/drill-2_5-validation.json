@@ -1,0 +1,178 @@
+{
+  "coordinate_resolution_in": "0.00001",
+  "source_offset_in": [
+    1,
+    1
+  ],
+  "source_header_tool_diameters_retained_at_5_decimals": true,
+  "comparison": [
+    {
+      "file": "RTQI_Jetson_HAT-PTH.drl",
+      "native_tool": 1,
+      "source_tool": 1,
+      "diameter_in_exact": "0.01181",
+      "round_features": {
+        "count": 6,
+        "max_axis_difference_in_coordinate_units": 0
+      },
+      "slot_endpoints": {
+        "count": 0,
+        "max_axis_difference_in_coordinate_units": 0
+      }
+    },
+    {
+      "file": "RTQI_Jetson_HAT-PTH.drl",
+      "native_tool": 2,
+      "source_tool": 2,
+      "diameter_in_exact": "0.01200",
+      "round_features": {
+        "count": 151,
+        "max_axis_difference_in_coordinate_units": 1
+      },
+      "slot_endpoints": {
+        "count": 0,
+        "max_axis_difference_in_coordinate_units": 0
+      }
+    },
+    {
+      "file": "RTQI_Jetson_HAT-PTH.drl",
+      "native_tool": 3,
+      "source_tool": 3,
+      "diameter_in_exact": "0.01400",
+      "round_features": {
+        "count": 5,
+        "max_axis_difference_in_coordinate_units": 0
+      },
+      "slot_endpoints": {
+        "count": 0,
+        "max_axis_difference_in_coordinate_units": 0
+      }
+    },
+    {
+      "file": "RTQI_Jetson_HAT-PTH.drl",
+      "native_tool": 4,
+      "source_tool": 4,
+      "diameter_in_exact": "0.01600",
+      "round_features": {
+        "count": 7,
+        "max_axis_difference_in_coordinate_units": 0
+      },
+      "slot_endpoints": {
+        "count": 0,
+        "max_axis_difference_in_coordinate_units": 0
+      }
+    },
+    {
+      "file": "RTQI_Jetson_HAT-PTH.drl",
+      "native_tool": 5,
+      "source_tool": 5,
+      "diameter_in_exact": "0.01800",
+      "round_features": {
+        "count": 17,
+        "max_axis_difference_in_coordinate_units": 0
+      },
+      "slot_endpoints": {
+        "count": 0,
+        "max_axis_difference_in_coordinate_units": 0
+      }
+    },
+    {
+      "file": "RTQI_Jetson_HAT-PTH.drl",
+      "native_tool": 6,
+      "source_tool": 6,
+      "diameter_in_exact": "0.02362",
+      "round_features": {
+        "count": 0,
+        "max_axis_difference_in_coordinate_units": 0
+      },
+      "slot_endpoints": {
+        "count": 8,
+        "max_axis_difference_in_coordinate_units": 0
+      }
+    },
+    {
+      "file": "RTQI_Jetson_HAT-PTH.drl",
+      "native_tool": 7,
+      "source_tool": 7,
+      "diameter_in_exact": "0.03937",
+      "round_features": {
+        "count": 2,
+        "max_axis_difference_in_coordinate_units": 1
+      },
+      "slot_endpoints": {
+        "count": 0,
+        "max_axis_difference_in_coordinate_units": 0
+      }
+    },
+    {
+      "file": "RTQI_Jetson_HAT-PTH.drl",
+      "native_tool": 8,
+      "source_tool": 8,
+      "diameter_in_exact": "0.04016",
+      "round_features": {
+        "count": 40,
+        "max_axis_difference_in_coordinate_units": 0
+      },
+      "slot_endpoints": {
+        "count": 0,
+        "max_axis_difference_in_coordinate_units": 0
+      }
+    },
+    {
+      "file": "RTQI_Jetson_HAT-PTH.drl",
+      "native_tool": 9,
+      "source_tool": 9,
+      "diameter_in_exact": "0.04331",
+      "round_features": {
+        "count": 6,
+        "max_axis_difference_in_coordinate_units": 0
+      },
+      "slot_endpoints": {
+        "count": 0,
+        "max_axis_difference_in_coordinate_units": 0
+      }
+    },
+    {
+      "file": "RTQI_Jetson_HAT-PTH.drl",
+      "native_tool": 10,
+      "source_tool": 10,
+      "diameter_in_exact": "0.06693",
+      "round_features": {
+        "count": 2,
+        "max_axis_difference_in_coordinate_units": 0
+      },
+      "slot_endpoints": {
+        "count": 0,
+        "max_axis_difference_in_coordinate_units": 0
+      }
+    },
+    {
+      "file": "RTQI_Jetson_HAT-NPTH.drl",
+      "native_tool": 1,
+      "source_tool": 11,
+      "diameter_in_exact": "0.02559",
+      "round_features": {
+        "count": 2,
+        "max_axis_difference_in_coordinate_units": 0
+      },
+      "slot_endpoints": {
+        "count": 0,
+        "max_axis_difference_in_coordinate_units": 0
+      }
+    },
+    {
+      "file": "RTQI_Jetson_HAT-NPTH.drl",
+      "native_tool": 2,
+      "source_tool": 12,
+      "diameter_in_exact": "0.10800",
+      "round_features": {
+        "count": 4,
+        "max_axis_difference_in_coordinate_units": 0
+      },
+      "slot_endpoints": {
+        "count": 0,
+        "max_axis_difference_in_coordinate_units": 0
+      }
+    }
+  ]
+}

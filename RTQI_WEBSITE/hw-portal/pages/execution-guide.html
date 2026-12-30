@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Execution &amp; Deployment Guide · RTQI Docs</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="rtqi-master-bridge" aria-label="RTQI Master Hub navigation">
+  <div class="rtqi-master-bridge-inner">
+    <div class="rtqi-bridge-links">
+      <span class="rtqi-bridge-label">RTQI_IIITS Hub</span>
+      <a class="bridge-home" href="../../index.html">← Master Home</a>
+    </div>
+    <div class="rtqi-bridge-links">
+      <a href="../../sw-portal/index.html">SW Portal</a>
+      <a href="../../pages/evaluation.html">RPi 5 vs Jetson</a>
+      <a href="../../pages/rpi5-4gb-plan.html">RPi 5 (4 GB)</a>
+      <a href="../../pages/hardware.html">RPi5_HAT Gallery</a>
+      <a href="../../pages/budget.html">Budget (INR)</a>
+      <a href="../../pages/reports.html">All Docs</a>
+    </div>
+  </div>
+</nav>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">RTQI HW</span>
+      <span>Hardware Portal</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li class="nav-item"><a class="nav-link" href="../index.html">Overview</a></li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Hardware ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5 HAT V4 — Low-Cost (6)</div>
+          <a href="../pages/rpi5-hat-v4.html">V4 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v4-hardware-review.html">V4 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v4-bringup-guide.html">V4 14 Test Pads &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v4-verification.html">V4 KiCad Verification (21/21)</a>
+          <a href="../pages/rpi5-hat-v4-bom-budget.html">V4 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v4-config-fab.html">V4 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">RPi5 HAT V3 — Isolated (6)</div>
+          <a href="../pages/rpi5-hat-v3.html">V3 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v3-hardware-review.html">V3 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v3-bringup-guide.html">V3 60 Test Points &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v3-verification.html">V3 KiCad Verification (23/23)</a>
+          <a href="../pages/rpi5-hat-v3-bom-budget.html">V3 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v3-config-fab.html">V3 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">HW Portal Core (6)</div>
+          <a href="../pages/hardware-discovery.html">Phase 0 Hardware Discovery</a>
+          <a href="../pages/hardware-review.html">Rev2_Prod Hardware Review</a>
+          <a href="../pages/schematic-circuit-analysis.html">Schematic &amp; DNP Analysis</a>
+          <a href="../pages/pcb-mechanical-fit.html">PCB Dimensions &amp; Jetson Fit</a>
+          <a href="../pages/jetson-bringup.html">Jetson Nano B01 Bring-up</a>
+          <a href="../pages/migration.html">Pi to Jetson Migration</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Architecture ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Portal Architecture (3)</div>
+          <a href="../pages/architecture.html">System Architecture</a>
+          <a href="../pages/srs-hrs.html">SRS &amp; HRS Specification</a>
+          <a href="../pages/diagrams.html">Diagrams &amp; Studio Renders</a>
+          <div class="nav-dropdown-group">Full Web Editions (2)</div>
+          <a href="../../pages/docs/planning/pothole-detection-system-engineering-documentation.html">Full Engineering Spec (Web)</a>
+          <a href="../../pages/docs/planning/pothole-detection-system-technical-workbook.html">29-Sheet Workbook (Formula-Eval)</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn active" type="button">Delivery ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Execution &amp; Data (3)</div>
+          <a href="../pages/roadmap.html">14-Stage Roadmap &amp; Status</a>
+          <a href="../pages/execution-guide.html" class="active" aria-current="page">Project Execution Guide</a>
+          <a href="../pages/workbook.html">Technical Workbook (29 Sheets)</a>
+          <div class="nav-dropdown-group">Costing &amp; Planning</div>
+          <a href="../../pages/budget.html">Budget &amp; Costing (INR)</a>
+          <a href="../../pages/planning.html">Planning &amp; Roadmap Summary</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">RPi5 Docs ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5_HAT Engineering (14)</div>
+          <a href="../../pages/docs/hardware/rpi5-hardware-review.html">RPi 5 Hardware Design Review</a>
+          <a href="../../pages/docs/hardware/rpi5-bringup.html">RPi 5 HAT Bring-Up Guide</a>
+          <a href="../../pages/docs/hardware/jetson-to-rpi5-migration.html">Jetson → RPi 5 Migration Matrix</a>
+          <a href="../../pages/docs/hardware/schematic-circuit-analysis.html">Schematic Circuit Analysis &amp; DNP</a>
+          <a href="../../pages/docs/hardware/test-report-and-poc.html">Hardware Test Report &amp; POC</a>
+          <a href="../../pages/docs/hardware/circuit-test-results.html">Circuit Test Results (23/25 · 2 Warn)</a>
+          <a href="../../pages/docs/hardware/final-integrity-report.html">Final Board Integrity (10/10)</a>
+          <a href="../../pages/docs/hardware/build-2layer-report.html">2-Layer PCB Build Report</a>
+          <a href="../../pages/docs/hardware/upgrade-v2-report.html">HAT Design Upgrade v2 Report</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-bom.html">RPi5_HAT Rev1 BOM (98 Rows)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-cpl.html">RPi5_HAT Pick &amp; Place (CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-poc.html">RPi5_HAT Driver POC (Python)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-dts.html">RPi5_HAT Device Tree Overlay</a>
+          <a href="../../pages/docs/hardware/eeprom-settings.html">CAT24C32 EEPROM Settings</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">3D &amp; Archive ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Interactive 3D Viewers (4)</div>
+          <a href="../3D/RTQI_RPi5_V4_3D_Viewer.html">V4 3D Viewer (Low-Cost)</a>
+          <a href="../3D/RTQI_RPi5_V3_3D_Viewer.html">V3 3D Viewer (Isolated)</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">Rev2 Std 3D Viewer</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Rev2 Zoned 3D Viewer</a>
+          <div class="nav-dropdown-group">Jetson HAT Archive (8)</div>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-bom-xlsx.html">Production BOM (Rev2 XLSX)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-bom.html">KiCad BOM (Rev2_Prod)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-pick-place.html">Pick &amp; Place (Rev2 CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-schematic-pdf.html">A3 Schematic Data</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-drc-report.html">Altium DRC Report</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-drc.html">KiCad DRC Evidence</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-npth-drill.html">NPTH Mounting Holes (Drill)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-fidelity-audit.html">Net Fidelity Audit</a>
+        </div>
+      </li>
+    </ul>
+    <div class="header-actions">
+      <button class="search-trigger" id="search-trigger" type="button">Search <span class="kbd-hint">Ctrl+K</span></button>
+      <button class="theme-toggle" id="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">Dark Mode</button>
+      <button class="menu-toggle" id="menu-toggle" type="button">Menu</button>
+    </div>
+  </div>
+</header>
+  <div class="doc-layout">
+<aside class="doc-sidebar">
+  <div class="sidebar-heading">On This Page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#1-end-to-end-quick-start-workflow-what-to-do-first">1. End-to-End Quick-Start Workflow (What to Do First)</a></li>
+<li class="toc-h2"><a href="#2-section-18-installation-guides-a-through-g">2. Section 18 Installation Guides (A through G)</a></li>
+<li class="toc-h3"><a href="#guide-a-nvidia-jetson-edge-node-jetson-nano-4-gb-b01-rtqi-jetson-hat-rev2-prod">Guide A: NVIDIA Jetson Edge Node (Jetson Nano 4 GB B01 + RTQI_Jetson_HAT Rev2_Prod)</a></li>
+<li class="toc-h3"><a href="#guide-b-central-local-server-option-a-mini-pc-workstation">Guide B: Central Local Server (Option A Mini-PC / Workstation)</a></li>
+<li class="toc-h3"><a href="#guide-c-database-setup-postgresql-15-production-sqlite-dev">Guide C: Database Setup (PostgreSQL 15+ Production / SQLite Dev)</a></li>
+<li class="toc-h3"><a href="#guide-d-fastapi-backend-service-server">Guide D: FastAPI Backend Service (server/)</a></li>
+<li class="toc-h3"><a href="#guide-e-web-frontend-dashboard">Guide E: Web Frontend (dashboard/)</a></li>
+<li class="toc-h3"><a href="#guide-f-dashboard-map-services-leaflet-markercluster-heatmap-chartjs">Guide F: Dashboard &amp; Map Services (Leaflet, MarkerCluster, Heatmap, Chart.js)</a></li>
+<li class="toc-h3"><a href="#guide-g-network-nginx-https-reverse-proxy-device-communication">Guide G: Network, Nginx HTTPS Reverse Proxy &amp; Device Communication</a></li>
+<li class="toc-h2"><a href="#3-configuration-backup-encrypted-restore-procedures">3. Configuration Backup &amp; Encrypted Restore Procedures</a></li>
+<li class="toc-h3"><a href="#31-encrypted-backup-serverscriptsbackup-dbsh">3.1 Encrypted Backup (server/scripts/backup_db.sh)</a></li>
+<li class="toc-h3"><a href="#32-restore-procedure-serverscriptsrestore-dbsh">3.2 Restore Procedure (server/scripts/restore_db.sh)</a></li>
+<li class="toc-h2"><a href="#4-operational-failure-recovery-playbook">4. Operational Failure Recovery Playbook</a></li>
+<li class="toc-h2"><a href="#5-regular-maintenance-schedule-section-21">5. Regular Maintenance Schedule (Section 21)</a></li></ul>
+</aside>
+<main class="doc-main" id="main-content" tabindex="-1">
+  <div class="doc-toolbar"><div class="breadcrumbs"><a href="../index.html">Home</a> / Delivery / Project Execution &amp; Deployment Guide</div><button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button></div>
+  <h1 id="project-execution-installation-operations-guide-project-execution-guidemd">Project Execution, Installation &amp; Operations Guide (<code>PROJECT_EXECUTION_GUIDE.md</code>)</h1>
+<!-- RTQI_VISUAL_ENHANCEMENT_START -->
+<div class="visual-section">
+  <h2>Deployment &amp; Execution Flow</h2>
+  <div class="flow-pipeline">
+    <div class="flow-step"><div class="flow-step-num">1</div><h4>Database &amp; Server</h4><p>Apply PostgreSQL + PostGIS DDL, run Alembic migrations, start FastAPI uvicorn service.</p></div>
+    <div class="flow-step"><div class="flow-step-num">2</div><h4>Edge Runtime</h4><p>Configure <code>edge.yaml</code>, load TensorRT/ONNX weights, start <code>rtqi-edge.service</code>.</p></div>
+    <div class="flow-step"><div class="flow-step-num">3</div><h4>GIS Dashboard</h4><p>Serve <code>dashboard/</code> over HTTPS/Nginx and authenticate with RBAC operator/admin role.</p></div>
+    <div class="flow-step"><div class="flow-step-num">4</div><h4>Verify Suite</h4><p>Run <code>python -m pytest -q</code> (78 software tests pass; 6 hardware tests flagged).</p></div>
+  </div>
+  <figure class="figure-embed">
+  <img src="../assets/diagrams/07_deployment_architecture.png" alt="Deployment Topology">
+  <figcaption class="figure-caption">
+    <span><strong>Deployment Topology</strong> — Production vehicle-to-server deployment architecture.</span>
+    <span>Click image to zoom</span>
+  </figcaption>
+</figure>
+</div>
+<!-- RTQI_VISUAL_ENHANCEMENT_END -->
+
+<p><strong>Project:</strong> AI-Powered Pothole Detection, Geo-Tagging &amp; Monitoring System (<code>RTQI_pcb</code>) <strong>Scope:</strong> Deliverable E (Quick-Start &amp; Failure Recovery), Section 18 Installation Guides <strong>A–G</strong>, Backup/Restore &amp; Section 21 Maintenance Schedule <strong>Audience:</strong> Field technicians, embedded Linux engineers, server administrators, and QA operators.</p>
+<blockquote><strong>Important Pre-Execution Notice:</strong> Software modules (<code>edge/</code>, <code>server/</code>, <code>dashboard/</code>) are designed for <strong>software-verified</strong> execution in development/mock modes and <strong>native hardware execution</strong> on Jetson Nano 4 GB B01 (<code>JetPack 4.6.6</code> / <code>Python 3.6.9</code>) + <code>RTQI_Jetson_HAT Rev2_Prod</code>. Physical hardware checks in Guide A have <strong>not</strong> been executed on hardware by the software build team—always follow <code>docs/PHASE0_HARDWARE_DISCOVERY.md</code> §4.2 before applying power.</blockquote>
+<hr>
+<h2 id="1-end-to-end-quick-start-workflow-what-to-do-first">1. End-to-End Quick-Start Workflow (What to Do First)</h2>
+<ol>
+<li>**Inspect Hardware First (<code>docs/PHASE0_HARDWARE_DISCOVERY.md</code> §4.2):** Confirm <code>Rev2_Prod</code> PCB, verify <code>J5</code> (<code>5V SEL</code>) and <code>J2</code> (<code>SAFEBOOT_N</code>) are <strong>OPEN</strong>, power HAT standalone (<code>12.5 V</code> at <code>J3</code> or <code>15 V PD</code> at <code>J4</code>) and verify <code>TP5</code>/<code>TP7</code> (<code>5.0 V</code>)/<code>TP8</code> (<code>3.3 V</code>). Power down, mate <code>J6</code>↔<code>J41</code>, and power Jetson separately via <code>J25</code> (<code>5 V/4 A</code>, <code>J48</code> fitted).</li>
+<li><strong>Prepare Central Server &amp; Database (Guides B &amp; C):</strong> Provision Ubuntu 22.04/24.04 LTS server, install PostgreSQL 15+, create <code>rtqi_db</code> and <code>rtqi_user</code>.</li>
+<li><strong>Start Backend &amp; Dashboard (Guides D, E, F &amp; G):</strong> Deploy <code>server/</code> + <code>dashboard/</code>, run Alembic migrations, seed initial <code>admin</code> user, configure Nginx HTTPS (<code>TCP 443</code>), and verify <code>/api/v1/system/health</code>.</li>
+<li><strong>Register Edge Device:</strong> Log into the Web Dashboard or call <code>POST /api/v1/devices/register</code> to obtain <code>DEVICE_ID</code> (e.g., <code>jetson-nano-b01-001</code>) and one-time <code>DEVICE_API_KEY</code>.</li>
+<li><strong>Provision &amp; Start Jetson Edge App (Guide A):</strong> Enable SPI0 via <code>Jetson-IO</code>, stop <code>nvgetty.service</code>, verify HAT sensors via <code>examples/rtqi_hat.py</code>, configure <code>/etc/rtqi-edge/edge.yaml</code> (from <code>edge/config/edge.example.yaml</code>) + <code>/etc/rtqi-edge/edge.env</code>, and start <code>rtqi-edge.service</code>.</li>
+<li><strong>Verify End-to-End Detection:</strong> Run <code>edge/</code> (live camera or synthetic/video test), confirm event + 3 evidence images (<code>original</code>, <code>annotated</code>, <code>thumbnail</code>) sync to server, open <code>https://&lt;server-ip&gt;/</code> in browser, locate pothole on Leaflet map (or Unlocated Panel if GPS unavailable), inspect Bearer-loaded images, and test <code>Verify</code> / <code>Resolve</code> + <code>CSV</code>/<code>PDF</code> export.</li>
+</ol>
+<hr>
+<h2 id="2-section-18-installation-guides-a-through-g">2. Section 18 Installation Guides (A through G)</h2>
+<hr>
+<h3 id="guide-a-nvidia-jetson-edge-node-jetson-nano-4-gb-b01-rtqi-jetson-hat-rev2-prod">Guide A: NVIDIA Jetson Edge Node (<code>Jetson Nano 4 GB B01</code> + <code>RTQI_Jetson_HAT Rev2_Prod</code>)</h3>
+<ul>
+<li><strong>Required Hardware:</strong> Jetson Nano 4 GB Developer Kit (<code>P3449</code> B01), ≥64 GB High-Endurance microSD, <code>5 V/4 A</code> barrel PSU (<code>J25</code> + <code>J48</code> jumper), <code>RTQI_Jetson_HAT Rev2_Prod</code> (<code>J5</code> <strong>OPEN</strong>), <code>12.5 V</code> bench PSU or <code>15 V</code> USB-C PD (<code>J3</code>/<code>J4</code>), L1/L5 50 Ω GNSS antenna on <code>J1</code>, USB UVC or CSI camera, Ethernet/Wi-Fi/LTE uplink.</li>
+<li><strong>OS Version:</strong> NVIDIA JetPack 4.6.6 (<code>L4T R32.7.6</code>, Ubuntu 18.04 LTS, stock Python <code>3.6.9</code>, OpenCV <code>4.1.1+</code> with GStreamer, TensorRT <code>8.2.x</code>).</li>
+<li>**Dependencies (<code>edge/requirements.txt</code>):** <code>spidev==3.6</code>, <code>smbus2==0.4.3</code>, <code>pyserial==3.5</code>, <code>requests&gt;=2.27.1</code>, <code>PyYAML&gt;=5.4.1</code>, <code>numpy&gt;=1.19.5</code>, <code>Pillow&gt;=8.4.0</code>, plus JetPack <code>Jetson.GPIO</code> and system <code>cv2</code>.</li>
+<li><strong>Native vs. Docker:</strong> Native <code>systemd</code> + Python <code>3.6.9</code> (<code>venv --system-site-packages</code>) is <strong>selected</strong> to avoid 150–300 MB Docker daemon overhead on 4 GB RAM and simplify <code>/dev/spidev0.0</code>, <code>/dev/i2c-1</code>, <code>/dev/ttyTHS1</code>, and <code>Jetson.GPIO</code> access.</li>
+</ul>
+<p><strong>Installation Commands (on Jetson):</strong></p>
+<pre><code class="language-bash">sudo apt-get update &amp;&amp; sudo apt-get install -y \
+  python3-pip python3-dev python3-venv build-essential \
+  i2c-tools lsof v4l-utils sqlite3 libjpeg-dev zlib1g-dev
+
+# 1. Free UART2 (/dev/ttyTHS1) from serial console for NEO-F10N GNSS
+sudo systemctl disable --now nvgetty.service
+
+# 2. Enable SPI0 (pins 19, 21, 23, 24) via Jetson-IO and reboot
+sudo /opt/nvidia/jetson-io/jetson-io.py
+# Select: Configure 40-pin expansion header -&gt; Configure header pins manually -&gt; spi1 -&gt; Save and reboot
+
+# 3. Grant hardware device group permissions (re-login required)
+sudo usermod -aG dialout,i2c,spi,gpio,video &quot;$USER&quot;
+
+# 4. Create rtqi service user and deploy RTQI edge application under /opt/rtqi/edge
+sudo id -u rtqi &gt;/dev/null 2&gt;&amp;1 || sudo useradd --system --home /opt/rtqi --shell /usr/sbin/nologin rtqi
+sudo usermod -aG dialout,i2c,spi,gpio,video rtqi
+sudo mkdir -p /opt/rtqi/edge /var/lib/rtqi-edge/evidence /var/log/rtqi-edge /etc/rtqi-edge
+sudo cp -r edge/. /opt/rtqi/edge/
+sudo cp /opt/rtqi/edge/config/edge.example.yaml /etc/rtqi-edge/edge.yaml
+sudo cp /opt/rtqi/edge/.env.example /etc/rtqi-edge/edge.env
+sudo chmod 600 /etc/rtqi-edge/edge.env
+python3 -m venv --system-site-packages /opt/rtqi/venv
+/opt/rtqi/venv/bin/pip install --upgrade pip
+/opt/rtqi/venv/bin/pip install -r /opt/rtqi/edge/requirements.txt
+sudo chown -R rtqi:rtqi /opt/rtqi /var/lib/rtqi-edge /var/log/rtqi-edge /etc/rtqi-edge
+# Or run the automated edge installer (installs via system Python /usr/bin/python3 --user):
+# bash edge/scripts/install_jetson.sh</code></pre>
+<p>**Configuration &amp; Environment Variables (<code>/etc/rtqi-edge/edge.env</code>, <code>chmod 600</code>):**</p>
+<pre><code class="language-ini">RTQI_DEVICE_ID=jetson-nano-b01-001
+RTQI_DEVICE_API_KEY=&lt;replace-with-registered-key&gt;
+RTQI_SERVER_BASE_URL=https://192.168.1.50/api/v1
+RTQI_SERVER_VERIFY_TLS=true
+RTQI_CAMERA_SOURCE=usb_uvc
+RTQI_CAMERA_ID=cam-front-01
+RTQI_CAMERA_DEVICE=/dev/video0
+RTQI_GPS_MODE=uart
+RTQI_GPS_PORT=/dev/ttyTHS1
+RTQI_GPS_BAUDRATE=38400
+RTQI_DB_PATH=/var/lib/rtqi-edge/rtqi_edge.db
+RTQI_EVIDENCE_DIR=/var/lib/rtqi-edge/evidence
+RTQI_LOG_DIR=/var/log/rtqi-edge
+RTQI_INFERENCE_BACKEND=tensorrt
+RTQI_MODEL_PATH=/opt/rtqi/edge/models/pothole_fp16.engine
+RTQI_MODEL_VERSION=yolov8n-pothole-v1.0.0
+RTQI_LOG_LEVEL=INFO</code></pre>
+<p><strong>Folder Structure (Jetson):</strong></p>
+<pre><code class="language-text">/opt/rtqi/edge/            # rtqi_edge/ (16 modules) + main.py + models/ + sql/ + tools/
+/etc/rtqi-edge/edge.env    # Device secret &amp; runtime env vars (chmod 600)
+/etc/rtqi-edge/edge.yaml   # Edge YAML configuration (from edge/config/edge.example.yaml)
+/var/lib/rtqi-edge/        # rtqi_edge.db (+ -wal/-shm) &amp; evidence/YYYY/MM/DD/...
+/var/log/rtqi-edge/        # Rotating rtqi_edge.log</code></pre>
+<p>**Systemd Unit (<code>/etc/systemd/system/rtqi-edge.service</code>, template in <code>edge/systemd/rtqi-edge.service</code>):**</p>
+<pre><code class="language-ini">[Unit]
+Description=RTQI Edge Pothole Detection Service (Jetson Nano B01)
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=rtqi
+Group=rtqi
+SupplementaryGroups=dialout i2c spi gpio video
+WorkingDirectory=/opt/rtqi/edge
+EnvironmentFile=-/etc/rtqi-edge/edge.env
+ExecStart=/opt/rtqi/venv/bin/python3 /opt/rtqi/edge/main.py --config /etc/rtqi-edge/edge.yaml
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=15
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+<p>Enable &amp; start: <code>sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now rtqi-edge.service</code></p>
+<p><strong>Verification Commands:</strong></p>
+<pre><code class="language-bash">cat /etc/nv_tegra_release
+ls -l /dev/i2c-1 /dev/spidev0.0 /dev/ttyTHS1 /dev/video*
+sudo i2cdetect -y 1 0x68 0x68
+/opt/rtqi/venv/bin/python3 examples/rtqi_hat.py rtc --i2c-bus 1
+/opt/rtqi/venv/bin/python3 examples/rtqi_hat.py imu --spi-bus 0 --chip-select 0 --count 5
+/opt/rtqi/venv/bin/python3 examples/rtqi_hat.py gnss --port /dev/ttyTHS1 --baud 38400 --count 3 --raw
+sudo systemctl status rtqi-edge.service</code></pre>
+<p><strong>Troubleshooting (Guide A):</strong></p>
+<ul>
+<li><code>/dev/spidev0.0</code> missing → Re-run <code>jetson-io.py</code> and confirm reboot loaded the custom <code>.dtb</code>.</li>
+<li><code>ttyTHS1</code> permission denied or garbled → Ensure <code>nvgetty.service</code> is masked/disabled and user is in <code>dialout</code>.</li>
+<li>Buck off (<code>TP7=0 V</code>) → Input at <code>J3</code>/<code>J4</code> is below ~<code>11.38 V</code> UVLO (e.g., 5 V USB source cannot start <code>U6</code>).</li>
+</ul>
+<hr>
+<h3 id="guide-b-central-local-server-option-a-mini-pc-workstation">Guide B: Central Local Server (Option A Mini-PC / Workstation)</h3>
+<ul>
+<li><strong>Required Hardware:</strong> Dedicated mini-PC or server (<code>x86_64</code> or <code>ARM64</code>), ≥4 CPU cores, ≥8 GB RAM, ≥256 GB NVMe/SSD (≥1 TB recommended for multi-vehicle evidence retention), Gigabit Ethernet, UPS battery backup. <em>(Note: Option B co-hosting on Jetson is acceptable only for single-device bench demos.)</em></li>
+<li><strong>OS Version:</strong> Ubuntu Server <code>22.04 LTS</code> or <code>24.04 LTS</code>.</li>
+<li><strong>Dependencies:</strong> <code>git</code>, <code>curl</code>, <code>python3</code>, <code>python3-venv</code>, <code>python3-dev</code>, <code>build-essential</code>, <code>libpq-dev</code>, <code>postgresql</code>, <code>nginx</code>, <code>ufw</code>, <code>openssl</code>.</li>
+</ul>
+<p><strong>Installation Commands:</strong></p>
+<pre><code class="language-bash">sudo apt-get update &amp;&amp; sudo apt-get upgrade -y
+sudo apt-get install -y git curl python3 python3-venv python3-dev \
+  build-essential libpq-dev postgresql postgresql-contrib nginx ufw openssl
+sudo timedatectl set-timezone UTC</code></pre>
+<p><strong>Folder Structure (Server):</strong></p>
+<pre><code class="language-text">/opt/rtqi/server/               # FastAPI app/, alembic/, sql/, openapi.json, .env
+/opt/rtqi/dashboard/            # Vanilla HTML5/CSS3/ES6 static frontend
+/opt/rtqi/venv/                 # Server Python virtual environment
+/opt/rtqi/server/.env           # DB URL, JWT secret, init admin credentials (chmod 600)
+/opt/rtqi/server/data/evidence/ # EVIDENCE_STORAGE_ROOT (YYYY/MM/DD/&lt;device_id&gt;/&lt;event_id&gt;/...)
+/var/log/rtqi/                  # Server runtime logs
+/var/backups/rtqi/              # Encrypted pg_dump/sqlite3 + evidence archives (.tar.gz.enc + .sha256)</code></pre>
+<p><strong>Verification Commands:</strong> <code>timedatectl status</code>, <code>free -h</code>, <code>df -h /opt/rtqi/server/data</code>, <code>systemctl status postgresql nginx</code>. <strong>Troubleshooting:</strong> Low disk space → mount dedicated SSD volume at <code>/opt/rtqi/server/data</code>; verify <code>rtqi</code> OS user owns storage directory.</p>
+<hr>
+<h3 id="guide-c-database-setup-postgresql-15-production-sqlite-dev">Guide C: Database Setup (PostgreSQL 15+ Production / SQLite Dev)</h3>
+<ul>
+<li><strong>Required Hardware:</strong> Server NVMe/SSD storage (<code>≥50 GB</code> free for DB + indexes).</li>
+<li><strong>OS / Engine:</strong> PostgreSQL <code>15+</code> (Ubuntu 24.04 ships 16; Ubuntu 22.04 ships 14/15 via PGDG) or SQLite <code>3.35+</code> (dev/CI).</li>
+<li><strong>Dependencies:</strong> <code>postgresql</code>, <code>postgresql-client</code>, <code>psycopg2-binary</code> (or <code>libpq-dev</code> + <code>psycopg2</code>), <code>alembic</code>.</li>
+</ul>
+<p><strong>Installation &amp; Initialization Commands (PostgreSQL):</strong></p>
+<pre><code class="language-bash">sudo -u postgres psql -c &quot;CREATE USER rtqi_user WITH PASSWORD &#x27;CHANGE_ME_STRONG_DB_PASS&#x27;;&quot;
+sudo -u postgres psql -c &quot;CREATE DATABASE rtqi_db OWNER rtqi_user ENCODING &#x27;UTF8&#x27;;&quot;
+sudo -u postgres psql -d rtqi_db -f /opt/rtqi/server/sql/init_postgres.sql
+
+# Run Alembic migrations from server/
+cd /opt/rtqi/server
+/opt/rtqi/venv/bin/alembic upgrade head</code></pre>
+<p><strong>Configuration &amp; Env Vars:</strong></p>
+<ul>
+<li>Production: <code>DATABASE_URL=postgresql+psycopg2://rtqi_user:CHANGE_ME_STRONG_DB_PASS@127.0.0.1:5432/rtqi_db</code></li>
+<li>Dev/Test: <code>DATABASE_URL=sqlite:///./rtqi_server.db</code> (or <code>sqlite:////opt/rtqi/server/data/rtqi_server.db</code>)</li>
+</ul>
+<p><strong>Verification Commands:</strong></p>
+<pre><code class="language-bash">sudo -u postgres psql -d rtqi_db -c &quot;\dt&quot;
+# Expect all 11 tables: devices, model_versions, users, pothole_entities, detection_events,
+# detection_images, gps_observations, pothole_status_history, device_health_logs,
+# system_audit_logs, upload_synchronization_logs (+ alembic_version)</code></pre>
+<p><strong>Troubleshooting:</strong> <code>FATAL: password authentication failed</code> → verify <code>/etc/postgresql/*/main/pg_hba.conf</code> uses <code>scram-sha-256</code> or <code>md5</code> on <code>127.0.0.1/32</code>.</p>
+<hr>
+<h3 id="guide-d-fastapi-backend-service-server">Guide D: FastAPI Backend Service (<code>server/</code>)</h3>
+<ul>
+<li><strong>Required Hardware / OS:</strong> Central Server (Python <code>3.10+</code>).</li>
+<li>**Dependencies (<code>server/requirements.txt</code>):** <code>fastapi</code>, <code>uvicorn[standard]</code>, <code>pydantic&gt;=2.0</code>, <code>python-multipart</code>, <code>sqlalchemy&gt;=2.0</code>, <code>alembic</code>, <code>pyjwt</code>, <code>pillow</code>, <code>openpyxl</code>, <code>reportlab</code>, <code>psycopg2-binary</code>.</li>
+</ul>
+<p>**Installation Commands (<code>server/scripts/install_server.sh</code> automates these steps):**</p>
+<pre><code class="language-bash">sudo useradd --system --create-home --shell /usr/sbin/nologin rtqi || true
+sudo mkdir -p /opt/rtqi/server/data/evidence /var/log/rtqi
+sudo cp -r server dashboard /opt/rtqi/
+sudo cp /opt/rtqi/server/.env.example /opt/rtqi/server/.env
+sudo chmod 600 /opt/rtqi/server/.env
+python3 -m venv /opt/rtqi/venv
+/opt/rtqi/venv/bin/pip install --upgrade pip
+/opt/rtqi/venv/bin/pip install -r /opt/rtqi/server/requirements.txt
+sudo chown -R rtqi:rtqi /opt/rtqi /var/log/rtqi</code></pre>
+<p>**Environment Variables (<code>/opt/rtqi/server/.env</code>, <code>chmod 600</code>):**</p>
+<pre><code class="language-ini">DATABASE_URL=postgresql+psycopg2://rtqi_user:CHANGE_ME_STRONG_DB_PASS@127.0.0.1:5432/rtqi_db
+JWT_SECRET_KEY=&lt;generate-64-hex-chars-via-openssl-rand-hex-32&gt;
+JWT_ALGORITHM=HS256
+JWT_ACCESS_TOKEN_EXPIRE_MINUTES=480
+DEVICE_BOOTSTRAP_TOKEN=&lt;change-this-bootstrap-token&gt;
+EVIDENCE_STORAGE_ROOT=/opt/rtqi/server/data/evidence
+MAX_EVIDENCE_UPLOAD_BYTES=10485760
+ASSOCIATION_RADIUS_M=8.0
+HEARTBEAT_OFFLINE_THRESHOLD_SEC=120
+RATE_LIMIT_ENABLED=true
+ALLOW_VIEWER_ORIGINAL_EVIDENCE=false
+INIT_ADMIN_USERNAME=admin
+INIT_ADMIN_PASSWORD=&lt;change-before-first-boot&gt;
+INIT_ADMIN_EMAIL=admin@rtqi.local
+INIT_ADMIN_FULL_NAME=RTQI System Administrator</code></pre>
+<p>**Seed Admin &amp; Systemd Unit (<code>/etc/systemd/system/rtqi-server.service</code>, template in <code>server/systemd/rtqi-server.service</code>):**</p>
+<pre><code class="language-bash">set -a &amp;&amp; source /opt/rtqi/server/.env &amp;&amp; set +a
+cd /opt/rtqi/server &amp;&amp; /opt/rtqi/venv/bin/python -m app.cli seed-admin</code></pre>
+<pre><code class="language-ini">[Unit]
+Description=RTQI Pothole Detection Central FastAPI Server
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=rtqi
+Group=rtqi
+WorkingDirectory=/opt/rtqi/server
+EnvironmentFile=/opt/rtqi/server/.env
+ExecStart=/opt/rtqi/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 2
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/rtqi/server/data /var/log/rtqi
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+<p>Enable &amp; start: <code>sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now rtqi-server.service</code></p>
+<p><strong>Verification Commands:</strong></p>
+<pre><code class="language-bash">curl -s http://127.0.0.1:8000/api/v1/system/health
+# Expect HTTP 200 nested JSON:
+# {&quot;status&quot;: &quot;ok&quot;, &quot;database&quot;: {&quot;status&quot;: &quot;ok&quot;, ...}, &quot;storage&quot;: {&quot;status&quot;: &quot;ok&quot;, ...}, &quot;devices&quot;: {...}, ...}</code></pre>
+<p><strong>Troubleshooting:</strong> Service fails on startup → <code>journalctl -u rtqi-server -n 50</code>; confirm <code>EVIDENCE_STORAGE_ROOT</code> (<code>/opt/rtqi/server/data/evidence</code>) is writable by <code>rtqi</code> user and <code>JWT_SECRET_KEY</code> is non-empty.</p>
+<hr>
+<h3 id="guide-e-web-frontend-dashboard">Guide E: Web Frontend (<code>dashboard/</code>)</h3>
+<ul>
+<li><strong>Required Hardware / OS:</strong> Any host running FastAPI (zero Node/npm toolchain required).</li>
+<li><strong>Dependencies:</strong> Pure HTML5, CSS3, ES6 Modules served by FastAPI <code>StaticFiles</code> at <code>/</code> (<code>server/app/main.py</code> mounts <code>../dashboard</code> directly after <code>/api/v1/*</code> routes).</li>
+<li><strong>Folder Structure:</strong> <code>dashboard/index.html</code>, <code>dashboard/css/styles.css</code>, <code>dashboard/js/{api,app,map,pothole_detail,analytics,devices}.js</code>.</li>
+<li><strong>Verification:</strong> <code>curl -I http://127.0.0.1:8000/</code> returns <code>200 OK</code> (<code>text/html</code>). Open in browser and verify login screen renders without console errors.</li>
+<li><strong>Troubleshooting:</strong> If <code>/</code> returns <code>404</code>, confirm the <code>dashboard/</code> directory sits directly adjacent to <code>server/</code> (i.e., <code>/opt/rtqi/dashboard</code> next to <code>/opt/rtqi/server</code>), because <code>server/app/main.py</code> resolves <code>Path(__file__).resolve().parent.parent.parent / &quot;dashboard&quot;</code>.</li>
+</ul>
+<hr>
+<h3 id="guide-f-dashboard-map-services-leaflet-markercluster-heatmap-chartjs">Guide F: Dashboard &amp; Map Services (Leaflet, MarkerCluster, Heatmap, Chart.js)</h3>
+<ul>
+<li><strong>Required Dependencies:</strong> Client-side libraries loaded via CDN with offline fallback:</li>
+<li>Leaflet <code>1.9.4</code>, <code>leaflet.markercluster</code> <code>1.5.3</code>, <code>leaflet.heat</code> <code>0.2.0</code>, <code>Chart.js</code> <code>4.4.4</code>.</li>
+<li><strong>Offline / Air-Gapped LAN Support:</strong></li>
+<li>If OpenStreetMap (<code>tile.openstreetmap.org</code>) is unreachable from a private municipal LAN, <code>dashboard/js/map.js</code> automatically switches to an offline coordinate grid/canvas basemap so markers, clusters, popups, and unlocated pothole lists remain 100% functional.</li>
+<li>Optionally vendor the 4 JS/CSS files under <code>dashboard/vendor/</code> for fully air-gapped networks.</li>
+<li><strong>Security Note:</strong> Evidence images in popups and detail views are fetched exclusively via <code>fetch(&#x27;/api/v1/evidence/{id}/file&#x27;, {headers: {&#x27;Authorization&#x27;: &#x27;Bearer &#x27; + token}})</code> → <code>URL.createObjectURL(blob)</code> (zero tokens in URLs).</li>
+<li><strong>Verification:</strong> Log in on the dashboard, verify 10 KPI cards populate, toggle cluster/heatmap layers, click a marker to verify Bearer-blob image loads, and open the <strong>Unlocated Potholes</strong> tab to verify GPS-unavailable entities appear cleanly without polluting map coordinates.</li>
+</ul>
+<hr>
+<h3 id="guide-g-network-nginx-https-reverse-proxy-device-communication">Guide G: Network, Nginx HTTPS Reverse Proxy &amp; Device Communication</h3>
+<ul>
+<li><strong>Required Hardware / OS:</strong> Local LAN / Wi-Fi / 4G LTE router assigning static DHCP/IP to Central Server; Ubuntu Nginx <code>1.18+</code>.</li>
+<li>**Firewall (<code>ufw</code>):** Allow only <code>22/tcp</code> (SSH) and <code>443/tcp</code> (HTTPS); block external direct access to <code>8000/tcp</code> (Uvicorn) and <code>5432/tcp</code> (PostgreSQL).</li>
+</ul>
+<p>**TLS Certificate &amp; Nginx Configuration (<code>/etc/nginx/sites-available/rtqi</code>):**</p>
+<pre><code class="language-bash"># Generate internal self-signed or internal-CA cert (valid 825 days)
+sudo mkdir -p /etc/ssl/rtqi
+sudo openssl req -x509 -nodes -days 825 -newkey rsa:2048 \
+  -keyout /etc/ssl/rtqi/rtqi.key -out /etc/ssl/rtqi/rtqi.crt \
+  -subj &quot;/CN=rtqi-server.local&quot;</code></pre>
+<pre><code class="language-nginx">server {
+    listen 443 ssl http2;
+    server_name rtqi-server.local _;
+
+    ssl_certificate     /etc/ssl/rtqi/rtqi.crt;
+    ssl_certificate_key /etc/ssl/rtqi/rtqi.key;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+
+    client_max_body_size 12M;
+    add_header Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot; always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options SAMEORIGIN always;
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}</code></pre>
+<p>Enable &amp; firewall:</p>
+<pre><code class="language-bash">sudo ln -sf /etc/nginx/sites-available/rtqi /etc/nginx/sites-enabled/rtqi
+sudo rm -f /etc/nginx/sites-enabled/default
+sudo nginx -t &amp;&amp; sudo systemctl restart nginx
+sudo ufw allow 22/tcp &amp;&amp; sudo ufw allow 443/tcp &amp;&amp; sudo ufw --force enable</code></pre>
+<p>Copy <code>/etc/ssl/rtqi/rtqi.crt</code> to Jetson <code>/usr/local/share/ca-certificates/rtqi.crt</code> and run <code>sudo update-ca-certificates</code> so <code>RTQI_SERVER_VERIFY_TLS=true</code> validates the internal cert cleanly.</p>
+<hr>
+<h2 id="3-configuration-backup-encrypted-restore-procedures">3. Configuration Backup &amp; Encrypted Restore Procedures</h2>
+<h3 id="31-encrypted-backup-serverscriptsbackup-dbsh">3.1 Encrypted Backup (<code>server/scripts/backup_db.sh</code>)</h3>
+<p><code>server/scripts/backup_db.sh</code> backs up PostgreSQL (<code>pg_dump --format=custom</code>) or SQLite (<code>sqlite3 .backup</code>) plus <code>EVIDENCE_STORAGE_ROOT</code> (<code>/opt/rtqi/server/data/evidence</code>), encrypts the archive when <code>BACKUP_PASSPHRASE</code> is set using <code>openssl enc -aes-256-cbc -salt -pbkdf2</code> into <code>rtqi_backup_&lt;STAMP&gt;.tar.gz.enc</code>, and writes a <code>.sha256</code> checksum sidecar:</p>
+<pre><code class="language-bash">set -a &amp;&amp; source /opt/rtqi/server/.env &amp;&amp; set +a
+export BACKUP_PASSPHRASE=&quot;&lt;strong-passphrase-from-vault&gt;&quot;
+bash /opt/rtqi/server/scripts/backup_db.sh /var/backups/rtqi
+# Outputs:
+#   /var/backups/rtqi/rtqi_backup_&lt;STAMP&gt;.tar.gz.enc
+#   /var/backups/rtqi/rtqi_backup_&lt;STAMP&gt;.tar.gz.enc.sha256</code></pre>
+<h3 id="32-restore-procedure-serverscriptsrestore-dbsh">3.2 Restore Procedure (<code>server/scripts/restore_db.sh</code>)</h3>
+<ol>
+<li>Stop server: <code>sudo systemctl stop rtqi-server</code>.</li>
+<li>Load environment &amp; passphrase and run <code>restore_db.sh</code> (verifies <code>.sha256</code>, decrypts via <code>openssl enc -d -aes-256-cbc -pbkdf2</code>, restores PostgreSQL/SQLite and <code>EVIDENCE_STORAGE_ROOT</code>):</li>
+</ol>
+<pre><code class="language-bash">   set -a &amp;&amp; source /opt/rtqi/server/.env &amp;&amp; set +a
+   export BACKUP_PASSPHRASE=&quot;&lt;strong-passphrase-from-vault&gt;&quot;
+   bash /opt/rtqi/server/scripts/restore_db.sh /var/backups/rtqi/rtqi_backup_&lt;STAMP&gt;.tar.gz.enc
+   sudo chown -R rtqi:rtqi /opt/rtqi/server/data</code></pre>
+<ol>
+<li>Start server &amp; check health: <code>sudo systemctl start rtqi-server &amp;&amp; curl -sk https://127.0.0.1/api/v1/system/health</code>.</li>
+</ol>
+<hr>
+<h2 id="4-operational-failure-recovery-playbook">4. Operational Failure Recovery Playbook</h2>
+<div class="table-wrap"><table><thead><tr><th>Failure Event</th><th>Immediate System Behavior</th><th>Step-by-Step Recovery Action</th></tr></thead><tbody><tr><td><strong>Sudden Vehicle Power Loss</strong></td><td>SQLite <code>WAL</code> preserves committed events/images; <code>DS3231</code> CR2032 keeps RTC UTC.</td><td>On power restore, <code>systemd</code> restarts <code>rtqi-edge.service</code>; <code>recover_interrupted_uploads()</code> resets orphaned <code>uploading</code> rows to <code>retry_scheduled</code>; queue drains idempotently upon reconnect.</td></tr><tr><td><strong>Edge Disk Full (&gt;80% Watermark)</strong></td><td>Edge FIFO pruner deletes oldest <code>completed</code> images only; <code>pending</code> data is never deleted.</td><td>Confirm sync queue is draining (<code>upload_queue_size</code> decreasing). If network has been offline for weeks, sync via wired Ethernet at depot so <code>completed</code> items can prune safely.</td></tr><tr><td><strong>GPS / GNSS Loss (Tunnel / Antenna Fault)</strong></td><td>Edge continues detecting; stores <code>latitude=NULL, longitude=NULL, location_assignment_method=&#x27;unavailable&#x27;</code>.</td><td>Check <code>J1</code> U.FL pigtail, open-sky view, and <code>3V3_GNSS</code>. Inspect unlocated potholes in Dashboard <strong>Unlocated Potholes</strong> view for manual geolocation/merge.</td></tr><tr><td><strong>Camera Disconnected</strong></td><td><code>CameraManager</code> logs disconnect, sets <code>camera_status=&#x27;disconnected&#x27;</code>, retries with backoff.</td><td>Inspect USB 3.0 retention clip / CSI ribbon; service auto-recovers stream without reboot.</td></tr><tr><td><strong>Central Server / DB Restart</strong></td><td>Edge holds all events/images locally in SQLite WAL and backs off exponentially.</td><td>Restart <code>postgresql</code> and <code>rtqi-server</code>; edge automatically resumes and replays queued events without duplicates (<code>200 duplicate_ignored</code>).</td></tr></tbody></table></div>
+<hr>
+<h2 id="5-regular-maintenance-schedule-section-21">5. Regular Maintenance Schedule (Section 21)</h2>
+<div class="table-wrap"><table><thead><tr><th>Cadence</th><th>Subsystem</th><th>Maintenance Task</th><th>Verification / Target</th></tr></thead><tbody><tr><td><strong>Daily (Automated)</strong></td><td>Central Server</td><td>Run encrypted <code>server/scripts/backup_db.sh</code> (<code>pg_dump</code>/<code>sqlite3</code> + evidence archive via <code>openssl enc -aes-256-cbc -salt -pbkdf2</code>) and prune local backups &gt;30 days; copy off-host.</td><td>Encrypted <code>.tar.gz.enc</code> + <code>.sha256</code> archive created and verified.</td></tr><tr><td><strong>Weekly</strong></td><td>Fleet &amp; Dashboard</td><td>Review <code>GET /api/v1/devices</code> for <code>offline</code> units, high SoC temperature (<code>&gt;75 °C</code>), elevated <code>upload_queue_size</code>, or <code>gps_status != ok</code>.</td><td>Zero unresolved offline/overheating vehicles.</td></tr><tr><td><strong>Weekly</strong></td><td>Data Hygiene</td><td>Reviewer triages <code>unverified</code> potholes and <strong>Unlocated Potholes</strong> queue; check storage free space (<code>df -h</code>).</td><td>Server storage <code>&lt;75%</code> full; triage backlog bounded.</td></tr><tr><td><strong>Monthly</strong></td><td>Security &amp; Integrity</td><td>Rotate/audit <code>System_Audit_Logs</code>, check OS security updates (<code>apt upgrade</code>), test backup <strong>restore drill</strong> on staging DB.</td><td>Restore drill passes; zero unauthorized audit events.</td></tr><tr><td><strong>Monthly</strong></td><td>Edge Hardware</td><td>Inspect vehicle camera lens cleanliness, bracket torque, <code>J1</code> antenna cable strain, <code>J5</code> jumper state, and CR2032 voltage (<code>DS3231 OSF == 0</code>).</td><td>Clear lens, tight mounts, <code>OSF == 0</code>.</td></tr><tr><td><strong>Quarterly</strong></td><td>AI &amp; Calibration</td><td>Evaluate precision/recall on recent verified/rejected potholes; retrain/re-export TensorRT <code>.engine</code> if road seasons change; verify <code>JWT_SECRET_KEY</code>/API key rotation policy.</td><td>Updated <code>Model_Versions</code> entry &amp; <code>mAP@50</code> benchmark logged.</td></tr></tbody></table></div>
+
+  <nav class="page-pager" aria-label="Page navigation"><a class="pager-link" href="roadmap.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">14-Stage Roadmap &amp; Status</span></a><a class="pager-link" href="workbook.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Technical Workbook (29 Sheets)</span></a></nav>
+</main>
+</div>
+  <footer class="site-footer">
+  <div>RTQI Jetson HAT (Rev2_Prod) &amp; AI Pothole Detection System · Engineering Documentation Portal</div>
+</footer>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
+  <img id="lightbox-img" src="" alt="Preview">
+</div>
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search Documentation">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span>Search:</span>
+      <input id="search-input" type="search" placeholder="Type to search pages and sections (Esc to close)...">
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<script src="../../assets/js/search-index.js"></script>
+  <script src="../../assets/js/nav-tree.js"></script>
+  <script src="../../assets/js/portal-core.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

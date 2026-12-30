@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RTQI_IIITS — RPi 5 (4 GB) + RPi5_HAT Standalone Plan (No AI HAT)</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --subtle: #64748b;
+    --accent: #0284c7;
+    --accent-soft: #e0f2fe;
+    --teal: #0f766e;
+    --teal-soft: #ccfbf1;
+    --teal-bg: #f0fdfa;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --amber-border: #fde68a;
+    --red: #b91c1c;
+    --red-soft: #fee2e2;
+    --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 4px 12px rgba(15,23,42,0.04);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+
+  .hero {
+    background: linear-gradient(135deg, #0c4a6e 0%, #0f172a 65%, #0f766e 135%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 34px 36px 30px;
+    box-shadow: 0 10px 30px rgba(15,23,42,0.18);
+    margin-bottom: 22px;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .badge {
+    display: inline-block; background: rgba(56,189,248,0.22); border: 1px solid rgba(125,211,252,0.5);
+    color: #bae6fd; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .hero h1 { font-size: 28px; font-weight: 800; line-height: 1.22; margin-bottom: 8px; letter-spacing: -0.02em; }
+  .hero p { color: #e2e8f0; font-size: 14.5px; max-width: 780px; }
+  .hero-actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px;
+    font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.1); color: #fff;
+  }
+  .btn:hover { background: rgba(255,255,255,0.2); }
+  .btn-primary { background: #38bdf8; border-color: #7dd3fc; color: #082f49; }
+  .btn-primary:hover { background: #7dd3fc; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; box-shadow: var(--shadow); }
+  .kpi .num { font-size: 20px; font-weight: 800; color: var(--accent); line-height: 1.2; }
+  .kpi .lbl { font-size: 11px; color: var(--subtle); font-weight: 700; text-transform: uppercase; margin-top: 4px; letter-spacing: 0.03em; }
+
+  section {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px 26px; box-shadow: var(--shadow); margin-bottom: 20px; break-inside: avoid;
+  }
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 16px;
+  }
+  .section-head h2 { font-size: 18.5px; font-weight: 750; }
+  .section-num { color: var(--accent); font-weight: 800; margin-right: 6px; }
+  .section-sub { font-size: 12.5px; color: var(--subtle); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card-lite { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .card-lite h3 { font-size: 14.5px; margin-bottom: 8px; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface-alt); font-size: 11.5px; text-transform: uppercase; color: var(--muted); font-weight: 700; letter-spacing: 0.03em; }
+  tr:last-child td { border-bottom: none; }
+
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; }
+  .pill-ok { background: var(--teal-soft); color: #115e59; }
+  .pill-warn { background: #fef3c7; color: #92400e; }
+  .pill-no { background: var(--red-soft); color: #991b1b; }
+
+  .callout { border-radius: 10px; padding: 13px 16px; margin-top: 14px; font-size: 13.5px; border: 1px solid; }
+  .callout-tip { background: var(--teal-bg); border-color: #99f6e4; color: #134e4a; }
+  .callout-warn { background: var(--amber-bg); border-color: var(--amber-border); color: #78350f; }
+
+  /* Stacked RAM bar */
+  .ram-stack {
+    display: flex; height: 28px; border-radius: 8px; overflow: hidden;
+    border: 1px solid var(--border); margin: 12px 0 10px;
+  }
+  .ram-seg { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+  .ram-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+
+  pre {
+    background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 14px 16px;
+    overflow-x: auto; font-size: 12.2px; line-height: 1.5;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; color: #0f172a;
+  }
+  pre code { background: none; color: inherit; padding: 0; }
+
+  ul.checklist { list-style: none; padding: 0; }
+  ul.checklist li { padding: 6px 0 6px 26px; position: relative; font-size: 13.5px; border-bottom: 1px dashed var(--border); }
+  ul.checklist li:last-child { border-bottom: none; }
+  ul.checklist li::before {
+    content: "☐"; position: absolute; left: 2px; top: 5px; color: var(--accent); font-size: 15px; font-weight: 700;
+  }
+
+  footer { text-align: center; font-size: 12px; color: var(--subtle); margin-top: 12px; }
+
+  @media (max-width: 860px) {
+    .kpis, .grid-2 { grid-template-columns: 1fr; }
+    .hero { padding: 24px 20px; }
+    .hero h1 { font-size: 22px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .container { padding: 0; max-width: 100%; }
+    .hero-actions { display: none !important; }
+    section, .kpi { box-shadow: none; break-inside: avoid; }
+    .hero, .ram-seg, .pill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hero">
+    <div class="hero-top">
+      <span class="badge">Budget Single-Board Build • No AI HAT</span>
+      <span style="font-size:13px; color:#cbd5e1;">RTQI_IIITS • All Costs in INR (₹)</span>
+    </div>
+    <h1>Execution Plan: Raspberry Pi 5 (4 GB) + <code>RPi5_HAT</code> + <code>RTQI_SW</code></h1>
+    <p>Practical product blueprint if you proceed with <strong>only your Raspberry Pi 5 (4 GB), your 2-layer custom PCB, and your headless software</strong> — zero extra AI accelerator HAT.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+      <a class="btn" href="index.html">← Back to Full Platform Comparison</a>
+      <a class="btn" href="#tuning">Software Tuning</a>
+      <a class="btn" href="#checklist">Bring-Up Checklist</a>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="num">₹14,350–18,050</div><div class="lbl">Pilot Unit Est. (INR, Ex-Cam)</div></div>
+    <div class="kpi"><div class="num">8–18 FPS</div><div class="lbl">YOLO11n/v8n NCNN (CPU)</div></div>
+    <div class="kpi"><div class="num">~1.1–1.65 GB</div><div class="lbl">Active RAM (of 4 GB)</div></div>
+    <div class="kpi"><div class="num">15–45 km/h</div><div class="lbl">Sweet-Spot Vehicle Speed</div></div>
+  </div>
+
+  <!-- 1. FIT & LIMITS -->
+  <section>
+    <div class="section-head">
+      <h2><span class="section-num">01</span>Viability &amp; Real-World Limits (No AI HAT)</h2>
+      <span class="section-sub">Yes for urban/campus surveys — know the boundaries</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Capability</th><th>Expected Behavior (RPi 5 4 GB, Pure CPU)</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Urban / Campus speed (15–45 km/h)</strong></td><td>8–18 FPS gives <strong>10–25 tracked frames per pothole</strong> (easily clears <code>min_confirm_frames: 3</code>)</td><td><span class="pill pill-ok">Great Fit</span></td></tr>
+          <tr><td><strong>Single 720p Camera + 10 Hz GNSS/IMU</strong></td><td>Drop-oldest bounded queue keeps live feed latency zero</td><td><span class="pill pill-ok">Great Fit</span></td></tr>
+          <tr><td><strong>Multi-pothole Dedup + JPEG + SQLite WAL</strong></td><td>Runs cleanly in background thread without blocking inference</td><td><span class="pill pill-ok">Great Fit</span></td></tr>
+          <tr><td><strong>4 GB RAM (Headless Bookworm Lite)</strong></td><td>~1.0–1.65 GB active → <strong>~2.2–2.9 GB free headroom</strong></td><td><span class="pill pill-ok">Comfortable</span></td></tr>
+          <tr><td><strong>Highway speed (&gt;60 km/h)</strong></td><td>Needs higher FPS + global shutter camera to avoid motion blur</td><td><span class="pill pill-warn">Limit</span></td></tr>
+          <tr><td><strong>On-vehicle PySide6 GUI + Browser</strong></td><td>Steals ~0.7–1.0 GB RAM and 10–15% CPU from YOLO inference</td><td><span class="pill pill-no">Avoid</span></td></tr>
+          <tr><td><strong>Multi-Camera / Segmentation / VLM</strong></td><td>CPU saturates; requires Hailo-8L AI HAT+ or Orin Nano Super</td><td><span class="pill pill-no">Out of Scope</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. COSTING -->
+  <section>
+    <div class="section-head">
+      <h2><span class="section-num">02</span>Complete Cost Breakdown (INR ₹)</h2>
+      <span class="section-sub">FX Basis: ₹92.90 / USD • Source: COST_ESTIMATE_REPORT.md</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Specification</th><th>1-Unit Proto (INR ₹)</th><th>Pilot 10–50 pcs / unit (INR ₹)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>SBC</strong></td><td>Raspberry Pi 5 (<strong>4 GB</strong>)</td><td>₹5,800 – ₹7,000</td><td>₹5,500 – ₹6,500</td></tr>
+          <tr><td><strong>Cooling</strong></td><td>Official RPi 5 Active Cooler (PWM fan)</td><td>₹500 – ₹650</td><td>₹450 – ₹550</td></tr>
+          <tr><td><strong>Storage</strong></td><td>64–128 GB Industrial / High-Endurance microSD</td><td>₹1,000 – ₹1,850</td><td>₹900 – ₹1,500</td></tr>
+          <tr><td><strong>Custom PCB</strong></td><td><code>RPi5_HAT (Rev1_2Layer)</code>, 65×56 mm 2-layer</td><td>₹27,734 <em>(5-pc MOQ all-in JLCPCB+LCSC)</em></td><td><strong>₹7,500 – ₹9,500</strong> <em>(generic J6 header)</em></td></tr>
+          <tr><td><strong>Total Stack</strong></td><td><strong>Ex-Camera / Enclosure / GST</strong></td><td><em>India Dom. LionCircuits proto: ₹30,274</em></td><td><strong>~₹14,350 – ₹18,050 / unit</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-tip">
+      <strong>Instant BOM Saving (~₹1,200 / board):</strong> Swap Samtec <code>J6 ESQ-120-44-G-D</code> (₹1,254–₹1,375) for a <strong>generic 15 mm stacking header (~₹111)</strong>. Adding a CSI camera adds ~₹1,500–₹3,000; ventilated enclosure + mount adds ~₹1,200–₹2,500.
+    </div>
+  </section>
+
+  <!-- 3. RAM BUDGET -->
+  <section>
+    <div class="section-head">
+      <h2><span class="section-num">03</span>4 GB RAM Budget (Headless Bookworm Lite)</h2>
+      <span class="section-sub">Total installed: 4,096 MB • Active: ~1,000–1,650 MB (25–40%)</span>
+    </div>
+    <div class="ram-stack" title="Estimated 4 GB RAM allocation in headless mode">
+      <div class="ram-seg" style="width:8%; background:#475569;">OS</div>
+      <div class="ram-seg" style="width:11%; background:#0284c7;">CV/Py</div>
+      <div class="ram-seg" style="width:12%; background:#0f766e;">NCNN</div>
+      <div class="ram-seg" style="width:5%; background:#d97706;">DB</div>
+      <div class="ram-seg" style="width:64%; background:#e2e8f0; color:#334155;">~2.2 – 2.9 GB FREE HEADROOM</div>
+    </div>
+    <div class="ram-legend">
+      <span><i class="dot" style="background:#475569;"></i>Bookworm Lite OS: 250–350 MB</span>
+      <span><i class="dot" style="background:#0284c7;"></i>Python + OpenCV + Picamera2: 350–500 MB</span>
+      <span><i class="dot" style="background:#0f766e;"></i>NCNN YOLO11n/v8n @ 416: 300–550 MB</span>
+      <span><i class="dot" style="background:#d97706;"></i>ByteTrack + SQLite WAL + Sensors: 100–250 MB</span>
+    </div>
+    <div class="callout callout-warn">
+      <strong>Must Do:</strong> Flash <strong>Raspberry Pi OS Lite (64-bit Bookworm)</strong> — <em>not</em> the Desktop edition. Run <code>PySide6</code> dashboard &amp; PDF reports strictly on your laptop/PC from synced SQLite data.
+    </div>
+  </section>
+
+  <!-- 4. SOFTWARE TUNING -->
+  <section id="tuning">
+    <div class="section-head">
+      <h2><span class="section-num">04</span>Model &amp; Software Tuning (Pure CPU Speed)</h2>
+      <span class="section-sub">How to hit 10–18 FPS without an AI HAT</span>
+    </div>
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="card-lite">
+        <h3>Recommended YOLO Version (Pure CPU)</h3>
+        <table>
+          <thead><tr><th>Model (NCNN)</th><th><code>imgsz</code></th><th>Est. FPS</th><th>Verdict</th></tr></thead>
+          <tbody>
+            <tr><td><strong><code>YOLO11n</code></strong></td><td><strong>416</strong></td><td><strong>8–12 FPS</strong></td><td><span class="pill pill-ok">#1 Default</span></td></tr>
+            <tr><td><strong><code>YOLO11n</code></strong></td><td><strong>320</strong></td><td><strong>12–18 FPS</strong></td><td><span class="pill pill-ok">Fast (&gt;40 km/h)</span></td></tr>
+            <tr><td><code>YOLOv8n</code></td><td>416</td><td>8–12 FPS</td><td><span class="pill pill-ok">#2 Fallback</span></td></tr>
+            <tr><td><code>YOLOv12n</code></td><td>416</td><td>4–7 FPS</td><td><span class="pill pill-warn">Slow on CPU</span></td></tr>
+            <tr><td><code>YOLO11s/v8s+</code></td><td>416</td><td>2–5 FPS</td><td><span class="pill pill-no">Avoid</span></td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12px; color:var(--subtle); margin-top:8px;"><strong>Tip:</strong> Keep Nano (<code>n</code>) and invest in Indian-road training data (wet roads, shadows, tar patches, speed breakers as hard negatives).<br>Export on PC/GPU: <code>yolo export model=yolo11n_pothole.pt format=ncnn imgsz=416 half=True</code></p>
+      </div>
+      <div>
+        <pre><code># config/settings.yaml (RPi 5 4 GB Headless Profile)
+app:
+  device_name: "rpi5-4gb-unit-01"
+  headless: true
+camera:
+  source: "picamera2"
+  width: 1280
+  height: 720
+  target_fps: 20
+detector:
+  model_path: "data/models/yolo11n_pothole_ncnn_model"
+  backend: "ncnn"
+  device: "cpu"
+  imgsz: 416          # Drop to 320 if FPS &lt; 8
+storage:
+  jpeg_quality: 85
+safety:
+  queue_max_frames: 2
+  storage_queue_max: 64
+  rpi_temp_throttle_c: 80.0</code></pre>
+      </div>
+    </div>
+    <div class="callout callout-tip" style="margin-top:0;">
+      <strong>Why Export to NCNN (Never Run <code>.pt</code> in Production):</strong> <code>.pt</code> (PyTorch) is a training format with Python overhead, heavy RAM usage, and generic CPU kernels (~3–5 FPS). <strong>NCNN</strong> (<code>.param</code> + <code>.bin</code>) is a lean C++ engine tuned for <strong>ARM NEON SIMD / FP16</strong> with operator fusion — <strong>~2–4× faster</strong>, lower RAM on 4 GB, cooler SoC, faster <code>systemd</code> boot, and virtually identical mAP (<code>half=True</code>). Keep <code>.pt</code> only on your PC/GPU for training; use <code>onnxruntime</code> as fallback if needed.
+    </div>
+  </section>
+
+  <!-- 5. CHECKLIST -->
+  <section id="checklist">
+    <div class="section-head">
+      <h2><span class="section-num">05</span>Build, Porting &amp; Go/No-Go Checklist</h2>
+      <span class="section-sub">Complete in order before vehicle road trials</span>
+    </div>
+    <div class="grid-2">
+      <div class="card-lite">
+        <h3>1. Hardware &amp; Power Bring-Up</h3>
+        <ul class="checklist">
+          <li>Order <code>RPi5_HAT (Rev1_2Layer)</code> with generic 15 mm <code>J6</code> header (saves ~₹1,200/board).</li>
+          <li>Keep <strong><code>J5</code> OPEN</strong>; power RPi 5 via official USB-C PD PSU first.</li>
+          <li>Verify <code>LM76005RNPR</code> buck outputs <strong>5.10 V ±1%</strong> under 3–4 A load test before closing <code>J5</code>.</li>
+          <li>Verify <code>/dev/ttyAMA0</code>, <code>/dev/pps0</code>, <code>/dev/spidev0.0</code>, <code>/dev/i2c-1</code>, and <code>CAT24C32</code> EEPROM.</li>
+        </ul>
+      </div>
+      <div class="card-lite">
+        <h3>2. Software, Soak Test &amp; Acceptance</h3>
+        <ul class="checklist">
+          <li>Port <code>ISM330DHCX</code>, <code>IIS2MDC</code>, <code>DS3231</code> &amp; <code>NEO-F10N</code> PPS from <code>rtqi_rpi5_hat_poc.py</code> into <code>RTQI_SW/sensors/</code>.</li>
+          <li>Benchmark <code>YOLO11n</code>/<code>v8n</code> vs <code>YOLOv12n</code> NCNN at 320 &amp; 416.</li>
+          <li>60-min warm soak test: target <strong>≥8 FPS</strong>, <strong>&lt;2.2 GB RAM</strong>, <strong>&lt;75°C SoC</strong>.</li>
+          <li>Test 5 hard power cuts → confirm intact SQLite <code>WAL</code> DB + clean <code>systemd</code> restart.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout callout-tip">
+      <strong>Future Escape Hatch:</strong> Keeping RPi 5 + <code>RPi5_HAT</code> never locks you in — swap in an <strong>8 GB RPi 5</strong> (+~₹2,000–₹2,500) for extra RAM, or add a <strong>Hailo-8L AI HAT+</strong> (+~₹6,500–₹8,000) later for 30+ FPS highway surveys.
+    </div>
+  </section>
+
+  <footer>
+    RTQI_IIITS • RPi 5 (4 GB) Standalone Execution Plan • Dec 25, 2026 • Markdown source: <code>rpi5_4gb_execution_plan.md</code>
+  </footer>
+</div>
+</body>
+</html>

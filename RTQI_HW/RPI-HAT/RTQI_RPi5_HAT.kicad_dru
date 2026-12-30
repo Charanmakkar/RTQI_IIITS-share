@@ -1,0 +1,26 @@
+(version 1)
+
+# RTQI RPi5 HAT+ — Strict 2-Layer FR-4 Design Rules (1.60 mm, 1 oz Cu, er=4.4)
+(rule "2-layer copper only - no inner layers"
+	(condition "A.Layer != 'F.Cu' && A.Layer != 'B.Cu' && A.Type == 'Track'")
+	(constraint disallow track))
+
+(rule "Minimum clearance"
+	(constraint clearance (min 0.15mm)))
+
+(rule "Minimum track width"
+	(constraint track_width (min 0.15mm)))
+
+(rule "Minimum via drill and annular ring"
+	(constraint hole_size (min 0.30mm))
+	(constraint annular_width (min 0.15mm)))
+
+(rule "RF_ANT 50-ohm 2-layer CPWG (W=0.71mm, S=0.20mm)"
+	(condition "A.NetName == '/RF_ANT' || A.NetName == 'RF_ANT'")
+	(constraint track_width (min 0.68mm) (opt 0.71mm) (max 0.74mm))
+	(constraint clearance (min 0.20mm)))
+
+(rule "5V Power Rails (5V_SYS, 5V_RPI_HDR)"
+	(condition "A.NetName == '/5V_SYS' || A.NetName == '/5V_RPI_HDR'")
+	(constraint track_width (min 1.00mm) (opt 1.85mm))
+	(constraint clearance (min 0.25mm)))

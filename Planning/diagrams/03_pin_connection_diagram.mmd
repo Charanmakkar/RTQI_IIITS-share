@@ -1,0 +1,34 @@
+flowchart LR
+    subgraph J41["Jetson Nano B01 J41 / HAT J6 (40-Pin 3.3V Logic)"]
+        P2_4["Pins 2, 4: 5V_JETSON_HDR\n(Power In when J5 bridged)"]
+        P3_5["Pins 3, 5: I2C_SDA, I2C_SCL\n(/dev/i2c-1)"]
+        P7["Pin 7: RTC_INT_N\n(In, Open-Drain, R8 100k PU)"]
+        P8_10["Pin 8: GNSS_RX_HOST_TX (Out)\nPin 10: GNSS_TX_HOST_RX (In)\n(/dev/ttyTHS1 38400 8N1)"]
+        P11_12["Pin 11: GNSS_PWR_EN (Out)\nPin 12: IMU_PWR_EN (Out)\n(R25/R27 100k PU -> Default ON)"]
+        P15["Pin 15: GNSS_RST_N\n(Out, Active-Low)"]
+        P19_24["Pins 19, 21, 23, 24:\nMOSI, MISO, SCLK, CS_N\n(/dev/spidev0.0, Jetson-IO req)"]
+        P29_31["Pins 29, 31:\nIMU_INT1, IMU_INT2 (In)"]
+        P32["Pin 32: GNSS_1PPS (In)"]
+        GND["Pins 6, 9, 14, 20, 25, 30, 34, 39:\nGND (Common Ground)"]
+        NC["15 NC Pins (Open on HAT):\n1, 13, 16, 17, 18, 22, 26, 27,\n28, 33, 35, 36, 37, 38, 40\n(No 3.3V draw, No ID EEPROM)"]
+    end
+
+    subgraph HAT_NODES["RTQI_Jetson_HAT Rev2_Prod Endpoints"]
+        J5["J5 5V SEL Shunt\n(OPEN BY DEFAULT)\n-> 5V_SYS (U6)"]
+        U4["U4 DS3231SN# RTC\nAddr 0x68 (R9/R10 4.7k PU)"]
+        U1["U1 NEO-F10N-01B GNSS\nR3/R4 100R UART\nR1 100R TIMEPULSE"]
+        U10_11["U10 & U11 TPS22917\n3V3_GNSS & 3V3_IMU\nLoad Switches"]
+        U2["U2 ISM330DHCXTR IMU\nSPI Mode 3 (R7 100k CS PU)\nWHO_AM_I=0x6B"]
+        U3["U3 IIS2MDCTR Mag\nAux I2C 0x1E\n(R5/R6 4.7k PU)"]
+    end
+
+    P2_4 -.->|"Bridged only after\nload qualification"| J5
+    P3_5 <-->|"SDA/SCL"| U4
+    P7 <--|"~INT/SQW"| U4
+    P8_10 <-->|"TXD/RXD (stop nvgetty)"| U1
+    P15 -->|"RESET_N"| U1
+    P32 <--|"1 Hz TIMEPULSE"| U1
+    P11_12 -->|"Active-High EN"| U10_11
+    P19_24 <-->|"4-Wire SPI0"| U2
+    P29_31 <--|"INT1 / INT2"| U2
+    U2 <-->|"SHUB_SCL / SHUB_SDA"| U3

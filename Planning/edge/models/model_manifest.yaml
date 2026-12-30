@@ -1,0 +1,18 @@
+# RTQI Edge AI Model Manifest
+# Physical model weights (.pt / .onnx / .engine) are NOT bundled in git;
+# see docs/SYSTEM_ARCHITECTURE.md and edge/tools/ for training and export.
+
+version_tag: yolov8n-pothole-v1.0.0
+architecture: yolov8n
+framework: onnxruntime
+input_size:
+  width: 640
+  height: 640
+classes:
+  - pothole
+sha256: UNVERIFIED_WEIGHTS_NOT_EXPORTED
+artifact_path: null
+calibration_status: uncalibrated_visual
+notes: >
+  Target Jetson Nano 4GB B01 (JetPack 4.6.x) deployment via ONNX opset=12 or
+  TensorRT FP16 engine built on target hardware via trtexec.

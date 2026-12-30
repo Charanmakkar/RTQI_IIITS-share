@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPi5 HAT V4 — 14 Test Pads &amp; Bring-Up Guide · RTQI Docs</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="rtqi-master-bridge" aria-label="RTQI Master Hub navigation">
+  <div class="rtqi-master-bridge-inner">
+    <div class="rtqi-bridge-links">
+      <span class="rtqi-bridge-label">RTQI_IIITS Hub</span>
+      <a class="bridge-home" href="../../index.html">← Master Home</a>
+    </div>
+    <div class="rtqi-bridge-links">
+      <a href="../../sw-portal/index.html">SW Portal</a>
+      <a href="../../pages/evaluation.html">RPi 5 vs Jetson</a>
+      <a href="../../pages/rpi5-4gb-plan.html">RPi 5 (4 GB)</a>
+      <a href="../../pages/hardware.html">RPi5_HAT Gallery</a>
+      <a href="../../pages/budget.html">Budget (INR)</a>
+      <a href="../../pages/reports.html">All Docs</a>
+    </div>
+  </div>
+</nav>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">RTQI HW</span>
+      <span>Hardware Portal</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li class="nav-item"><a class="nav-link" href="../index.html">Overview</a></li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn active" type="button">Hardware ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5 HAT V4 — Low-Cost (6)</div>
+          <a href="../pages/rpi5-hat-v4.html">V4 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v4-hardware-review.html">V4 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v4-bringup-guide.html">V4 14 Test Pads &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v4-verification.html">V4 KiCad Verification (21/21)</a>
+          <a href="../pages/rpi5-hat-v4-bom-budget.html">V4 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v4-config-fab.html">V4 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">RPi5 HAT V3 — Isolated (6)</div>
+          <a href="../pages/rpi5-hat-v3.html">V3 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v3-hardware-review.html">V3 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v3-bringup-guide.html">V3 60 Test Points &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v3-verification.html">V3 KiCad Verification (23/23)</a>
+          <a href="../pages/rpi5-hat-v3-bom-budget.html">V3 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v3-config-fab.html">V3 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">HW Portal Core (6)</div>
+          <a href="../pages/hardware-discovery.html">Phase 0 Hardware Discovery</a>
+          <a href="../pages/hardware-review.html">Rev2_Prod Hardware Review</a>
+          <a href="../pages/schematic-circuit-analysis.html">Schematic &amp; DNP Analysis</a>
+          <a href="../pages/pcb-mechanical-fit.html">PCB Dimensions &amp; Jetson Fit</a>
+          <a href="../pages/jetson-bringup.html">Jetson Nano B01 Bring-up</a>
+          <a href="../pages/migration.html">Pi to Jetson Migration</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Architecture ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Portal Architecture (3)</div>
+          <a href="../pages/architecture.html">System Architecture</a>
+          <a href="../pages/srs-hrs.html">SRS &amp; HRS Specification</a>
+          <a href="../pages/diagrams.html">Diagrams &amp; Studio Renders</a>
+          <div class="nav-dropdown-group">Full Web Editions (2)</div>
+          <a href="../../pages/docs/planning/pothole-detection-system-engineering-documentation.html">Full Engineering Spec (Web)</a>
+          <a href="../../pages/docs/planning/pothole-detection-system-technical-workbook.html">29-Sheet Workbook (Formula-Eval)</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Delivery ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Execution &amp; Data (3)</div>
+          <a href="../pages/roadmap.html">14-Stage Roadmap &amp; Status</a>
+          <a href="../pages/execution-guide.html">Project Execution Guide</a>
+          <a href="../pages/workbook.html">Technical Workbook (29 Sheets)</a>
+          <div class="nav-dropdown-group">Costing &amp; Planning</div>
+          <a href="../../pages/budget.html">Budget &amp; Costing (INR)</a>
+          <a href="../../pages/planning.html">Planning &amp; Roadmap Summary</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">RPi5 Docs ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5_HAT Engineering (14)</div>
+          <a href="../../pages/docs/hardware/rpi5-hardware-review.html">RPi 5 Hardware Design Review</a>
+          <a href="../../pages/docs/hardware/rpi5-bringup.html">RPi 5 HAT Bring-Up Guide</a>
+          <a href="../../pages/docs/hardware/jetson-to-rpi5-migration.html">Jetson → RPi 5 Migration Matrix</a>
+          <a href="../../pages/docs/hardware/schematic-circuit-analysis.html">Schematic Circuit Analysis &amp; DNP</a>
+          <a href="../../pages/docs/hardware/test-report-and-poc.html">Hardware Test Report &amp; POC</a>
+          <a href="../../pages/docs/hardware/circuit-test-results.html">Circuit Test Results (23/25 · 2 Warn)</a>
+          <a href="../../pages/docs/hardware/final-integrity-report.html">Final Board Integrity (10/10)</a>
+          <a href="../../pages/docs/hardware/build-2layer-report.html">2-Layer PCB Build Report</a>
+          <a href="../../pages/docs/hardware/upgrade-v2-report.html">HAT Design Upgrade v2 Report</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-bom.html">RPi5_HAT Rev1 BOM (98 Rows)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-cpl.html">RPi5_HAT Pick &amp; Place (CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-poc.html">RPi5_HAT Driver POC (Python)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-dts.html">RPi5_HAT Device Tree Overlay</a>
+          <a href="../../pages/docs/hardware/eeprom-settings.html">CAT24C32 EEPROM Settings</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">3D &amp; Archive ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Interactive 3D Viewers (4)</div>
+          <a href="../3D/RTQI_RPi5_V4_3D_Viewer.html">V4 3D Viewer (Low-Cost)</a>
+          <a href="../3D/RTQI_RPi5_V3_3D_Viewer.html">V3 3D Viewer (Isolated)</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">Rev2 Std 3D Viewer</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Rev2 Zoned 3D Viewer</a>
+          <div class="nav-dropdown-group">Jetson HAT Archive (8)</div>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-bom-xlsx.html">Production BOM (Rev2 XLSX)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-bom.html">KiCad BOM (Rev2_Prod)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-pick-place.html">Pick &amp; Place (Rev2 CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-schematic-pdf.html">A3 Schematic Data</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-drc-report.html">Altium DRC Report</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-drc.html">KiCad DRC Evidence</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-npth-drill.html">NPTH Mounting Holes (Drill)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-fidelity-audit.html">Net Fidelity Audit</a>
+        </div>
+      </li>
+    </ul>
+    <div class="header-actions">
+      <button class="search-trigger" id="search-trigger" type="button">Search <span class="kbd-hint">Ctrl+K</span></button>
+      <button class="theme-toggle" id="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">Dark Mode</button>
+      <button class="menu-toggle" id="menu-toggle" type="button">Menu</button>
+    </div>
+  </div>
+</header>
+<div class="doc-layout">
+  <aside class="doc-sidebar" aria-label="On this page">
+    <div class="sidebar-heading">On This Page</div>
+    <ul class="toc-list">
+<li class="toc-h2"><a href="#pinout-tp-card">Pinout &amp; 14-TP Reference Card</a></li>
+<li class="toc-h2"><a href="#1-power-source-selector-truth-table-jp1-2-2-parallel-6-a-header">1. Power-Source Selector Truth Table (JP1 — 2×2 Parallel 6 A Header)</a></li>
+<li class="toc-h2"><a href="#2-all-14-essential-labeled-smd-test-pads-1-5-mm-diameter">2. All 14 Essential Labeled SMD Test Pads (1.5 mm Diameter)</a></li>
+<li class="toc-h2"><a href="#3-step-by-step-bring-up-checklist">3. Step-by-Step Bring-Up Checklist</a></li>
+    </ul>
+  </aside>
+  <main class="doc-main" id="main-content" tabindex="-1">
+    <div class="doc-toolbar">
+      <div class="breadcrumbs"><a href="../index.html">HW Portal</a> / <a href="rpi5-hat-v4.html">RPi5 HAT V4</a> / 14 Test Pads &amp; Bring-Up</div>
+      <button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
+    <h1>Bring-Up &amp; 14 Essential Test Pads Guide — RPi5 HAT V4</h1>
+    <nav class="portal-context-nav" aria-label="RPi5 HAT V4 navigation"><div class="pcn-links"><span class="pcn-label">RPi5 HAT V4</span><a class="pcn-pill" href="rpi5-hat-v4.html">Overview &amp; 3D</a><a class="pcn-pill" href="rpi5-hat-v4-hardware-review.html">HW Review</a><a class="pcn-pill pcn-primary" href="rpi5-hat-v4-bringup-guide.html" aria-current="page">14 TPs &amp; Bring-Up</a><a class="pcn-pill" href="rpi5-hat-v4-verification.html">Verification (21/21)</a><a class="pcn-pill" href="rpi5-hat-v4-bom-budget.html">BOM &amp; Budget</a><a class="pcn-pill" href="rpi5-hat-v4-config-fab.html">Config &amp; DTS</a><a class="pcn-pill" href="../3D/RTQI_RPi5_V4_3D_Viewer.html">Interactive 3D ↗</a><a class="pcn-pill" href="rpi5-hat-v3.html">← Compare V3</a></div></nav>
+<h2 id="pinout-tp-card">Pinout &amp; 14-TP Reference Card</h2>
+<figure class="figure-embed"><img src="../assets/previews/v4/RTQI_RPi5_V4_Pinout_And_TestPoints.png" alt="RTQI RPi5 HAT V4 Pinout & 14 Test Pads Reference Card"><figcaption class="figure-caption"><strong>Pinout &amp; 14 Test Pads Reference Card</strong><span>Click image to zoom</span></figcaption></figure>
+<p><strong>Revision:</strong> <code>V4.0</code> · <strong>100% Routed</strong> (<code>44/44</code> nets, <code>513</code> segments, <code>139</code> vias, <code>21/21 PASS</code>) · <strong>Visual Reference:</strong> <a href="../3D/RTQI_RPi5_V4_3D_Top.png">3D Top</a> · <a href="../3D/RTQI_RPi5_V4_3D_CloseUp.png">3D Close-Up</a> · <a href="../assets/previews/v4/RTQI_RPi5_V4_Pinout_And_TestPoints.png">Pinout &amp; 14-TP Card</a> · <a href="../3D/RTQI_RPi5_V4_3D_Side_Clearance.png">Side Stack Clearance</a></p>
+<div class="rtqi-alert rtqi-alert-caution" role="note"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><path d="M12 8v4M12 16h.01"/></svg><div class="callout-content"><span class="callout-label">CAUTION</span><strong>First Bring-Up Safety Rule:</strong> Keep <strong><code>JP1</code> OPEN</strong> on first power-up! Never plug RPi5 USB-C PD while <code>JP1</code> shunts are installed (<strong>Mode B</strong>). Always verify <code>TP5</code> (<code>5V1</code>) = <strong><code>5.10 V ± 0.06 V</code></strong> standalone before closing <code>JP1</code> onto the Raspberry Pi 5.</div></div>
+<h2 id="1-power-source-selector-truth-table-jp1-2-2-parallel-6-a-header">1. Power-Source Selector Truth Table (<code>JP1</code> — 2×2 Parallel 6 A Header)</h2>
+<div class="table-wrap"><table><thead><tr><th>Mode</th><th><code>JP1</code> (2×2 Shunts)</th><th><code>J1</code> Battery (11–24 V DC)</th><th>RPi5 USB-C PD</th><th>What Happens</th></tr></thead><tbody><tr><td><strong>Mode A — Bench / Bring-Up Default</strong></td><td><strong>OPEN</strong> (no shunts)</td><td>OFF <em>(or test buck standalone)</em></td><td><strong>ON</strong> (5.1 V / 5 A PD)</td><td>RPi5 5 V → <code>F2</code> → <code>5V_RPI_HDR</code> → <code>U3 AP2112K-3.3</code> → <code>3V3</code> → GNSS + IMU</td></tr><tr><td><strong>Mode B — Field / Vehicle Battery</strong></td><td><strong>CLOSED</strong> (both shunts!)</td><td><strong>ON</strong> (11–24 V DC)</td><td><strong>DISCONNECTED!</strong></td><td><code>J1</code> → <code>F1</code> → <code>Q1</code> → <code>AP64501</code> <code>5.10 V/5 A</code> → <code>JP1</code> → RPi5 + <code>U3</code></td></tr></tbody></table></div>
+<p><em>Note: Single unified <code>GND</code> plane — no <code>JP2</code> ground-link jumper needed.</em></p>
+<h2 id="2-all-14-essential-labeled-smd-test-pads-1-5-mm-diameter">2. All 14 Essential Labeled SMD Test Pads (<code>1.5 mm</code> Diameter)</h2>
+<div class="table-wrap"><table><thead><tr><th>Ref</th><th>Silk Label</th><th>Net</th><th>Expected Value</th><th>Purpose</th></tr></thead><tbody><tr><td><code>TP1</code></td><td><code>VIN</code></td><td><code>VIN_RAW</code></td><td>11.0–24.0 V</td><td>Raw green terminal <code>J1</code> input</td></tr><tr><td><code>TP2</code></td><td><code>VFUS</code></td><td><code>VIN_FUSED</code></td><td>11.0–24.0 V</td><td>Post-<code>F1</code> (6.3 A Slo-Blo) &amp; <code>D1</code> TVS</td></tr><tr><td><code>TP3</code></td><td><code>VPRO</code></td><td><code>VIN_PROT</code></td><td>11.0–24.0 V</td><td>Post-<code>Q1</code> (<code>AOD409</code> P-MOSFET)</td></tr><tr><td><code>TP4</code></td><td><code>SW5</code></td><td><code>SW_5V</code></td><td>570 kHz square wave</td><td><code>AP64501</code> switch-node ringing check</td></tr><tr><td><code>TP5</code></td><td><code>5V1</code></td><td><code>5V1_BUCK</code></td><td><strong><code>5.10 V ± 0.06 V</code></strong></td><td><code>AP64501</code> regulated output</td></tr><tr><td><code>TP6</code></td><td><code>5RPI</code></td><td><code>5V_RPI_HDR</code></td><td><strong><code>5.10 V</code></strong> (M-A or M-B)</td><td>Common 5 V rail feeding RPi5 / <code>U3</code></td></tr><tr><td><code>TP7</code></td><td><code>3V3</code></td><td><code>3V3</code></td><td><strong><code>3.30 V ± 0.07 V</code></strong></td><td><code>AP2112K-3.3</code> LDO output</td></tr><tr><td><code>TP8</code></td><td><code>GND1</code></td><td><code>GND</code></td><td>0 V ref</td><td>Sensor-zone ground probe clip</td></tr><tr><td><code>TP9</code></td><td><code>GND2</code></td><td><code>GND</code></td><td>0 V ref</td><td>Power-zone ground probe clip</td></tr><tr><td><code>TP10</code></td><td><code>TX</code></td><td><code>GNSS_TX</code></td><td>3.3 V UART NMEA/UBX</td><td><code>NEO-F10N</code> → <code>R_S2</code> → RP1 RX</td></tr><tr><td><code>TP11</code></td><td><code>RX</code></td><td><code>GNSS_RX</code></td><td>3.3 V UART</td><td>RP1 TX → <code>R_S1</code> → <code>NEO-F10N</code></td></tr><tr><td><code>TP12</code></td><td><code>1PPS</code></td><td><code>GNSS_1PPS</code></td><td>1 Hz rising-edge TTL</td><td>Unloaded timing pulse (check w/ scope)</td></tr><tr><td><code>TP13</code></td><td><code>SCLK</code></td><td><code>IMU_SCLK</code></td><td>SPI0 clock (up to 10 MHz)</td><td><code>ISM330DHCX</code> SPI clock</td></tr><tr><td><code>TP14</code></td><td><code>CS</code></td><td><code>IMU_CS_N</code></td><td>Active-low chip select</td><td><code>100 kΩ</code> pulled high at boot</td></tr></tbody></table></div>
+<h2 id="3-step-by-step-bring-up-checklist">3. Step-by-Step Bring-Up Checklist</h2>
+<ol><li><strong>Unpowered Continuity:</strong> Confirm <code>&gt; 10 kΩ</code> between <code>VIN_RAW ↔ GND</code>, <code>5V1 ↔ GND</code>, <code>5RPI ↔ GND</code>, and <code>3V3 ↔ GND</code>.</li><li><strong>Standalone Buck Check (<code>JP1</code> OPEN, RPi5 unmated):</strong> Apply current-limited <strong>12.0 V / 0.5 A</strong> to <code>J1</code> (<code>+</code> Pin 1, <code>–</code> Pin 2). Confirm green <code>D_VIN</code> and <code>D_5PG</code> LEDs light, <code>TP3 ≈ 12.0 V</code>, and <code>TP5 = 5.10 V ± 0.06 V</code>. Sweep <code>11.0 V → 24.0 V</code>; verify steady regulation.</li><li><strong>Optional Reverse-Polarity Check:</strong> At <code>50 mA</code> limit, apply <code>-12 V</code> to <code>J1</code>. Confirm <code>0 mA</code> draw, <code>TP1 = -12 V</code>, <code>TP3 = 0 V</code> (<code>AOD409</code> blocking cleanly).</li><li><strong>Mode A Check (RPi5 USB-C):</strong> Keep <code>JP1</code> OPEN, disconnect <code>J1</code>, mount HAT with <strong>4× 20 mm M2.5 standoffs</strong> (no overhang wing or Kapton film needed!), power RPi5 USB-C. Confirm orange <code>D_3V</code> ON, <code>TP7 = 3.30 V</code>, <code>/dev/ttyAMA0</code>, <code>/dev/spidev0.0</code>, <code>/dev/pps0</code> active per <a href="rpi5-hat-v4-config-fab.html#config-txt">config_txt_snippet.txt</a>.</li><li><strong>Mode B Check (Battery Powers RPi5):</strong> Power down, <strong>unplug RPi5 USB-C</strong>, install <strong>both</strong> <code>JP1</code> shunts, apply 11–24 V to <code>J1</code>. Confirm clean boot and <code>vcgencmd get_throttled</code> → <code>0x0</code>.</li></ol>
+<p><em>Note: Superseded draft <code>bringup-and-testpoints-guide.md</code> (<code>JP1 2×3</code> / <code>12</code> test pads / <code>ATGM336H</code> / <code>LSM6DS3TR-C</code>) was removed — this document is the single authoritative V4 bring-up guide.</em></p>
+    <nav class="page-pager" aria-label="RPi5 HAT V4 page navigation"><a class="pager-link" href="rpi5-hat-v4-hardware-review.html"><span class="pager-dir">← Previous V4 Page</span><span class="pager-title">V4 Hardware Design Review</span></a><a class="pager-link" style="text-align:right;margin-left:auto;" href="rpi5-hat-v4-verification.html"><span class="pager-dir">Next V4 Page →</span><span class="pager-title">V4 KiCad Verification (21/21)</span></a></nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div>RTQI RPi5 HAT V4 (Rev V4.0 · 2-Layer Low-Cost Non-Isolated · 100% Routed) · HW Engineering Documentation Portal · <a href="../index.html">HW Portal Home</a> · <a href="../../index.html">Master Hub</a></div>
+</footer>
+<script src="../../assets/js/search-index.js"></script>
+<script src="../../assets/js/nav-tree.js"></script>
+<script src="../../assets/js/portal-core.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

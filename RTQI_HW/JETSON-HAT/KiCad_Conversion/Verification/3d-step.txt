@@ -1,0 +1,3 @@
+﻿STEP file 'D:/RTQI_pcb/KiCad_Conversion/3D/Assembly/RTQI_Jetson_HAT_Rev2_Prod.step' created.
+
+Export time 56.141 s

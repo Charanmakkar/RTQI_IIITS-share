@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raspberry Pi to Jetson Migration · RTQI Docs</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="rtqi-master-bridge" aria-label="RTQI Master Hub navigation">
+  <div class="rtqi-master-bridge-inner">
+    <div class="rtqi-bridge-links">
+      <span class="rtqi-bridge-label">RTQI_IIITS Hub</span>
+      <a class="bridge-home" href="../../index.html">← Master Home</a>
+    </div>
+    <div class="rtqi-bridge-links">
+      <a href="../../sw-portal/index.html">SW Portal</a>
+      <a href="../../pages/evaluation.html">RPi 5 vs Jetson</a>
+      <a href="../../pages/rpi5-4gb-plan.html">RPi 5 (4 GB)</a>
+      <a href="../../pages/hardware.html">RPi5_HAT Gallery</a>
+      <a href="../../pages/budget.html">Budget (INR)</a>
+      <a href="../../pages/reports.html">All Docs</a>
+    </div>
+  </div>
+</nav>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">RTQI HW</span>
+      <span>Hardware Portal</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li class="nav-item"><a class="nav-link" href="../index.html">Overview</a></li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn active" type="button">Hardware ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5 HAT V4 — Low-Cost (6)</div>
+          <a href="../pages/rpi5-hat-v4.html">V4 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v4-hardware-review.html">V4 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v4-bringup-guide.html">V4 14 Test Pads &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v4-verification.html">V4 KiCad Verification (21/21)</a>
+          <a href="../pages/rpi5-hat-v4-bom-budget.html">V4 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v4-config-fab.html">V4 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">RPi5 HAT V3 — Isolated (6)</div>
+          <a href="../pages/rpi5-hat-v3.html">V3 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v3-hardware-review.html">V3 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v3-bringup-guide.html">V3 60 Test Points &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v3-verification.html">V3 KiCad Verification (23/23)</a>
+          <a href="../pages/rpi5-hat-v3-bom-budget.html">V3 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v3-config-fab.html">V3 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">HW Portal Core (6)</div>
+          <a href="../pages/hardware-discovery.html">Phase 0 Hardware Discovery</a>
+          <a href="../pages/hardware-review.html">Rev2_Prod Hardware Review</a>
+          <a href="../pages/schematic-circuit-analysis.html">Schematic &amp; DNP Analysis</a>
+          <a href="../pages/pcb-mechanical-fit.html">PCB Dimensions &amp; Jetson Fit</a>
+          <a href="../pages/jetson-bringup.html">Jetson Nano B01 Bring-up</a>
+          <a href="../pages/migration.html" class="active" aria-current="page">Pi to Jetson Migration</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Architecture ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Portal Architecture (3)</div>
+          <a href="../pages/architecture.html">System Architecture</a>
+          <a href="../pages/srs-hrs.html">SRS &amp; HRS Specification</a>
+          <a href="../pages/diagrams.html">Diagrams &amp; Studio Renders</a>
+          <div class="nav-dropdown-group">Full Web Editions (2)</div>
+          <a href="../../pages/docs/planning/pothole-detection-system-engineering-documentation.html">Full Engineering Spec (Web)</a>
+          <a href="../../pages/docs/planning/pothole-detection-system-technical-workbook.html">29-Sheet Workbook (Formula-Eval)</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Delivery ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Execution &amp; Data (3)</div>
+          <a href="../pages/roadmap.html">14-Stage Roadmap &amp; Status</a>
+          <a href="../pages/execution-guide.html">Project Execution Guide</a>
+          <a href="../pages/workbook.html">Technical Workbook (29 Sheets)</a>
+          <div class="nav-dropdown-group">Costing &amp; Planning</div>
+          <a href="../../pages/budget.html">Budget &amp; Costing (INR)</a>
+          <a href="../../pages/planning.html">Planning &amp; Roadmap Summary</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">RPi5 Docs ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5_HAT Engineering (14)</div>
+          <a href="../../pages/docs/hardware/rpi5-hardware-review.html">RPi 5 Hardware Design Review</a>
+          <a href="../../pages/docs/hardware/rpi5-bringup.html">RPi 5 HAT Bring-Up Guide</a>
+          <a href="../../pages/docs/hardware/jetson-to-rpi5-migration.html">Jetson → RPi 5 Migration Matrix</a>
+          <a href="../../pages/docs/hardware/schematic-circuit-analysis.html">Schematic Circuit Analysis &amp; DNP</a>
+          <a href="../../pages/docs/hardware/test-report-and-poc.html">Hardware Test Report &amp; POC</a>
+          <a href="../../pages/docs/hardware/circuit-test-results.html">Circuit Test Results (23/25 · 2 Warn)</a>
+          <a href="../../pages/docs/hardware/final-integrity-report.html">Final Board Integrity (10/10)</a>
+          <a href="../../pages/docs/hardware/build-2layer-report.html">2-Layer PCB Build Report</a>
+          <a href="../../pages/docs/hardware/upgrade-v2-report.html">HAT Design Upgrade v2 Report</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-bom.html">RPi5_HAT Rev1 BOM (98 Rows)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-cpl.html">RPi5_HAT Pick &amp; Place (CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-poc.html">RPi5_HAT Driver POC (Python)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-dts.html">RPi5_HAT Device Tree Overlay</a>
+          <a href="../../pages/docs/hardware/eeprom-settings.html">CAT24C32 EEPROM Settings</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">3D &amp; Archive ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Interactive 3D Viewers (4)</div>
+          <a href="../3D/RTQI_RPi5_V4_3D_Viewer.html">V4 3D Viewer (Low-Cost)</a>
+          <a href="../3D/RTQI_RPi5_V3_3D_Viewer.html">V3 3D Viewer (Isolated)</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">Rev2 Std 3D Viewer</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Rev2 Zoned 3D Viewer</a>
+          <div class="nav-dropdown-group">Jetson HAT Archive (8)</div>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-bom-xlsx.html">Production BOM (Rev2 XLSX)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-bom.html">KiCad BOM (Rev2_Prod)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-pick-place.html">Pick &amp; Place (Rev2 CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-schematic-pdf.html">A3 Schematic Data</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-drc-report.html">Altium DRC Report</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-drc.html">KiCad DRC Evidence</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-npth-drill.html">NPTH Mounting Holes (Drill)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-fidelity-audit.html">Net Fidelity Audit</a>
+        </div>
+      </li>
+    </ul>
+    <div class="header-actions">
+      <button class="search-trigger" id="search-trigger" type="button">Search <span class="kbd-hint">Ctrl+K</span></button>
+      <button class="theme-toggle" id="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">Dark Mode</button>
+      <button class="menu-toggle" id="menu-toggle" type="button">Menu</button>
+    </div>
+  </div>
+</header>
+  <div class="doc-layout">
+<aside class="doc-sidebar">
+  <div class="sidebar-heading">On This Page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#pin-and-functionality-comparison">Pin and functionality comparison</a></li>
+<li class="toc-h3"><a href="#software-and-antenna-migration">Software and antenna migration</a></li>
+<li class="toc-h2"><a href="#power-and-the-20000-mah-mi-bank">Power and the 20,000 mAh Mi bank</a></li>
+<li class="toc-h2"><a href="#schematic-improvements-in-priority-order">Schematic improvements in priority order</a></li>
+<li class="toc-h2"><a href="#bom-reductions-by-product-requirement">BOM reductions by product requirement</a></li>
+<li class="toc-h2"><a href="#verification-and-acceptance">Verification and acceptance</a></li></ul>
+</aside>
+<main class="doc-main" id="main-content" tabindex="-1">
+  <div class="doc-toolbar"><div class="breadcrumbs"><a href="../index.html">Home</a> / Hardware / Raspberry Pi to Jetson Migration</div><button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button></div>
+  <h1 id="raspberry-pi-4-to-jetson-nano-b01-migration-review">Raspberry Pi 4 to Jetson Nano B01 migration review</h1>
+<p><strong>Verdict.</strong> The RTQI HAT is electrically compatible on the pins used for GNSS, SPI motion sensing and RTC on the original <strong>Jetson Nano 4 GB Developer Kit with the P3449 B01 carrier</strong>. The GNSS and a Linux UVC webcam can replace the prototype equivalents with configuration changes. The HAT provides the nine motion and magnetic measurements over SPI. An application that consumes the Razor’s UART stream or attitude estimates needs a new sensor driver and, for attitude, calibrated fusion. The Mi bank’s 20,000 mAh rating alone gives no assurance that it can start the HAT or sustain the Jetson and webcam. The CAD evidence supports bench bring-up. Physical operation remains to be verified.</p>
+<p>This review covers the four-layer <strong>Rev2_Prod</strong> in this checkout and the two-layer <strong>V3</strong> previously delivered in the sibling <code>RTQI_pcb-2layer/04_Jetson_Nano_B01_HAT_V3_2Layer</code> workspace. Their GNSS, IMU and RTC header wiring is shared. Their power connectors, ignition and sensor enables differ. Identify the revision from the PCB and connector labels before applying power. <a href="hardware-review.html">Rev2_Prod hardware review</a> · <span class="eda-ref" title="Altium EDA source (.PcbDoc) archived in RTQI_HW/JETSON-HAT — not served as raw download">Native Altium PCB</span> · <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-bom.html">Rev2_Prod BOM</a></p>
+<h2 id="pin-and-functionality-comparison">Pin and functionality comparison</h2>
+<p>Pin numbers below are physical positions. The Jetson connector is <strong>J41</strong> and the mating HAT connector is <strong>J6</strong>. Directions are relative to the Jetson. J41 signal logic is 3.3 V. Match pin 1 and dry-fit the stack with its intended standoffs before power-up. <a href="https://www.scribd.com/document/849350024/SP-09732-001-v1-1">NVIDIA B01 carrier specification, Table 3-3</a> · <a href="https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit">NVIDIA Nano setup guide</a></p>
+<div class="table-wrap"><table><thead><tr><th>Prototype connection</th><th>Jetson and RTQI HAT</th><th>Migration action</th></tr></thead><tbody><tr><td>NEO-6M breakout VCC on Pi pin 2 or 4, GND on 6</td><td>J41 2 and 4 are the Jetson 5 V rail. On the HAT they are on the host side of J5. J41 6 is GND. U1 receives locally regulated 3.3 V.</td><td>Leave the old GPS power harness off the populated HAT. The two J5 links can feed the Jetson from the HAT after qualification.</td></tr><tr><td>GPS RX from Pi pin 8, GPS TX to pin 10</td><td>J41 8 TX → R4 → U1 RXD. U1 TXD → R3 → J41 10 RX. Pin 32 is GNSS PPS and pin 15 is reset.</td><td>Use the Nano UART, usually <code>/dev/ttyTHS1</code>. Start with 38,400 8N1 and no hardware flow control for the onboard F10N. Verify the device and port ownership on the installed image.</td></tr><tr><td>Razor 3.3 V on Pi pin 17, GND on 9</td><td>Nano pin 17 is 3.3 V and pin 9 is GND. HAT J6.17 is open, and onboard sensors use the HAT’s own 3.3 V supply.</td><td>Retire the Razor harness for the integrated build.</td></tr><tr><td>Razor RXI from Pi pin 7, TXO to pin 29, <code>dtoverlay=uart3</code></td><td>Nano pins 7 and 29 are GPIO-capable. On both HATs, J6.7 is RTC alarm and J6.29 is IMU INT1, both host inputs when used.</td><td>Do not transfer this pair of UART wires. The SPI motion path uses pins 19 MOSI, 21 MISO, 23 SCLK and 24 CS0. Pins 29 and 31 are optional IMU interrupt inputs. Enable the matching SPI group in Jetson-IO and verify the assigned <code>/dev/spidev*</code> node.</td></tr><tr><td>External ceramic GPS antenna</td><td>HAT J1 is a 50 Ω U.FL interface with DC bias on its center conductor.</td><td>Check connector, bands, bias voltage, current and gain. Use a compatible L1/L5 antenna for full capability. An L1-only antenna can be evaluated for L1 operation. Use a DC block for a passive antenna that presents a DC short.</td></tr><tr><td>USB webcam on the Pi</td><td>Use a Jetson USB Type-A host port. Rev2_Prod J4 is for HAT power and V3 J4 is an accessory power output.</td><td>Confirm UVC/V4L2 enumeration, stream the target format and frame rate, then run the full application. Discover <code>/dev/video*</code> with <code>v4l2-ctl --list-devices</code>.</td></tr><tr><td>No RTC in the stated prototype</td><td>Both HATs have U4 DS3231 on J41 3 SDA and 5 SCL at <code>0x68</code>, with alarm on pin 7.</td><td>Use it if offline wall-clock time or alarms matter. Capture time validity separately from GNSS fix and PPS state.</td></tr></tbody></table></div>
+<p>The two HATs agree on 35 of the 40 physical positions. Rev2_Prod pins 11 and 12 are active-high sensor enables. V3 pin 11 is <code>IGN_SENSE</code> and must be configured as an input when used, and pin 12 is open. V3 also assigns pins 33, 36 and 37 to J7 accessory I/O, where Rev2_Prod leaves these positions open. Leave the sensor enables alone on Rev2_Prod during first tests. Do not run Rev2 GPIO power-control code on V3. <a href="https://docs.nvidia.com/jetson/archives/l4t-archived/l4t-3275/Tegra%20Linux%20Driver%20Package%20Development%20Guide/hw_setup_jetson_io.html">Jetson-IO pinmux guide</a> · <a href="https://www.raspberrypi.com/documentation/computers/configuration.html">Raspberry Pi UART configuration</a> · <a href="https://developer.nvidia.com/embedded/learn/tutorials/first-picture-csi-usb-camera">NVIDIA USB webcam setup</a></p>
+<h3 id="software-and-antenna-migration">Software and antenna migration</h3>
+<ul>
+<li><strong>GNSS.</strong> The NEO-6M usually defaults to 9,600 baud. The HAT’s NEO-F10N defaults to 38,400 baud. Preserve ordinary NMEA parsing, accept multi-GNSS talker IDs, and check fix status. Review old UBX configuration commands against the F10 interface before transmitting them. Rev2_Prod specifies <code>NEO-F10N-01B</code> and V3 specifies <code>NEO-F10N-00B</code>. Record the fitted ordering code and firmware before relying on raw measurements, constellation settings or rates. Validate acquisition and C/N₀ with the candidate antenna while the buck and camera are loaded. <a href="https://content.u-blox.com/sites/default/files/products/documents/NEO-6_DataSheet_%28GPS.G6-HW-09005%29.pdf#page=22">NEO-6 datasheet</a> · <a href="https://content.u-blox.com/sites/default/files/documents/NEO-F10N_DataSheet_UBX-23002117.pdf#page=14">NEO-F10N datasheet</a> · <a href="https://content.u-blox.com/sites/default/files/documents/NEO-F10N_IntegrationManual_UBXDOC-963802114-12193.pdf">F10 integration manual</a></li>
+<li><strong>Motion.</strong> U2 <code>ISM330DHCXTR</code> returns acceleration and angular rate over SPI and reaches U3 <code>IIS2MDCTR</code> via its auxiliary I²C sensor hub. U3 address <code>0x1E</code> is on that private bus. Verify IDs <code>0x6B</code> and <code>0x40</code> with the <code>existing readout example (examples/rtqi_hat.py)</code>. Preserve the old application’s units, axis frame, sampling cadence and timestamps. If the Razor produces yaw, pitch, roll or quaternions, capture its actual output and calibrate and fuse the new samples before reproducing that interface. If the original Razor is needed during the comparison, keep it on a separate 3.3 V TTL USB–UART adapter, or use onboard USB if that model and firmware support it. Keep the Jetson header UART dedicated to GNSS. <a href="https://github.com/STMicroelectronics/STMems_Standard_C_drivers/blob/master/ism330dhcx_STdC/examples/ism330dhcx_sensor_hub_iis2mdc.c">ST sensor-hub example</a> · <a href="https://github.com/Razor-AHRS/razor-9dof-ahrs">Example Razor AHRS firmware</a> · <a href="https://learn.sparkfun.com/tutorials/9dof-razor-imu-m0-hookup-guide/getting-started-with-the-example-firmware">Razor M0 firmware guide</a></li>
+</ul>
+<h2 id="power-and-the-20000-mah-mi-bank">Power and the 20,000 mAh Mi bank</h2>
+<div class="table-wrap"><table><thead><tr><th>Power path</th><th>What the schematic supports</th><th>Qualification</th></tr></thead><tbody><tr><td>Jetson B01 carrier</td><td>NVIDIA specifies 5 V at J28 Micro-USB for up to a 2 A total load. For higher loads it specifies 5 V/4 A at the center-positive J25 barrel jack with carrier J48 fitted, or a correctly rated supply through J41. The module minimum is 4.75 V.</td><td>Use J25 with a known-good regulated supply for the first camera and application test. Record peak load and rail sag at startup and during concurrent CPU/GPU and camera use. Keep HAT J5 open when supplying the carrier independently.</td></tr><tr><td>Rev2_Prod HAT</td><td>J3 is XT30 input, P positive and N ground. J4 is USB-C input. U8 <code>CH224K</code> with R24 of 56 kΩ requests 15 V. R12/R13 of 845 kΩ/100 kΩ put nominal buck start at **11.38 V on <code>V_BUS</code><strong>. The EN and 1% resistor limits alone give roughly </strong>10.58–12.03 V** before source sag, losses and leakage.</td><td>For the bench, start with one source, around 12.5 V current-limited at J3 or verified 15 V PD at J4. A plain 5 V USB output cannot start U6. A 12 V contract or a partially discharged 3S pack has limited or zero restart margin. J4 D+/D− are open, so a USB-A fast-charge output cannot negotiate higher voltage with U8 on this board.</td></tr><tr><td>Two-layer V3 HAT</td><td>J3 pins 1/2/3 are VIN, GND and IGN. J4 pin 1 is protected <code>V_BUS</code> out, pin 2 is GND. V3 has no USB-C PD negotiator. R12/R13 of 560 kΩ/100 kΩ put nominal buck start at **7.95 V on <code>V_BUS</code>**.</td><td>Use a suitable regulated bench source such as 12 V at J3 VIN/GND. Leave unused ignition and accessory connections out of the first test. A plain 5 V bank cannot start this buck either. Any portable USB-C conversion needs an external, verified PD sink and a correctly rated cable or harness into J3.</td></tr></tbody></table></div>
+<p>For either HAT, power the HAT off the carrier first with <strong>both J5 shunts open</strong>. Verify TP5 (<code>V_BUS</code>), TP7 (<code>5V_SYS</code>) and TP8 (<code>3V3_SENS</code>). Rev2_Prod TP9 measures USB-C input after F2. V3 TP9 is ignition sense. Power down both boards before stacking. Keep J5 open and power both boards from their respective supplies for initial sensor tests. Qualify powered-off signal leakage before operating with one board off. For a later single-source build fed by the HAT, qualify regulation, shunts and current sharing before fitting both J5 links (1–2 and 3–4) and disconnecting the carrier’s other power input. <a href="https://device.report/m/96e07c785c55969e35b0a69fc58fdea0542b2c3ce8f565a659240e53c6ce3f34">NVIDIA power guide, DA_09402_004</a> · <a href="https://www.ti.com/lit/ds/symlink/lm76005.pdf#page=6">TI LM76005 EN and UVLO</a> · <a href="https://datasheet.lcsc.com/datasheet/pdf/4f12eebccb4eda2c0038806df0155265.pdf?productCode=C970725#page=9">WCH CH224K configuration</a></p>
+<p>Read the Mi bank’s exact model and per-port outputs. Its 5 V output is a candidate for powering the <strong>Jetson alone</strong> through J28 if the complete host workload fits the 2 A budget and the cable maintains voltage. The HAT would still need its own suitable input. Xiaomi’s <strong>PB2030IN</strong> specifies USB-C 15 V/2 A and a 5 V limit in its listed dual-port mode. The <strong>PB200LZM</strong> lists USB-A outputs and no 15 V profile. For scale, 20 W for the host plus 1.5 W for the HAT at an assumed 90% conversion efficiency needs about 24 W at the source before headroom. On a compatible one-cable Rev2_Prod trial, check the negotiated PDO and run repeated cold starts with the webcam and application, including at low bank charge. Confirm the supply stays up during steps and idle. Apply only regulated 5 V to a Jetson 5 V input. <a href="https://www.mi.com/in/product/xiaomi-power-bank-4i-20000mah-33w-sonic-charge/specs/">Xiaomi PB2030IN specifications</a> · <a href="https://www.mi.com/sg/product/20000mah-redmi-fast-charge-power-bank/specs/">Xiaomi PB200LZM specifications</a></p>
+<h2 id="schematic-improvements-in-priority-order">Schematic improvements in priority order</h2>
+<div class="table-wrap"><table><thead><tr><th>Priority</th><th>Change</th><th>Reason and verification</th></tr></thead><tbody><tr><td>1</td><td>Define one host-power policy. If the HAT must supply the Jetson in production, replace the exposed shunt selection with a keyed or controlled path rated for the measured load. Add reverse-current blocking and current limiting with a controlled ramp as required by the chosen topology.</td><td>J5 directly joins the two 5 V rails. Verify source insertion, rail transients, temperature and current sharing at both J41 power pins. Consider using regulator power-good for sequencing. <a href="https://www.we-online.com/components/products/datasheet/61300421121.pdf#page=2">J5 header datasheet</a></td></tr><tr><td>2</td><td>Protect the signal interfaces during partial power-down. Gate UART, SPI, reset and relevant interrupt paths with direction-appropriate <code>Ioff</code> buffers or isolation and power-good control if rail switching or independent supplies are required. Review the open-drain I²C path separately.</td><td>Host outputs and pull-ups can feed an unpowered HAT, and active HAT outputs can feed an unpowered Jetson. J5 only controls the 5 V path. Check host-only and HAT-only cases with current limits and monitor both disabled rails. On Rev2_Prod, also test any U10/U11 shutdown modes. <a href="https://content.u-blox.com/sites/default/files/documents/NEO-F10N_IntegrationManual_UBXDOC-963802114-12193.pdf#page=63">u-blox I/O guidance</a></td></tr><tr><td>3</td><td>Make the input scheme match the intended power source. For Rev2_Prod USB-C operation, validate startup inrush, available PDOs and restart margin before changing R12/R13 or the PD setting. For a 5 V-only product, design a dedicated protected 5 V input or feed for the HAT.</td><td>Lowering the existing EN threshold alone does not establish a regulated 5 V rail from a 5 V input. On Rev2_Prod, changing the request to 20 V would dissipate about 0.28 W in 0.25 W R22 if U8 VDD is 3.3 V. Treat the PD status LED as a contract indicator. Verify the rails separately. <a href="https://datasheet.lcsc.com/datasheet/pdf/4f12eebccb4eda2c0038806df0155265.pdf?productCode=C970725#page=9">WCH CH224K reference circuit</a> · <a href="https://www.ti.com/lit/ds/symlink/lm76005.pdf">TI buck startup and inrush references</a></td></tr><tr><td>4</td><td>Add a current-limited or supervised antenna bias supply if J1 is exposed in service. Retain the RF ESD diode and verify the 50 Ω trace, launch and antenna gain on the selected stack.</td><td>The present R2 is 10 Ω. Verify the intended antenna current and the short behavior before relying on the module’s bias output in the field. Include the roughly 100 mA U1 startup peak specified by u-blox in the 3.3 V budget. On V3, include any load drawn from J7.2. <a href="https://content.u-blox.com/sites/default/files/documents/NEO-F10N_DataSheet_UBX-23002117.pdf#page=11">u-blox electrical limits</a> · <a href="https://content.u-blox.com/sites/default/files/documents/NEO-F10N_IntegrationManual_UBXDOC-963802114-12193.pdf#page=52">u-blox antenna bias guidance</a></td></tr><tr><td>5</td><td>Make RTC pull-ups R9/R10 selectable and keep magnetometer U3 away from the inductor, ferrous fasteners and high-current wiring in the next layout.</td><td>The HAT’s 4.7 kΩ pull-ups can operate in parallel with carrier-side pull-ups. Measure I²C rise time and low level on the resulting bus. Compare loaded and idle heading with the final enclosure and wiring installed. <a href="https://www.scribd.com/document/849350024/SP-09732-001-v1-1">NVIDIA B01 carrier specification</a> · <a href="https://www.st.com/resource/en/datasheet/iis2mdc.pdf">ST IIS2MDC datasheet</a></td></tr></tbody></table></div>
+<h2 id="bom-reductions-by-product-requirement">BOM reductions by product requirement</h2>
+<div class="table-wrap"><table><thead><tr><th>Candidate</th><th>Condition and trade-off</th></tr></thead><tbody><tr><td>Status LEDs and service header</td><td>Lowest impact for volume builds. On Rev2_Prod, optionally omit D7/D8/D9 and R19/R20/R21 once test points cover production diagnostics. On either board, J2 can be left unpopulated if safe-boot access is retained at the pads. Omit the J5 jumper/header assembly for a permanently independently powered product.</td></tr><tr><td>RTC and coin cell</td><td>Omit U4, C11 and R8–R10 if the application can establish trustworthy time from GNSS or the network and needs no RTC alarm. Decide separately whether GNSS warm restart justifies BT1 and its R11/D3 branch. Keep the main GNSS backup feed through D2 and its C2 decoupling. If U4 remains in a no-cell build, terminate its VBAT as required by the datasheet. <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231.pdf">Analog Devices DS3231</a></td></tr><tr><td>Sensor load switching</td><td>On Rev2_Prod, if independent sensor shutdown is unused, build and test an always-on variant with U10/U11 removed and the designated R26/R28 links fitted as needed. Keep local bypass capacitors. The normal production BOM leaves those links out. V3 already shares the unswitched rail.</td></tr><tr><td>Second input path</td><td>On Rev2_Prod, choose one input if field requirements permit. A PD-only build can omit J3, F1, D4, U5 and Q1 plus its dedicated support parts. An XT30-only build can omit the J4, F2, D10, U8/U9 and Q2 power branch plus its dedicated support parts. Keep protection on the selected input. On V3, accessory J4/J7 and the IGN circuit are candidates only if VIN pass-through, radar and ignition sensing are outside the product scope.</td></tr><tr><td>Magnetometer</td><td>Omit U3 and its dedicated passives only if tilt and angular-rate data are sufficient and the application can tolerate yaw drift. Disable sensor-hub access in software for a six-axis build. Keep U3 for equivalent nine-axis coverage and calibrated magnetic heading.</td></tr><tr><td>Regulator passives and fabrication</td><td>Qualify alternates for Rev2_Prod <code>GRM188R71C105KA12D</code> and C21–C23 <code>GRM32ER61C476ME15L</code> against effective capacitance, ripple and loop response. Keep the RF ESD and filtering and the protection of the active power path. Quote the V3 two-layer stack with its 17 specified filled and capped vias alongside a revised process option before assuming the stack saves money. <a href="https://www.digikey.com/en/products/detail/murata-electronics/GRM188R71C105KA12D/965914">DigiKey 1 µF part status</a> · <a href="https://www.digikey.com/en/products/detail/murata-electronics/GRM32ER61C476ME15L/965902">DigiKey 47 µF part status</a></td></tr></tbody></table></div>
+<p>For a Pi-equivalent, externally powered prototype, keep GNSS, the nine-axis motion path and primary input protection. Defer deletions until there is a working baseline. If neither offline time nor fast GNSS restart matters, the RTC and backup branch are a better cost target than weakening power or RF protection. Use actual assembly and sourcing quotes to choose the production variant. NVIDIA lists JetPack 4.6.6 as the final release for the original Nano, which matters for a new production commitment. <a href="https://developer.nvidia.com/embedded/linux-tegra-r3276">NVIDIA Jetson Linux R32.7.6</a></p>
+<h2 id="verification-and-acceptance">Verification and acceptance</h2>
+<p><strong>Desktop checks performed.</strong> Exported fresh schematic netlists and compared all 40 J6 positions. The native Rev2_Prod design has a committed Altium DRC with zero violations under its configured rules. On the four-layer KiCad conversion, a fresh run found <strong>16 ERC findings</strong> (15 power-pin classifications and one wire end) and <strong>340 DRC findings</strong>, including 51 malformed courtyards and 46 starved thermals, with zero unrouted connections. The 199 additional parity messages are classified as naming or isolated-pad differences. An independent source-to-netlist audit matched all <strong>63 source net groups</strong>. Resolve the KiCad rules, thermal and ERC findings and rerun the checks before using that conversion as a fab release. A fresh V3 ERC and zone-refill DRC with schematic parity found <strong>zero violations, opens and parity mismatches</strong> with its configured rules. V3’s fine-clearance and via-process requirements still need supplier approval. <a href="../../pages/docs/hardware/rtqi-jetson-hat-drc-report.html">Rev2_Prod Altium DRC</a> · <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-drc.html">KiCad DRC evidence</a> · <a href="../../pages/docs/hardware/rtqi-jetson-hat-fidelity-audit.html">Net fidelity audit</a></p>
+<div class="table-wrap"><table><thead><tr><th>Order</th><th>Physical check</th><th>Pass evidence to record</th></tr></thead><tbody><tr><td>1</td><td>Carrier and HAT fit, unpowered</td><td>B01 identification, matching J41/J6 pin 1, full insertion, standoff and case clearance, no shorts and open J5 between its rail columns.</td></tr><tr><td>2</td><td>Standalone rails, then the separately powered stack</td><td>TP5/TP7/TP8 and the U1 supply ramp, correct polarity and cold-start margin. Record off-state injection with a controlled setup if there is a requirement to run either board alone while stacked.</td></tr><tr><td>3</td><td>IMU and GNSS parity with the Pi prototype</td><td>Both sensor IDs, stable sample rate, units and axis alignment, valid NMEA checksums and open-sky fix. Compare calibrated attitude and heading with the Razor if the product uses them. Confirm PPS while time is valid if timing is used.</td></tr><tr><td>4</td><td>Webcam and application</td><td>Stream target resolution and frame rate while running RTQI inference and sensor logging. Check timestamp alignment, dropped frames, USB resets and temperature.</td></tr><tr><td>5</td><td>Battery and optional HAT-fed host</td><td>Identify bank, cable and negotiated profile, then scope host voltage through boot and simultaneous workload at low bank charge. Record no resets, acceptable voltage at the module, and acceptable connector/shunt and regulator temperatures.</td></tr></tbody></table></div>
+<p>Start with the <a href="jetson-bringup.html">existing Jetson bring-up guide</a> for Rev2_Prod and apply the V3 connector and GPIO differences above when testing V3. No physical power, RF, timing or camera tests were run for this review.</p>
+
+  <nav class="page-pager" aria-label="Page navigation"><a class="pager-link" href="jetson-bringup.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Jetson Nano B01 Bring-up</span></a><a class="pager-link" href="srs-hrs.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">SRS &amp; HRS Specification</span></a></nav>
+</main>
+</div>
+  <footer class="site-footer">
+  <div>RTQI Jetson HAT (Rev2_Prod) &amp; AI Pothole Detection System · Engineering Documentation Portal</div>
+</footer>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
+  <img id="lightbox-img" src="" alt="Preview">
+</div>
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search Documentation">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span>Search:</span>
+      <input id="search-input" type="search" placeholder="Type to search pages and sections (Esc to close)...">
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<script src="../../assets/js/search-index.js"></script>
+  <script src="../../assets/js/nav-tree.js"></script>
+  <script src="../../assets/js/portal-core.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

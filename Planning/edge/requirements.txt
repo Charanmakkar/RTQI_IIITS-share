@@ -1,0 +1,14 @@
+# RTQI Edge Application Python Dependencies (JetPack 4.6.x / Python 3.6.9+ compatible)
+# Core runtime & hardware sensor buses (also compatible with examples/requirements.txt)
+spidev==3.6
+smbus2==0.4.3
+pyserial==3.5
+requests>=2.27.1
+PyYAML>=5.4.1
+numpy>=1.19.5
+Pillow>=8.4.0
+
+# Optional / platform-provided on NVIDIA Jetson Nano B01 (JetPack 4.6.x):
+# - OpenCV 4.1.1+ with GStreamer (installed via JetPack apt: python3-opencv)
+# - Jetson.GPIO (preinstalled on JetPack or pip install Jetson.GPIO)
+# - onnxruntime-gpu (NVIDIA JetPack 4.6 wheel) / tensorrt (JetPack system package)

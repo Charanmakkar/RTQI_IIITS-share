@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jetson to RPi 5 Migration Matrix — RTQI_IIITS</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="mobile-bar">
+  <a class="mobile-bar-title" href="../../../index.html">RTQI_IIITS</a>
+  <div class="mobile-bar-actions">
+    <button type="button" class="mobile-icon-btn" data-search-trigger aria-label="Search documentation"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <button type="button" class="mobile-icon-btn" data-theme-toggle data-icon-only aria-label="Toggle dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    <button type="button" class="menu-btn" aria-controls="sidebar" aria-expanded="false"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg><span>Menu</span></button>
+  </div>
+</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+    <div class="brand">
+      <a class="brand-link" href="../../../index.html">
+        <div class="brand-badge">Dec 2026 • v2.0 Unified</div>
+        <div class="brand-title">RTQI_IIITS</div>
+        <p>Real-Time Quality Inspection<br>Master Engineering Portal</p>
+      </a>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-label">Overview</div>
+      <a href="../../../index.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Project Home</a>
+      <div class="nav-label">Full Portals (Complete)</div>
+      <a href="../../../hw-portal/index.html" class="nav-portal-hw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>HW Engineering Portal</a>
+      <a href="../../../sw-portal/index.html" class="nav-portal-sw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>SW Engineering Portal</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="../../../pages/evaluation.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>RPi 5 vs Jetson Nano</a>
+      <a href="../../../pages/rpi5-4gb-plan.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering Summaries</div>
+      <a href="../../../pages/hardware.html" class="active" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>Hardware (RPi5_HAT)</a>
+      <a href="../../../pages/software.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Software (RTQI_SW)</a>
+      <a href="../../../pages/planning.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><path d="M9 3v15M15 6v15"/></svg></span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Library</div>
+      <a href="../../../pages/budget.html"><span class="nav-icon"><span class="nav-icon-rupee" aria-hidden="true">₹</span></span>Budget &amp; Costing (INR)</a>
+      <a href="../../../pages/reports.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>All Web Docs (38+14)</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Web Edition:</strong> Full Content<br><strong>Offline Ready:</strong> Zero Raw Files</div>
+  </aside>
+  <main class="main" id="main-content" tabindex="-1">
+    <div class="topbar" role="region" aria-label="Portal controls">
+      <div class="topbar-left">
+        <span class="topbar-context">Jetson to RPi 5 Migration Matrix</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="tb-btn tb-search" data-search-trigger aria-label="Search all 81 pages">
+          <span class="tb-search-label"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search all docs…</span></span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button type="button" class="tb-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark Mode</span></button>
+        <button type="button" class="tb-btn" onclick="window.print()" aria-label="Print or save as PDF"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+      </div>
+    </div>
+    <div class="content-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Home</a>
+      <span class="sep">/</span>
+      <a href="../../reports.html">Docs Library</a>
+      <span class="sep">/</span>
+      <a href="../../hardware.html">Hardware (RTQI_HW)</a>
+      <span class="sep">/</span>
+      <span>Jetson to RPi 5 Migration Matrix</span>
+    </nav>
+    <header class="hero">
+      <span class="hero-tag">Migration Matrix • Web Edition</span>
+      <h1>Jetson to RPi 5 Migration Matrix</h1>
+      <p>Complete delta matrix migrating from 4-layer Jetson HAT (Rev2_Prod) to 2-layer RPi5 HAT+ (Rev1_2Layer).</p>
+      <div class="meta-bar"><span class="meta-chip">22 Lines</span><span class="meta-chip">2.3 KB</span><span class="meta-chip">Full Document</span></div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+        <a href="../../hardware.html" class="btn">← Hardware (RTQI_HW)</a>
+        <a href="../../reports.html" class="btn">All Documentation</a>
+      </div>
+    </header>
+    <nav class="portal-context-nav" aria-label="HW Portal cross-navigation"><div class="pcn-links"><span class="pcn-label">HW Portal</span><a class="pcn-pill pcn-primary" href="../../../hw-portal/index.html">← HW Engineering Portal</a><a class="pcn-pill" href="../../../hw-portal/pages/diagrams.html">Diagrams &amp; Renders</a><a class="pcn-pill" href="../../../hw-portal/3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">3D Viewer</a><a class="pcn-pill" href="../../../hw-portal/3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Zoned 3D</a><a class="pcn-pill" href="../../../hw-portal/pages/workbook.html">29-Sheet Workbook</a><a class="pcn-pill" href="../../../pages/hardware.html">RPi5_HAT Gallery</a></div><span style="font-size:11.5px;color:var(--muted);font-weight:600;">RPi5_HAT Docs (3/14)</span></nav>
+    <div class="card doc-body">
+<h2 id="jetson-nano-b01-4-layer-raspberry-pi-5-hat-2-layer-migration-matrix">Jetson Nano B01 (4-Layer) → Raspberry Pi 5 HAT+ (2-Layer) Migration Matrix</h2>
+<p>This document records every single electrical, RF, mechanical, PCB stackup, BOM, and software change made when migrating <code>Jetson_HAT</code> (<code>Rev2_Prod</code>) to <code>RPi5_HAT</code> (<code>Rev1_RPi5_2Layer</code>).</p>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Jetson Nano B01 (<code>Jetson_HAT</code>)</th><th>Raspberry Pi 5 (<code>RPi5_HAT</code>)</th><th>Reason</th></tr></thead><tbody><tr><td><strong>PCB Layers</strong></td><td>4-Layer (<code>F.Cu</code>, <code>In1.Cu</code>, <code>In2.Cu</code>, <code>B.Cu</code>)</td><td><strong>2-Layer ONLY (<code>F.Cu</code>, <code>B.Cu</code>)</strong></td><td>Explicit 2-layer cost/design requirement</td></tr><tr><td><strong>Dielectric Stackup</strong></td><td>8 / 42 / 8 mil FR-4 (~1.62 mm)</td><td><strong>1.53 mm FR-4 core, <code>εr = 4.4</code>, 1 oz Cu (1.60 mm)</strong></td><td>Standard 2-layer PCB fabrication</td></tr><tr><td><strong>Board Size</strong></td><td>100 × 79 mm w/ 62.7 × 43.5 mm notch</td><td><strong>65.0 × 56.0 mm, R3.0 corners</strong></td><td>Official Raspberry Pi HAT+ mechanical spec</td></tr><tr><td><strong>Mounting Holes</strong></td><td>4× 2.743 mm @ 86 × 58 mm</td><td><strong>4× M2.5 (2.75 mm) @ 58.0 × 49.0 mm</strong></td><td>Exact Raspberry Pi 5 hole pattern</td></tr><tr><td><strong>FPC Clearance</strong></td><td>Carrier notch</td><td><strong>17.0 × 3.0 mm slot</strong></td><td>Clearance for RPi5 CSI/DSI/PCIe ribbons</td></tr><tr><td><strong>Buck <code>R14</code> Resistor</strong></td><td><code>95.3 kΩ 0.1%</code> (<code>AT0603BRD0795K3L</code>)</td><td><strong><code>97.6 kΩ 0.1%</code> (<code>AT0603BRD0797K6L</code>)</strong></td><td><code>5.001 V</code> → <strong><code>5.097 V</code> (5.10 V RPi5 rail)</strong></td></tr><tr><td><strong>I²C1 Pull-Ups (<code>R9/R10</code>)</strong></td><td><code>4.7 kΩ</code> populated</td><td><strong><code>DNP</code> (unpopulated)</strong></td><td>RPi5 has onboard 1.8 kΩ; prevents back-powering</td></tr><tr><td><strong>HAT+ ID EEPROM</strong></td><td>None (Pins 27/28 NC)</td><td><strong><code>U12 CAT24C32</code> + <code>C36</code> + <code>R29/R30 3.9k</code> + <code>R31 1k</code> + <code>J7</code></strong></td><td>Auto-configures RPi5 DT overlay on boot</td></tr><tr><td><strong>50 Ω RF Feed</strong></td><td>13 mil microstrip (<code>Z0 ≈ 50 Ω</code> on 8 mil core)</td><td><strong>CPWG <code>W = 0.71 mm, S = 0.20 mm</code> (<code>Z0 = 50.09 Ω</code>)</strong></td><td>13 mil on 2-layer would be <code>126.8 Ω</code> mismatch!</td></tr><tr><td><strong>UART Device Node</strong></td><td><code>/dev/ttyTHS1</code></td><td><strong><code>/dev/ttyAMA0</code> (RP1 UART0)</strong></td><td>BCM2712 / RP1 peripheral mapping</td></tr><tr><td><strong>SPI Device Node</strong></td><td><code>/dev/spidev0.0</code> (Jetson-IO)</td><td><strong><code>/dev/spidev0.0</code> (RP1 SPI0)</strong></td><td>Same pins (19/21/23/24)</td></tr><tr><td><strong>I²C Device Node</strong></td><td><code>/dev/i2c-1</code></td><td><strong><code>/dev/i2c-1</code> (RP1 I2C1)</strong></td><td>Same pins (3/5)</td></tr><tr><td><strong>PPS Input</strong></td><td>Pin 32 (<code>Jetson.GPIO</code>)</td><td><strong>Pin 32 (<code>GPIO12</code> → <code>pps-gpio</code> <code>/dev/pps0</code>)</strong></td><td>Kernel-timestamped PPS on RP1</td></tr><tr><td><strong>Power Selection Net</strong></td><td><code>5V_JETSON_HDR</code></td><td><strong><code>5V_RPI_HDR</code></strong></td><td>Host-accurate naming</td></tr><tr><td><strong>BOM Total Rows</strong></td><td>92 placed</td><td><strong>98 rows (96 placed, 2 DNP)</strong></td><td>+6 HAT+ EEPROM parts, -2 DNP (<code>R9/R10</code>)</td></tr></tbody></table></div>
+</div>
+    <nav class="pcn-pager" aria-label="Sibling document navigation"><a class="pcn-pager-link" href="rpi5-bringup.html"><span class="pcn-pager-dir">← Previous in RPi5_HAT Docs</span><span class="pcn-pager-title">RPi 5 HAT Bring-Up Guide</span></a><a class="pcn-pager-link pcn-next" href="schematic-circuit-analysis.html"><span class="pcn-pager-dir">Next in RPi5_HAT Docs →</span><span class="pcn-pager-title">Schematic Circuit Analysis &amp; DNP</span></a></nav>
+    
+    <footer>RTQI_IIITS Portal • Jetson to RPi 5 Migration Matrix • <a href="../../reports.html">Back to Docs Library</a> • <a href="../../../index.html">Home</a></footer>
+  </div></main>
+</div>
+<script src="../../../assets/js/search-index.js"></script>
+<script src="../../../assets/js/nav-tree.js"></script>
+<script src="../../../assets/js/portal-core.js"></script>
+<script src="../../../assets/js/app.js"></script>
+</body>
+</html>

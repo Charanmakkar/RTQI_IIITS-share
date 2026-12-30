@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jetson HAT Schematic Sheet Data (A3) — RTQI_IIITS</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="mobile-bar">
+  <a class="mobile-bar-title" href="../../../index.html">RTQI_IIITS</a>
+  <div class="mobile-bar-actions">
+    <button type="button" class="mobile-icon-btn" data-search-trigger aria-label="Search documentation"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <button type="button" class="mobile-icon-btn" data-theme-toggle data-icon-only aria-label="Toggle dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    <button type="button" class="menu-btn" aria-controls="sidebar" aria-expanded="false"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg><span>Menu</span></button>
+  </div>
+</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+    <div class="brand">
+      <a class="brand-link" href="../../../index.html">
+        <div class="brand-badge">Dec 2026 • v2.0 Unified</div>
+        <div class="brand-title">RTQI_IIITS</div>
+        <p>Real-Time Quality Inspection<br>Master Engineering Portal</p>
+      </a>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-label">Overview</div>
+      <a href="../../../index.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Project Home</a>
+      <div class="nav-label">Full Portals (Complete)</div>
+      <a href="../../../hw-portal/index.html" class="nav-portal-hw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>HW Engineering Portal</a>
+      <a href="../../../sw-portal/index.html" class="nav-portal-sw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>SW Engineering Portal</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="../../../pages/evaluation.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>RPi 5 vs Jetson Nano</a>
+      <a href="../../../pages/rpi5-4gb-plan.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering Summaries</div>
+      <a href="../../../pages/hardware.html" class="active" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>Hardware (RPi5_HAT)</a>
+      <a href="../../../pages/software.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Software (RTQI_SW)</a>
+      <a href="../../../pages/planning.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><path d="M9 3v15M15 6v15"/></svg></span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Library</div>
+      <a href="../../../pages/budget.html"><span class="nav-icon"><span class="nav-icon-rupee" aria-hidden="true">₹</span></span>Budget &amp; Costing (INR)</a>
+      <a href="../../../pages/reports.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>All Web Docs (38+14)</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Web Edition:</strong> Full Content<br><strong>Offline Ready:</strong> Zero Raw Files</div>
+  </aside>
+  <main class="main" id="main-content" tabindex="-1">
+    <div class="topbar" role="region" aria-label="Portal controls">
+      <div class="topbar-left">
+        <span class="topbar-context">Jetson HAT Schematic Sheet Data (A3)</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="tb-btn tb-search" data-search-trigger aria-label="Search all 81 pages">
+          <span class="tb-search-label"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search all docs…</span></span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button type="button" class="tb-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark Mode</span></button>
+        <button type="button" class="tb-btn" onclick="window.print()" aria-label="Print or save as PDF"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+      </div>
+    </div>
+    <div class="content-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Home</a>
+      <span class="sep">/</span>
+      <a href="../../reports.html">Docs Library</a>
+      <span class="sep">/</span>
+      <a href="../../hardware.html">Hardware (RTQI_HW)</a>
+      <span class="sep">/</span>
+      <span>Jetson HAT Schematic Sheet Data (A3)</span>
+    </nav>
+    <header class="hero">
+      <span class="hero-tag">Schematic Data • Web Edition</span>
+      <h1>Jetson HAT Schematic Sheet Data (A3)</h1>
+      <p>Complete extracted text, pin labels, net names, and title-block annotations from the RTQI Jetson HAT A3 schematic.</p>
+      <div class="meta-bar"><span class="meta-chip">1 A3 Sheet</span><span class="meta-chip">827.3 KB</span></div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+        <a href="../../hardware.html" class="btn">← Hardware (RTQI_HW)</a>
+        <a href="../../reports.html" class="btn">All Documentation</a>
+      </div>
+    </header>
+    <nav class="portal-context-nav" aria-label="HW Portal cross-navigation"><div class="pcn-links"><span class="pcn-label">HW Portal</span><a class="pcn-pill pcn-primary" href="../../../hw-portal/index.html">← HW Engineering Portal</a><a class="pcn-pill" href="../../../hw-portal/pages/diagrams.html">Diagrams &amp; Renders</a><a class="pcn-pill" href="../../../hw-portal/3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">3D Viewer</a><a class="pcn-pill" href="../../../hw-portal/3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Zoned 3D</a><a class="pcn-pill" href="../../../hw-portal/pages/workbook.html">29-Sheet Workbook</a><a class="pcn-pill" href="../../../pages/hardware.html">RPi5_HAT Gallery</a></div><span style="font-size:11.5px;color:var(--muted);font-weight:600;">Jetson HAT Archive (4/8)</span></nav>
+    
+<div class="card">
+  <div class="section-head">
+    <h2><span class="section-num">01</span>Schematic Sheet 1 — Extracted Pins, Nets &amp; Annotations</h2>
+    <span class="section-sub">12100 characters</span>
+  </div>
+  <div class="callout callout-tip" style="margin-top:0; margin-bottom:12px;">
+    This page preserves every component reference, pin name, net label, and title-block entry extracted from the Altium A3 Schematic PDF without serving a raw PDF file. For visual board inspection, view the <a href="../../../hw-portal/pages/diagrams.html">Interactive 3D Renders &amp; Diagrams Gallery</a> and the <a href="../../../hw-portal/pages/schematic-circuit-analysis.html">Schematic &amp; DNP Impact Analysis</a>.
+  </div>
+  <div class="code-toolbar"><span>SCHEMATIC SHEET 1 TEXT</span><button class="copy-btn" data-copy-target="#sch-txt-1">Copy All</button></div>
+  <pre><code id="sch-txt-1">1
+1
+2
+2
+3
+3
+4
+4
+5
+5
+6
+6
+7
+7
+8
+8
+D D
+C C
+B B
+A A
+Title
+Number RevisionSize
+A3
+Date: 12-17-2026 Sheet   of
+File: D:\Addl\..\RTQI_Jetson_HAT.SchDoc Drawn By:
+VDD8
+VDDIO5
+SDO/SA01
+SDO Aux11
+INT1 4
+INT2 9
+CS12
+OCS Aux10
+SCL13
+SCx3
+SDA14
+SDx2
+GND 6
+GND 7
+U2
+ISM330DHCXTR
+Vdd9
+Vdd IO10
+C15 CS 3
+INT/DRDY 7
+NC2
+SCL/SPC 1
+SDA/SDI/SDO 4
+GND 6
+GND 8NC11
+NC12
+U3
+IIS2MDCTR
+GNSS Subsystem
+21
+100
+R1
+GNSS_1PPS
+1 TP2
+TPAD6R
+GNSS_SAFEBOOT_N
+GNSS_RST_N
+1 2
+10nF
+C1
+GND
+GND1 2
+D1
+PESD0402-140
+1 2L1
+LQG15HS47NJ02J
+RF_ANT
+GND
+2 1
+100
+R4
+2 1
+100
+R3
+1 2
+100nF
+C2
+GNSS_TX_HOST_RX
+GNSS_RX_HOST_TX
+V_BCKP
+GND
+SAFEBOOT_N 1RESERVED_1 2TIMEPULSE 3EXTINT 4RESERVED_2 5RESERVED_3 6RESERVED_4 7RESET_N 8VCC_RF 9GND_1 10RF_IN 11GND_2 12GND_313
+LNA_EN14
+RESERVED_515
+RESERVED_616
+RESERVED_717
+RESERVED_818
+RESERVED_919
+TXD20
+RXD21
+V_BCKP22
+VCC23
+GND_424
+U1
+NEO-F10N-01B
+32kHz 1
+VCC2
+INT/SQW 3
+RST 4
+GND 13
+VBAT14
+SDA15 SCL16
+U4A
+DS3231SN#
+NC5
+NC6
+NC7
+NC8
+NC 9
+NC 10
+NC 11
+NC 12
+U4B
+DS3231SN#
+GND
+3V3_GNSS
+1 2
+100nF
+C4 GND
+21 +
+-
+BT1
+3034TR
+1 2
+10µF
+C3
+1 TP1
+TPAD6R
+9-DOF IMU
+1 2R2
+CRCW080510R0FKEAHP
+RF_ANT
+IMU_MISO
+SHUB_SDA
+SHUB_SCL
+1 TP3
+TPAD6R
+1 TP4
+TPAD6R
+IMU_INT1
+GND
+12
+C8
+220 nF
+1 2
+10µF
+C7
+1 2
+10µF
+C10
+1 2
+100nF
+C5
+1 2
+100nF
+C6 1 2
+100nF
+C9
+IMU_INT2
+21
+4.7k
+R5
+21
+4.7k
+R6
+21
+100k
+R7
+IMU_SCLK
+IMU_MOSI
+IMU_CS_N
+3V3_IMU
+GND
+SHUB_SCL
+3V3_IMU
+GND
+SHUB_SDA
+GND
+GND
+3V3_IMU GND
+D2
+1N4148W-7-F
+D3
+1N4148W-7-F
+21
+100k
+R8
+21
+4.7k
+R9
+21
+4.7k
+R10
+21
+1k
+R11
+12 100nF
+C11
+GND
+RTC_INT_N
+I2C_SDA
+I2C_SCL
+BT1_POS
+GND
+3V3_SENS
+GND
+GND
+BT1_POS
+V_BCKP
+RTC &amp; Backup Power
+3S Battery Input Protection &amp; Ideal Diode OR-ing
+VBATT_IN 1 2
+D4
+5.0SMDJ28CA
+GND
+A6
+C 4
+EN3
+GATE 5
+VCAP1
+GND 2
+U5
+LM74700QDBVRQ1
+4
+3 5
+1
+2
+Q1
+SQJA60EP-T1_GE3
+C14
+EEEFK1J470P
+F1
+0452005.MRL
+V_FUSED
+1 2
+100nF
+C12
+IDEAL_VCAP V_BUS
+IDEAL_GATE
+GND
+1 2
+100nF
+C13
+V_FUSED
+V_FUSED
+5V Buck &amp; 3V3 Sensor LDO
+1 TP5
+TPAD6R
+V_BUS
+PVIN20
+PVIN21
+PVIN22
+VCC8
+SW 1
+SW 2
+SW 3
+SW 4
+SW 5
+BIAS 9
+BOOT 6
+DAP 31
+EN18
+FB 12
+PGOOD 16
+RT 10
+SS/TRK 11
+SYNC/MODE 17
+NC7
+NC19
+NC23
+NC27
+NC28
+NC29
+NC30
+AGND 13
+AGND 14
+AGND 15
+PGND 24
+PGND 25
+PGND 26
+U6
+LM76005RNPR
+1 2
+C15
+GRM32ER71H106KA12L
+1 2
+C16
+GRM32ER71H106KA12L
+1 2
+100nF
+C17
+V_BUS GND
+2 1
+100k
+R13
+GND
+BUCK_SW
+GND
+GND GND
+BUCK_BOOTBUCK_VCC
+5V_SYS
+BUCK_FB
+PG_5V
+BUCK_EN
+GND
+1 2
+C19
+GRM188R71C474KA88D
+C20
+GRM188R71C105KA12D
+C24
+GRM1555C1H470JA01D
+21
+100k
+R16
+BUCK_EN
+C18
+GRM188R71A225KE15D
+GND
+L2
+SRP7050TA-6R8M
+GND
+GND
+GND
+GND
+3V3_SENS
+GND
+C21
+GRM32ER61C476ME15L
+C22
+GRM32ER61C476ME15L
+C23
+GRM32ER61C476ME15L
+1 TP7
+TPAD6R
+1 TP6
+TPAD6R
+PG_5V 5V_SYS
+EN3
+IN1
+NC4
+OUT 5
+GND 2
+U7
+TPS7A2033PDBVR
+1 TP8
+TPAD6R
+3V3_SENS
+GND
+5V_SYS
+C25
+GRM188R71C105KA12D
+12
+C26
+GRM188R71A225KE15D
+GND
+3V3_SENS
+3
+1
+4
+2
+J5
+61300421121
+5V_JETSON_HDR
+40-Pin Jetson HAT Header
+5V_JETSON_HDR
+5V_JETSON_HDRI2C_SDA
+I2C_SCL
+RTC_INT_N
+GND
+GNSS_PWR_EN
+GNSS_RST_N
+IMU_MOSI
+IMU_MISO
+IMU_SCLK
+GNSS_RX_HOST_TX
+GNSS_TX_HOST_RX
+IMU_INT1
+IMU_INT2 GNSS_1PPS
+IMU_CS_N
+USB-C PD Input, Sensor Load Switches &amp; Status LEDs
+21
+1k
+R19
+21
+1k
+R20
+21
+1k
+R21
+2 1
+D7
+LTST-C191KGKT
+2 1
+D8
+LTST-C191KGKT
+GND
+3V3_SENS
+5V_SYS
+1 TP9
+TPAD6R
+A C
+D9
+LTST-C191KFKT
+0101
+0303
+0505
+0707
+0909
+1111
+1313
+1515
+1717
+1919
+2121
+2323
+2525
+2727
+2929
+3131
+3333
+3535
+3737
+3939
+02 02
+04 04
+06 06
+08 08
+10 10
+12 12
+14 14
+16 16
+18 18
+20 20
+22 22
+24 24
+26 26
+28 28
+30 30
+32 32
+34 34
+36 36
+38 38
+40 40
+J6
+ESQ-120-44-G-D
+VIN1
+CT4
+ON3
+QOD 5
+VOUT 6
+GND 2
+U10
+TPS22917DBVR
+P P
+N N
+J3
+XT30PW-M
+CC1A5
+DP1A6
+DN1A7
+SBU1A8
+VBUS A4_B9
+VBUS B4_A9
+CC2 B5
+DP2 B6
+DN2 B7
+SBU2 B8
+GND A1_B12
+GND B1_A12
+SHELL_GND SH1
+SHELL_GND SH2
+SHELL_GND SH3
+SHELL_GND SH4
+J4
+USB4105-GF-A
+SIG
+GND
+GND
+1
+2
+3
+J1
+U.FL-R-SMT-1(10)
+2
+1
+J2
+61300211121
+VBATT_IN
+GND
+GND
+USBC_CC1
+USBC_CC2
+F2
+0452005.MRL
+1 2
+D10
+5.0SMDJ28CA
+CH224K_VDD PD_PG_N
+R12
+RC0603FR-07845KL
+VDD1
+VBUS8
+CFG19
+CFG22
+CFG33
+DP4
+DM5
+CC1 7
+CC2 6
+PG 10
+GND 11
+U8
+CH224K
+PD_PG_N
+USBC_CC2
+USBC_CC1CH224K_VDD
+C27
+GRM188R71C105KA12D
+GND
+2 1
+10k
+R23
+R24
+RC0603FR-0756KL
+USBC_IN
+GND
+USBC_IN
+USBC_FUSED
+4
+3 5
+1
+2
+Q2
+SQJA60EP-T1_GE3
+1 2
+100nF
+C28
+A6
+C 4
+EN3
+GATE 5
+VCAP1
+GND 2
+U9
+LM74700QDBVRQ1
+1 2
+100nF
+C29
+IDEAL_B_VCAP
+USBC_FUSED
+GND
+IDEAL_B_GATE
+V_BUS
+C30
+GRM188R71C105KA12D
+3V3_SENS
+GND
+GNDGNSS_PWR_EN
+3V3_SENS
+1 2
+100nF
+C31
+3V3_GNSS
+GND
+GND
+12
+C32
+CL10B102KB8NNNC
+1k
+R22
+USBC_IN
+GND
+IMU_PWR_EN
+2 1
+100k
+R25 R26
+RC0603JR-070RL
+3V3_SENS 3V3_GNSS3V3_SENS
+VIN1
+CT4
+ON3
+QOD 5
+VOUT 6
+GND 2
+U11
+TPS22917DBVR
+C33
+GRM188R71C105KA12D
+3V3_SENS
+GND
+GNDIMU_PWR_EN
+3V3_SENS
+1 2
+100nF
+C34
+3V3_IMU
+GND
+1 2
+C35
+CL10B102KB8NNNC
+2 1
+100k
+R27 R28
+RC0603JR-070RL
+3V3_SENS 3V3_IMU3V3_SENS
+1 2
+FB1
+BLM18SG121TZ1D
+1 2R14
+AT0603BRD0795K3L
+1 2
+R15
+AT0603BRD0724KL
+PIBT101 
+PIBT102 COBT1 
+PIC101 
+PIC102 
+COC1 
+PIC201 PIC202 
+COC2 PIC301 PIC302 
+COC3 
+PIC401 PIC402 
+COC4 
+PIC501 
+PIC502 
+COC5 
+PIC601 
+PIC602 
+COC6 
+PIC701 
+PIC702 
+COC7 
+PIC801 PIC802 
+COC8 
+PIC901 PIC902 
+COC9 
+PIC1001 PIC1002 
+COC10 
+PIC1101 
+PIC1102 
+COC11 
+PIC1201 PIC1202 
+COC12 
+PIC1301 
+PIC1302 
+COC13 
+PIC1401 
+PIC1402 
+COC14 
+PIC1501 PIC1502 
+COC15 
+PIC1601 PIC1602 
+COC16 
+PIC1701 PIC1702 
+COC17 
+PIC1801 PIC1802 
+COC18 
+PIC1901 
+PIC1902 COC19 
+PIC2001 PIC2002 
+COC20 
+PIC2101 PIC2102 
+COC21 
+PIC2201 PIC2202 
+COC22 
+PIC2301 PIC2302 
+COC23 
+PIC2401 PIC2402 
+COC24 
+PIC2501 PIC2502 
+COC25 
+PIC2601 
+PIC2602 
+COC26 
+PIC2701 PIC2702 
+COC27 
+PIC2801 PIC2802 
+COC28 
+PIC2901 PIC2902 
+COC29 
+PIC3001 PIC3002 
+COC30 
+PIC3101 PIC3102 
+COC31 
+PIC3201 PIC3202 
+COC32 
+PIC3301 PIC3302 
+COC33 
+PIC3401 PIC3402 
+COC34 
+PIC3501 
+PIC3502 COC35 
+PID101 PID102 
+COD1 
+PID201 
+PID202 
+COD2 
+PID301 
+PID302 
+COD3 
+PID401 PID402 
+COD4 
+PID701 PID702 
+COD7 
+PID801 PID802 
+COD8 
+PID90A PID90C 
+COD9 
+PID1001 PID1002 
+COD10 
+PIF101 PIF102 
+COF1 
+PIF201 PIF202 
+COF2 
+PIFB101 PIFB102 
+COFB1 
+PIJ101 PIJ102 PIJ103 
+COJ1 
+PIJ201 
+PIJ202 
+COJ2 
+PIJ30N 
+PIJ30P 
+COJ3 
+PIJ40A10B12 
+PIJ40A40B9 
+PIJ40A5 
+PIJ40A6 
+PIJ40A7 
+PIJ40A8 
+PIJ40B10A12 
+PIJ40B40A9 
+PIJ40B5 
+PIJ40B6 
+PIJ40B7 
+PIJ40B8 
+PIJ40SH1 
+PIJ40SH2 
+PIJ40SH3 
+PIJ40SH4 
+COJ4 
+PIJ501 PIJ502 
+PIJ503 PIJ504 
+COJ5 
+PIJ6001 PIJ6002 
+PIJ6003 PIJ6004 
+PIJ6005 PIJ6006 
+PIJ6007 PIJ6008 
+PIJ6009 PIJ6010 
+PIJ6011 PIJ6012 
+PIJ6013 PIJ6014 
+PIJ6015 PIJ6016 
+PIJ6017 PIJ6018 
+PIJ6019 PIJ6020 
+PIJ6021 PIJ6022 
+PIJ6023 PIJ6024 
+PIJ6025 PIJ6026 
+PIJ6027 PIJ6028 
+PIJ6029 PIJ6030 
+PIJ6031 PIJ6032 
+PIJ6033 PIJ6034 
+PIJ6035 PIJ6036 
+PIJ6037 PIJ6038 
+PIJ6039 PIJ6040 
+COJ6 
+PIL101 PIL102 
+COL1 
+PIL201 PIL202 
+COL2 
+PIQ101 PIQ102 PIQ103 
+PIQ104 
+PIQ105 
+COQ1 
+PIQ201 PIQ202 PIQ203 
+PIQ204 
+PIQ205 
+COQ2 
+PIR101 PIR102 
+COR1 
+PIR201 PIR202 
+COR2 
+PIR301 PIR302 
+COR3 
+PIR401 PIR402 
+COR4 
+PIR501 PIR502 
+COR5 
+PIR601 PIR602 COR6 
+PIR701 PIR702 
+COR7 
+PIR801 PIR802 
+COR8 
+PIR901 
+PIR902 
+COR9 
+PIR1001 
+PIR1002 
+COR10 
+PIR1101 
+PIR1102 
+COR11 
+PIR1201 PIR1202 
+COR12 
+PIR1301 PIR1302 
+COR13 
+PIR1401 PIR1402 
+COR14 
+PIR1501 
+PIR1502 
+COR15 
+PIR1601 PIR1602 
+COR16 
+PIR1901 PIR1902 
+COR19 
+PIR2001 PIR2002 
+COR20 
+PIR2101 PIR2102 
+COR21 
+PIR2201 
+PIR2202 
+COR22 
+PIR2301 
+PIR2302 
+COR23 
+PIR2401 PIR2402 
+COR24 
+PIR2501 PIR2502 
+COR25 
+PIR2601 PIR2602 
+COR26 
+PIR2701 PIR2702 
+COR27 
+PIR2801 PIR2802 
+COR28 
+PITP101 
+COTP1 
+PITP201 
+COTP2 
+PITP301 
+COTP3 
+PITP401 
+COTP4 
+PITP501 
+COTP5 
+PITP601 
+COTP6 
+PITP701 
+COTP7 
+PITP801 
+COTP8 
+PITP901 
+COTP9 
+PIU101 
+PIU102 
+PIU103 
+PIU104 
+PIU105 
+PIU106 
+PIU107 
+PIU108 
+PIU109 
+PIU1010 
+PIU1011 
+PIU1012 PIU1013 
+PIU1014 
+PIU1015 
+PIU1016 
+PIU1017 
+PIU1018 
+PIU1019 
+PIU1020 
+PIU1021 
+PIU1022 
+PIU1023 
+PIU1024 
+COU1 
+PIU201 
+PIU202 
+PIU203 
+PIU204 
+PIU205 
+PIU206 
+PIU207 
+PIU208 
+PIU209 
+PIU2010 
+PIU2011 
+PIU2012 
+PIU2013 
+PIU2014 
+COU2 
+PIU301 
+PIU302 
+PIU303 
+PIU304 
+PIU305 
+PIU306 
+PIU307 
+PIU308 
+PIU309 
+PIU3010 
+PIU3011 
+PIU3012 
+COU3 
+PIU401 
+PIU402 
+PIU403 
+PIU404 
+PIU4013 
+PIU4014 
+PIU4015 
+PIU4016 
+COU4A 
+PIU405 
+PIU406 
+PIU407 
+PIU408 
+PIU409 
+PIU4010 
+PIU4011 
+PIU4012 
+COU4B 
+PIU501 
+PIU502 PIU503 
+PIU504 
+PIU505 PIU506 
+COU5 
+PIU601 
+PIU602 
+PIU603 
+PIU604 
+PIU605 
+PIU606 
+PIU607 
+PIU608 
+PIU609 
+PIU6010 
+PIU6011 
+PIU6012 
+PIU6013 
+PIU6014 
+PIU6015 
+PIU6016 
+PIU6017 
+PIU6018 
+PIU6019 
+PIU6020 
+PIU6021 
+PIU6022 
+PIU6023 
+PIU6024 
+PIU6025 
+PIU6026 
+PIU6027 
+PIU6028 
+PIU6029 
+PIU6030 
+PIU6031 
+COU6 
+PIU701 
+PIU702 
+PIU703 
+PIU704 
+PIU705 
+COU7 
+PIU801 
+PIU802 
+PIU803 
+PIU804 
+PIU805 
+PIU806 
+PIU807 
+PIU808 
+PIU809 PIU8010 
+PIU8011 
+COU8 
+PIU901 
+PIU902 PIU903 
+PIU904 
+PIU905 PIU906 
+COU9 
+PIU1001 
+PIU1002 PIU1003 
+PIU1004 PIU1005 
+PIU1006 
+COU10 
+PIU1101 
+PIU1102 PIU1103 
+PIU1104 PIU1105 
+PIU1106 
+COU11 
+PIC3101 
+PIFB101 
+PIR2602 
+PIU1005 
+PIU1006 
+NL3V30GNSS 
+PIC501 PIC601 PIC701 
+PIC901 
+PIC1001 
+PIC3401 
+PIR501 
+PIR601 
+PIR701 
+PIR2802 
+PIU205 
+PIU208 
+PIU303 
+PIU309 
+PIU3010 
+PIU1105 
+PIU1106 
+NL3V30IMU 
+PIC1101 
+PIC2601 
+PIC3001 
+PIC3202 
+PIC3301 
+PIC3502 
+PID201 
+PIR802 
+PIR902 PIR1002 
+PIR1601 
+PIR2001 
+PIR2502 PIR2601 
+PIR2702 PIR2801 
+PITP801 
+PIU402 
+PIU705 
+PIU1001 
+PIU1101 
+NL3V30SENS 
+PIJ502 
+PIJ504 
+PIJ6002 
+PIJ6004 
+NL5V0JETSON0HDR 
+PIC2001 
+PIC2101 
+PIC2201 
+PIC2301 
+PIC2402 
+PIC2501 
+PIJ501 
+PIJ503 
+PIL202 
+PIR1401 
+PIR1901 
+PITP701 
+PIU609 
+PIU701 
+PIU703 
+NL5V0SYS 
+PIBT102 
+PIR1101 
+PIU4014 
+NLBT10POS 
+PIC1902 
+PIU606 NLBUCK0BOOT 
+PIR1202 
+PIR1301 
+PIU6018 
+NLBUCK0EN 
+PIC2401 
+PIR1402 
+PIR1502 
+PIU6012 
+NLBUCK0FB 
+PIC1901 
+PIL201 
+PIU601 
+PIU602 
+PIU603 
+PIU604 
+PIU605 
+NLBUCK0SW 
+PIC1801 
+PIU608 NLBUCK0VCC 
+PIC2701 
+PIR2101 
+PIR2201 
+PIU801 NLCH224K0VDD 
+PIBT101 
+PIC102 
+PIC202 
+PIC302 
+PIC402 
+PIC502 PIC602 PIC702 
+PIC802 
+PIC902 
+PIC1002 
+PIC1102 
+PIC1202 
+PIC1402 
+PIC1502 
+PIC1602 
+PIC1702 
+PIC1802 
+PIC2002 
+PIC2102 
+PIC2202 
+PIC2302 
+PIC2502 
+PIC2602 
+PIC2702 
+PIC2802 
+PIC3002 
+PIC3102 
+PIC3302 
+PIC3402 
+PID102 
+PID402 
+PID701 
+PID801 
+PID1002 
+PIJ102 PIJ103 
+PIJ202 
+PIJ30N 
+PIJ40A10B12 
+PIJ40B10A12 
+PIJ40SH1 
+PIJ40SH2 
+PIJ40SH3 
+PIJ40SH4 
+PIJ6006 
+PIJ6009 
+PIJ6014 
+PIJ6020 
+PIJ6025 
+PIJ6030 
+PIJ6034 
+PIJ6039 
+PIR1302 
+PIR1501 
+PIR2401 
+PIU1010 
+PIU1012 PIU1013 
+PIU1024 
+PIU206 
+PIU207 
+PIU302 
+PIU306 
+PIU308 
+PIU3011 
+PIU3012 
+PIU405 
+PIU406 
+PIU407 
+PIU408 
+PIU409 
+PIU4010 
+PIU4011 
+PIU4012 
+PIU4013 
+PIU502 
+PIU6013 
+PIU6014 
+PIU6015 
+PIU6017 
+PIU6019 
+PIU6024 
+PIU6025 
+PIU6026 
+PIU6027 
+PIU6028 
+PIU6029 
+PIU6030 
+PIU6031 
+PIU702 
+PIU8011 
+PIU902 
+PIU1002 
+PIU1102 
+PIJ6032 
+PIR102 PITP101 
+NLGNSS01PPS 
+PIJ6011 
+PIR2501 
+PIU1003 NLGNSS0PWR0EN 
+PIJ6015 
+PIU108 
+NLGNSS0RST0N 
+PIJ6008 
+PIR402 
+NLGNSS0RX0HOST0TX 
+PIJ201 
+PIU101 
+NLGNSS0SAFEBOOT0N 
+PIJ6010 
+PIR302 
+NLGNSS0TX0HOST0RX 
+PIJ6005 
+PIR1001 
+PIU4016 
+NLI2C0SCL 
+PIJ6003 
+PIR901 
+PIU4015 
+NLI2C0SDA 
+PIQ204 
+PIU905 NLIDEAL0B0GATE 
+PIC2902 
+PIU901 
+NLIDEAL0B0VCAP 
+PIQ104 PIU505 
+NLIDEAL0GATE 
+PIC1301 PIU501 
+NLIDEAL0VCAP 
+PIJ6024 
+PIR702 
+PIU2012 NLIMU0CS0N 
+PIJ6029 
+PITP301 
+PIU204 
+NLIMU0INT1 
+PIJ6031 
+PITP401 
+PIU209 
+NLIMU0INT2 
+PIJ6021 
+PIU201 
+NLIMU0MISO 
+PIJ6019 
+PIU2014 
+NLIMU0MOSI 
+PIJ6012 
+PIR2701 
+PIU1103 NLIMU0PWR0EN 
+PIJ6023 
+PIU2013 
+NLIMU0SCLK 
+PIC101 
+PIL101 PIR202 
+PIC301 
+PIC401 
+PIFB102 PIU1023 
+PIC801 PIU305 
+PIC3201 
+PIU1004 
+PIC3501 PIU1104 
+PID301 
+PIR1102 
+PID702 PIR1902 
+PID802 PIR2002 
+PID90A PIR2102 
+PIJ40A6 
+PIJ40A7 
+PIJ40A8 
+PIJ40B6 
+PIJ40B7 
+PIJ40B8 
+PIJ6001 
+PIJ6013 
+PIJ6016 
+PIJ6017 PIJ6018 
+PIJ6022 
+PIJ6026 
+PIJ6027 PIJ6028 
+PIJ6033 
+PIJ6035 PIJ6036 
+PIJ6037 PIJ6038 
+PIJ6040 
+PIR101 PIU103 
+PIR201 
+PIU109 
+PIR301 
+PIU1020 
+PIR401 
+PIU1021 
+PIR2301 
+PIU808 
+PIR2402 
+PIU809 
+PITP201 
+PIU104 
+PIU102 
+PIU105 
+PIU106 
+PIU107 
+PIU1014 
+PIU1015 
+PIU1016 
+PIU1017 
+PIU1018 
+PIU1019 
+PIU2010 
+PIU2011 
+PIU307 
+PIU401 
+PIU404 
+PIU607 
+PIU6010 
+PIU6011 
+PIU6023 
+PIU704 
+PIU802 
+PIU803 
+PIU804 
+PIU805 
+PID90C 
+PIU8010 NLPD0PG0N 
+PIR1602 
+PITP601 
+PIU6016 
+NLPG05V 
+PID101 
+PIJ101 
+PIL102 
+PIU1011 
+NLRF0ANT 
+PIJ6007 
+PIR801 PIU403 
+NLRTC0INT0N 
+PIR502 
+PIU203 
+PIU301 
+NLSHUB0SCL 
+PIR602 
+PIU202 
+PIU304 
+NLSHUB0SDA 
+PIJ40A5 
+PIU807 
+NLUSBC0CC1 
+PIJ40B5 
+PIU806 NLUSBC0CC2 
+PIC2801 PIC2901 
+PID1001 
+PIF201 
+PIQ201 PIQ202 PIQ203 
+PITP901 
+PIU903 
+PIU906 
+NLUSBC0FUSED 
+PIF202 
+PIJ40A40B9 
+PIJ40B40A9 
+PIR2202 
+PIR2302 
+NLUSBC0IN 
+PIC201 
+PID202 PID302 
+PIU1022 
+NLV0BCKP 
+PIC1401 
+PIC1501 
+PIC1601 
+PIC1701 
+PIQ105 
+PIQ205 
+PIR1201 
+PITP501 
+PIU504 
+PIU6020 
+PIU6021 
+PIU6022 
+PIU904 
+NLV0BUS 
+PIC1201 
+PIC1302 
+PID401 PIF102 
+PIQ101 PIQ102 PIQ103 
+PIU503 
+PIU506 
+NLV0FUSED 
+PIF101 
+PIJ30P 
+NLVBATT0IN</code></pre>
+</div>
+    <nav class="pcn-pager" aria-label="Sibling document navigation"><a class="pcn-pager-link" href="rtqi-jetson-hat-pick-place.html"><span class="pcn-pager-dir">← Previous in Jetson HAT Archive</span><span class="pcn-pager-title">Pick &amp; Place (Rev2 CPL)</span></a><a class="pcn-pager-link pcn-next" href="rtqi-jetson-hat-drc-report.html"><span class="pcn-pager-dir">Next in Jetson HAT Archive →</span><span class="pcn-pager-title">Altium DRC Report</span></a></nav>
+    
+    <footer>RTQI_IIITS Portal • Jetson HAT Schematic Sheet Data (A3) • <a href="../../reports.html">Back to Docs Library</a> • <a href="../../../index.html">Home</a></footer>
+  </div></main>
+</div>
+<script src="../../../assets/js/search-index.js"></script>
+<script src="../../../assets/js/nav-tree.js"></script>
+<script src="../../../assets/js/portal-core.js"></script>
+<script src="../../../assets/js/app.js"></script>
+</body>
+</html>

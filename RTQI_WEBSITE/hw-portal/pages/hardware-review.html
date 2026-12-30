@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rev2_Prod Hardware Review · RTQI Docs</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="rtqi-master-bridge" aria-label="RTQI Master Hub navigation">
+  <div class="rtqi-master-bridge-inner">
+    <div class="rtqi-bridge-links">
+      <span class="rtqi-bridge-label">RTQI_IIITS Hub</span>
+      <a class="bridge-home" href="../../index.html">← Master Home</a>
+    </div>
+    <div class="rtqi-bridge-links">
+      <a href="../../sw-portal/index.html">SW Portal</a>
+      <a href="../../pages/evaluation.html">RPi 5 vs Jetson</a>
+      <a href="../../pages/rpi5-4gb-plan.html">RPi 5 (4 GB)</a>
+      <a href="../../pages/hardware.html">RPi5_HAT Gallery</a>
+      <a href="../../pages/budget.html">Budget (INR)</a>
+      <a href="../../pages/reports.html">All Docs</a>
+    </div>
+  </div>
+</nav>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">RTQI HW</span>
+      <span>Hardware Portal</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li class="nav-item"><a class="nav-link" href="../index.html">Overview</a></li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn active" type="button">Hardware ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5 HAT V4 — Low-Cost (6)</div>
+          <a href="../pages/rpi5-hat-v4.html">V4 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v4-hardware-review.html">V4 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v4-bringup-guide.html">V4 14 Test Pads &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v4-verification.html">V4 KiCad Verification (21/21)</a>
+          <a href="../pages/rpi5-hat-v4-bom-budget.html">V4 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v4-config-fab.html">V4 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">RPi5 HAT V3 — Isolated (6)</div>
+          <a href="../pages/rpi5-hat-v3.html">V3 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v3-hardware-review.html">V3 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v3-bringup-guide.html">V3 60 Test Points &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v3-verification.html">V3 KiCad Verification (23/23)</a>
+          <a href="../pages/rpi5-hat-v3-bom-budget.html">V3 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v3-config-fab.html">V3 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">HW Portal Core (6)</div>
+          <a href="../pages/hardware-discovery.html">Phase 0 Hardware Discovery</a>
+          <a href="../pages/hardware-review.html" class="active" aria-current="page">Rev2_Prod Hardware Review</a>
+          <a href="../pages/schematic-circuit-analysis.html">Schematic &amp; DNP Analysis</a>
+          <a href="../pages/pcb-mechanical-fit.html">PCB Dimensions &amp; Jetson Fit</a>
+          <a href="../pages/jetson-bringup.html">Jetson Nano B01 Bring-up</a>
+          <a href="../pages/migration.html">Pi to Jetson Migration</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Architecture ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Portal Architecture (3)</div>
+          <a href="../pages/architecture.html">System Architecture</a>
+          <a href="../pages/srs-hrs.html">SRS &amp; HRS Specification</a>
+          <a href="../pages/diagrams.html">Diagrams &amp; Studio Renders</a>
+          <div class="nav-dropdown-group">Full Web Editions (2)</div>
+          <a href="../../pages/docs/planning/pothole-detection-system-engineering-documentation.html">Full Engineering Spec (Web)</a>
+          <a href="../../pages/docs/planning/pothole-detection-system-technical-workbook.html">29-Sheet Workbook (Formula-Eval)</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Delivery ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Execution &amp; Data (3)</div>
+          <a href="../pages/roadmap.html">14-Stage Roadmap &amp; Status</a>
+          <a href="../pages/execution-guide.html">Project Execution Guide</a>
+          <a href="../pages/workbook.html">Technical Workbook (29 Sheets)</a>
+          <div class="nav-dropdown-group">Costing &amp; Planning</div>
+          <a href="../../pages/budget.html">Budget &amp; Costing (INR)</a>
+          <a href="../../pages/planning.html">Planning &amp; Roadmap Summary</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">RPi5 Docs ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5_HAT Engineering (14)</div>
+          <a href="../../pages/docs/hardware/rpi5-hardware-review.html">RPi 5 Hardware Design Review</a>
+          <a href="../../pages/docs/hardware/rpi5-bringup.html">RPi 5 HAT Bring-Up Guide</a>
+          <a href="../../pages/docs/hardware/jetson-to-rpi5-migration.html">Jetson → RPi 5 Migration Matrix</a>
+          <a href="../../pages/docs/hardware/schematic-circuit-analysis.html">Schematic Circuit Analysis &amp; DNP</a>
+          <a href="../../pages/docs/hardware/test-report-and-poc.html">Hardware Test Report &amp; POC</a>
+          <a href="../../pages/docs/hardware/circuit-test-results.html">Circuit Test Results (23/25 · 2 Warn)</a>
+          <a href="../../pages/docs/hardware/final-integrity-report.html">Final Board Integrity (10/10)</a>
+          <a href="../../pages/docs/hardware/build-2layer-report.html">2-Layer PCB Build Report</a>
+          <a href="../../pages/docs/hardware/upgrade-v2-report.html">HAT Design Upgrade v2 Report</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-bom.html">RPi5_HAT Rev1 BOM (98 Rows)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-cpl.html">RPi5_HAT Pick &amp; Place (CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-poc.html">RPi5_HAT Driver POC (Python)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-dts.html">RPi5_HAT Device Tree Overlay</a>
+          <a href="../../pages/docs/hardware/eeprom-settings.html">CAT24C32 EEPROM Settings</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">3D &amp; Archive ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Interactive 3D Viewers (4)</div>
+          <a href="../3D/RTQI_RPi5_V4_3D_Viewer.html">V4 3D Viewer (Low-Cost)</a>
+          <a href="../3D/RTQI_RPi5_V3_3D_Viewer.html">V3 3D Viewer (Isolated)</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">Rev2 Std 3D Viewer</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Rev2 Zoned 3D Viewer</a>
+          <div class="nav-dropdown-group">Jetson HAT Archive (8)</div>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-bom-xlsx.html">Production BOM (Rev2 XLSX)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-bom.html">KiCad BOM (Rev2_Prod)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-pick-place.html">Pick &amp; Place (Rev2 CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-schematic-pdf.html">A3 Schematic Data</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-drc-report.html">Altium DRC Report</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-drc.html">KiCad DRC Evidence</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-npth-drill.html">NPTH Mounting Holes (Drill)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-fidelity-audit.html">Net Fidelity Audit</a>
+        </div>
+      </li>
+    </ul>
+    <div class="header-actions">
+      <button class="search-trigger" id="search-trigger" type="button">Search <span class="kbd-hint">Ctrl+K</span></button>
+      <button class="theme-toggle" id="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">Dark Mode</button>
+      <button class="menu-toggle" id="menu-toggle" type="button">Menu</button>
+    </div>
+  </div>
+</header>
+  <div class="doc-layout">
+<aside class="doc-sidebar">
+  <div class="sidebar-heading">On This Page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#scope-and-evidence">Scope and evidence</a></li>
+<li class="toc-h2"><a href="#review-findings">Review findings</a></li>
+<li class="toc-h2"><a href="#j6-jetson-header-pinout">J6 Jetson header pinout</a></li>
+<li class="toc-h3"><a href="#other-connectors-and-test-points">Other connectors and test points</a></li>
+<li class="toc-h2"><a href="#circuit-analysis">Circuit analysis</a></li>
+<li class="toc-h3"><a href="#input-protection-supply-selection-and-regulation">Input protection, supply selection and regulation</a></li>
+<li class="toc-h3"><a href="#u2-ism330dhcx-accelerometer-and-gyroscope">U2 ISM330DHCX accelerometer and gyroscope</a></li>
+<li class="toc-h3"><a href="#u3-iis2mdc-magnetometer">U3 IIS2MDC magnetometer</a></li>
+<li class="toc-h3"><a href="#u4-ds3231-rtc-and-shared-backup-source">U4 DS3231 RTC and shared backup source</a></li>
+<li class="toc-h3"><a href="#u1-neo-f10n-gnss-and-rf">U1 NEO-F10N GNSS and RF</a></li>
+<li class="toc-h2"><a href="#layout-and-bench-verification">Layout and bench verification</a></li></ul>
+</aside>
+<main class="doc-main" id="main-content" tabindex="-1">
+  <div class="doc-toolbar"><div class="breadcrumbs"><a href="../index.html">Home</a> / Hardware / Rev2_Prod Hardware Review</div><button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button></div>
+  <h1 id="rtqi-jetson-hat-hardware-review">RTQI Jetson HAT hardware review</h1>
+<!-- RTQI_VISUAL_ENHANCEMENT_START -->
+<div class="visual-section">
+  <h2>Power Path &amp; 3D PCB Visuals</h2>
+  <div class="chart-card">
+    <h3>Rev2_Prod Power Path &amp; UVLO Flow</h3>
+    <p class="chart-subtitle">USB-C PD (15 V) + XT30 (3S) -> Ideal Diode ORing (V_BUS) -> LM76005 Buck (~11.38 V UVLO) -> J5 Shunts</p>
+    <svg viewBox="0 0 820 185" role="img" aria-label="RTQI HAT Power Path Block Diagram">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+  <!-- USB-C PD -->
+  <rect x="12" y="18" width="145" height="58" rx="8" fill="#0f766e" fill-opacity="0.12" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="84" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">J4 USB-C PD</text>
+  <text x="84" y="60" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.8">CH224K -> 15 V</text>
+
+  <!-- XT30 3S -->
+  <rect x="12" y="104" width="145" height="58" rx="8" fill="#0284c7" fill-opacity="0.12" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="84" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">J3 XT30 (3S / DC)</text>
+  <text x="84" y="146" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.8">11.4 V - 16.8 V</text>
+
+  <!-- Arrows to Ideal Diode -->
+  <line x1="157" y1="47" x2="208" y2="75" stroke="#0d9488" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="157" y1="133" x2="208" y2="105" stroke="#0d9488" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Ideal Diode ORing -->
+  <rect x="212" y="56" width="145" height="68" rx="8" fill="#6366f1" fill-opacity="0.12" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="284" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Ideal Diode ORing</text>
+  <text x="284" y="100" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.8">Shared V_BUS (67 uF)</text>
+
+  <line x1="357" y1="90" x2="404" y2="90" stroke="#0d9488" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Buck Regulator -->
+  <rect x="408" y="56" width="160" height="68" rx="8" fill="#d97706" fill-opacity="0.14" stroke="#d97706" stroke-width="1.5"/>
+  <text x="488" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">5 V Buck (LM76005)</text>
+  <text x="488" y="100" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.8">UVLO Start ~11.38 V</text>
+
+  <line x1="568" y1="90" x2="615" y2="90" stroke="#0d9488" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- 5V_SYS & J5 -->
+  <rect x="619" y="24" width="185" height="58" rx="8" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1.5"/>
+  <text x="711" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">HAT 3.3 V LDOs</text>
+  <text x="711" y="66" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.8">IMU, Mag, RTC, GNSS</text>
+
+  <rect x="619" y="100" width="185" height="62" rx="8" fill="#ef4444" fill-opacity="0.12" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="711" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">J5 Shunts -> J6 Pins 2/4</text>
+  <text x="711" y="142" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.8">OPEN for Dual-Supply Bench</text>
+</svg>
+  </div>
+  <div class="chart-grid">
+    <figure class="figure-embed">
+  <img src="../assets/previews/RTQI_Jetson_HAT_Top.png" alt="RTQI HAT Top 3D View">
+  <figcaption class="figure-caption">
+    <span><strong>RTQI HAT Top 3D View</strong> — J4 USB-C, J3 XT30, J5 shunts, U1 GNSS, U2 IMU, U4 RTC.</span>
+    <span>Click image to zoom</span>
+  </figcaption>
+</figure>
+    <figure class="figure-embed">
+  <img src="../assets/previews/RTQI_Jetson_HAT_Bottom.png" alt="RTQI HAT Bottom 3D View">
+  <figcaption class="figure-caption">
+    <span><strong>RTQI HAT Bottom 3D View</strong> — Bottom-mounted J6 40-pin Samtec receptacle.</span>
+    <span>Click image to zoom</span>
+  </figcaption>
+</figure>
+  </div>
+</div>
+<!-- RTQI_VISUAL_ENHANCEMENT_END -->
+
+<p>The RTQI HAT is an Altium design for the NVIDIA Jetson Nano 4 GB Developer Kit with the B01 carrier. It gives the Jetson a six-axis accelerometer and gyroscope over SPI, a three-axis magnetometer behind the IMU’s sensor hub, a battery-backed real-time clock over I²C, and a dual-band GNSS receiver over UART with a separate time-pulse output. The HAT also has an optional path to supply the Jetson’s 5 V header rail.</p>
+<p>For first bring-up, leave both J5 shunts open, power the Jetson through its normal carrier input, and power the HAT separately with a compatible 15 V USB-C PD source or a regulated, current-limited bench supply set to about 12.5 V at J3. Verify the HAT rails before mating it to the Jetson. The buck needs about **11.38 V on <code>V_BUS</code> to start**, so a 3S pack can have usable charge left and still fail to restart the board. A USB-C source that stays at 5 V cannot start the buck. See <a href="jetson-bringup.html">Jetson setup and Python examples</a>.</p>
+<h2 id="scope-and-evidence">Scope and evidence</h2>
+<p>The review covers <code>Rev2_Prod</code> at repository revision <code>2f30270</code>, using the exported schematic plus the native PCB’s component, pad, net, track and stack data. The schematic and PCB are the authority for connectivity. The production variant and production BOM govern assembly changes. The circuit behavior below comes from the design and manufacturer documentation. Rail limits under Jetson load, RF impedance, thermal performance, and software behavior on physical hardware still require bench verification.</p>
+<div class="table-wrap"><table><thead><tr><th>Repository evidence</th><th>What it establishes</th></tr></thead><tbody><tr><td><a href="../../pages/docs/hardware/rtqi-jetson-hat-schematic-pdf.html">Schematic PDF</a> and <span class="eda-ref" title="Altium EDA source (.SchDoc) archived in RTQI_HW/JETSON-HAT — not served as raw download">Altium schematic</span></td><td>Circuit functions, component values, net names and schematic connector numbering</td></tr><tr><td><span class="eda-ref" title="Altium EDA source (.PcbDoc) archived in RTQI_HW/JETSON-HAT — not served as raw download">Altium PCB</span></td><td>Routed pad-to-net assignments, geometric orientation, layers and footprints</td></tr><tr><td><span class="eda-ref" title="Altium project file (.PrjPcb) archived in RTQI_HW/JETSON-HAT — not served as raw download">Project variant</span> and <a href="../../pages/docs/hardware/rtqi-jetson-hat-bom-xlsx.html">production BOM</a></td><td><code>Rev2_Prod</code> omits the R26/R28 rail bypass links and the TP1–TP9 assembly placements. The test-point copper footprints remain in the PCB.</td></tr><tr><td><a href="../../pages/docs/hardware/rtqi-jetson-hat-pick-place.html">Production pick-and-place</a> and <a href="../../pages/docs/hardware/rtqi-jetson-hat-drc-report.html">DRC export</a></td><td>J6 is assembled on the bottom. The committed DRC reports zero violations for the configured rules on 17 December 2026.</td></tr></tbody></table></div>
+<p>The PCB has 103 designators. The production BOM, SimpleBOM CSV and pick-and-place agree on the 92 placements. The 11 PCB-only designators match the variant omissions. The pick-and-place header still records the earlier revision <code>0df4e08</code>.</p>
+<h2 id="review-findings">Review findings</h2>
+<div class="table-wrap"><table><thead><tr><th>Priority</th><th>Finding</th><th>Verification or action</th></tr></thead><tbody><tr><td>High</td><td>J5 directly joins the HAT buck output to the Jetson’s 5 V rail. There is no second ideal diode or current limiter between the joined rails.</td><td>Use both shunts open when the HAT and Jetson have separate supplies. Install both shunts only when intentionally supplying the Jetson from the validated HAT 5 V rail and its other power inputs are disconnected.</td></tr><tr><td>High</td><td>The 3S input has an estimated buck start threshold of 11.38 V on <code>V_BUS</code>. Running cutoff depends on the actual buck threshold and load.</td><td>Sweep the input up and down under representative load. Validate pack sag and restart behavior. Use a protected 3S pack with cell-level protection and a suitable external charger.</td></tr><tr><td>High</td><td>J4 needs a PD source that supplies an adequate 15 V contract. The buck&#x27;s 5 A device rating does not establish the current available at the Jetson header.</td><td>Verify negotiated voltage and source current rating. Measure loaded J6 voltage, startup sag, and heating of the buck, inductor, copper transitions, shunts and header before relying on HAT power for the Jetson.</td></tr><tr><td>Medium</td><td>On USB-C insertion, Q2&#x27;s forward body diode can charge the nominal 67 µF bulk capacitance on <code>V_BUS</code> before a PD contract.</td><td>Check plug-in current, VBUS droop and negotiation repeatability with <code>V_BUS</code> initially discharged and with the intended supplies and cables. <a href="https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf#page=17">TI LM74700-Q1 datasheet, startup inrush</a></td></tr><tr><td>High</td><td>The switched sensor interfaces are wired directly to Jetson pins. Host outputs or pull-ups can feed an unpowered sensor, and an active HAT can present signals to an unpowered Jetson.</td><td>Keep the sensor rails on for ordinary use. Establish safe pin states and verify off-state leakage before testing independent rail shutdown or power sequencing. Disable UART console output, and place the UART TX, reset and SPI outputs in the appropriate high-impedance state before switching their respective sensor rails off.</td></tr><tr><td>Medium</td><td>J1 carries DC antenna bias on its center conductor. Its LNA supply path lacks a separate antenna supervisor and has only R2 as the external series limiter.</td><td>Use a compatible antenna or DC block. Verify antenna current and GNSS supply behavior with the intended cable. Avoid a DC short at the connector.</td></tr><tr><td>Medium</td><td>The assembled GNSS ordering name is <code>NEO-F10N-01B</code>, while the library and footprint names carry <code>-00B</code>.</td><td>Match the purchased module’s full ordering suffix and firmware capabilities to the u-blox documentation. Confirm GNSS output, fix acquisition and time pulse on the fitted unit.</td></tr><tr><td>Medium</td><td>Board-level offsets and switching-load effects can affect magnetic heading.</td><td>Compare magnetic readings with the final mechanics, current-carrying leads and representative loads installed. Calibrate offsets, scale and sensor-axis alignment before deriving heading.</td></tr></tbody></table></div>
+<h2 id="j6-jetson-header-pinout">J6 Jetson header pinout</h2>
+<p>These are <strong>physical 40-pin positions</strong>. Directions are relative to the Jetson, with <code>I/O</code> for bidirectional lines. The design uses nominal 3.3 V logic at the signals in the table. The 5 V and ground rows are power connections.</p>
+<p>J6 is the bottom-mounted Samtec <code>ESQ-120-44-G-D</code> receptacle. Looking through the board from the <strong>component side</strong>, with the large notch above and the PCB’s positive X direction to the right, pin 1 is the square pad near the lower end of J6, toward J5. Its center is about <code>(116.662, 47.269)</code> mm in the Altium PCB coordinate system. Odd pins occupy the right, outside column. Even pins occupy the left, inside column. Pin 2 is at <code>(114.122, 47.269)</code> mm and rows increase upward at 2.54 mm pitch. A view from the mating side mirrors the columns. Match physical pin 1 on both boards and check clearance before mating them. <a href="https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit">NVIDIA Nano Developer Kit setup</a></p>
+<div class="table-wrap"><table><thead><tr><th>Pin</th><th>HAT net and role</th><th>Pin</th><th>HAT net and role</th></tr></thead><tbody><tr><td>1</td><td>NC</td><td>2</td><td><code>5V_JETSON_HDR</code> via J5</td></tr><tr><td>3</td><td><code>I2C_SDA</code> · I/O · U4 RTC</td><td>4</td><td><code>5V_JETSON_HDR</code> via J5</td></tr><tr><td>5</td><td><code>I2C_SCL</code> · out · U4 RTC clock</td><td>6</td><td>GND</td></tr><tr><td>7</td><td><code>RTC_INT_N</code> · in · open-drain RTC alarm or square wave</td><td>8</td><td><code>GNSS_RX_HOST_TX</code> · out · Jetson TX to U1 RX</td></tr><tr><td>9</td><td>GND</td><td>10</td><td><code>GNSS_TX_HOST_RX</code> · in · U1 TX to Jetson RX</td></tr><tr><td>11</td><td><code>GNSS_PWR_EN</code> · out when used · active-high U10 enable</td><td>12</td><td><code>IMU_PWR_EN</code> · out when used · active-high U11 enable</td></tr><tr><td>13</td><td>NC</td><td>14</td><td>GND</td></tr><tr><td>15</td><td><code>GNSS_RST_N</code> · out when used · active-low U1 reset</td><td>16</td><td>NC</td></tr><tr><td>17</td><td>NC</td><td>18</td><td>NC</td></tr><tr><td>19</td><td><code>IMU_MOSI</code> · out · SPI data to U2</td><td>20</td><td>GND</td></tr><tr><td>21</td><td><code>IMU_MISO</code> · in · SPI data from U2</td><td>22</td><td>NC</td></tr><tr><td>23</td><td><code>IMU_SCLK</code> · out · SPI clock</td><td>24</td><td><code>IMU_CS_N</code> · out · active-low SPI chip select</td></tr><tr><td>25</td><td>GND</td><td>26</td><td>NC</td></tr><tr><td>27</td><td>NC</td><td>28</td><td>NC</td></tr><tr><td>29</td><td><code>IMU_INT1</code> · in · programmable U2 interrupt</td><td>30</td><td>GND</td></tr><tr><td>31</td><td><code>IMU_INT2</code> · in · programmable U2 interrupt</td><td>32</td><td><code>GNSS_1PPS</code> · in · U1 TIMEPULSE</td></tr><tr><td>33</td><td>NC</td><td>34</td><td>GND</td></tr><tr><td>35</td><td>NC</td><td>36</td><td>NC</td></tr><tr><td>37</td><td>NC</td><td>38</td><td>NC</td></tr><tr><td>39</td><td>GND</td><td>40</td><td>NC</td></tr></tbody></table></div>
+<p><code>NC</code> means the physical connector position has no HAT net. The usual Jetson 3.3 V supply positions 1 and 17 are open on the HAT. Pins 27 and 28 are also open, so the HAT provides no identification EEPROM path on those pins.</p>
+<h3 id="other-connectors-and-test-points">Other connectors and test points</h3>
+<div class="table-wrap"><table><thead><tr><th>Ref.</th><th>Connector and pin assignments</th><th>Handling</th></tr></thead><tbody><tr><td>J1</td><td>U.FL, pin 1 <code>RF_ANT</code>, pins 2/3 GND</td><td>Center conductor carries L1/L5 RF and DC bias from <code>VCC_RF</code>.</td></tr><tr><td>J2</td><td>1 <code>GNSS_SAFEBOOT_N</code>, 2 GND</td><td>Leave open for normal startup. Pin 1 is toward the notch end in the stated component-side orientation. The module internally couples SAFEBOOT_N to TIMEPULSE through 1 kΩ. Follow the u-blox service procedure when using this jumper.</td></tr><tr><td>J3</td><td>XT30, <code>P</code> is <code>VBATT_IN</code>, <code>N</code> is GND</td><td><code>P</code> is the square, lower pad in the stated view. Check mating cable polarity against P and N.</td></tr><tr><td>J4</td><td>USB-C, VBUS pairs <code>A4/B9</code> and <code>B4/A9</code> to <code>USBC_IN</code>, A5 CC1, B5 CC2, GND pairs <code>A1/B12</code> and <code>B1/A12</code> and the shell to GND</td><td>USB-C PD power input. Connector D+, D− and SBU pins are open on the HAT.</td></tr><tr><td>J5</td><td><code>5V SEL</code>, pins 1/3 <code>5V_SYS</code>, pins 2/4 <code>5V_JETSON_HDR</code></td><td>From the component side, the lower row is 1 outside and 2 inboard. The upper row is 3 outside and 4 inboard. Fit <strong>both</strong> across-row shunts 1–2 and 3–4 for HAT-supplied Jetson power, as marked on the silkscreen. A same-column shunt does not join the rails.</td></tr><tr><td>BT1</td><td>Keystone <code>3034TR</code>, pad 2 <code>BT1_POS</code>, pad 1 GND</td><td>Accepts a compatible 20 mm cell, such as a 3 V CR2032. Match the holder’s positive contact and PCB markings. <a href="https://www.keystone-europe.com/wp-content/uploads/2025/08/battery-clips-contacts-holders.pdf">Keystone holder catalog</a></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Point</th><th>Net</th><th>Use</th></tr></thead><tbody><tr><td>TP1</td><td><code>GNSS_1PPS</code></td><td>U1 time pulse after R1, also on J6 pin 32</td></tr><tr><td>TP2</td><td>U1 <code>EXTINT</code> (<code>NetTP2_1</code>)</td><td>GNSS external interrupt or time-mark input, accessible at this pad</td></tr><tr><td>TP3, TP4</td><td><code>IMU_INT1</code>, <code>IMU_INT2</code></td><td>U2 interrupts, also on J6 pins 29 and 31</td></tr><tr><td>TP5</td><td><code>V_BUS</code></td><td>Common protected input to U6</td></tr><tr><td>TP6</td><td><code>PG_5V</code></td><td>U6 open-drain power-good with R16 pull-up to <code>3V3_SENS</code></td></tr><tr><td>TP7</td><td><code>5V_SYS</code></td><td>U6 output, HAT side of J5</td></tr><tr><td>TP8</td><td><code>3V3_SENS</code></td><td>U7 output and source for both switched sensor rails</td></tr><tr><td>TP9</td><td><code>USBC_FUSED</code></td><td>Post-F2 USB-C voltage, before Q2. Use a separate ground reference.</td></tr></tbody></table></div>
+<h2 id="circuit-analysis">Circuit analysis</h2>
+<h3 id="input-protection-supply-selection-and-regulation">Input protection, supply selection and regulation</h3>
+<pre><code class="language-mermaid">flowchart LR
+    B[&quot;J3 XT30&quot;] --&gt; F1[&quot;F1 5 A and D4 TVS&quot;] --&gt; Q1[&quot;U5 with Q1&quot;] --&gt; VBUS[&quot;V_BUS&quot;]
+    C[&quot;J4 USB-C&quot;] --&gt; F2[&quot;F2 5 A and D10 TVS&quot;] --&gt; Q2[&quot;U9 with Q2&quot;] --&gt; VBUS
+    PD[&quot;U8 CH224K requests 15 V&quot;] --- C
+    VBUS --&gt; U6[&quot;U6 LM76005 buck&quot;] --&gt; SYS[&quot;5V_SYS&quot;]
+    SYS --&gt; J5[&quot;J5 5V SEL&quot;] --&gt; J6[&quot;J6 pins 2 and 4&quot;]
+    SYS --&gt; U7[&quot;U7 TPS7A2033 LDO&quot;] --&gt; S[&quot;3V3_SENS&quot;]
+    S --&gt; U4[&quot;U4 RTC&quot;]
+    S --&gt; U10[&quot;U10 load switch&quot;] --&gt; U1[&quot;3V3_GNSS to U1&quot;]
+    S --&gt; U11[&quot;U11 load switch&quot;] --&gt; U23[&quot;3V3_IMU to U2 and U3&quot;]</code></pre>
+<ul>
+<li><strong>J3 path.</strong> F1 is a 5 A fuse. D4 is a bidirectional 28 V standoff TVS across the fused input. U5 <code>LM74700-Q1</code> drives Q1 <code>SQJA60EP</code> as an ideal diode from <code>V_FUSED</code> to <code>V_BUS</code>. The MOSFET stage provides reverse-current blocking and battery reverse-polarity protection for the downstream rail. <a href="https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf">TI LM74700-Q1 datasheet</a></li>
+<li><strong>J4 path.</strong> F2 and D10 provide corresponding fuse and transient protection. U9 and Q2 form the second ideal-diode path. U8 <code>CH224K</code> negotiates over CC1/CC2, with R22 of 1 kΩ feeding VDD, C27 of 1 µF decoupling it, R23 of 10 kΩ connecting the VBUS sense pin, and R24 of 56 kΩ on CFG1 selecting a 15 V request. U8’s DP and DM pins are tied to each other on <code>NetU8_4</code>, and J4’s data pins are open. The <code>PD_PG_N</code> output drives orange D9 through R21 when asserted low. Check TP9 for the actual negotiated voltage. At a nominal 3.3 V internal VDD, R22 dissipates about 137 mW at 15 V. Changing the PD request to 20 V would raise this estimate to 279 mW, exceeding R22’s 250 mW nominal rating. <a href="https://datasheet.lcsc.com/datasheet/pdf/4f12eebccb4eda2c0038806df0155265.pdf?productCode=C970725">WCH CH224DS1 Rev 2.1</a></li>
+<li><strong>Input ORing.</strong> The two ideal-diode paths feed a common <code>V_BUS</code>. The higher available input normally supplies the load, so a negotiated 15 V USB-C source normally takes over from a 3S pack. There is no fixed priority controller or battery charging circuit. Validate switchover under load if the application depends on uninterrupted power. <a href="https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf">TI LM74700-Q1 datasheet</a></li>
+<li><strong>5 V buck.</strong> U6 <code>LM76005</code> switches through L2, 6.8 µH. C14–C17 bypass <code>V_BUS</code>. C21–C23 provide three nominal 47 µF output capacitors, with less effective capacitance under DC bias. C19 is the 470 nF bootstrap capacitor, C18 bypasses the internal regulator, C20 bypasses BIAS, and C24 is the 47 pF feed-forward capacitor across R14. R14/R15 are 95.3 kΩ/24 kΩ, giving <code>1.006 × (1 + 95.3 / 24) ≈ 5.00 V</code> using TI’s typical feedback reference. Open RT and SS/TRK mean internal defaults of 400 kHz and 6.3 ms soft start. Grounded SYNC/MODE selects the light-load DCM/PFM behavior. D7 indicates <code>5V_SYS</code>. <a href="https://www.ti.com/lit/ds/symlink/lm76005.pdf">TI LM76005 datasheet</a></li>
+<li><strong>Battery restart threshold.</strong> R12 of 845 kΩ and R13 of 100 kΩ divide <code>V_BUS</code> into U6 EN. Ignoring leakage, resistor tolerance and upstream voltage drops, TI’s 1.204 V typical rising threshold gives <code>1.204 × 9.45 = 11.38 V</code>. The rising range from the IC threshold limits alone is approximately 10.77–11.81 V. TI’s electrical table implies about 9.96 V falling from its 150 mV typical hysteresis, while its design example gives a threshold that would imply about 9.36 V with these resistors. Measure the actual running cutoff under load. A 3S BMS remains responsible for cell-level cutoff and balancing. <a href="https://www.ti.com/lit/ds/symlink/lm76005.pdf">TI LM76005 datasheet</a></li>
+<li><strong>3.3 V rail and gates.</strong> U7 <code>TPS7A2033</code> derives <code>3V3_SENS</code> from <code>5V_SYS</code> and is rated for up to 300 mA subject to thermals. C25/C26 are 1 µF/2.2 µF input and output capacitors. D8 indicates the LDO rail. U10 and U11 are active-high <code>TPS22917</code> load switches. R25/R27 pull their respective enables up to <code>3V3_SENS</code> through 100 kΩ, so the design defaults to both switches on with the corresponding Jetson pins undriven. The 1 nF CT capacitors C32/C35 set the output rise, and QOD is tied to VOUT for discharge when off. R26/R28 are unpopulated 0 Ω bypass options. <a href="https://www.ti.com/product/TPS7A20">TI TPS7A20</a> and <a href="https://www.ti.com/lit/ds/symlink/tps22917.pdf">TI TPS22917 datasheet</a></li>
+</ul>
+<h3 id="u2-ism330dhcx-accelerometer-and-gyroscope">U2 ISM330DHCX accelerometer and gyroscope</h3>
+<p>U2 VDD and VDDIO use <code>3V3_IMU</code>, with C5/C6 of 100 nF and C7 of 10 µF. The primary host connection is 4-wire SPI. U2 pin 13 is SCLK, pin 14 is MOSI, pin 1 is MISO, and pin 12 is active-low CS with R7 of 100 kΩ to <code>3V3_IMU</code>. Pins 4 and 9 reach J6 and TP3/TP4 as INT1 and INT2. Auxiliary OIS pins 10 and 11 are open. The SPI identity is <code>WHO_AM_I = 0x6B</code> at register <code>0x0F</code>. A normal read can start with polling, then use an interrupt after the specific data-ready route and electrical mode are configured. This device provides acceleration and angular velocity. Orientation requires estimating it from those readings and, where applicable, a calibrated magnetic reference. <a href="https://www.st.com/resource/en/datasheet/ism330dhcx.pdf">ST ISM330DHCX datasheet</a></p>
+<h3 id="u3-iis2mdc-magnetometer">U3 IIS2MDC magnetometer</h3>
+<p>U2’s SCx/SDx pins 3/2 serve as the sensor-hub I²C master on <code>SHUB_SCL</code>/<code>SHUB_SDA</code>. R5/R6 pull the two lines up to <code>3V3_IMU</code> through 4.7 kΩ. U3’s CS is tied high for I²C, U3 VDD and VDDIO share <code>3V3_IMU</code>, and C8 of 220 nF connects its C1 pin to ground. U3 DRDY has no routed connection. U3 uses 7-bit address <code>0x1E</code> and returns <code>0x40</code> from <code>WHO_AM_I</code> at register <code>0x4F</code>. The Jetson configures sensor-hub transactions through U2 SPI and reads their results back through U2. Only U4 is routed to the Jetson I²C bus. <a href="https://www.st.com/resource/en/application_note/an5398-ism330dhcx-alwayson-3d-accelerometer-and-3d-gyroscope-with-digital-output-for-industrial-applications-stmicroelectronics.pdf#page=62">ST ISM330DHCX sensor-hub application note</a> and <a href="https://www.st.com/resource/en/datasheet/iis2mdc.pdf">ST IIS2MDC datasheet</a></p>
+<h3 id="u4-ds3231-rtc-and-shared-backup-source">U4 DS3231 RTC and shared backup source</h3>
+<p>U4 VCC connects to <code>3V3_SENS</code> and C11 provides 100 nF local decoupling. R9/R10 are 4.7 kΩ pull-ups on SDA/SCL. R8 is a 100 kΩ pull-up to <code>3V3_SENS</code> on the open-drain <code>RTC_INT_N</code> output. The DS3231 uses 7-bit address <code>0x68</code> and supplies clock/calendar registers, two alarms and an internal temperature reading. Use the oscillator-stop flag to determine whether RTC contents should be trusted after loss of power. The <code>32kHz</code> and <code>RST</code> pins are open, and pins 5–12 are grounded as specified. The coin cell connects directly to U4 VBAT. For a battery-free build, the DS3231 datasheet specifies a ground connection at the unused VBAT pin. The stock circuit relies on the fitted cell for that pin’s termination and backup. <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231.pdf">Analog Devices DS3231 datasheet</a></p>
+<p>U1 <code>V_BCKP</code> is diode-ORed from <code>3V3_SENS</code> through D2 and from <code>BT1_POS</code> through R11 of 1 kΩ and D3. This shares the coin cell with GNSS backup while blocking a direct charging path from the main rail. U4 uses the cell voltage directly. U1 sees the cell voltage minus diode and resistor drops and needs at least 1.65 V at <code>V_BCKP</code> for backup operation. Check backup voltage and retention with the main rail off if fast GNSS restart matters. <a href="https://content.u-blox.com/sites/default/files/documents/NEO-F10N_DataSheet_UBX-23002117.pdf">u-blox NEO-F10N datasheet</a></p>
+<h3 id="u1-neo-f10n-gnss-and-rf">U1 NEO-F10N GNSS and RF</h3>
+<p>U1 pin 23 takes <code>3V3_GNSS</code> through ferrite FB1 and C3/C4 provide local filtering. U1 TX and RX each pass through a 100 Ω series resistor, R3 and R4 respectively. The factory UART setting is 38,400 baud, 8 data bits, no parity and one stop bit. Start by reading NMEA sentences, then check whether their fix fields report a valid position. U1 TIMEPULSE reaches J6 pin 32 through R1 of 100 Ω. It is configurable, and a pulse edge by itself does not establish GNSS time lock. Pin 8 <code>RESET_N</code> has an internal pull-up and can remain undriven during ordinary use. A hardware reset can clear backup state and trigger a cold start. <a href="https://content.u-blox.com/sites/default/files/documents/NEO-F10N_DataSheet_UBX-23002117.pdf">u-blox NEO-F10N datasheet</a> and <a href="https://content.u-blox.com/sites/default/files/documents/NEO-F10N_IntegrationManual_UBXDOC-963802114-12193.pdf">u-blox integration manual</a></p>
+<p><code>RF_ANT</code> joins U1 pin 11 to J1 with D1 for ESD protection. U1 pin 9 <code>VCC_RF</code> supplies antenna bias through the R2 10 Ω, C1 10 nF and L1 47 nH network. <code>LNA_EN</code> is open, so there is no firmware-controlled external antenna power switch. Choose an active L1/L5 50 Ω antenna that operates on the available bias and falls within the fitted module’s external-gain limits. A passive antenna needs a DC-open feed or an appropriate inline DC block. For initial fix testing, use a clear sky view and check the antenna cable and DC bias before debugging UART traffic. <a href="https://content.u-blox.com/sites/default/files/documents/NEO-F10N_DataSheet_UBX-23002117.pdf">u-blox NEO-F10N datasheet</a> and <a href="https://content.u-blox.com/sites/default/files/documents/NEO-F10N_IntegrationManual_UBXDOC-963802114-12193.pdf">u-blox integration manual</a></p>
+<h2 id="layout-and-bench-verification">Layout and bench verification</h2>
+<p>The GKO artwork has a roughly 100 × 79 mm envelope and an upper-center notch about 62.7 × 43.5 mm. Four unplated mounting holes are 2.743 mm in the drill file on an approximately 86 × 58 mm rectangle. The Altium stack nominally uses four 1.4 mil copper layers and 8/42/8 mil FR-4 dielectrics, for about 1.62 mm excluding solder mask. Confirm the actual fabrication stack and fit, especially J6 pin alignment, carrier clearance and standoffs. <span class="eda-ref" title="Gerber outline (.GKO) archived in RTQI_HW/JETSON-HAT — not served as raw download">Gerber outline</span> and <a href="../../pages/docs/hardware/rtqi-jetson-hat-npth-drill.html">nonplated drill output</a></p>
+<p>The <code>RF_ANT</code> route uses 13 mil top copper above the 8 mil top dielectric and a ground polygon on the first inner layer. Its top-layer segments total about 15.1 mm including branches, with no RF-net vias. Verify the fabricator’s actual impedance for the connector launch and trace if RF performance is material. The long <code>5V_SYS</code> route to J5 includes a bottom 65 mil run with narrower 25 mil segments. J5 to J6 uses 45 mil traces on top and bottom. At 5 A, L2’s 46 mΩ typical DC resistance alone would dissipate about 1.15 W before ripple and temperature effects. Check voltage drop and temperature with the expected Jetson startup and peripheral load. <span class="eda-ref" title="Altium EDA source (.PcbDoc) archived in RTQI_HW/JETSON-HAT — not served as raw download">Altium PCB</span>, <a href="../../pages/docs/hardware/rtqi-jetson-hat-drc-report.html">DRC export</a> and <a href="https://www.bourns.com/docs/Product-Datasheets/SRP7050TA.pdf">Bourns L2 datasheet</a></p>
+<ol>
+<li>With power disconnected and J5 open, verify J3 polarity, J6 pin 1, J6 grounds and separation of the J5 rail columns. Leave J2 open.</li>
+<li>Power the HAT by itself. Starting with one input, check TP5 for a valid <code>V_BUS</code>, TP7 for about 5.0 V and TP8 for about 3.3 V. Expect both sensor rails near 3.3 V with the enable pins undriven. Use TP9 to check the USB-C PD path when using J4. A missing 5 V rail with 5 V or 9 V at TP5 is consistent with the enable divider threshold.</li>
+<li>Power both boards down before mating. With independent supplies, keep J5 open. On startup, verify the RTC first, then SPI identity and sensor-hub identity, then GNSS UART sentences and time pulse using the <a href="jetson-bringup.html">Jetson bring-up steps</a>.</li>
+<li>For HAT-supplied Jetson power, first validate 5 V on the isolated HAT under a representative load. Then install both J5 shunts with the Jetson’s other power inputs disconnected. Check J6 voltage during startup and sustained load and inspect for heating or resets. Budget for downstream voltage drop because NVIDIA specifies a minimum of 4.75 V at the Nano module. NVIDIA rates the two J41 power pins at 2.5 A each. Establish the HAT’s current capability by measurement under its expected load and cooling conditions. <a href="https://device.report/m/96e07c785c55969e35b0a69fc58fdea0542b2c3ce8f565a659240e53c6ce3f34">NVIDIA Jetson Nano Developer Kit User Guide, DA_09402_004</a></li>
+</ol>
+
+  <nav class="page-pager" aria-label="Page navigation"><a class="pager-link" href="hardware-discovery.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Phase 0 Hardware Discovery</span></a><a class="pager-link" href="jetson-bringup.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Jetson Nano B01 Bring-up</span></a></nav>
+</main>
+</div>
+  <footer class="site-footer">
+  <div>RTQI Jetson HAT (Rev2_Prod) &amp; AI Pothole Detection System · Engineering Documentation Portal</div>
+</footer>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
+  <img id="lightbox-img" src="" alt="Preview">
+</div>
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search Documentation">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span>Search:</span>
+      <input id="search-input" type="search" placeholder="Type to search pages and sections (Esc to close)...">
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<script src="../../assets/js/search-index.js"></script>
+  <script src="../../assets/js/nav-tree.js"></script>
+  <script src="../../assets/js/portal-core.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,903 @@
+[
+  {
+    "source_stream": "Models/0",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{457E85BF-7CB4-4C7B-84E2-9F1BCA7B7BE6}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "180.000",
+      "DZ": "0",
+      "CHECKSUM": "-1145459229",
+      "NAME": "IC_Texas_Instruments_LM76002RNPT_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/00-IC_Texas_Instruments_LM76002RNPT_eec.STEP",
+    "sha256": "f1fc94077bcdd66ca2233c8002e6208ea6765032fda1dd66cbbda05aa7c65167",
+    "bytes": 1420906
+  },
+  {
+    "source_stream": "Models/1",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{52CC38D9-D50E-4E4F-ABE2-815E7EFAC372}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "1395374172",
+      "NAME": "IC_STMicroelectronics_IIS2MDCTR_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/01-IC_STMicroelectronics_IIS2MDCTR_eec.STEP",
+    "sha256": "db66a805a1d7e92b6236ffaea175cc0a245fe72226a31847e6290d9d17561fe4",
+    "bytes": 178049
+  },
+  {
+    "source_stream": "Models/2",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{2D46E034-BDE7-4706-BA9F-39BEF2EF1B52}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "-646025558",
+      "NAME": "RESC1608X06N.step"
+    },
+    "file": "3D/EmbeddedBoardModels/02-RESC1608X06N.step",
+    "sha256": "9e2c6fb512c6f3b47a3d42f5a41984db903121ada0549e83a823dbda8519b7fb",
+    "bytes": 71439
+  },
+  {
+    "source_stream": "Models/3",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{B51790DA-8A50-4DFE-87E2-45820AEC054B}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "270.000",
+      "DZ": "0",
+      "CHECKSUM": "-1633217233",
+      "NAME": "Res_Yageo_AT0603BRD07200RL_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/03-Res_Yageo_AT0603BRD07200RL_eec.STEP",
+    "sha256": "f37498a844cf96193bc7ddcb47c50f3e7ebaefe3a5efab4ce5f6aca37588bfcc",
+    "bytes": 208433
+  },
+  {
+    "source_stream": "Models/4",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{B51790DA-8A50-4DFE-87E2-45820AEC054B}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "-1633217233",
+      "NAME": "Res_Yageo_AT0603BRD07200RL_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/04-Res_Yageo_AT0603BRD07200RL_eec.STEP",
+    "sha256": "f37498a844cf96193bc7ddcb47c50f3e7ebaefe3a5efab4ce5f6aca37588bfcc",
+    "bytes": 208433
+  },
+  {
+    "source_stream": "Models/5",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9FFC2D19-7105-4317-9E53-7D063D048F69}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "1367106322",
+      "NAME": "RES0402.step"
+    },
+    "file": "3D/EmbeddedBoardModels/05-RES0402.step",
+    "sha256": "dd6444d7b48484d0a62bc84bc114d48e669a46a20f009ec0f9b8acea9b44ad53",
+    "bytes": 118259
+  },
+  {
+    "source_stream": "Models/6",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{3F223EAE-7E45-4CA9-9DD3-C88253F55453}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "19685",
+      "CHECKSUM": "-1960975952",
+      "NAME": "Res_Vishay_CRCW08053R00FKEAHP_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/06-Res_Vishay_CRCW08053R00FKEAHP_eec.STEP",
+    "sha256": "167accc082aa4fabfb2ebe27fbe23c308b1cdf808575f7f4d07fbe8fbf0ecc5d",
+    "bytes": 226345
+  },
+  {
+    "source_stream": "Models/7",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{A94277C7-5379-4D13-827C-281365FD8A31}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "1588071110",
+      "NAME": "Trans_Vishay_SQJA60EP-T1_GE3_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/07-Trans_Vishay_SQJA60EP-T1_GE3_eec.STEP",
+    "sha256": "c417a1fd947a24c1d5840cf8e4843d38e9ee4dc5258ebe91bd6aa5ba92166f4f",
+    "bytes": 861747
+  },
+  {
+    "source_stream": "Models/8",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{5279F8B3-1E31-40DE-841C-DEC808CACA9A}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "-1719686965",
+      "NAME": "Cap_Murata_GRM188R61E225KA12D_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/08-Cap_Murata_GRM188R61E225KA12D_eec.STEP",
+    "sha256": "5f1ec1139b23e945867fa5d52d4623c0126926bbb6d3fb9078ff186c38f87e7b",
+    "bytes": 357308
+  },
+  {
+    "source_stream": "Models/9",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9EE68C51-86F4-4162-9E12-D9CFE8F8F1C5}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "-1665442232",
+      "NAME": "step_temp.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/09-step_temp.STEP",
+    "sha256": "34f08f8a55b5da1d1571cf83428cabdf29365daa54164a90ddee8e6a60dc42ef",
+    "bytes": 231868
+  },
+  {
+    "source_stream": "Models/10",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9BBD2D81-CEDA-421F-8A9E-4A1793983EE7}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "90.000",
+      "DZ": "0",
+      "CHECKSUM": "1753088229",
+      "NAME": "CAPC1608X09N.step"
+    },
+    "file": "3D/EmbeddedBoardModels/10-CAPC1608X09N.step",
+    "sha256": "574f107a95f7f40e805912ca24b54789672cd0d5640c596f3565181511795f8c",
+    "bytes": 142341
+  },
+  {
+    "source_stream": "Models/11",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{088A2CA7-A075-4952-AA8F-B8600AC72C4E}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "1573538229",
+      "NAME": "CAPC1005X06L.step"
+    },
+    "file": "3D/EmbeddedBoardModels/11-CAPC1005X06L.step",
+    "sha256": "06279e6ebc34d4f1a5703ec7ca771fd3ce117b9f2f008721e7d2b50761474027",
+    "bytes": 142331
+  },
+  {
+    "source_stream": "Models/12",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{DDF6578A-3861-469E-ACF1-90643CA38418}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "-258790336",
+      "NAME": "CAPC2012X145N EIA 0805.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/12-CAPC2012X145N EIA 0805.STEP",
+    "sha256": "cd0efd1b647ef37fa0ca65df9df6f1e4c6565482f69b967afbebeaf76603b05c",
+    "bytes": 86828
+  },
+  {
+    "source_stream": "Models/13",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{088A2CA7-A075-4952-AA8F-B8600AC72C4E}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "180.000",
+      "DZ": "0",
+      "CHECKSUM": "1573538229",
+      "NAME": "CAPC1005X06L.step"
+    },
+    "file": "3D/EmbeddedBoardModels/13-CAPC1005X06L.step",
+    "sha256": "06279e6ebc34d4f1a5703ec7ca771fd3ce117b9f2f008721e7d2b50761474027",
+    "bytes": 142331
+  },
+  {
+    "source_stream": "Models/14",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9A101139-AA58-4383-B05E-07B815929FBF}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "1040104890",
+      "NAME": "CAPC2012X14N.step"
+    },
+    "file": "3D/EmbeddedBoardModels/14-CAPC2012X14N.step",
+    "sha256": "3bac1fa5558fa52da1c81dc151b65af02e8b3f9338d6d324adb2452a448018da",
+    "bytes": 142260
+  },
+  {
+    "source_stream": "Models/15",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{E4C50B18-E656-4451-AB39-41E699C3B399}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "-1796474193",
+      "NAME": "Cap_Murata_GRM1552C1H271GA01J_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/15-Cap_Murata_GRM1552C1H271GA01J_eec.STEP",
+    "sha256": "ec206fc0adc2fde6ddf3cf3ae5ef4db6a93ba4b311a1302dac2be8f3526a8eda",
+    "bytes": 624596
+  },
+  {
+    "source_stream": "Models/16",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{3527EAB6-830E-4BF3-B77F-099036977BEE}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "90.000",
+      "DZ": "0",
+      "CHECKSUM": "-2077667190",
+      "NAME": "IC_Texas_Instruments_LM74700QDBVRQ1_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/16-IC_Texas_Instruments_LM74700QDBVRQ1_eec.STEP",
+    "sha256": "a34a774b5ade9106cfbe32d93eeff9c2a46dc34674b0cdb10cb09a0fbb6f5074",
+    "bytes": 973304
+  },
+  {
+    "source_stream": "Models/17",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9BBD2D81-CEDA-421F-8A9E-4A1793983EE7}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "1753088229",
+      "NAME": "CAPC1608X09N.step"
+    },
+    "file": "3D/EmbeddedBoardModels/17-CAPC1608X09N.step",
+    "sha256": "574f107a95f7f40e805912ca24b54789672cd0d5640c596f3565181511795f8c",
+    "bytes": 142341
+  },
+  {
+    "source_stream": "Models/18",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{F91098FF-6501-4FCC-AB57-81D09695D87F}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "90.000",
+      "DZ": "0",
+      "CHECKSUM": "251943997",
+      "NAME": "Cap_Samsung_CL10B473KO8NNWC_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/18-Cap_Samsung_CL10B473KO8NNWC_eec.STEP",
+    "sha256": "b9ae8fb2583a70541b27adb853369f85dd2bf8fdd9ffd0643aa50b194800684a",
+    "bytes": 319835
+  },
+  {
+    "source_stream": "Models/19",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{74D90896-85B7-4321-A48A-9BB06003CF2D}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "-1224368872",
+      "NAME": "Diode_Littelfuse_Inc_5_0SMDJ36CA_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/19-Diode_Littelfuse_Inc_5_0SMDJ36CA_eec.STEP",
+    "sha256": "10327ed21ad30c404a73f8adc3f3b1609ed0922445f1c765e2296570628dc4db",
+    "bytes": 509187
+  },
+  {
+    "source_stream": "Models/20",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{4DC1C330-5320-4B1F-B8FB-FDEBAC2E0AD6}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "270.000",
+      "DZ": "0",
+      "CHECKSUM": "-2077667190",
+      "NAME": "IC_Texas_Instruments_LM74700QDBVRQ1_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/20-IC_Texas_Instruments_LM74700QDBVRQ1_eec.STEP",
+    "sha256": "a34a774b5ade9106cfbe32d93eeff9c2a46dc34674b0cdb10cb09a0fbb6f5074",
+    "bytes": 973304
+  },
+  {
+    "source_stream": "Models/21",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{A94277C7-5379-4D13-827C-281365FD8A31}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "90.000",
+      "DZ": "0",
+      "CHECKSUM": "1588071110",
+      "NAME": "Trans_Vishay_SQJA60EP-T1_GE3_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/21-Trans_Vishay_SQJA60EP-T1_GE3_eec.STEP",
+    "sha256": "c417a1fd947a24c1d5840cf8e4843d38e9ee4dc5258ebe91bd6aa5ba92166f4f",
+    "bytes": 861747
+  },
+  {
+    "source_stream": "Models/22",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{3BFEF765-576D-4665-9191-FF164B15FBF3}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "1720865240",
+      "NAME": "CAPC1608X09M.step"
+    },
+    "file": "3D/EmbeddedBoardModels/22-CAPC1608X09M.step",
+    "sha256": "6d9a654b3b0908322bdc42462cf2f453fc662e2e8a01455b4086bc971c515dd3",
+    "bytes": 142337
+  },
+  {
+    "source_stream": "Models/23",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{4523DA6E-AC56-4614-AFE0-10C300886BFE}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "90.000",
+      "DZ": "0",
+      "CHECKSUM": "-1509351360",
+      "NAME": "step_temp.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/23-step_temp.STEP",
+    "sha256": "8d503f92f9a79ceb5c7c2edea1f45ed92a7a1d3fd24ebe6179f6de88b64e38ed",
+    "bytes": 780466
+  },
+  {
+    "source_stream": "Models/24",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{F2B2E180-0970-47EB-8323-E3542DF9E98E}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "90.000",
+      "DZ": "519685",
+      "CHECKSUM": "-1040613241",
+      "NAME": "61300421121.stp"
+    },
+    "file": "3D/EmbeddedBoardModels/24-61300421121.stp",
+    "sha256": "c5c333ed43ce85f952e0f55ad2f3b2787139b54ff3293cecab533b97dc3b76d9",
+    "bytes": 129761
+  },
+  {
+    "source_stream": "Models/25",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{6BEA322F-78C7-47A7-957E-30E87D2D341E}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "270.000",
+      "DZ": "511811",
+      "CHECKSUM": "-600597373",
+      "NAME": "61300211121.stp"
+    },
+    "file": "3D/EmbeddedBoardModels/25-61300211121.stp",
+    "sha256": "16385651fc3faa1dc7a979731b29259ee0d8ca4a676c2b0a994e4d8198de03c3",
+    "bytes": 108298
+  },
+  {
+    "source_stream": "Models/26",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{0ACABAD5-E73E-4B00-8F16-28C904348C69}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "270.000",
+      "DZ": "0",
+      "CHECKSUM": "1386764153",
+      "NAME": "step_temp.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/26-step_temp.STEP",
+    "sha256": "bdaa295c92ff5d4d87d41d278ac36e9f74fda811fd90759a9e971f2b9bb1abef",
+    "bytes": 184960
+  },
+  {
+    "source_stream": "Models/27",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9644509A-6836-47AD-ABEC-26E3D60813FD}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "180.000",
+      "DZ": "0",
+      "CHECKSUM": "1264557526",
+      "NAME": "Diode_Lite-On_LTST-C191KGKT_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/27-Diode_Lite-On_LTST-C191KGKT_eec.STEP",
+    "sha256": "9be8ac95f5786dca6e210945d6a9bfc3d29fec45391e5bee7694f0b3e911ed26",
+    "bytes": 216131
+  },
+  {
+    "source_stream": "Models/28",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{F9C5CEC0-7F26-409C-9319-320CF92B77E6}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "90.000",
+      "DZ": "0",
+      "CHECKSUM": "771843814",
+      "NAME": "Diode_Littelfuse_Inc_PESD0402-140_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/28-Diode_Littelfuse_Inc_PESD0402-140_eec.STEP",
+    "sha256": "f2c200301ecc62a4f138f9b380e24ccccf57f7452373d74c73c6646b7f4c77ab",
+    "bytes": 49634
+  },
+  {
+    "source_stream": "Models/29",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{E3ACA026-EA6C-4590-BC3E-25511DF38EA2}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "90.000",
+      "DZ": "0",
+      "CHECKSUM": "-879862853",
+      "NAME": "Cap_Murata_GRM32ER71H106KA12L_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/29-Cap_Murata_GRM32ER71H106KA12L_eec.STEP",
+    "sha256": "c8b830956e94b547f9bc060bf3314ea33e68d8be6747103a4b4674c3c46fe964",
+    "bytes": 348062
+  },
+  {
+    "source_stream": "Models/30",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{4DC1C330-5320-4B1F-B8FB-FDEBAC2E0AD6}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "90.000",
+      "DZ": "0",
+      "CHECKSUM": "-2077667190",
+      "NAME": "IC_Texas_Instruments_LM74700QDBVRQ1_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/30-IC_Texas_Instruments_LM74700QDBVRQ1_eec.STEP",
+    "sha256": "a34a774b5ade9106cfbe32d93eeff9c2a46dc34674b0cdb10cb09a0fbb6f5074",
+    "bytes": 973304
+  },
+  {
+    "source_stream": "Models/31",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{18698823-C979-484C-A19F-64EDFECC07B6}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "-1521232655",
+      "NAME": "IC_STMicroelectronics_LSM6DSRTR_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/31-IC_STMicroelectronics_LSM6DSRTR_eec.STEP",
+    "sha256": "17294b898ac5088dfbaab34472b3fc06be0187330cd6c4def55745ea0fa78f04",
+    "bytes": 251270
+  },
+  {
+    "source_stream": "Models/32",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{88BF3773-438B-4CEE-959C-F0CC0B7679DB}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "90.000",
+      "DZ": "0",
+      "CHECKSUM": "437792912",
+      "NAME": "Ind_Murata_LQG15HN39NJ02D_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/32-Ind_Murata_LQG15HN39NJ02D_eec.STEP",
+    "sha256": "9fb923f7934b957d8ea0de0aa403aa8d17eb124ce33ccc30c20912726ffbb07b",
+    "bytes": 350781
+  },
+  {
+    "source_stream": "Models/33",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{A0A4DEB1-CA75-4D3F-88D1-8EF51C340B7B}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "270.000",
+      "DZ": "0",
+      "CHECKSUM": "1740744660",
+      "NAME": "Conn_HIROSE_U_FL-R-SMT-1_10_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/33-Conn_HIROSE_U_FL-R-SMT-1_10_eec.STEP",
+    "sha256": "566e985e8dce23d6de2f2000dd9d911be4a30c9c86bb259c3372a2cf362b62ef",
+    "bytes": 313091
+  },
+  {
+    "source_stream": "Models/34",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{A52F246E-A246-4AFF-B939-CDE6FD15F5EC}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "1287163854",
+      "NAME": "FBead_Murata_BLM18SG121TZ1D_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/34-FBead_Murata_BLM18SG121TZ1D_eec.STEP",
+    "sha256": "81e55c605b112721c24251b8b3a6f321b28a22e370446a6c35bc8cbd75755aa5",
+    "bytes": 513637
+  },
+  {
+    "source_stream": "Models/35",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{A5037A3F-A0EB-466D-8623-E51F5CD05735}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "-1719686965",
+      "NAME": "Cap_Murata_GRM188R61E225KA12D_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/35-Cap_Murata_GRM188R61E225KA12D_eec.STEP",
+    "sha256": "5f1ec1139b23e945867fa5d52d4623c0126926bbb6d3fb9078ff186c38f87e7b",
+    "bytes": 357308
+  },
+  {
+    "source_stream": "Models/36",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9BBD2D81-CEDA-421F-8A9E-4A1793983EE7}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "270.000",
+      "DZ": "0",
+      "CHECKSUM": "1753088229",
+      "NAME": "CAPC1608X09N.step"
+    },
+    "file": "3D/EmbeddedBoardModels/36-CAPC1608X09N.step",
+    "sha256": "574f107a95f7f40e805912ca24b54789672cd0d5640c596f3565181511795f8c",
+    "bytes": 142341
+  },
+  {
+    "source_stream": "Models/37",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{8277FFD0-873C-43AA-8AD9-C6AF1FED7D7F}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "-153546518",
+      "NAME": "CAPC1005X60N EIA 0402.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/37-CAPC1005X60N EIA 0402.STEP",
+    "sha256": "fe131e61e9e2630b36cd7c2920833a38d3c4f0de62590ec0b43511af3ab1a639",
+    "bytes": 86967
+  },
+  {
+    "source_stream": "Models/38",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9BBD2D81-CEDA-421F-8A9E-4A1793983EE7}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "1753088229",
+      "NAME": "CAPC1608X09N.step"
+    },
+    "file": "3D/EmbeddedBoardModels/38-CAPC1608X09N.step",
+    "sha256": "574f107a95f7f40e805912ca24b54789672cd0d5640c596f3565181511795f8c",
+    "bytes": 142341
+  },
+  {
+    "source_stream": "Models/39",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{F91098FF-6501-4FCC-AB57-81D09695D87F}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "251943997",
+      "NAME": "Cap_Samsung_CL10B473KO8NNWC_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/39-Cap_Samsung_CL10B473KO8NNWC_eec.STEP",
+    "sha256": "b9ae8fb2583a70541b27adb853369f85dd2bf8fdd9ffd0643aa50b194800684a",
+    "bytes": 319835
+  },
+  {
+    "source_stream": "Models/40",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{3BFEF765-576D-4665-9191-FF164B15FBF3}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "90.000",
+      "DZ": "0",
+      "CHECKSUM": "1720865240",
+      "NAME": "CAPC1608X09M.step"
+    },
+    "file": "3D/EmbeddedBoardModels/40-CAPC1608X09M.step",
+    "sha256": "6d9a654b3b0908322bdc42462cf2f453fc662e2e8a01455b4086bc971c515dd3",
+    "bytes": 142337
+  },
+  {
+    "source_stream": "Models/41",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{3F10FB8B-8F38-45B3-A0BA-B98B08FB0576}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "364848068",
+      "NAME": "IC_Texas_Instruments_SN65LVDT2DBVT_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/41-IC_Texas_Instruments_SN65LVDT2DBVT_eec.STEP",
+    "sha256": "ccab3ce4c7bda069db4e9819a28e11dd3727cce064652d8ade96f73c45158093",
+    "bytes": 913786
+  },
+  {
+    "source_stream": "Models/42",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{DF6CC92C-66D9-435E-BE8B-50E133F9E82F}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "360.000",
+      "DZ": "0",
+      "CHECKSUM": "59668796",
+      "NAME": "step_temp.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/42-step_temp.STEP",
+    "sha256": "61c70ccada9f39d0600e96196a8606bc5e930fb5759f1a2dd7170138562d6017",
+    "bytes": 93855
+  },
+  {
+    "source_stream": "Models/43",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{E92553A5-B3E4-434F-A2E1-1B693D7AA6FE}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "180.000",
+      "DZ": "0",
+      "CHECKSUM": "1653100678",
+      "NAME": "Batt_Keystone_3034TR_eec.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/43-Batt_Keystone_3034TR_eec.STEP",
+    "sha256": "a2f9437a5422ed26bbf67fdcdad0d939a1148c6beea376f8349ad5ff96d55e73",
+    "bytes": 178083
+  },
+  {
+    "source_stream": "Models/44",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{F5C5FFB1-A6F9-49BD-A02B-AF27DE40054D}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "90.000",
+      "DZ": "520000",
+      "CHECKSUM": "-1661158654",
+      "NAME": "0452005.MRL.stp"
+    },
+    "file": "3D/EmbeddedBoardModels/44-0452005.MRL.stp",
+    "sha256": "ab5b7762ffad081babeef11c153cc955c4ddeaa10d2ab3571cc84d3e374c2cec",
+    "bytes": 125152
+  },
+  {
+    "source_stream": "Models/45",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{F5C5FFB1-A6F9-49BD-A02B-AF27DE40054D}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "270.000",
+      "DZ": "520000",
+      "CHECKSUM": "-1661158654",
+      "NAME": "0452005.MRL.stp"
+    },
+    "file": "3D/EmbeddedBoardModels/45-0452005.MRL.stp",
+    "sha256": "ab5b7762ffad081babeef11c153cc955c4ddeaa10d2ab3571cc84d3e374c2cec",
+    "bytes": 125152
+  },
+  {
+    "source_stream": "Models/46",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{1DC64224-C19B-4CDD-87DE-1B098B534C4F}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "180.000",
+      "DZ": "0",
+      "CHECKSUM": "-84141104",
+      "NAME": "SRP7050TA-6R8M.stp"
+    },
+    "file": "3D/EmbeddedBoardModels/46-SRP7050TA-6R8M.stp",
+    "sha256": "1c44931c4a1a5bb20c6e93eeafab6bb4081145dc5cf20c474f703f31802d37af",
+    "bytes": 320224
+  },
+  {
+    "source_stream": "Models/47",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{7C7F653B-C69D-483B-9B5B-46CC640E92FD}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "180.000",
+      "DZ": "0",
+      "CHECKSUM": "-611089077",
+      "NAME": "R_1206_3216Metric.step"
+    },
+    "file": "3D/EmbeddedBoardModels/47-R_1206_3216Metric.step",
+    "sha256": "f5d1ea5c47935091292bd1c6c698e0df88d3d4bbf92bf66b4c97e49df5be9ebc",
+    "bytes": 40414
+  },
+  {
+    "source_stream": "Models/48",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{5170CBCB-B048-471C-9B92-7E61E92A75AE}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "818846488",
+      "NAME": "SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm.step"
+    },
+    "file": "3D/EmbeddedBoardModels/48-SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm.step",
+    "sha256": "3623be00464827bd6d94a12acf96d5923399b878c328184fa76e1ecbc0a63bc2",
+    "bytes": 153600
+  },
+  {
+    "source_stream": "Models/49",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{E32C244D-2296-468A-ACEE-8D4D23CC66DE}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "0.000",
+      "DZ": "0",
+      "CHECKSUM": "818846488",
+      "NAME": "SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm.step"
+    },
+    "file": "3D/EmbeddedBoardModels/49-SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm.step",
+    "sha256": "3623be00464827bd6d94a12acf96d5923399b878c328184fa76e1ecbc0a63bc2",
+    "bytes": 153600
+  },
+  {
+    "source_stream": "Models/50",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{44F5037A-2F41-48B0-9FC9-9DDAA051C075}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "270.000",
+      "DZ": "0",
+      "CHECKSUM": "2039322026",
+      "NAME": "USB4105-GF-A--3DModel-STEP-510211.STEP"
+    },
+    "file": "3D/EmbeddedBoardModels/50-USB4105-GF-A--3DModel-STEP-510211.STEP",
+    "sha256": "667e590caeaca49193e1adc6a9f3f1cbcb539c1f24664c85091d3e8cbd12bb70",
+    "bytes": 2201658
+  },
+  {
+    "source_stream": "Models/51",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9C9E51B6-C4A3-46EB-A7E6-56A709F2DFC7}",
+      "ROTX": "0.000",
+      "ROTY": "0.000",
+      "ROTZ": "180.000",
+      "DZ": "0",
+      "CHECKSUM": "-426410154",
+      "NAME": "NEO-F10N-00B.stp"
+    },
+    "file": "3D/EmbeddedBoardModels/51-NEO-F10N-00B.stp",
+    "sha256": "873d7f1035d46e5f971e08248efb316b3660df76b961261095ec2b7eecb44539",
+    "bytes": 985968
+  },
+  {
+    "source_stream": "Models/52",
+    "properties": {
+      "EMBED": "TRUE",
+      "MODELSOURCE": "Undefined",
+      "ID": "{9AC663E1-741E-42DD-8F68-E6C6668D78F9}",
+      "ROTX": "90.000",
+      "ROTY": "0.000",
+      "ROTZ": "270.000",
+      "DZ": "4010000",
+      "CHECKSUM": "-474881517",
+      "NAME": "esq-120-44-g-d.stp"
+    },
+    "file": "3D/EmbeddedBoardModels/52-esq-120-44-g-d.stp",
+    "sha256": "c3eab0852e145d83fcb21cb7ecc1c56bb6eceb5ef5e3e05891cc7592625969fe",
+    "bytes": 6930447
+  }
+]

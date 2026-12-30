@@ -1,0 +1,41 @@
+{
+  "assembly_distinct_component_labels": 92,
+  "assembly_refs_missing": [],
+  "assembly_refs_extra": [],
+  "assembly_bottom_refs": [
+    "J6"
+  ],
+  "bare_native_step_body_bbox_mm": [
+    98.5012,
+    -144.5006,
+    0.0,
+    198.501,
+    -65.5066,
+    1.54432
+  ],
+  "bare_native_step_body_thickness_mm": 1.54432,
+  "bare_mechanical_step_bbox_mm": [
+    98.5011999,
+    -144.50060009999999,
+    -1e-07,
+    198.5010001,
+    -65.50659990000001,
+    1.6357601
+  ],
+  "bare_mechanical_step_nominal_thickness_mm": 1.6357599999999999,
+  "bare_mechanical_method": "Exact layer-thickness stack sum applied only to the Z dimension of the valid native KiCad STEP board solid. Board perimeter and all XY drill and slot geometry are preserved.",
+  "glb": {
+    "format_version": 2,
+    "bytes": 10935164,
+    "mesh_count": 308,
+    "node_count": 533
+  },
+  "bare_native_surface_outline_and_hole_wires": {
+    "0.0": 247,
+    "1.54432": 247
+  },
+  "bare_mechanical_surface_outline_and_hole_wires": {
+    "0.0": 247,
+    "1.63576": 247
+  }
+}

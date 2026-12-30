@@ -1,0 +1,565 @@
+{
+  "converter": "KiCad 10.0.5",
+  "native_altium_input_files": [
+    {
+      "source": "Component_Lib/0452005.MRL/0452005.MRL.SchLib",
+      "bytes": 6144,
+      "sha256": "9c26de9467da1c9e2ebd86ee7ebf63bef8f04017fdc43e97421920a109241b70",
+      "native_outputs": [
+        "Libraries/Component_Lib/0452005.MRL/0452005.MRL.kicad_sym"
+      ]
+    },
+    {
+      "source": "Component_Lib/0452005.MRL/FUSC6127X294N.PcbLib",
+      "bytes": 125952,
+      "sha256": "c9b784097bf969062a8e39413900baeb079574627aa28b2a48213e1d80a98e96",
+      "native_outputs": [
+        "Libraries/Component_Lib/0452005.MRL/FUSC6127X294N.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/1729131/1729131.IntLib",
+      "bytes": 98816,
+      "sha256": "56e8bf0461bf5edc2fce0ef1f58f4eb892ee8f6dcc3299813c866a078e7ddd62",
+      "native_outputs": [
+        "Libraries/Component_Lib/1729131/1729131.IntLib/1729131.kicad_sym",
+        "Libraries/Component_Lib/1729131/1729131.IntLib/1729131.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/1729131/1729131.SchLib",
+      "bytes": 6656,
+      "sha256": "3069b54a891d74e8b287c7501c58ce514b155e01d4af8f91c6da0dc45230c119",
+      "native_outputs": [
+        "Libraries/Component_Lib/1729131/1729131.kicad_sym"
+      ]
+    },
+    {
+      "source": "Component_Lib/1729131/PHOENIX_1729131.PcbLib",
+      "bytes": 181760,
+      "sha256": "1cc53abf48d1bd17eb0ee670594e98175ed5a517357670260cf5daf6a37cc217",
+      "native_outputs": [
+        "Libraries/Component_Lib/1729131/PHOENIX_1729131.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/2309413-1.IntLib",
+      "bytes": 983040,
+      "sha256": "141eb898f4955a972e4d342836257abc00cd3b29279f45518e456a3a85628e98",
+      "native_outputs": [
+        "Libraries/Component_Lib/2309413-1.IntLib/2309413-1.kicad_sym",
+        "Libraries/Component_Lib/2309413-1.IntLib/2309413-1.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/EEEFK1J470P/CAP_EEEFK1J470P.PcbLib",
+      "bytes": 145920,
+      "sha256": "c0ac0d9edb63fb14728d5ea2692343aa1bb361619ed7b4616a2973a30201e289",
+      "native_outputs": [
+        "Libraries/Component_Lib/EEEFK1J470P/CAP_EEEFK1J470P.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/EEEFK1J470P/EEEFK1J470P.IntLib",
+      "bytes": 62464,
+      "sha256": "654eb20ee4472ee43f6f55ecfc03876469da292aa29f6402b9a8a8db11d32960",
+      "native_outputs": [
+        "Libraries/Component_Lib/EEEFK1J470P/EEEFK1J470P.IntLib/EEEFK1J470P.kicad_sym",
+        "Libraries/Component_Lib/EEEFK1J470P/EEEFK1J470P.IntLib/EEEFK1J470P.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/EEEFK1J470P/EEEFK1J470P.SchLib",
+      "bytes": 7680,
+      "sha256": "d7d7900d84eed63eec9ee72f26ee9edec6db2b93b1cc5437471fd0f91c64d8b4",
+      "native_outputs": [
+        "Libraries/Component_Lib/EEEFK1J470P/EEEFK1J470P.kicad_sym"
+      ]
+    },
+    {
+      "source": "Component_Lib/ESQ-120-XX-X-D-XX.IntLib",
+      "bytes": 22528,
+      "sha256": "5018d811467a7aa7f1c346fb94b80f57fb58ab98494e37ca3c9982a32242d82d",
+      "native_outputs": [
+        "Libraries/Component_Lib/ESQ-120-XX-X-D-XX.IntLib/ESQ-120-XX-X-D-XX.kicad_sym",
+        "Libraries/Component_Lib/ESQ-120-XX-X-D-XX.IntLib/ESQ-120-XX-X-D-XX.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/ESQ-120-XX-X-D-XX/ESQ-120-XX-X-D-XX.SchLib",
+      "bytes": 7168,
+      "sha256": "e7722f718df8fd6372e43553b8f3a2a73a53068e6c2e067af145a011ee32e3f1",
+      "native_outputs": [
+        "Libraries/Component_Lib/ESQ-120-XX-X-D-XX/ESQ-120-XX-X-D-XX.kicad_sym"
+      ]
+    },
+    {
+      "source": "Component_Lib/ESQ-120-XX-X-D-XX/SAMTEC_ESQ-120-XX-X-D-XX.PcbLib",
+      "bytes": 1187840,
+      "sha256": "2920b6eecb0a5c51bc188e0b35652bbb8775e686421f1f47236be0752faea70c",
+      "native_outputs": [
+        "Libraries/Component_Lib/ESQ-120-XX-X-D-XX/SAMTEC_ESQ-120-XX-X-D-XX.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/GRM188R71A225KE15D/CAPC1608X90N.PcbLib",
+      "bytes": 119296,
+      "sha256": "83b228898ffe17c12bb2eaeb02332f3d280b0cf40acc74c54b8be7271e027c39",
+      "native_outputs": [
+        "Libraries/Component_Lib/GRM188R71A225KE15D/CAPC1608X90N.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/GRM188R71A225KE15D/GRM188R71A225KE15D.IntLib",
+      "bytes": 36864,
+      "sha256": "1048ccfb16548336abc1e76c72ee4bdf19a6512fda3295474cc96201c038d33e",
+      "native_outputs": [
+        "Libraries/Component_Lib/GRM188R71A225KE15D/GRM188R71A225KE15D.IntLib/GRM188R71A225KE15D.kicad_sym",
+        "Libraries/Component_Lib/GRM188R71A225KE15D/GRM188R71A225KE15D.IntLib/GRM188R71A225KE15D.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/GRM188R71A225KE15D/GRM188R71A225KE15D.SchLib",
+      "bytes": 6144,
+      "sha256": "4b7c299da838ed5abcb16bb168ec1620dca20dd851e5e07f5f79093efe01941f",
+      "native_outputs": [
+        "Libraries/Component_Lib/GRM188R71A225KE15D/GRM188R71A225KE15D.kicad_sym"
+      ]
+    },
+    {
+      "source": "Component_Lib/LTST-C191KFKT/LEDC1608X55N.PcbLib",
+      "bytes": 116736,
+      "sha256": "ff928c81b9d64f9e782665558be7e813202098e6e5f3ec5c006fa922208c5986",
+      "native_outputs": [
+        "Libraries/Component_Lib/LTST-C191KFKT/LEDC1608X55N.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/LTST-C191KFKT/LTST-C191KFKT.IntLib",
+      "bytes": 49664,
+      "sha256": "df76b2e1849b261251fcd5cb8274c884ac64ae2ced9f84718468187acad1bb95",
+      "native_outputs": [
+        "Libraries/Component_Lib/LTST-C191KFKT/LTST-C191KFKT.IntLib/LTST-C191KFKT.kicad_sym",
+        "Libraries/Component_Lib/LTST-C191KFKT/LTST-C191KFKT.IntLib/LTST-C191KFKT.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/LTST-C191KFKT/LTST-C191KFKT.SchLib",
+      "bytes": 10240,
+      "sha256": "d298ec069b2b5f74374d3ce0dde3cb0ffdb581747734960300b69131f191625b",
+      "native_outputs": [
+        "Libraries/Component_Lib/LTST-C191KFKT/LTST-C191KFKT.kicad_sym"
+      ]
+    },
+    {
+      "source": "Component_Lib/NEO-F10N-00B/NEO-F10N-00B.SchLib",
+      "bytes": 7168,
+      "sha256": "ae9e83b6a4e93da7a98050afc6c14a6bcbcd192170486756b46311a3456063f6",
+      "native_outputs": [
+        "Libraries/Component_Lib/NEO-F10N-00B/NEO-F10N-00B.kicad_sym"
+      ]
+    },
+    {
+      "source": "Component_Lib/NEO-F10N-00B/NEOF10N00B.PcbLib",
+      "bytes": 230912,
+      "sha256": "30a928f0ca3b3e00345b155bdb7614ed60bdd5b338480e66059f864f0b2547ec",
+      "native_outputs": [
+        "Libraries/Component_Lib/NEO-F10N-00B/NEOF10N00B.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/RC0603FR-07560KL/RC0603FR-07560KL.IntLib",
+      "bytes": 35328,
+      "sha256": "b979ca84980231e6d312d4e44e07d9100e3c718180314e3667989cd6cf4fa107",
+      "native_outputs": [
+        "Libraries/Component_Lib/RC0603FR-07560KL/RC0603FR-07560KL.IntLib/RC0603FR-07560KL.kicad_sym",
+        "Libraries/Component_Lib/RC0603FR-07560KL/RC0603FR-07560KL.IntLib/RC0603FR-07560KL.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/RC0603FR-07560KL/RC0603FR-07560KL.SchLib",
+      "bytes": 7680,
+      "sha256": "166989817564a813d5a23cd99dc9a8075f26bdd9aeedada0004e6fdbabce3f6e",
+      "native_outputs": [
+        "Libraries/Component_Lib/RC0603FR-07560KL/RC0603FR-07560KL.kicad_sym"
+      ]
+    },
+    {
+      "source": "Component_Lib/RC0603FR-07560KL/RESC1608X55N.PcbLib",
+      "bytes": 118272,
+      "sha256": "c9bae6c3cd1dfb4b4e685a0b7ab95ede217d897d7be61f3cb89a2fe67fdae5f6",
+      "native_outputs": [
+        "Libraries/Component_Lib/RC0603FR-07560KL/RESC1608X55N.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/SRP7050TA-6R8M/INDPM7366X500N.PcbLib",
+      "bytes": 156160,
+      "sha256": "e1863ed93f9bc9107526d78949e487ac7a3bfc49b90b32afe76e227d7e8b6195",
+      "native_outputs": [
+        "Libraries/Component_Lib/SRP7050TA-6R8M/INDPM7366X500N.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/SRP7050TA-6R8M/SRP7050TA-6R8M.SchLib",
+      "bytes": 6656,
+      "sha256": "960e7e83065d7fe4538f0183f16372e1cf8add0929e0c43ef01b82d52daf4c13",
+      "native_outputs": [
+        "Libraries/Component_Lib/SRP7050TA-6R8M/SRP7050TA-6R8M.kicad_sym"
+      ]
+    },
+    {
+      "source": "Component_Lib/SSQ-120-02-G-D/SAMTEC_SSQ-120-02-G-D.PcbLib",
+      "bytes": 232448,
+      "sha256": "bdfb94a99ba09791aa70f9c9ad9f1cdc51e8f0f5a4bcc004a17e1fd99273da91",
+      "native_outputs": [
+        "Libraries/Component_Lib/SSQ-120-02-G-D/SAMTEC_SSQ-120-02-G-D.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/SSQ-120-02-G-D/SSQ-120-02-G-D.IntLib",
+      "bytes": 23040,
+      "sha256": "e2855a1cb55802ca334bbba553d084f550212fdf4f1403fa90f5f49905b44e8f",
+      "native_outputs": [
+        "Libraries/Component_Lib/SSQ-120-02-G-D/SSQ-120-02-G-D.IntLib/SSQ-120-02-G-D.kicad_sym",
+        "Libraries/Component_Lib/SSQ-120-02-G-D/SSQ-120-02-G-D.IntLib/SSQ-120-02-G-D.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/SSQ-120-02-G-D/SSQ-120-02-G-D.SchLib",
+      "bytes": 8192,
+      "sha256": "ef46f31716bfaadcb75638ce85ae7cd9ea0480470a21facd683bff2a8116d669",
+      "native_outputs": [
+        "Libraries/Component_Lib/SSQ-120-02-G-D/SSQ-120-02-G-D.kicad_sym"
+      ]
+    },
+    {
+      "source": "Component_Lib/USB4105-GF-A.IntLib",
+      "bytes": 22528,
+      "sha256": "18da68cd5f45e0d0415bc5160d42295e214cb1415687eb6ba98a5c4c51c156a5",
+      "native_outputs": [
+        "Libraries/Component_Lib/USB4105-GF-A.IntLib/USB4105-GF-A.kicad_sym",
+        "Libraries/Component_Lib/USB4105-GF-A.IntLib/USB4105-GF-A.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/USB4105-GF-A/GCT_USB4105-GF-A.PcbLib",
+      "bytes": 113664,
+      "sha256": "b1df68deeb463cea19971636d678883b4d1d8081dfbeb2e2845b2509c380e855",
+      "native_outputs": [
+        "Libraries/Component_Lib/USB4105-GF-A/GCT_USB4105-GF-A.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/USB4105-GF-A/USB4105-GF-A.SchLib",
+      "bytes": 6144,
+      "sha256": "d35a10c9ed647c3439a8a85d5460cd8aae1b9694d7b0c791c72b7c557dd961fc",
+      "native_outputs": [
+        "Libraries/Component_Lib/USB4105-GF-A/USB4105-GF-A.kicad_sym"
+      ]
+    },
+    {
+      "source": "Component_Lib/XT30PW-M.IntLib",
+      "bytes": 168448,
+      "sha256": "8b54f0f2bb7d0850d2bf0e9011a27711b1656fcd6538811ecd8b601923d32dff",
+      "native_outputs": [
+        "Libraries/Component_Lib/XT30PW-M.IntLib/XT30PW-M.kicad_sym",
+        "Libraries/Component_Lib/XT30PW-M.IntLib/XT30PW-M.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/XT30PW-M/AMASS_XT30PW-M.PcbLib",
+      "bytes": 253440,
+      "sha256": "706210755c8f70bf57811b4d5cdeb051d18797bb78487fc82a71760c6b5d98f7",
+      "native_outputs": [
+        "Libraries/Component_Lib/XT30PW-M/AMASS_XT30PW-M.pretty"
+      ]
+    },
+    {
+      "source": "Component_Lib/XT30PW-M/XT30PW-M.SchLib",
+      "bytes": 7168,
+      "sha256": "1ed3f136c75368be3b5cdbcbbfd9ca3701b67b8862668142095afbc7403cb320",
+      "native_outputs": [
+        "Libraries/Component_Lib/XT30PW-M/XT30PW-M.kicad_sym"
+      ]
+    },
+    {
+      "source": "Jetson_HAT/RTQI_Jetson_HAT.OutJob",
+      "bytes": 7715,
+      "sha256": "8b4a446ab81677d4e541b893ddcc9b27ade4997049b495dce92cd7226dcc9ea9",
+      "native_outputs": [
+        "RTQI_Jetson_HAT.kicad_jobset",
+        "Outputs"
+      ]
+    },
+    {
+      "source": "Jetson_HAT/RTQI_Jetson_HAT.PcbDoc",
+      "bytes": 7333376,
+      "sha256": "a74229ac8e02f46834945696f1598e985074f4e4a454bf230e704b3f4ac39067",
+      "native_outputs": [
+        "RTQI_Jetson_HAT.kicad_pcb",
+        "RTQI_Jetson_HAT.kicad_dru",
+        "Verification/altium-board-rules.json",
+        "Verification/altium-board-classes.json",
+        "Verification/altium-component-body-placements.json"
+      ]
+    },
+    {
+      "source": "Jetson_HAT/RTQI_Jetson_HAT.PrjPcb",
+      "bytes": 45502,
+      "sha256": "9cd933810c5a636b4952579b39600d214946327b553eeada4541f62d03535717",
+      "native_outputs": [
+        "RTQI_Jetson_HAT.kicad_pro",
+        "fp-lib-table",
+        "sym-lib-table"
+      ]
+    },
+    {
+      "source": "Jetson_HAT/RTQI_Jetson_HAT.PrjPcbStructure",
+      "bytes": 71,
+      "sha256": "c7e385a07c4c72190784384cb1d9be5c15640e406a2a6d5b9e6809cf14d1e2a2",
+      "native_outputs": [
+        "RTQI_Jetson_HAT.kicad_pro",
+        "RTQI_Jetson_HAT.kicad_sch"
+      ]
+    },
+    {
+      "source": "Jetson_HAT/RTQI_Jetson_HAT.PrjPcbVariants",
+      "bytes": 4096,
+      "sha256": "d37b81cad0de4cb6d13b2e5e248c2b258a56f70b8a4c815695f62790c1dce8c6",
+      "native_outputs": [
+        "RTQI_Jetson_HAT.kicad_pro",
+        "Libraries/Jetson_HAT/RTQI_Jetson_HAT_PrjPcbVariants.kicad_sym"
+      ]
+    },
+    {
+      "source": "Jetson_HAT/RTQI_Jetson_HAT.SchDoc",
+      "bytes": 780288,
+      "sha256": "9756084809e7ac90eac2de64cd4c4c43ad57fcc6beb6d5f04204fc249dde43db",
+      "native_outputs": [
+        "RTQI_Jetson_HAT.kicad_sch",
+        "Verification/schematic-netlist.xml"
+      ]
+    },
+    {
+      "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+      "bytes": 4186624,
+      "sha256": "eb2fc7ed2ce6e8ef876adbef5a37c6bde1681051cc9d416ac0bd1b910c544bd2",
+      "native_outputs": [
+        "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.pretty"
+      ]
+    },
+    {
+      "source": "Jetson_HAT/RTQI_Jetson_HAT_1.SCHLIB",
+      "bytes": 274944,
+      "sha256": "0998c0ef4a2647f3cce686a7f676796fada78394dd1b1ed79e2ac5201b3300e7",
+      "native_outputs": [
+        "Libraries/Jetson_HAT/RTQI_Jetson_HAT_1.kicad_sym"
+      ]
+    }
+  ],
+  "source_STEP_files": [
+    {
+      "Source": "Component_Lib/USB4105-GF-A--3DModel-STEP-510211.STEP",
+      "Output": "3D/SourceModels/USB4105-GF-A--3DModel-STEP-510211.STEP",
+      "Bytes": "2201658",
+      "SHA256": "667E590CAEACA49193E1ADC6A9F3F1CBCB539C1F24664C85091D3E8CBD12BB70"
+    },
+    {
+      "Source": "Component_Lib/XT30PW-M--3DModel-STEP-269445.STEP",
+      "Output": "3D/SourceModels/XT30PW-M--3DModel-STEP-269445.STEP",
+      "Bytes": "780466",
+      "SHA256": "8D503F92F9A79CEB5C7C2EDEA1F45ED92A7A1D3FD24EBE6179F6DE88B64E38ED"
+    },
+    {
+      "Source": "Component_Lib/0452005.MRL/0452005.MRL.STEP",
+      "Output": "3D/SourceModels/0452005.MRL/0452005.MRL.STEP",
+      "Bytes": "93638",
+      "SHA256": "CEFFCB6712F3A1D019F70266AC90CF5DEE386660ADFBA5436CA4D23D2EC1F2A8"
+    },
+    {
+      "Source": "Component_Lib/0452005.MRL/3D/0452005.MRL.stp",
+      "Output": "3D/SourceModels/0452005.MRL/3D/0452005.MRL.stp",
+      "Bytes": "125152",
+      "SHA256": "AB5B7762FFAD081BABEEF11C153CC955C4DDEAA10D2AB3571CC84D3E374C2CEC"
+    },
+    {
+      "Source": "Component_Lib/196909830-19-esq-120-44-g-d/esq-120-44-g-d.stp",
+      "Output": "3D/SourceModels/196909830-19-esq-120-44-g-d/esq-120-44-g-d.stp",
+      "Bytes": "6930447",
+      "SHA256": "C3EAB0852E145D83FCB21CB7ECC1C56BB6ECEB5EF5E3E05891CC7592625969FE"
+    },
+    {
+      "Source": "Component_Lib/GRM188R71A225KE15D/GRM188R71A225KE15D.STEP",
+      "Output": "3D/SourceModels/GRM188R71A225KE15D/GRM188R71A225KE15D.STEP",
+      "Bytes": "93855",
+      "SHA256": "61C70CCADA9F39D0600E96196A8606BC5E930FB5759F1A2DD7170138562D6017"
+    },
+    {
+      "Source": "Component_Lib/NEO-F10N-00B/3D/NEO-F10N-00B.stp",
+      "Output": "3D/SourceModels/NEO-F10N-00B/3D/NEO-F10N-00B.stp",
+      "Bytes": "985968",
+      "SHA256": "873D7F1035D46E5F971E08248EFB316B3660DF76B961261095EC2B7EECB44539"
+    },
+    {
+      "Source": "Component_Lib/RC0603FR-07560KL/RC0603FR-07560KL.STEP",
+      "Output": "3D/SourceModels/RC0603FR-07560KL/RC0603FR-07560KL.STEP",
+      "Bytes": "86438",
+      "SHA256": "C726061DB905088EE5991642D9BB68A8CAEB3826AD07B43D7B90D21ACD5385FB"
+    },
+    {
+      "Source": "Component_Lib/SRP7050TA-6R8M/3D/SRP7050TA-6R8M.stp",
+      "Output": "3D/SourceModels/SRP7050TA-6R8M/3D/SRP7050TA-6R8M.stp",
+      "Bytes": "320224",
+      "SHA256": "1C44931C4A1A5BB20C6E93EEAFAB6BB4081145DC5CF20C474F703F31802D37AF"
+    },
+    {
+      "Source": "Component_Lib/SSQ-120-02-G-D/SSQ-120-02-G-D.stp",
+      "Output": "3D/SourceModels/SSQ-120-02-G-D/SSQ-120-02-G-D.stp",
+      "Bytes": "775323",
+      "SHA256": "1137F598B8435E04A1898D614AF8FBDAD0939DC72A4E1282293F27C904650BBF"
+    }
+  ],
+  "archived_source_release_outputs": [
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Design Rule Check - RTQI_Jetson_HAT.drc",
+      "bytes": 2031,
+      "sha256": "c548f2b1bf24cadb9978eef7b5c9e0939e305c989f021605841ff6fabf0a6f8b"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Design Rule Check - RTQI_Jetson_HAT.html",
+      "bytes": 11734,
+      "sha256": "7d1cddcafbd8f9a9f60b9102474e90a1d29b3c23ee892989846b92ece6425769"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Gerber/RTQI_Jetson_HAT-macro.APR_LIB",
+      "bytes": 4363,
+      "sha256": "b3ff325236e05329839ade80b90fa5acd489c1ae6d8c12cf2c9ee791437a8e4e"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Gerber/RTQI_Jetson_HAT.apr",
+      "bytes": 8775,
+      "sha256": "41ad7edddced39579e7bfe5cb0e087e36a8159ee89c4a379f7a559057ba15a3d"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Gerber/RTQI_Jetson_HAT.EXTREP",
+      "bytes": 1350,
+      "sha256": "2978846294fa10c482432517a042422d8bed9bedf854f81485c8dd2776190a02"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Gerber/RTQI_Jetson_HAT.G1",
+      "bytes": 102542,
+      "sha256": "c96eb4328206c311eb116f954b890f7cf093679cbd854cf9d9e42840ad4ba41d"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Gerber/RTQI_Jetson_HAT.G2",
+      "bytes": 7345,
+      "sha256": "9b297a504f46c500b4120aeccf8ad2f0f965cf43ba2785e3d037eba107942d7a"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Gerber/RTQI_Jetson_HAT.GBL",
+      "bytes": 118376,
+      "sha256": "0356459d293beeee92190e01478eae2673da87628a57f9361af02adcd3a00a51"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Gerber/RTQI_Jetson_HAT.GBO",
+      "bytes": 100096,
+      "sha256": "e704efa8fa62ee07c99d4667efbe694287d28b93121e006b3da12e4d0023b637"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Gerber/RTQI_Jetson_HAT.GBP",
+      "bytes": 305,
+      "sha256": "17791c628531c8a38b59499a553dcde9b3ed0d548bc027148d6418606a8bd5ea"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Gerber/RTQI_Jetson_HAT.GBS",
+      "bytes": 3077,
+      "sha256": "dd9d35eb2837eae74202f9c60a2d2ff75a28269636be14248c1ae4eb702e17a2"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Gerber/RTQI_Jetson_HAT.GKO",
+      "bytes": 560,
+      "sha256": "e0d0ee0dba2acfd785b7afd9d9b8e1270dbeb7ecbc62b69e515734b9b5e7c573"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Gerber/RTQI_Jetson_HAT.GM1",
+      "bytes": 650,
+      "sha256": "51252c08805dfaba99c13e552504d0b5632559dfa2874da05d8d91700a844954"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Gerber/RTQI_Jetson_HAT.GTL",
+      "bytes": 185418,
+      "sha256": "1b7778ef3f095ea0e5854d02a5efbad9d73eb6672c4c7ca458860df9ce397d38"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Gerber/RTQI_Jetson_HAT.GTO",
+      "bytes": 104576,
+      "sha256": "2c705c904c3767fe0e164c2111ac1bdeb2f03065e8354315f41f62896aa4d900"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Gerber/RTQI_Jetson_HAT.GTP",
+      "bytes": 15343,
+      "sha256": "c156ad53671ef60b0f36e9f6e975c0e28063ec64ab9d026f1cd0818a48b66fa0"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Gerber/RTQI_Jetson_HAT.GTS",
+      "bytes": 15933,
+      "sha256": "f8efaf01b8847941241e0efd03b667226ced5a059a98f4f6a5ad7a85d49c549e"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Gerber/RTQI_Jetson_HAT.REP",
+      "bytes": 6472,
+      "sha256": "3385eefd43cfb364b7135f784a01aa7c2cadf1496039b2ef1bf17a1b3738ee0d"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/NC Drill/RTQI_Jetson_HAT-RoundHoles-NonPlated.TXT",
+      "bytes": 196,
+      "sha256": "31ed2375b5f7d011464fc1c598261c56aa19c79898ff0a202cf38834ee326ca8"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/NC Drill/RTQI_Jetson_HAT-RoundHoles-Plated.TXT",
+      "bytes": 3522,
+      "sha256": "bf9e112f979b6a6914aeb707162577bedc0208f1395b41e378184ea533b5c6d4"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/NC Drill/RTQI_Jetson_HAT-SlotHoles-Plated.TXT",
+      "bytes": 279,
+      "sha256": "211297009110cd9d2b38a2284fd312a26db4433f45be2820e6ed5740b7e7bf60"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/NC Drill/RTQI_Jetson_HAT.DRR",
+      "bytes": 2623,
+      "sha256": "3ea88aa13366d241873d1f75cc672f42e0001085c055ab25c887133ec9738d21"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/NC Drill/RTQI_Jetson_HAT.LDP",
+      "bytes": 435,
+      "sha256": "67f25ecd27207d2b01c0dfe19bdb713641e66c4116a65b353f682a45b9b8f378"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/Pick Place/Pick Place for RTQI_Jetson_HAT(Rev2_Prod).csv",
+      "bytes": 13851,
+      "sha256": "f6320112f0fee4d4efd68dca972777df7e660de38c02afe9ade4621dd18f0d26"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/RTQI_Jetson_HAT.pdf",
+      "bytes": 847163,
+      "sha256": "8e1dd2a411d0369a0f562577598c1fdaa076fca35f406866752662236ae8f8aa"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/RTQI_Jetson_HAT.xlsx",
+      "bytes": 19287,
+      "sha256": "6af72763dfd2071aef4e2fb9e3a1e41842b58750a3287ed5913ace88efb71e3c"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/SimpleBOM/RTQI_Jetson_HAT.BOM",
+      "bytes": 7432,
+      "sha256": "15963d69f3dec15856c50ade66043c01e5493e89a467b40922eb473fc89a29b8"
+    },
+    {
+      "source": "Jetson_HAT/Project Outputs for RTQI_Jetson_HAT/SimpleBOM/RTQI_Jetson_HAT.CSV",
+      "bytes": 6033,
+      "sha256": "082d0a40d71acd133f049b2461d5163a83334e60db4da340a55eeaa064941fb6"
+    }
+  ]
+}

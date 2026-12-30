@@ -1,0 +1,7 @@
+﻿Wire self-interference check failed
+z: -0.07556; bounding box: x0: 148.088977; y0: 134.627224; x1: 148.772497; y1: 135.964133
+Wire self-interference check failed
+z: -0.07556; bounding box: x0: 135.751179; y0: 117.434003; x1: 136.064381; y1: 117.490014
+Binary GLTF file 'D:/RTQI_pcb/KiCad_Conversion/3D/Assembly/RTQI_Jetson_HAT_Rev2_Prod.glb' created.
+
+Export time 54.854 s

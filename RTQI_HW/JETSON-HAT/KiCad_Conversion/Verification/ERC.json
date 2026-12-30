@@ -1,0 +1,278 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T23:10:49",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.5",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/ac2490a2-d867-4f90-abce-ce65d0878e00",
+            "violations": [
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U5 Pin 1 [VCAP, Power input, Line]",
+                            "pos": {
+                                "x": 0.2794,
+                                "y": 1.4478
+                            },
+                            "uuid": "69d51670-5a98-4bc0-992a-90ce316c54d9"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U8 Pin 1 [VDD, Power input, Line]",
+                            "pos": {
+                                "x": 0.2794,
+                                "y": 2.6162
+                            },
+                            "uuid": "cc33490b-10dd-4909-9b3b-801f88ae9d54"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol J4 Pin A4_B9 [VBUS, Power input, Line]",
+                            "pos": {
+                                "x": 0.5842,
+                                "y": 2.0574
+                            },
+                            "uuid": "d069c0a8-08df-4b6e-bc92-6a0e1fa3ccee"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR001 Hidden pin  [GND, Power input, Line]",
+                            "pos": {
+                                "x": 0.635,
+                                "y": 2.3876
+                            },
+                            "uuid": "e3dcf3c1-3236-48c8-8ed7-4353356341a0"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol J3 Pin P [P, Power input, Line]",
+                            "pos": {
+                                "x": 0.8382,
+                                "y": 2.7178
+                            },
+                            "uuid": "fc105908-a045-47c2-960c-5242aca29974"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U9 Pin 1 [VCAP, Power input, Line]",
+                            "pos": {
+                                "x": 1.3462,
+                                "y": 2.2098
+                            },
+                            "uuid": "3f0a0071-c17a-4d21-97c4-ba29f7592ae0"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U2 Pin 5 [VDDIO, Power input, Line]",
+                            "pos": {
+                                "x": 1.5494,
+                                "y": 0.4572
+                            },
+                            "uuid": "4821b1e5-35cd-445e-975f-d6113122eeb9"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR018 Hidden pin  [3V3_SENS, Power input, Line]",
+                            "pos": {
+                                "x": 1.7018,
+                                "y": 1.6764
+                            },
+                            "uuid": "df11049e-50ec-41b0-94ff-c8fe4e2c4865"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U6 Pin 8 [VCC, Power input, Line]",
+                            "pos": {
+                                "x": 1.9304,
+                                "y": 1.143
+                            },
+                            "uuid": "84460da2-6d2c-4ba3-847c-6a7830a08d97"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U6 Pin 20 [PVIN, Power input, Line]",
+                            "pos": {
+                                "x": 1.9304,
+                                "y": 1.1938
+                            },
+                            "uuid": "ec864cd0-3a72-49ab-b4c0-fc466dd97c40"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U10 Pin 6 [VOUT, Power input, Line]",
+                            "pos": {
+                                "x": 2.2606,
+                                "y": 2.6162
+                            },
+                            "uuid": "59eb7275-68f8-420c-9c12-33b8351cfc11"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U6 Pin 6 [BOOT, Power input, Line]",
+                            "pos": {
+                                "x": 2.3876,
+                                "y": 1.143
+                            },
+                            "uuid": "d7844586-829b-4927-9ecf-c82c156f50cd"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U6 Pin 1 [SW, Power input, Line]",
+                            "pos": {
+                                "x": 2.3876,
+                                "y": 1.1938
+                            },
+                            "uuid": "ea59a01b-5e4b-457c-9dbb-5d915f46a068"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U6 Pin 9 [BIAS, Power input, Line]",
+                            "pos": {
+                                "x": 2.3876,
+                                "y": 1.3716
+                            },
+                            "uuid": "cd8a9688-16cf-4831-99b1-5548a9bfdc1a"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U4 Pin 14 [VBAT, Power input, Line]",
+                            "pos": {
+                                "x": 2.9464,
+                                "y": 0.635
+                            },
+                            "uuid": "9cd75cb1-8c49-4e60-bb17-d6f5069682a2"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Vertical Wire, length 0.0254 mm",
+                            "pos": {
+                                "x": 0.0762,
+                                "y": 0.5588
+                            },
+                            "uuid": "91998043-5c28-4d22-82f9-b35fbe5567f0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                }
+            ]
+        }
+    ],
+    "source": "RTQI_Jetson_HAT.kicad_sch"
+}

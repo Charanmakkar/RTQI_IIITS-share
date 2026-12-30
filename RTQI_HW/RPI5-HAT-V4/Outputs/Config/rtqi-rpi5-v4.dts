@@ -1,0 +1,38 @@
+// RTQI RPi5 HAT V4 — Minimal Device Tree Overlay (No EEPROM, No Isolation, No MAG)
+// Compile (optional): dtc -@ -I dts -O dtb -o rtqi-rpi5-v4.dtbo rtqi-rpi5-v4.dts
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "brcm,bcm2712";
+
+    fragment@0 {
+        target = <&uart0>;
+        __overlay__ {
+            status = "okay";
+        };
+    };
+
+    fragment@1 {
+        target = <&spi0>;
+        __overlay__ {
+            status = "okay";
+            spidev@0 {
+                status = "okay";
+                spi-max-frequency = <10000000>;
+            };
+        };
+    };
+
+    fragment@2 {
+        target-path = "/";
+        __overlay__ {
+            pps: pps_gnss {
+                compatible = "pps-gpio";
+                gpios = <&rp1_gpio 12 0>;
+                assert-rising-edge;
+                status = "okay";
+            };
+        };
+    };
+};

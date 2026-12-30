@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RTQI Pothole Detection &amp; Municipal GIS Dashboard</title>
+
+  <!-- Local Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Leaflet 1.9.4 & MarkerCluster 1.5.3 (graceful offline fallback in map.js) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
+    crossorigin=""
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"
+    crossorigin=""
+  />
+</head>
+<body>
+  <!-- =====================================================================
+       Login Overlay
+       ===================================================================== -->
+  <div id="login-overlay" class="login-overlay">
+    <div class="login-card">
+      <div class="login-brand">
+        <h1>RTQI Road Monitoring GIS</h1>
+        <p>Sign in with your municipal operator, reviewer, or administrator account.</p>
+      </div>
+      <div id="login-error" class="alert-error hidden"></div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input
+            id="login-username"
+            name="username"
+            type="text"
+            class="form-control"
+            autocomplete="username"
+            required
+            placeholder="admin"
+          />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            class="form-control"
+            autocomplete="current-password"
+            required
+            placeholder="••••••••"
+          />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:10px;">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       Authenticated Application Shell
+       ===================================================================== -->
+  <div id="app-shell" class="hidden">
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="brand-mark">RTQI</div>
+        <div>
+          <h1>Pothole Detection &amp; Municipal GIS Dashboard</h1>
+          <div class="header-subtitle">NVIDIA Jetson Edge Fleet &bull; GNSS Geo-Tagging &bull; Road Maintenance</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <span id="system-health-badge" class="health-badge">System: Checking...</span>
+        <div class="user-pill">
+          <span id="user-badge">User</span>
+          <span id="role-badge" class="badge badge-role-viewer">viewer</span>
+        </div>
+        <button id="refresh-all-btn" type="button" class="btn btn-ghost btn-sm">Refresh</button>
+        <button id="logout-btn" type="button" class="btn btn-ghost btn-sm">Logout</button>
+      </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Primary Navigation">
+      <div class="nav-tabs" id="nav-tabs">
+        <button type="button" class="nav-tab active" data-tab="map">Map &amp; Potholes</button>
+        <button type="button" class="nav-tab" data-tab="analytics">Analytics</button>
+        <button type="button" class="nav-tab" data-tab="devices">Devices &amp; Health</button>
+        <button type="button" class="nav-tab hidden" id="tab-btn-audit-users" data-tab="audit-users">Audit &amp; Users</button>
+      </div>
+
+      <div class="export-bar" aria-label="Export Controls">
+        <span style="font-size:12px;color:#64748b;font-weight:600;">Exports:</span>
+        <button type="button" class="btn btn-sm" data-export="csv">CSV</button>
+        <button type="button" class="btn btn-sm" data-export="xlsx">XLSX</button>
+        <button type="button" class="btn btn-sm" data-export="pdf">PDF Report</button>
+        <button type="button" class="btn btn-sm" data-export="images">Evidence ZIP</button>
+      </div>
+    </nav>
+
+    <main class="main-container">
+      <!-- 10 Required Section 17.1 KPI Cards -->
+      <section class="kpi-grid" id="kpi-grid" aria-label="Key Performance Indicators">
+        <div class="kpi-card">
+          <span class="kpi-label">Total Unique Potholes</span>
+          <span class="kpi-value" id="kpi-total-potholes">0</span>
+          <span class="kpi-sub">Active non-merged entities</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Total Detection Events</span>
+          <span class="kpi-value" id="kpi-total-events">0</span>
+          <span class="kpi-sub">All edge observations</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Verified Potholes</span>
+          <span class="kpi-value" id="kpi-verified-potholes">0</span>
+          <span class="kpi-sub">Reviewer/Admin confirmed</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Unverified Potholes</span>
+          <span class="kpi-value" id="kpi-unverified-potholes">0</span>
+          <span class="kpi-sub">Awaiting human review</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Resolved Potholes</span>
+          <span class="kpi-value" id="kpi-resolved-potholes">0</span>
+          <span class="kpi-sub">Maintenance completed</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">New Detections (24h)</span>
+          <span class="kpi-value" id="kpi-new-detections">0</span>
+          <span class="kpi-sub">Recent detection events</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Active Devices</span>
+          <span class="kpi-value" id="kpi-active-devices">0</span>
+          <span class="kpi-sub">Heartbeat within threshold</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Offline Devices</span>
+          <span class="kpi-value" id="kpi-offline-devices">0</span>
+          <span class="kpi-sub">Stale or no heartbeat</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Pending Uploads</span>
+          <span class="kpi-value" id="kpi-pending-uploads">0</span>
+          <span class="kpi-sub">Edge SQLite upload queue</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Evidence Count</span>
+          <span class="kpi-value" id="kpi-evidence-count">0</span>
+          <span class="kpi-sub">Stored evidence images</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 1: Interactive Map & Potholes
+           ================================================================= -->
+      <section class="tab-view" data-view="map" id="view-map">
+        <div class="panel">
+          <form id="filter-form">
+            <div class="filter-grid">
+              <div class="filter-field">
+                <label for="filter-date-from">Date From</label>
+                <input id="filter-date-from" type="date" class="form-control" />
+              </div>
+              <div class="filter-field">
+                <label for="filter-date-to">Date To</label>
+                <input id="filter-date-to" type="date" class="form-control" />
+              </div>
+              <div class="filter-field">
+                <label for="filter-area-zone">Area Zone</label>
+                <input id="filter-area-zone" type="text" class="form-control" placeholder="e.g. Ward-12" />
+              </div>
+              <div class="filter-field">
+                <label for="filter-device-id">Device ID</label>
+                <select id="filter-device-id" class="form-control">
+                  <option value="">All Devices</option>
+                </select>
+              </div>
+              <div class="filter-field">
+                <label for="filter-status">Status</label>
+                <select id="filter-status" class="form-control">
+                  <option value="">All Statuses</option>
+                  <option value="new">new</option>
+                  <option value="open">open</option>
+                  <option value="in_progress">in_progress</option>
+                  <option value="resolved">resolved</option>
+                  <option value="reopened">reopened</option>
+                  <option value="rejected">rejected</option>
+                </select>
+              </div>
+              <div class="filter-field">
+                <label for="filter-verification">Verification</label>
+                <select id="filter-verification" class="form-control">
+                  <option value="">All</option>
+                  <option value="unverified">unverified</option>
+                  <option value="verified">verified</option>
+                  <option value="rejected">rejected</option>
+                  <option value="disputed">disputed</option>
+                </select>
+              </div>
+              <div class="filter-field">
+                <label for="filter-severity">Severity</label>
+                <select id="filter-severity" class="form-control">
+                  <option value="">All Severities</option>
+                  <option value="low">low</option>
+                  <option value="medium">medium</option>
+                  <option value="high">high</option>
+                  <option value="critical">critical</option>
+                  <option value="unknown">unknown</option>
+                </select>
+              </div>
+              <div class="filter-field">
+                <label for="filter-min-confidence">Min Confidence: <span id="filter-confidence-val">0%</span></label>
+                <input id="filter-min-confidence" type="range" min="0" max="1" step="0.05" value="0" style="width:100%;" />
+              </div>
+              <div class="filter-field" style="grid-column: span 2;">
+                <label for="filter-search">Search Pothole ID / Code or Coordinates (lat, lon)</label>
+                <input id="filter-search" type="text" class="form-control" placeholder="PTH-20261219-0001 or 12.9716, 77.5946" />
+              </div>
+              <div class="filter-field" style="display:flex;gap:8px;">
+                <button type="submit" class="btn btn-primary" style="flex:1;">Apply</button>
+                <button type="button" id="filter-reset-btn" class="btn">Reset</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="map-toolbar">
+            <div class="toggle-group">
+              <label class="toggle-label">
+                <input type="checkbox" id="filter-cluster-toggle" checked />
+                Cluster Markers
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="filter-heatmap-toggle" />
+                Heatmap Overlay
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="filter-bounds-toggle" />
+                Filter by Map Bounds
+              </label>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span id="map-result-summary" style="font-size:12.5px;color:#475569;font-weight:600;">0 records</span>
+              <button type="button" id="toggle-unlocated-btn" class="btn btn-sm">
+                Toggle Pothole Drawer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-workspace" id="map-workspace">
+          <div class="map-container-wrap">
+            <div id="pothole-map" aria-label="Interactive Pothole GIS Map"></div>
+            <div class="map-legend" aria-label="Marker Status Legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#2563eb;"></span>new</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#dc2626;"></span>open</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#d97706;"></span>in_progress</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#16a34a;"></span>resolved</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#ea580c;"></span>reopened</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#64748b;"></span>rejected</span>
+            </div>
+          </div>
+
+          <aside class="side-drawer" id="pothole-side-drawer" aria-label="Unlocated and Located Pothole Lists">
+            <div class="drawer-tabs">
+              <button type="button" class="drawer-tab active" data-drawer-tab="unlocated">
+                Unlocated (<span id="unlocated-count">0</span>)
+              </button>
+              <button type="button" class="drawer-tab" data-drawer-tab="located">
+                Located (<span id="located-count">0</span>)
+              </button>
+            </div>
+            <div class="drawer-body" id="unlocated-potholes-panel">
+              <div id="unlocated-potholes-list"></div>
+              <div id="located-potholes-list" class="hidden"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 2: Analytics & Reporting
+           ================================================================= -->
+      <section class="tab-view hidden" data-view="analytics" id="view-analytics">
+        <div id="analytics-offline-notice" class="alert-info hidden">
+          Chart.js library unavailable offline — displaying analytical summaries in tabular fallback mode.
+        </div>
+
+        <div class="panel" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <h2 style="margin:0 0 2px;">Road Defect Analytics &amp; Exports</h2>
+            <span style="font-size:12.5px;color:#64748b;">Reflects active date, area zone, and device filters.</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" data-export="csv">Download CSV</button>
+            <button type="button" class="btn btn-primary btn-sm" data-export="xlsx">Download XLSX</button>
+            <button type="button" class="btn btn-primary btn-sm" data-export="pdf">Download PDF Report</button>
+            <button type="button" class="btn btn-primary btn-sm" data-export="images">Download Evidence ZIP</button>
+          </div>
+        </div>
+
+        <div class="charts-grid" style="margin-bottom:16px;">
+          <div class="chart-card">
+            <h3>Daily Detection Counts</h3>
+            <div class="chart-canvas-wrap"><canvas id="chart-daily-counts"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3>Monthly Trends</h3>
+            <div class="chart-canvas-wrap"><canvas id="chart-monthly-trends"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3>Verified vs Unverified</h3>
+            <div class="chart-canvas-wrap"><canvas id="chart-verified-status"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3>Resolved vs Unresolved</h3>
+            <div class="chart-canvas-wrap"><canvas id="chart-resolved-status"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3>Detection Confidence Distribution</h3>
+            <div class="chart-canvas-wrap"><canvas id="chart-confidence-dist"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3>Device Performance</h3>
+            <div class="chart-canvas-wrap"><canvas id="chart-device-perf"></canvas></div>
+          </div>
+        </div>
+
+        <div class="two-col-forms">
+          <div class="panel">
+            <div class="panel-header"><h3>Area-Wise Statistics &amp; Geo-Density</h3></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Area Zone</th>
+                    <th>Total</th>
+                    <th>Verified</th>
+                    <th>Resolved</th>
+                    <th>High / Critical</th>
+                    <th>Geo Center</th>
+                  </tr>
+                </thead>
+                <tbody id="analytics-area-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><h3>Repeat Observations</h3></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Pothole Code</th>
+                    <th>Observations</th>
+                    <th>Status</th>
+                    <th>Area</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="analytics-repeat-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Device Performance Summary</h3></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Device</th>
+                  <th>Status</th>
+                  <th>Events</th>
+                  <th>Avg Confidence</th>
+                  <th>Upload Queue</th>
+                  <th>Last Heartbeat</th>
+                </tr>
+              </thead>
+              <tbody id="analytics-device-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 3: Devices & System Health
+           ================================================================= -->
+      <section class="tab-view hidden" data-view="devices" id="view-devices">
+        <div class="panel" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <h2 style="margin:0 0 2px;">Edge Devices &amp; Telemetry Health</h2>
+            <span id="devices-offline-threshold" style="font-size:12.5px;color:#64748b;">Offline threshold: 120s</span>
+          </div>
+          <button type="button" id="btn-open-register-device" class="btn btn-primary hidden">
+            + Register Device
+          </button>
+        </div>
+
+        <div class="devices-grid" id="devices-cards-grid"></div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Fleet Telemetry Table</h3></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Device</th>
+                  <th>Status</th>
+                  <th>CPU</th>
+                  <th>GPU</th>
+                  <th>RAM</th>
+                  <th>Temp</th>
+                  <th>Storage</th>
+                  <th>Cam / GPS</th>
+                  <th>FPS / Latency</th>
+                  <th>Queue</th>
+                  <th>SW / Model</th>
+                  <th>Last Sync</th>
+                </tr>
+              </thead>
+              <tbody id="devices-table-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 4: Audit Logs & Users (Reviewer / Admin)
+           ================================================================= -->
+      <section class="tab-view hidden" data-view="audit-users" id="view-audit-users">
+        <div id="admin-users-panel" class="panel hidden">
+          <div class="panel-header">
+            <h2>User Management (Admin)</h2>
+          </div>
+
+          <form id="create-user-form" class="filter-grid" style="margin-bottom:14px;">
+            <div class="filter-field">
+              <label for="new-user-username">Username</label>
+              <input id="new-user-username" type="text" class="form-control" required />
+            </div>
+            <div class="filter-field">
+              <label for="new-user-email">Email</label>
+              <input id="new-user-email" type="email" class="form-control" required />
+            </div>
+            <div class="filter-field">
+              <label for="new-user-fullname">Full Name</label>
+              <input id="new-user-fullname" type="text" class="form-control" required />
+            </div>
+            <div class="filter-field">
+              <label for="new-user-password">Password</label>
+              <input id="new-user-password" type="password" class="form-control" required minlength="8" />
+            </div>
+            <div class="filter-field">
+              <label for="new-user-role">Role</label>
+              <select id="new-user-role" class="form-control">
+                <option value="viewer">viewer</option>
+                <option value="operator">operator</option>
+                <option value="reviewer">reviewer</option>
+                <option value="admin">admin</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <button type="submit" class="btn btn-primary" style="width:100%;">Create User</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>State</th>
+                  <th>Last Login</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="users-table-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>System Audit Logs</h2>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input id="audit-action-filter" type="text" class="form-control" style="width:180px;" placeholder="Filter action..." />
+              <input id="audit-resource-filter" type="text" class="form-control" style="width:160px;" placeholder="Resource type..." />
+              <button type="button" id="audit-filter-btn" class="btn btn-sm btn-primary">Filter</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Actor</th>
+                  <th>Action</th>
+                  <th>Resource</th>
+                  <th>IP Address</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="audit-logs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       Pothole Detail & Management Modal
+       ===================================================================== -->
+  <div id="pothole-detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="detail-modal-title">Pothole Detail</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="close-detail-modal">Close &times;</button>
+      </div>
+      <div class="modal-body" id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       Admin Register Device Modal
+       ===================================================================== -->
+  <div id="register-device-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reg-device-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 id="reg-device-title">Register Edge Device</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="close-register-device">Close &times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="register-device-result" class="hidden"></div>
+        <form id="register-device-form">
+          <div class="form-group">
+            <label for="reg-device-id">Device ID Slug *</label>
+            <input id="reg-device-id" type="text" class="form-control" required placeholder="jetson-nano-b01-001" />
+          </div>
+          <div class="form-group">
+            <label for="reg-device-name">Display Name *</label>
+            <input id="reg-device-name" type="text" class="form-control" required placeholder="Patrol Vehicle 01" />
+          </div>
+          <div class="form-group">
+            <label for="reg-hardware-model">Hardware Model</label>
+            <input id="reg-hardware-model" type="text" class="form-control" value="Jetson Nano 4GB B01 + RTQI HAT Rev2_Prod" />
+          </div>
+          <div class="form-group">
+            <label for="reg-vehicle-id">Vehicle ID</label>
+            <input id="reg-vehicle-id" type="text" class="form-control" placeholder="MUN-VAN-01" />
+          </div>
+          <div class="form-group">
+            <label for="reg-camera-id">Camera ID</label>
+            <input id="reg-camera-id" type="text" class="form-control" placeholder="cam-front-01" />
+          </div>
+          <div class="two-col-forms">
+            <div class="form-group">
+              <label for="reg-sw-version">Software Version</label>
+              <input id="reg-sw-version" type="text" class="form-control" placeholder="1.0.0" />
+            </div>
+            <div class="form-group">
+              <label for="reg-model-version">Model Version</label>
+              <input id="reg-model-version" type="text" class="form-control" placeholder="yolov8n-pothole-v1.0.0" />
+            </div>
+          </div>
+          <div class="action-row" style="justify-content:flex-end;">
+            <button type="button" class="btn" data-action="close-register-device">Cancel</button>
+            <button type="submit" class="btn btn-primary">Register / Rotate Key</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- External CDN Libraries (graceful fallback if offline/blocked) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" crossorigin=""></script>
+
+  <!-- ES6 Module Entry Point -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+flowchart LR
+    subgraph EXT["External Inputs & Peripherals"]
+        CAM["Road Camera\n[UNVERIFIED model/IF]\nUSB UVC probable (/dev/video*)"]
+        ANT["GNSS Antenna L1/L5\n[UNVERIFIED model/gain]"]
+        BATT["DC Battery / Bench Supply\n>11.4V (e.g. 12.5V / 3S+ BMS)"]
+        PD["USB-C PD Source\n15V PD [model UNVERIFIED]\n(5V-only will NOT start U6)"]
+    end
+
+    subgraph HAT["RTQI_Jetson_HAT Rev2_Prod (100x79mm 4-Layer PCB)"]
+        subgraph PWR["Power Regulation & Protection"]
+            J3["J3 XT30PW-M\nF1 5A + D4 28V TVS"]
+            J4["J4 USB4105-GF-A\nPower-Only (No USB Data)\nF2 5A + D10 28V TVS"]
+            U8["U8 CH224K PD Sink\nR24 56k CFG1 -> 15V\nD9 PD_PG_N LED"]
+            U5["U5 LM74700 + Q1\nIdeal Diode"]
+            U9["U9 LM74700 + Q2\nIdeal Diode"]
+            U6["U6 LM76005RNPR + L2 6.8uH\n5V 5A Buck (UVLO ~11.38V)\nTP5 V_BUS | TP6 PG_5V | TP7 5V_SYS"]
+            J5["J5 2x2 5V SEL Shunt\n[OPEN BY DEFAULT]\nBridges 5V_SYS <-> J6.2,4"]
+            U7["U7 TPS7A2033\n3.3V 300mA LDO\nTP8 3V3_SENS"]
+            U10["U10 TPS22917\nLoad SW -> 3V3_GNSS\n(R25 100k PU, R26 DNP)"]
+            U11["U11 TPS22917\nLoad SW -> 3V3_IMU\n(R27 100k PU, R28 DNP)"]
+            BT1["BT1 CR2032 Holder\n[Cell fitted UNVERIFIED]\nR11 1k + D3 -> V_BCKP"]
+        end
+
+        subgraph SENS["GNSS, IMU, Magnetometer & RTC"]
+            J1["J1 U.FL-R-SMT-1\nR2 10R + L1 47nH + D1 ESD"]
+            J2["J2 2-pin Safeboot\n(Leave OPEN)"]
+            U1["U1 NEO-F10N-01B\nL1/L5 GNSS (FW UNVERIFIED)\nTP1 1PPS | TP2 EXTINT"]
+            U2["U2 ISM330DHCXTR\n6-Axis IMU + Sensor Hub\nWHO_AM_I=0x6B | TP3/TP4 INT1/2"]
+            U3["U3 IIS2MDCTR\n3-Axis Mag (0x1E)\nWHO_AM_I=0x40 [Cal UNVERIFIED]"]
+            U4["U4 DS3231SN#\nPrecision RTC (0x68)\nR8 100k INT PU"]
+        end
+
+        J6["J6 ESQ-120-44-G-D\n40-Pin Bottom Receptacle\n(TP1-TP9 DNP Copper Pads)"]
+    end
+
+    subgraph JETSON["NVIDIA Jetson Nano 4GB B01 (P3449 Carrier)"]
+        J41["J41 40-Pin Header\n3.3V Logic Only"]
+        USB["USB 3.0 / CSI-2\nCamera Host"]
+        STOR["microSD / Storage\n& Network (GbE/Wi-Fi/LTE)"]
+        SYS["Module Power Input\n(Barrel/Micro-USB if J5 OPEN)"]
+    end
+
+    BATT --> J3 --> U5 --> U6
+    PD --> J4 <--> U8
+    J4 --> U9 --> U6
+    U6 -->|"5V_SYS"| J5
+    U6 -->|"5V_SYS"| U7
+    U7 -->|"3V3_SENS"| U10 -->|"3V3_GNSS"| U1
+    U7 -->|"3V3_SENS"| U11 -->|"3V3_IMU"| U2
+    U11 -->|"3V3_IMU"| U3
+    U7 -->|"3V3_SENS"| U4
+    BT1 -->|"BT1_POS"| U4
+    BT1 -->|"V_BCKP"| U1
+
+    ANT --> J1 --> U1
+    J2 -.->|"SAFEBOOT_N"| U1
+    U2 <-->|"SHUB_SCL/SDA (R5/R6 4.7k)"| U3
+
+    U1 <-->|"UART 38400 + 1PPS + RST_N"| J6
+    U2 <-->|"SPI0 Mode 3 + INT1/INT2"| J6
+    U4 <-->|"I2C1 (0x68) + RTC_INT_N"| J6
+    J5 -.->|"5V_JETSON_HDR (when bridged)"| J6
+    J6 <==>|"40-Pin Mate"| J41
+    CAM --> USB
+    SYS -.->|"Independent Supply"| JETSON

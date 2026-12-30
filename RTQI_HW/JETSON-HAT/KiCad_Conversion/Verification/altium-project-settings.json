@@ -1,0 +1,5693 @@
+{
+  "PrjPcb": {
+    "": [
+      {
+        "key": "Version",
+        "value": "1.0"
+      },
+      {
+        "key": "HierarchyMode",
+        "value": "0"
+      },
+      {
+        "key": "ChannelRoomNamingStyle",
+        "value": "0"
+      },
+      {
+        "key": "ReleasesFolder",
+        "value": ""
+      },
+      {
+        "key": "ChannelDesignatorFormatString",
+        "value": "$Component_$RoomName"
+      },
+      {
+        "key": "ChannelRoomLevelSeperator",
+        "value": "_"
+      },
+      {
+        "key": "OpenOutputs",
+        "value": "1"
+      },
+      {
+        "key": "ArchiveProject",
+        "value": "0"
+      },
+      {
+        "key": "TimestampOutput",
+        "value": "0"
+      },
+      {
+        "key": "SeparateFolders",
+        "value": "0"
+      },
+      {
+        "key": "TemplateLocationPath",
+        "value": ""
+      },
+      {
+        "key": "PinSwapBy_Netlabel",
+        "value": "1"
+      },
+      {
+        "key": "PinSwapBy_Pin",
+        "value": "1"
+      },
+      {
+        "key": "AllowPortNetNames",
+        "value": "0"
+      },
+      {
+        "key": "AllowSheetEntryNetNames",
+        "value": "1"
+      },
+      {
+        "key": "AppendSheetNumberToLocalNets",
+        "value": "0"
+      },
+      {
+        "key": "NetlistSinglePinNets",
+        "value": "0"
+      },
+      {
+        "key": "DefaultConfiguration",
+        "value": "Sources"
+      },
+      {
+        "key": "UserID",
+        "value": "0xFFFFFFFF"
+      },
+      {
+        "key": "DefaultPcbProtel",
+        "value": "1"
+      },
+      {
+        "key": "DefaultPcbPcad",
+        "value": "0"
+      },
+      {
+        "key": "ReorderDocumentsOnCompile",
+        "value": "1"
+      },
+      {
+        "key": "NameNetsHierarchically",
+        "value": "0"
+      },
+      {
+        "key": "PowerPortNamesTakePriority",
+        "value": "0"
+      },
+      {
+        "key": "AutoSheetNumbering",
+        "value": "1"
+      },
+      {
+        "key": "AutoCrossReferences",
+        "value": "1"
+      },
+      {
+        "key": "NewIndexingOfSheetSymbols",
+        "value": "1"
+      },
+      {
+        "key": "PushECOToAnnotationFile",
+        "value": "1"
+      },
+      {
+        "key": "DItemRevisionGUID",
+        "value": ""
+      },
+      {
+        "key": "ReportSuppressedErrorsInMessages",
+        "value": "0"
+      },
+      {
+        "key": "FSMCodingStyle",
+        "value": "eFMSDropDownList_OneProcess"
+      },
+      {
+        "key": "FSMEncodingStyle",
+        "value": "eFMSDropDownList_OneHot"
+      },
+      {
+        "key": "IsProjectConflictPreventionWarningsEnabled",
+        "value": "0"
+      },
+      {
+        "key": "ConstraintManagerFlow",
+        "value": "0"
+      },
+      {
+        "key": "IsVirtualBomDocumentRemoved",
+        "value": "0"
+      },
+      {
+        "key": "OutputPath",
+        "value": ""
+      },
+      {
+        "key": "LogFolderPath",
+        "value": ""
+      },
+      {
+        "key": "ManagedProjectGUID",
+        "value": ""
+      },
+      {
+        "key": "IncludeDesignInRelease",
+        "value": "0"
+      },
+      {
+        "key": "CrossRefSheetStyle",
+        "value": "1"
+      },
+      {
+        "key": "CrossRefLocationStyle",
+        "value": "1"
+      },
+      {
+        "key": "CrossRefPorts",
+        "value": "3"
+      },
+      {
+        "key": "CrossRefCrossSheets",
+        "value": "1"
+      },
+      {
+        "key": "CrossRefSheetEntries",
+        "value": "0"
+      },
+      {
+        "key": "CrossRefFollowFromMainSettings",
+        "value": "1"
+      }
+    ],
+    "Preferences": [
+      {
+        "key": "PrefsVaultGUID",
+        "value": ""
+      },
+      {
+        "key": "PrefsRevisionGUID",
+        "value": ""
+      }
+    ],
+    "Document1": [
+      {
+        "key": "DocumentPath",
+        "value": "RTQI_Jetson_HAT.SchDoc"
+      },
+      {
+        "key": "AnnotationEnabled",
+        "value": "1"
+      },
+      {
+        "key": "AnnotateStartValue",
+        "value": "1"
+      },
+      {
+        "key": "AnnotationIndexControlEnabled",
+        "value": "0"
+      },
+      {
+        "key": "AnnotateSuffix",
+        "value": ""
+      },
+      {
+        "key": "AnnotateScope",
+        "value": "All"
+      },
+      {
+        "key": "AnnotateOrder",
+        "value": "-1"
+      },
+      {
+        "key": "DoLibraryUpdate",
+        "value": "1"
+      },
+      {
+        "key": "DoDatabaseUpdate",
+        "value": "1"
+      },
+      {
+        "key": "ClassGenCCAutoEnabled",
+        "value": "1"
+      },
+      {
+        "key": "ClassGenCCAutoRoomEnabled",
+        "value": "0"
+      },
+      {
+        "key": "ClassGenNCAutoScope",
+        "value": "None"
+      },
+      {
+        "key": "DItemRevisionGUID",
+        "value": ""
+      },
+      {
+        "key": "GenerateClassCluster",
+        "value": "0"
+      },
+      {
+        "key": "DocumentUniqueId",
+        "value": "RPCUBVGW"
+      }
+    ],
+    "Document2": [
+      {
+        "key": "DocumentPath",
+        "value": "RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "AnnotationEnabled",
+        "value": "1"
+      },
+      {
+        "key": "AnnotateStartValue",
+        "value": "1"
+      },
+      {
+        "key": "AnnotationIndexControlEnabled",
+        "value": "0"
+      },
+      {
+        "key": "AnnotateSuffix",
+        "value": ""
+      },
+      {
+        "key": "AnnotateScope",
+        "value": "All"
+      },
+      {
+        "key": "AnnotateOrder",
+        "value": "-1"
+      },
+      {
+        "key": "DoLibraryUpdate",
+        "value": "1"
+      },
+      {
+        "key": "DoDatabaseUpdate",
+        "value": "1"
+      },
+      {
+        "key": "ClassGenCCAutoEnabled",
+        "value": "1"
+      },
+      {
+        "key": "ClassGenCCAutoRoomEnabled",
+        "value": "0"
+      },
+      {
+        "key": "ClassGenNCAutoScope",
+        "value": "None"
+      },
+      {
+        "key": "DItemRevisionGUID",
+        "value": ""
+      },
+      {
+        "key": "GenerateClassCluster",
+        "value": "0"
+      },
+      {
+        "key": "DocumentUniqueId",
+        "value": "BRDTETWR"
+      }
+    ],
+    "Document3": [
+      {
+        "key": "DocumentPath",
+        "value": "RTQI_Jetson_HAT.OutJob"
+      },
+      {
+        "key": "AnnotationEnabled",
+        "value": "1"
+      },
+      {
+        "key": "AnnotateStartValue",
+        "value": "1"
+      },
+      {
+        "key": "AnnotationIndexControlEnabled",
+        "value": "0"
+      },
+      {
+        "key": "AnnotateSuffix",
+        "value": ""
+      },
+      {
+        "key": "AnnotateScope",
+        "value": "All"
+      },
+      {
+        "key": "AnnotateOrder",
+        "value": "-1"
+      },
+      {
+        "key": "DoLibraryUpdate",
+        "value": "1"
+      },
+      {
+        "key": "DoDatabaseUpdate",
+        "value": "1"
+      },
+      {
+        "key": "ClassGenCCAutoEnabled",
+        "value": "1"
+      },
+      {
+        "key": "ClassGenCCAutoRoomEnabled",
+        "value": "0"
+      },
+      {
+        "key": "ClassGenNCAutoScope",
+        "value": "None"
+      },
+      {
+        "key": "DItemRevisionGUID",
+        "value": ""
+      },
+      {
+        "key": "GenerateClassCluster",
+        "value": "0"
+      },
+      {
+        "key": "DocumentUniqueId",
+        "value": ""
+      }
+    ],
+    "Document4": [
+      {
+        "key": "DocumentPath",
+        "value": "RTQI_Jetson_HAT1.PcbLib"
+      },
+      {
+        "key": "AnnotationEnabled",
+        "value": "1"
+      },
+      {
+        "key": "AnnotateStartValue",
+        "value": "1"
+      },
+      {
+        "key": "AnnotationIndexControlEnabled",
+        "value": "0"
+      },
+      {
+        "key": "AnnotateSuffix",
+        "value": ""
+      },
+      {
+        "key": "AnnotateScope",
+        "value": "All"
+      },
+      {
+        "key": "AnnotateOrder",
+        "value": "-1"
+      },
+      {
+        "key": "DoLibraryUpdate",
+        "value": "1"
+      },
+      {
+        "key": "DoDatabaseUpdate",
+        "value": "1"
+      },
+      {
+        "key": "ClassGenCCAutoEnabled",
+        "value": "1"
+      },
+      {
+        "key": "ClassGenCCAutoRoomEnabled",
+        "value": "0"
+      },
+      {
+        "key": "ClassGenNCAutoScope",
+        "value": "None"
+      },
+      {
+        "key": "DItemRevisionGUID",
+        "value": ""
+      },
+      {
+        "key": "GenerateClassCluster",
+        "value": "0"
+      },
+      {
+        "key": "DocumentUniqueId",
+        "value": "LSHKPNHJ"
+      }
+    ],
+    "Document5": [
+      {
+        "key": "DocumentPath",
+        "value": "RTQI_Jetson_HAT_1.SCHLIB"
+      },
+      {
+        "key": "AnnotationEnabled",
+        "value": "1"
+      },
+      {
+        "key": "AnnotateStartValue",
+        "value": "1"
+      },
+      {
+        "key": "AnnotationIndexControlEnabled",
+        "value": "0"
+      },
+      {
+        "key": "AnnotateSuffix",
+        "value": ""
+      },
+      {
+        "key": "AnnotateScope",
+        "value": "All"
+      },
+      {
+        "key": "AnnotateOrder",
+        "value": "-1"
+      },
+      {
+        "key": "DoLibraryUpdate",
+        "value": "1"
+      },
+      {
+        "key": "DoDatabaseUpdate",
+        "value": "1"
+      },
+      {
+        "key": "ClassGenCCAutoEnabled",
+        "value": "1"
+      },
+      {
+        "key": "ClassGenCCAutoRoomEnabled",
+        "value": "0"
+      },
+      {
+        "key": "ClassGenNCAutoScope",
+        "value": "None"
+      },
+      {
+        "key": "DItemRevisionGUID",
+        "value": ""
+      },
+      {
+        "key": "GenerateClassCluster",
+        "value": "0"
+      },
+      {
+        "key": "DocumentUniqueId",
+        "value": "LQIFTWRA"
+      }
+    ],
+    "ProjectVariant1": [
+      {
+        "key": "UniqueId",
+        "value": "9b777a42-4405-423d-9181-45663313371b"
+      },
+      {
+        "key": "Description",
+        "value": "Rev2_Prod"
+      },
+      {
+        "key": "AllowFabrication",
+        "value": "1"
+      },
+      {
+        "key": "ParameterCount",
+        "value": "0"
+      },
+      {
+        "key": "VariationCount",
+        "value": "11"
+      },
+      {
+        "key": "AllowVariationPastMask",
+        "value": "1"
+      },
+      {
+        "key": "Variation1",
+        "value": "Designator=R28|UniqueId=\\VWWXEIUR|Kind=1|AlternatePart="
+      },
+      {
+        "key": "Variation2",
+        "value": "Designator=R26|UniqueId=\\FYGDFXLE|Kind=1|AlternatePart="
+      },
+      {
+        "key": "Variation3",
+        "value": "Designator=TP1|UniqueId=\\PGKKOHXS|Kind=1|AlternatePart="
+      },
+      {
+        "key": "Variation4",
+        "value": "Designator=TP2|UniqueId=\\YCCVCSAV|Kind=1|AlternatePart="
+      },
+      {
+        "key": "Variation5",
+        "value": "Designator=TP3|UniqueId=\\RPWIQBZP|Kind=1|AlternatePart="
+      },
+      {
+        "key": "Variation6",
+        "value": "Designator=TP4|UniqueId=\\SPHVLQZA|Kind=1|AlternatePart="
+      },
+      {
+        "key": "Variation7",
+        "value": "Designator=TP5|UniqueId=\\RBWTKCWW|Kind=1|AlternatePart="
+      },
+      {
+        "key": "Variation8",
+        "value": "Designator=TP6|UniqueId=\\HAGBSLWQ|Kind=1|AlternatePart="
+      },
+      {
+        "key": "Variation9",
+        "value": "Designator=TP7|UniqueId=\\DCFZHZXR|Kind=1|AlternatePart="
+      },
+      {
+        "key": "Variation10",
+        "value": "Designator=TP8|UniqueId=\\KZZDZGCM|Kind=1|AlternatePart="
+      },
+      {
+        "key": "Variation11",
+        "value": "Designator=TP9|UniqueId=\\ZGTAKYEH|Kind=1|AlternatePart="
+      },
+      {
+        "key": "ParamVariationCount",
+        "value": "0"
+      }
+    ],
+    "GeneratedDocument1": [
+      {
+        "key": "DocumentPath",
+        "value": "Project Outputs for RTQI_Jetson_HAT\\Design Rule Check - RTQI_Jetson_HAT.html"
+      },
+      {
+        "key": "DItemRevisionGUID",
+        "value": ""
+      }
+    ],
+    "Configuration1": [
+      {
+        "key": "Name",
+        "value": "Sources"
+      },
+      {
+        "key": "ParameterCount",
+        "value": "0"
+      },
+      {
+        "key": "ConstraintFileCount",
+        "value": "0"
+      },
+      {
+        "key": "ReleaseItemId",
+        "value": ""
+      },
+      {
+        "key": "Variant",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputJobsCount",
+        "value": "0"
+      },
+      {
+        "key": "ContentTypeGUID",
+        "value": "CB6F2064-E317-11DF-B822-12313F0024A2"
+      },
+      {
+        "key": "ConfigurationType",
+        "value": "Source"
+      }
+    ],
+    "Generic_SmartPDF": [
+      {
+        "key": "AutoOpenFile",
+        "value": "-1"
+      },
+      {
+        "key": "AutoOpenOutJob",
+        "value": "-1"
+      }
+    ],
+    "Generic_SmartPDFSettings": [
+      {
+        "key": "ProjectMode",
+        "value": "0"
+      },
+      {
+        "key": "ZoomPrecision",
+        "value": "50"
+      },
+      {
+        "key": "AddNetsInformation",
+        "value": "-1"
+      },
+      {
+        "key": "AddNetPins",
+        "value": "-1"
+      },
+      {
+        "key": "AddNetNetLabels",
+        "value": "-1"
+      },
+      {
+        "key": "AddNetPorts",
+        "value": "-1"
+      },
+      {
+        "key": "ShowComponentParameters",
+        "value": "-1"
+      },
+      {
+        "key": "GlobalBookmarks",
+        "value": "0"
+      },
+      {
+        "key": "ExportBOM",
+        "value": "0"
+      },
+      {
+        "key": "TemplateFilename",
+        "value": "Board Stack Report.XLT"
+      },
+      {
+        "key": "TemplateStoreRelative",
+        "value": "-1"
+      },
+      {
+        "key": "PCB_PrintColor",
+        "value": "1"
+      },
+      {
+        "key": "SCH_PrintColor",
+        "value": "0"
+      },
+      {
+        "key": "PrintQuality",
+        "value": "-3"
+      },
+      {
+        "key": "SCH_ShowNoErc",
+        "value": "-1"
+      },
+      {
+        "key": "SCH_ShowParameter",
+        "value": "-1"
+      },
+      {
+        "key": "SCH_ShowProbes",
+        "value": "-1"
+      },
+      {
+        "key": "SCH_ShowBlankets",
+        "value": "-1"
+      },
+      {
+        "key": "SCH_NoERCSymbolsToShow",
+        "value": "\"Thin Cross\",Triangle"
+      },
+      {
+        "key": "SCH_ShowNote",
+        "value": "-1"
+      },
+      {
+        "key": "SCH_ShowNoteCollapsed",
+        "value": "-1"
+      },
+      {
+        "key": "Wir_PrintColor",
+        "value": "0"
+      },
+      {
+        "key": "Ldr_PrintColor",
+        "value": "0"
+      },
+      {
+        "key": "Esd_PrintColor",
+        "value": "0"
+      },
+      {
+        "key": "SCH_ExpandLogicalToPhysical",
+        "value": "-1"
+      },
+      {
+        "key": "SCH_VariantName",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "SCH_ExpandComponentDesignators",
+        "value": "-1"
+      },
+      {
+        "key": "SCH_ExpandNetlabels",
+        "value": "0"
+      },
+      {
+        "key": "SCH_ExpandPorts",
+        "value": "0"
+      },
+      {
+        "key": "SCH_ExpandSheetNumber",
+        "value": "0"
+      },
+      {
+        "key": "SCH_ExpandDocumentNumber",
+        "value": "0"
+      },
+      {
+        "key": "SCH_HasExpandLogicalToPhysicalSheets",
+        "value": "-1"
+      },
+      {
+        "key": "SaveSettingsToOutJob",
+        "value": "-1"
+      }
+    ],
+    "OutputGroup1": [
+      {
+        "key": "Name",
+        "value": "Netlist Outputs"
+      },
+      {
+        "key": "Description",
+        "value": ""
+      },
+      {
+        "key": "TargetPrinter",
+        "value": "Microsoft Print to PDF"
+      },
+      {
+        "key": "PrinterOptions",
+        "value": "Record=PrinterOptions|Copies=1|Duplex=1|TrueTypeOptions=3|Collate=1|PrintJobKind=1|PrintWhat=1"
+      },
+      {
+        "key": "OutputType1",
+        "value": "CadnetixNetlist"
+      },
+      {
+        "key": "OutputName1",
+        "value": "Cadnetix Netlist"
+      },
+      {
+        "key": "OutputDocumentPath1",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName1",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault1",
+        "value": "0"
+      },
+      {
+        "key": "OutputType2",
+        "value": "CalayNetlist"
+      },
+      {
+        "key": "OutputName2",
+        "value": "Calay Netlist"
+      },
+      {
+        "key": "OutputDocumentPath2",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName2",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault2",
+        "value": "0"
+      },
+      {
+        "key": "OutputType3",
+        "value": "EDIF"
+      },
+      {
+        "key": "OutputName3",
+        "value": "EDIF for PCB"
+      },
+      {
+        "key": "OutputDocumentPath3",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName3",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault3",
+        "value": "0"
+      },
+      {
+        "key": "OutputType4",
+        "value": "EESofNetlist"
+      },
+      {
+        "key": "OutputName4",
+        "value": "EESof Netlist"
+      },
+      {
+        "key": "OutputDocumentPath4",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName4",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault4",
+        "value": "0"
+      },
+      {
+        "key": "OutputType5",
+        "value": "IntergraphNetlist"
+      },
+      {
+        "key": "OutputName5",
+        "value": "Intergraph Netlist"
+      },
+      {
+        "key": "OutputDocumentPath5",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName5",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault5",
+        "value": "0"
+      },
+      {
+        "key": "OutputType6",
+        "value": "MentorBoardStationNetlist"
+      },
+      {
+        "key": "OutputName6",
+        "value": "Mentor BoardStation Netlist"
+      },
+      {
+        "key": "OutputDocumentPath6",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName6",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault6",
+        "value": "0"
+      },
+      {
+        "key": "OutputType7",
+        "value": "MultiWire"
+      },
+      {
+        "key": "OutputName7",
+        "value": "MultiWire"
+      },
+      {
+        "key": "OutputDocumentPath7",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName7",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault7",
+        "value": "0"
+      },
+      {
+        "key": "OutputType8",
+        "value": "OrCadPCB2Netlist"
+      },
+      {
+        "key": "OutputName8",
+        "value": "Orcad/PCB2 Netlist"
+      },
+      {
+        "key": "OutputDocumentPath8",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName8",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault8",
+        "value": "0"
+      },
+      {
+        "key": "OutputType9",
+        "value": "PADSNetlist"
+      },
+      {
+        "key": "OutputName9",
+        "value": "PADS ASCII Netlist"
+      },
+      {
+        "key": "OutputDocumentPath9",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName9",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault9",
+        "value": "0"
+      },
+      {
+        "key": "OutputType10",
+        "value": "Pcad"
+      },
+      {
+        "key": "OutputName10",
+        "value": "Pcad for PCB"
+      },
+      {
+        "key": "OutputDocumentPath10",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName10",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault10",
+        "value": "0"
+      },
+      {
+        "key": "OutputType11",
+        "value": "PCADNetlist"
+      },
+      {
+        "key": "OutputName11",
+        "value": "PCAD Netlist"
+      },
+      {
+        "key": "OutputDocumentPath11",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName11",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault11",
+        "value": "0"
+      },
+      {
+        "key": "OutputType12",
+        "value": "PCADnltNetlist"
+      },
+      {
+        "key": "OutputName12",
+        "value": "PCADnlt Netlist"
+      },
+      {
+        "key": "OutputDocumentPath12",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName12",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault12",
+        "value": "0"
+      },
+      {
+        "key": "OutputType13",
+        "value": "Protel2Netlist"
+      },
+      {
+        "key": "OutputName13",
+        "value": "Protel2 Netlist"
+      },
+      {
+        "key": "OutputDocumentPath13",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName13",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault13",
+        "value": "0"
+      },
+      {
+        "key": "OutputType14",
+        "value": "ProtelNetlist"
+      },
+      {
+        "key": "OutputName14",
+        "value": "Protel"
+      },
+      {
+        "key": "OutputDocumentPath14",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName14",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault14",
+        "value": "0"
+      },
+      {
+        "key": "OutputType15",
+        "value": "RacalNetlist"
+      },
+      {
+        "key": "OutputName15",
+        "value": "Racal Netlist"
+      },
+      {
+        "key": "OutputDocumentPath15",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName15",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault15",
+        "value": "0"
+      },
+      {
+        "key": "OutputType16",
+        "value": "RINFNetlist"
+      },
+      {
+        "key": "OutputName16",
+        "value": "RINF Netlist"
+      },
+      {
+        "key": "OutputDocumentPath16",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName16",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault16",
+        "value": "0"
+      },
+      {
+        "key": "OutputType17",
+        "value": "SciCardsNetlist"
+      },
+      {
+        "key": "OutputName17",
+        "value": "SciCards Netlist"
+      },
+      {
+        "key": "OutputDocumentPath17",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName17",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault17",
+        "value": "0"
+      },
+      {
+        "key": "OutputType18",
+        "value": "TangoNetlist"
+      },
+      {
+        "key": "OutputName18",
+        "value": "Tango Netlist"
+      },
+      {
+        "key": "OutputDocumentPath18",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName18",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault18",
+        "value": "0"
+      },
+      {
+        "key": "OutputType19",
+        "value": "TelesisNetlist"
+      },
+      {
+        "key": "OutputName19",
+        "value": "Telesis Netlist"
+      },
+      {
+        "key": "OutputDocumentPath19",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName19",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault19",
+        "value": "0"
+      },
+      {
+        "key": "OutputType20",
+        "value": "WireListNetlist"
+      },
+      {
+        "key": "OutputName20",
+        "value": "WireList Netlist"
+      },
+      {
+        "key": "OutputDocumentPath20",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName20",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault20",
+        "value": "0"
+      },
+      {
+        "key": "OutputType21",
+        "value": "XSpiceNetlist"
+      },
+      {
+        "key": "OutputName21",
+        "value": "Mixed Sim Netlist"
+      },
+      {
+        "key": "OutputDocumentPath21",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName21",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault21",
+        "value": "0"
+      }
+    ],
+    "OutputGroup2": [
+      {
+        "key": "Name",
+        "value": "Simulator Outputs"
+      },
+      {
+        "key": "Description",
+        "value": ""
+      },
+      {
+        "key": "TargetPrinter",
+        "value": "Microsoft Print to PDF"
+      },
+      {
+        "key": "PrinterOptions",
+        "value": "Record=PrinterOptions|Copies=1|Duplex=1|TrueTypeOptions=3|Collate=1|PrintJobKind=1|PrintWhat=1"
+      },
+      {
+        "key": "OutputType1",
+        "value": "AdvSimNetlist"
+      },
+      {
+        "key": "OutputName1",
+        "value": "Mixed Sim"
+      },
+      {
+        "key": "OutputDocumentPath1",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName1",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault1",
+        "value": "0"
+      }
+    ],
+    "OutputGroup3": [
+      {
+        "key": "Name",
+        "value": "Documentation Outputs"
+      },
+      {
+        "key": "Description",
+        "value": ""
+      },
+      {
+        "key": "TargetPrinter",
+        "value": "Microsoft Print to PDF"
+      },
+      {
+        "key": "PrinterOptions",
+        "value": "Record=PrinterOptions|Copies=1|Duplex=1|TrueTypeOptions=3|Collate=1|PrintJobKind=1|PrintWhat=0"
+      },
+      {
+        "key": "OutputType1",
+        "value": "Composite"
+      },
+      {
+        "key": "OutputName1",
+        "value": "Composite Drawing"
+      },
+      {
+        "key": "OutputDocumentPath1",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName1",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault1",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions1",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=2.61|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "Configuration1_Name1",
+        "value": "OutputConfigurationParameter1"
+      },
+      {
+        "key": "Configuration1_Item1",
+        "value": "DesignatorDisplayMode=Physical|PrintArea=DesignExtent|PrintAreaLowerLeftCornerX=0|PrintAreaLowerLeftCornerY=0|PrintAreaUpperRightCornerX=0|PrintAreaUpperRightCornerY=0|Record=PcbPrintView|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name2",
+        "value": "OutputConfigurationParameter2"
+      },
+      {
+        "key": "Configuration1_Item2",
+        "value": "IncludeBoardCutouts=False|IncludeBottomLayerComponents=True|IncludeMultiLayerComponents=True|IncludeTopLayerComponents=True|IncludeViewports=True|Index=0|Mirror=False|Name=Multilayer Composite Print|PadNumberFontSize=14|Record=PcbPrintOut|ShowHoles=False|ShowPadNets=False|ShowPadNumbers=False|SubstituteFonts=False|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name3",
+        "value": "OutputConfigurationParameter3"
+      },
+      {
+        "key": "Configuration1_Item3",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=TopOverlay|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name4",
+        "value": "OutputConfigurationParameter4"
+      },
+      {
+        "key": "Configuration1_Item4",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=TopLayer|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name5",
+        "value": "OutputConfigurationParameter5"
+      },
+      {
+        "key": "Configuration1_Item5",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=MidLayer1|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name6",
+        "value": "OutputConfigurationParameter6"
+      },
+      {
+        "key": "Configuration1_Item6",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=MidLayer2|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name7",
+        "value": "OutputConfigurationParameter7"
+      },
+      {
+        "key": "Configuration1_Item7",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=BottomLayer|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name8",
+        "value": "OutputConfigurationParameter8"
+      },
+      {
+        "key": "Configuration1_Item8",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=MultiLayer|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name9",
+        "value": "OutputConfigurationParameter9"
+      },
+      {
+        "key": "Configuration1_Item9",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=BottomOverlay|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name10",
+        "value": "OutputConfigurationParameter10"
+      },
+      {
+        "key": "Configuration1_Item10",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=KeepOutLayer|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name11",
+        "value": "OutputConfigurationParameter11"
+      },
+      {
+        "key": "Configuration1_Item11",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=Mechanical1|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name12",
+        "value": "OutputConfigurationParameter12"
+      },
+      {
+        "key": "Configuration1_Item12",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=Mechanical2|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name13",
+        "value": "OutputConfigurationParameter13"
+      },
+      {
+        "key": "Configuration1_Item13",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=Mechanical5|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name14",
+        "value": "OutputConfigurationParameter14"
+      },
+      {
+        "key": "Configuration1_Item14",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=Mechanical11|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name15",
+        "value": "OutputConfigurationParameter15"
+      },
+      {
+        "key": "Configuration1_Item15",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=Mechanical13|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name16",
+        "value": "OutputConfigurationParameter16"
+      },
+      {
+        "key": "Configuration1_Item16",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=Mechanical15|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name17",
+        "value": "OutputConfigurationParameter17"
+      },
+      {
+        "key": "Configuration1_Item17",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=Mechanical16|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name18",
+        "value": "OutputConfigurationParameter18"
+      },
+      {
+        "key": "Configuration1_Item18",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=Mechanical19|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name19",
+        "value": "OutputConfigurationParameter19"
+      },
+      {
+        "key": "Configuration1_Item19",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=Mechanical20|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name20",
+        "value": "OutputConfigurationParameter20"
+      },
+      {
+        "key": "Configuration1_Item20",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=Mechanical21|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "Configuration1_Name21",
+        "value": "OutputConfigurationParameter21"
+      },
+      {
+        "key": "Configuration1_Item21",
+        "value": "CArc=Full|CFill=Full|Comment=Full|Coordinate=Full|CPad=Full|CRegion=Full|CText=Full|CTrack=Full|CVia=Full|Designator=Full|Dimension=Full|DLayer1=TopLayer|DLayer2=BottomLayer|DrillType=Regular|FArc=Full|FFill=Full|FPad=Full|FRegion=Full|FText=Full|FTrack=Full|FVia=Full|Layer=Mechanical23|Polygon=Full|PrintOutIndex=0|Record=PcbPrintLayer|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "OutputType2",
+        "value": "Harness Layout Drawing Print"
+      },
+      {
+        "key": "OutputName2",
+        "value": "Harness Layout Drawing Prints"
+      },
+      {
+        "key": "OutputDocumentPath2",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName2",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault2",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions2",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType3",
+        "value": "Harness Wiring Diagram Print"
+      },
+      {
+        "key": "OutputName3",
+        "value": "Harness Wiring Diagram Prints"
+      },
+      {
+        "key": "OutputDocumentPath3",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName3",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault3",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions3",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType4",
+        "value": "PCB 3D Print"
+      },
+      {
+        "key": "OutputName4",
+        "value": "PCB 3D Print"
+      },
+      {
+        "key": "OutputDocumentPath4",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName4",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault4",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions4",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType5",
+        "value": "PCB 3D Video"
+      },
+      {
+        "key": "OutputName5",
+        "value": "PCB 3D Video"
+      },
+      {
+        "key": "OutputDocumentPath5",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName5",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault5",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions5",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType6",
+        "value": "PCB Print"
+      },
+      {
+        "key": "OutputName6",
+        "value": "PCB Prints"
+      },
+      {
+        "key": "OutputDocumentPath6",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName6",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault6",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions6",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType7",
+        "value": "PCBDrawing"
+      },
+      {
+        "key": "OutputName7",
+        "value": "Draftsman"
+      },
+      {
+        "key": "OutputDocumentPath7",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName7",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault7",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions7",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType8",
+        "value": "PCBLIB Print"
+      },
+      {
+        "key": "OutputName8",
+        "value": "PCBLIB Prints"
+      },
+      {
+        "key": "OutputDocumentPath8",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName8",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault8",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions8",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType9",
+        "value": "PDF3D"
+      },
+      {
+        "key": "OutputName9",
+        "value": "PDF3D"
+      },
+      {
+        "key": "OutputDocumentPath9",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName9",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault9",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions9",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType10",
+        "value": "PDF3D MBA"
+      },
+      {
+        "key": "OutputName10",
+        "value": "PDF3D MBA"
+      },
+      {
+        "key": "OutputDocumentPath10",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName10",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault10",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions10",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType11",
+        "value": "Report Print"
+      },
+      {
+        "key": "OutputName11",
+        "value": "Report Prints"
+      },
+      {
+        "key": "OutputDocumentPath11",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName11",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault11",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions11",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType12",
+        "value": "Schematic Print"
+      },
+      {
+        "key": "OutputName12",
+        "value": "Schematic Prints"
+      },
+      {
+        "key": "OutputDocumentPath12",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName12",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault12",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions12",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=0.73|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "Configuration12_Name1",
+        "value": "OutputConfigurationParameter1"
+      },
+      {
+        "key": "Configuration12_Item1",
+        "value": "Record=SchPrintView|ShowNoERC=True|ShowParamSet=True|ShowProbe=True|ShowBlanket=True|NoERCSymbolsToShow=\"Thin Cross\",\"Thick Cross\",\"Small Cross\",Checkbox,Triangle|ShowNote=True|ShowNoteCollapsed=True|ShowOpenEnds=True|ExpandDesignator=True|ExpandNetLabel=False|ExpandPort=False|ExpandSheetNum=False|ExpandDocNum=False|PrintArea=0|PrintAreaRect.X1=0|PrintAreaRect.Y1=0|PrintAreaRect.X2=0|PrintAreaRect.Y2=0|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.SchDoc"
+      },
+      {
+        "key": "OutputType13",
+        "value": "SimView Print"
+      },
+      {
+        "key": "OutputName13",
+        "value": "SimView Prints"
+      },
+      {
+        "key": "OutputDocumentPath13",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName13",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault13",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions13",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      }
+    ],
+    "OutputGroup4": [
+      {
+        "key": "Name",
+        "value": "Assembly Outputs"
+      },
+      {
+        "key": "Description",
+        "value": ""
+      },
+      {
+        "key": "TargetPrinter",
+        "value": "Microsoft Print to PDF"
+      },
+      {
+        "key": "PrinterOptions",
+        "value": "Record=PrinterOptions|Copies=1|Duplex=1|TrueTypeOptions=3|Collate=1|PrintJobKind=1|PrintWhat=1"
+      },
+      {
+        "key": "OutputType1",
+        "value": "Assembly"
+      },
+      {
+        "key": "OutputName1",
+        "value": "Assembly Drawings"
+      },
+      {
+        "key": "OutputDocumentPath1",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName1",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault1",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions1",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType2",
+        "value": "Pick Place"
+      },
+      {
+        "key": "OutputName2",
+        "value": "Generates pick and place files"
+      },
+      {
+        "key": "OutputDocumentPath2",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName2",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault2",
+        "value": "0"
+      },
+      {
+        "key": "OutputType3",
+        "value": "Test Points For Assembly"
+      },
+      {
+        "key": "OutputName3",
+        "value": "Test Point Report"
+      },
+      {
+        "key": "OutputDocumentPath3",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName3",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault3",
+        "value": "0"
+      },
+      {
+        "key": "OutputType4",
+        "value": "Wire Bonding Table"
+      },
+      {
+        "key": "OutputName4",
+        "value": "Wire Bonding Table Report"
+      },
+      {
+        "key": "OutputDocumentPath4",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName4",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault4",
+        "value": "0"
+      }
+    ],
+    "OutputGroup5": [
+      {
+        "key": "Name",
+        "value": "Fabrication Outputs"
+      },
+      {
+        "key": "Description",
+        "value": ""
+      },
+      {
+        "key": "TargetPrinter",
+        "value": "Microsoft Print to PDF"
+      },
+      {
+        "key": "PrinterOptions",
+        "value": "Record=PrinterOptions|Copies=1|Duplex=1|TrueTypeOptions=3|Collate=1|PrintJobKind=1|PrintWhat=1"
+      },
+      {
+        "key": "OutputType1",
+        "value": "Board Stack Report"
+      },
+      {
+        "key": "OutputName1",
+        "value": "Report Board Stack"
+      },
+      {
+        "key": "OutputDocumentPath1",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName1",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault1",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions1",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType2",
+        "value": "CompositeDrill"
+      },
+      {
+        "key": "OutputName2",
+        "value": "Composite Drill Drawing"
+      },
+      {
+        "key": "OutputDocumentPath2",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName2",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault2",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions2",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType3",
+        "value": "Drill"
+      },
+      {
+        "key": "OutputName3",
+        "value": "Drill Drawing/Guides"
+      },
+      {
+        "key": "OutputDocumentPath3",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName3",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault3",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions3",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType4",
+        "value": "Final"
+      },
+      {
+        "key": "OutputName4",
+        "value": "Final Artwork Prints"
+      },
+      {
+        "key": "OutputDocumentPath4",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName4",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault4",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions4",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType5",
+        "value": "Gerber"
+      },
+      {
+        "key": "OutputName5",
+        "value": "Gerber Files"
+      },
+      {
+        "key": "OutputDocumentPath5",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName5",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault5",
+        "value": "0"
+      },
+      {
+        "key": "OutputType6",
+        "value": "Gerber X2"
+      },
+      {
+        "key": "OutputName6",
+        "value": "Gerber X2 Files"
+      },
+      {
+        "key": "OutputDocumentPath6",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName6",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault6",
+        "value": "0"
+      },
+      {
+        "key": "OutputType7",
+        "value": "IPC2581"
+      },
+      {
+        "key": "OutputName7",
+        "value": "IPC-2581 Files"
+      },
+      {
+        "key": "OutputDocumentPath7",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName7",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault7",
+        "value": "0"
+      },
+      {
+        "key": "OutputType8",
+        "value": "Mask"
+      },
+      {
+        "key": "OutputName8",
+        "value": "Solder/Paste Mask Prints"
+      },
+      {
+        "key": "OutputDocumentPath8",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName8",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault8",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions8",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType9",
+        "value": "NC Drill"
+      },
+      {
+        "key": "OutputName9",
+        "value": "NC Drill Files"
+      },
+      {
+        "key": "OutputDocumentPath9",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName9",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault9",
+        "value": "0"
+      },
+      {
+        "key": "OutputType10",
+        "value": "ODB"
+      },
+      {
+        "key": "OutputName10",
+        "value": "ODB++ Files"
+      },
+      {
+        "key": "OutputDocumentPath10",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName10",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault10",
+        "value": "0"
+      },
+      {
+        "key": "OutputType11",
+        "value": "Plane"
+      },
+      {
+        "key": "OutputName11",
+        "value": "Power-Plane Prints"
+      },
+      {
+        "key": "OutputDocumentPath11",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName11",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault11",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions11",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType12",
+        "value": "Test Points"
+      },
+      {
+        "key": "OutputName12",
+        "value": "Test Point Report"
+      },
+      {
+        "key": "OutputDocumentPath12",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName12",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault12",
+        "value": "0"
+      }
+    ],
+    "OutputGroup6": [
+      {
+        "key": "Name",
+        "value": "Report Outputs"
+      },
+      {
+        "key": "Description",
+        "value": ""
+      },
+      {
+        "key": "TargetPrinter",
+        "value": "Microsoft Print to PDF"
+      },
+      {
+        "key": "PrinterOptions",
+        "value": "Record=PrinterOptions|Copies=1|Duplex=1|TrueTypeOptions=3|Collate=1|PrintJobKind=1|PrintWhat=1"
+      },
+      {
+        "key": "OutputType1",
+        "value": "BOM_PartType"
+      },
+      {
+        "key": "OutputName1",
+        "value": "Bill of Materials"
+      },
+      {
+        "key": "OutputDocumentPath1",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName1",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault1",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions1",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "Configuration1_Name1",
+        "value": "ColumnNameFormat"
+      },
+      {
+        "key": "Configuration1_Item1",
+        "value": "CaptionAsName"
+      },
+      {
+        "key": "Configuration1_Name2",
+        "value": "ForceUpdateSettings"
+      },
+      {
+        "key": "Configuration1_Item2",
+        "value": "False"
+      },
+      {
+        "key": "Configuration1_Name3",
+        "value": "General"
+      },
+      {
+        "key": "Configuration1_Item3",
+        "value": "OpenExported=False|AddToProject=False|ReportBOMViolationsInMessages=False|ForceFit=False|NotFitted=False|Database=False|DatabasePriority=False|IncludePcbData=False|IncludeVaultData=False|IncludeCloudData=False|IncludeDocumentData=True|IncludeAlternatives=False|ShowExportOptions=True|TemplateFilename=|TemplateVaultGuid=|TemplateItemGuid=|TemplateRevisionGuid=|BatchMode=5|FormWidth=1200|FormHeight=710|SupplierProdQty=1|SupplierAutoQty=False|SupplierUseCachedPricing=False|SupplierCurrency=INR|SolutionsPerItem=1|SuppliersPerSolution=1|ViewType=1|BomSetName="
+      },
+      {
+        "key": "Configuration1_Name4",
+        "value": "GroupOrder"
+      },
+      {
+        "key": "Configuration1_Item4",
+        "value": "Comment=True|Footprint=True"
+      },
+      {
+        "key": "Configuration1_Name5",
+        "value": "SortOrder"
+      },
+      {
+        "key": "Configuration1_Item5",
+        "value": "Designator=Up|Comment=Up|Footprint=Up"
+      },
+      {
+        "key": "Configuration1_Name6",
+        "value": "VisibleOrder"
+      },
+      {
+        "key": "Configuration1_Item6",
+        "value": "Comment=120|Description=120|Designator=120|Footprint=120|LibRef=120|Quantity=120"
+      },
+      {
+        "key": "OutputType2",
+        "value": "BOM_ReportCompare"
+      },
+      {
+        "key": "OutputName2",
+        "value": "BOM Compare"
+      },
+      {
+        "key": "OutputDocumentPath2",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName2",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault2",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions2",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType3",
+        "value": "BOM_ReportManufacturing"
+      },
+      {
+        "key": "OutputName3",
+        "value": "Manufacturing Data"
+      },
+      {
+        "key": "OutputDocumentPath3",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName3",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault3",
+        "value": "0"
+      },
+      {
+        "key": "OutputType4",
+        "value": "ComponentCrossReference"
+      },
+      {
+        "key": "OutputName4",
+        "value": "Component Cross Reference Report"
+      },
+      {
+        "key": "OutputDocumentPath4",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName4",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault4",
+        "value": "0"
+      },
+      {
+        "key": "OutputType5",
+        "value": "Export Comments"
+      },
+      {
+        "key": "OutputName5",
+        "value": "Export Comments"
+      },
+      {
+        "key": "OutputDocumentPath5",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName5",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault5",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions5",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType6",
+        "value": "Project History"
+      },
+      {
+        "key": "OutputName6",
+        "value": "Project History"
+      },
+      {
+        "key": "OutputDocumentPath6",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName6",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault6",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions6",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType7",
+        "value": "ReportHierarchy"
+      },
+      {
+        "key": "OutputName7",
+        "value": "Report Project Hierarchy"
+      },
+      {
+        "key": "OutputDocumentPath7",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName7",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault7",
+        "value": "0"
+      },
+      {
+        "key": "OutputType8",
+        "value": "Script"
+      },
+      {
+        "key": "OutputName8",
+        "value": "Script Output"
+      },
+      {
+        "key": "OutputDocumentPath8",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName8",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault8",
+        "value": "0"
+      },
+      {
+        "key": "OutputType9",
+        "value": "SimpleBOM"
+      },
+      {
+        "key": "OutputName9",
+        "value": "Simple BOM"
+      },
+      {
+        "key": "OutputDocumentPath9",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName9",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault9",
+        "value": "0"
+      },
+      {
+        "key": "OutputType10",
+        "value": "SinglePinNetReporter"
+      },
+      {
+        "key": "OutputName10",
+        "value": "Report Single Pin Nets"
+      },
+      {
+        "key": "OutputDocumentPath10",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName10",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault10",
+        "value": "0"
+      }
+    ],
+    "OutputGroup7": [
+      {
+        "key": "Name",
+        "value": "Other Outputs"
+      },
+      {
+        "key": "Description",
+        "value": ""
+      },
+      {
+        "key": "TargetPrinter",
+        "value": "Microsoft Print to PDF"
+      },
+      {
+        "key": "PrinterOptions",
+        "value": "Record=PrinterOptions|Copies=1|Duplex=1|TrueTypeOptions=3|Collate=1|PrintJobKind=1|PrintWhat=1"
+      },
+      {
+        "key": "OutputType1",
+        "value": "Text Print"
+      },
+      {
+        "key": "OutputName1",
+        "value": "Text Print"
+      },
+      {
+        "key": "OutputDocumentPath1",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName1",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault1",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions1",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      }
+    ],
+    "OutputGroup8": [
+      {
+        "key": "Name",
+        "value": "Validation Outputs"
+      },
+      {
+        "key": "Description",
+        "value": ""
+      },
+      {
+        "key": "TargetPrinter",
+        "value": "Microsoft Print to PDF"
+      },
+      {
+        "key": "PrinterOptions",
+        "value": "Record=PrinterOptions|Copies=1|Duplex=1|TrueTypeOptions=3|Collate=1|PrintJobKind=1|PrintWhat=1"
+      },
+      {
+        "key": "OutputType1",
+        "value": "BOM_Violations"
+      },
+      {
+        "key": "OutputName1",
+        "value": "BOM Checks Report"
+      },
+      {
+        "key": "OutputDocumentPath1",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName1",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault1",
+        "value": "0"
+      },
+      {
+        "key": "OutputType2",
+        "value": "Component states check"
+      },
+      {
+        "key": "OutputName2",
+        "value": "Server's components states check"
+      },
+      {
+        "key": "OutputDocumentPath2",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName2",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault2",
+        "value": "0"
+      },
+      {
+        "key": "OutputType3",
+        "value": "Configuration compliance"
+      },
+      {
+        "key": "OutputName3",
+        "value": "Environment configuration compliance check"
+      },
+      {
+        "key": "OutputDocumentPath3",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName3",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault3",
+        "value": "0"
+      },
+      {
+        "key": "OutputType4",
+        "value": "Design Rules Check"
+      },
+      {
+        "key": "OutputName4",
+        "value": "Design Rules Check"
+      },
+      {
+        "key": "OutputDocumentPath4",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName4",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault4",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions4",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType5",
+        "value": "Differences Report"
+      },
+      {
+        "key": "OutputName5",
+        "value": "Differences Report"
+      },
+      {
+        "key": "OutputDocumentPath5",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName5",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault5",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions5",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType6",
+        "value": "Electrical Rules Check"
+      },
+      {
+        "key": "OutputName6",
+        "value": "Electrical Rules Check"
+      },
+      {
+        "key": "OutputDocumentPath6",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName6",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault6",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions6",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "OutputType7",
+        "value": "Footprint Comparison Report"
+      },
+      {
+        "key": "OutputName7",
+        "value": "Footprint Comparison Report"
+      },
+      {
+        "key": "OutputDocumentPath7",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName7",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault7",
+        "value": "0"
+      }
+    ],
+    "OutputGroup9": [
+      {
+        "key": "Name",
+        "value": "Export Outputs"
+      },
+      {
+        "key": "Description",
+        "value": ""
+      },
+      {
+        "key": "TargetPrinter",
+        "value": "Microsoft Print to PDF"
+      },
+      {
+        "key": "PrinterOptions",
+        "value": "Record=PrinterOptions|Copies=1|Duplex=1|TrueTypeOptions=3|Collate=1|PrintJobKind=1|PrintWhat=1"
+      },
+      {
+        "key": "OutputType1",
+        "value": "AutoCAD dwg/dxf PCB"
+      },
+      {
+        "key": "OutputName1",
+        "value": "AutoCAD dwg/dxf File PCB"
+      },
+      {
+        "key": "OutputDocumentPath1",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName1",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault1",
+        "value": "0"
+      },
+      {
+        "key": "OutputType2",
+        "value": "AutoCAD dwg/dxf Schematic"
+      },
+      {
+        "key": "OutputName2",
+        "value": "AutoCAD dwg/dxf File Schematic"
+      },
+      {
+        "key": "OutputDocumentPath2",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName2",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault2",
+        "value": "0"
+      },
+      {
+        "key": "OutputType3",
+        "value": "ExportIDF"
+      },
+      {
+        "key": "OutputName3",
+        "value": "Export IDF"
+      },
+      {
+        "key": "OutputDocumentPath3",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName3",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault3",
+        "value": "0"
+      },
+      {
+        "key": "OutputType4",
+        "value": "ExportPARASOLID"
+      },
+      {
+        "key": "OutputName4",
+        "value": "Export PARASOLID"
+      },
+      {
+        "key": "OutputDocumentPath4",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName4",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault4",
+        "value": "0"
+      },
+      {
+        "key": "OutputType5",
+        "value": "ExportSTEP"
+      },
+      {
+        "key": "OutputName5",
+        "value": "Export STEP"
+      },
+      {
+        "key": "OutputDocumentPath5",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName5",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault5",
+        "value": "0"
+      },
+      {
+        "key": "OutputType6",
+        "value": "ExportVRML"
+      },
+      {
+        "key": "OutputName6",
+        "value": "Export VRML"
+      },
+      {
+        "key": "OutputDocumentPath6",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName6",
+        "value": "[No Variations]"
+      },
+      {
+        "key": "OutputDefault6",
+        "value": "0"
+      },
+      {
+        "key": "OutputType7",
+        "value": "MBAExportPARASOLID"
+      },
+      {
+        "key": "OutputName7",
+        "value": "Export PARASOLID"
+      },
+      {
+        "key": "OutputDocumentPath7",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName7",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault7",
+        "value": "0"
+      },
+      {
+        "key": "OutputType8",
+        "value": "MBAExportSTEP"
+      },
+      {
+        "key": "OutputName8",
+        "value": "Export STEP"
+      },
+      {
+        "key": "OutputDocumentPath8",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName8",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault8",
+        "value": "0"
+      },
+      {
+        "key": "OutputType9",
+        "value": "Save As/Export PCB"
+      },
+      {
+        "key": "OutputName9",
+        "value": "Save As/Export PCB"
+      },
+      {
+        "key": "OutputDocumentPath9",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName9",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault9",
+        "value": "0"
+      },
+      {
+        "key": "OutputType10",
+        "value": "Save As/Export Schematic"
+      },
+      {
+        "key": "OutputName10",
+        "value": "Save As/Export Schematic"
+      },
+      {
+        "key": "OutputDocumentPath10",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName10",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault10",
+        "value": "0"
+      },
+      {
+        "key": "OutputType11",
+        "value": "Specctra Design PCB"
+      },
+      {
+        "key": "OutputName11",
+        "value": "Specctra Design PCB"
+      },
+      {
+        "key": "OutputDocumentPath11",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName11",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault11",
+        "value": "0"
+      },
+      {
+        "key": "OutputType12",
+        "value": "Web ReviewOutputName"
+      },
+      {
+        "key": "OutputName12",
+        "value": "Web Review Data"
+      },
+      {
+        "key": "OutputDocumentPath12",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName12",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault12",
+        "value": "0"
+      }
+    ],
+    "OutputGroup10": [
+      {
+        "key": "Name",
+        "value": "PostProcess Outputs"
+      },
+      {
+        "key": "Description",
+        "value": ""
+      },
+      {
+        "key": "TargetPrinter",
+        "value": "Microsoft Print to PDF"
+      },
+      {
+        "key": "PrinterOptions",
+        "value": "Record=PrinterOptions|Copies=1|Duplex=1|TrueTypeOptions=3|Collate=1|PrintJobKind=1|PrintWhat=1"
+      },
+      {
+        "key": "OutputType1",
+        "value": "Copy Files"
+      },
+      {
+        "key": "OutputName1",
+        "value": "Copy Files"
+      },
+      {
+        "key": "OutputDocumentPath1",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName1",
+        "value": ""
+      },
+      {
+        "key": "OutputDefault1",
+        "value": "0"
+      }
+    ],
+    "Modification Levels": [
+      {
+        "key": "Type1",
+        "value": "1"
+      },
+      {
+        "key": "Type2",
+        "value": "1"
+      },
+      {
+        "key": "Type3",
+        "value": "1"
+      },
+      {
+        "key": "Type4",
+        "value": "1"
+      },
+      {
+        "key": "Type5",
+        "value": "1"
+      },
+      {
+        "key": "Type6",
+        "value": "1"
+      },
+      {
+        "key": "Type7",
+        "value": "1"
+      },
+      {
+        "key": "Type8",
+        "value": "1"
+      },
+      {
+        "key": "Type9",
+        "value": "1"
+      },
+      {
+        "key": "Type10",
+        "value": "1"
+      },
+      {
+        "key": "Type11",
+        "value": "1"
+      },
+      {
+        "key": "Type12",
+        "value": "1"
+      },
+      {
+        "key": "Type13",
+        "value": "1"
+      },
+      {
+        "key": "Type14",
+        "value": "1"
+      },
+      {
+        "key": "Type15",
+        "value": "1"
+      },
+      {
+        "key": "Type16",
+        "value": "1"
+      },
+      {
+        "key": "Type17",
+        "value": "1"
+      },
+      {
+        "key": "Type18",
+        "value": "1"
+      },
+      {
+        "key": "Type19",
+        "value": "1"
+      },
+      {
+        "key": "Type20",
+        "value": "1"
+      },
+      {
+        "key": "Type21",
+        "value": "1"
+      },
+      {
+        "key": "Type22",
+        "value": "1"
+      },
+      {
+        "key": "Type23",
+        "value": "1"
+      },
+      {
+        "key": "Type24",
+        "value": "1"
+      },
+      {
+        "key": "Type25",
+        "value": "1"
+      },
+      {
+        "key": "Type26",
+        "value": "1"
+      },
+      {
+        "key": "Type27",
+        "value": "1"
+      },
+      {
+        "key": "Type28",
+        "value": "1"
+      },
+      {
+        "key": "Type29",
+        "value": "1"
+      },
+      {
+        "key": "Type30",
+        "value": "1"
+      },
+      {
+        "key": "Type31",
+        "value": "1"
+      },
+      {
+        "key": "Type32",
+        "value": "1"
+      },
+      {
+        "key": "Type33",
+        "value": "1"
+      },
+      {
+        "key": "Type34",
+        "value": "1"
+      },
+      {
+        "key": "Type35",
+        "value": "1"
+      },
+      {
+        "key": "Type36",
+        "value": "1"
+      },
+      {
+        "key": "Type37",
+        "value": "1"
+      },
+      {
+        "key": "Type38",
+        "value": "1"
+      },
+      {
+        "key": "Type39",
+        "value": "1"
+      },
+      {
+        "key": "Type40",
+        "value": "1"
+      },
+      {
+        "key": "Type41",
+        "value": "1"
+      },
+      {
+        "key": "Type42",
+        "value": "1"
+      },
+      {
+        "key": "Type43",
+        "value": "1"
+      },
+      {
+        "key": "Type44",
+        "value": "1"
+      },
+      {
+        "key": "Type45",
+        "value": "1"
+      },
+      {
+        "key": "Type46",
+        "value": "1"
+      },
+      {
+        "key": "Type47",
+        "value": "1"
+      },
+      {
+        "key": "Type48",
+        "value": "1"
+      },
+      {
+        "key": "Type49",
+        "value": "1"
+      },
+      {
+        "key": "Type50",
+        "value": "1"
+      },
+      {
+        "key": "Type51",
+        "value": "1"
+      },
+      {
+        "key": "Type52",
+        "value": "1"
+      },
+      {
+        "key": "Type53",
+        "value": "1"
+      },
+      {
+        "key": "Type54",
+        "value": "1"
+      },
+      {
+        "key": "Type55",
+        "value": "1"
+      },
+      {
+        "key": "Type56",
+        "value": "1"
+      },
+      {
+        "key": "Type57",
+        "value": "1"
+      },
+      {
+        "key": "Type58",
+        "value": "1"
+      },
+      {
+        "key": "Type59",
+        "value": "1"
+      },
+      {
+        "key": "Type60",
+        "value": "1"
+      },
+      {
+        "key": "Type61",
+        "value": "1"
+      },
+      {
+        "key": "Type62",
+        "value": "1"
+      },
+      {
+        "key": "Type63",
+        "value": "1"
+      },
+      {
+        "key": "Type64",
+        "value": "1"
+      },
+      {
+        "key": "Type65",
+        "value": "1"
+      },
+      {
+        "key": "Type66",
+        "value": "1"
+      },
+      {
+        "key": "Type67",
+        "value": "1"
+      },
+      {
+        "key": "Type68",
+        "value": "1"
+      },
+      {
+        "key": "Type69",
+        "value": "1"
+      },
+      {
+        "key": "Type70",
+        "value": "1"
+      },
+      {
+        "key": "Type71",
+        "value": "1"
+      },
+      {
+        "key": "Type72",
+        "value": "1"
+      },
+      {
+        "key": "Type73",
+        "value": "1"
+      },
+      {
+        "key": "Type74",
+        "value": "1"
+      },
+      {
+        "key": "Type75",
+        "value": "1"
+      },
+      {
+        "key": "Type76",
+        "value": "1"
+      },
+      {
+        "key": "Type77",
+        "value": "1"
+      },
+      {
+        "key": "Type78",
+        "value": "1"
+      },
+      {
+        "key": "Type79",
+        "value": "1"
+      },
+      {
+        "key": "Type80",
+        "value": "1"
+      },
+      {
+        "key": "Type81",
+        "value": "1"
+      },
+      {
+        "key": "Type82",
+        "value": "1"
+      },
+      {
+        "key": "Type83",
+        "value": "1"
+      },
+      {
+        "key": "Type84",
+        "value": "1"
+      },
+      {
+        "key": "Type85",
+        "value": "1"
+      },
+      {
+        "key": "Type86",
+        "value": "1"
+      },
+      {
+        "key": "Type87",
+        "value": "1"
+      },
+      {
+        "key": "Type88",
+        "value": "1"
+      },
+      {
+        "key": "Type89",
+        "value": "1"
+      },
+      {
+        "key": "Type90",
+        "value": "1"
+      },
+      {
+        "key": "Type91",
+        "value": "1"
+      },
+      {
+        "key": "Type92",
+        "value": "1"
+      },
+      {
+        "key": "Type93",
+        "value": "1"
+      },
+      {
+        "key": "Type94",
+        "value": "1"
+      },
+      {
+        "key": "Type95",
+        "value": "1"
+      },
+      {
+        "key": "Type96",
+        "value": "1"
+      },
+      {
+        "key": "Type97",
+        "value": "1"
+      },
+      {
+        "key": "Type98",
+        "value": "1"
+      },
+      {
+        "key": "Type99",
+        "value": "1"
+      },
+      {
+        "key": "Type100",
+        "value": "1"
+      },
+      {
+        "key": "Type101",
+        "value": "1"
+      },
+      {
+        "key": "Type102",
+        "value": "1"
+      },
+      {
+        "key": "Type103",
+        "value": "1"
+      },
+      {
+        "key": "Type104",
+        "value": "1"
+      },
+      {
+        "key": "Type105",
+        "value": "1"
+      },
+      {
+        "key": "Type106",
+        "value": "1"
+      },
+      {
+        "key": "Type107",
+        "value": "1"
+      },
+      {
+        "key": "Type108",
+        "value": "1"
+      },
+      {
+        "key": "Type109",
+        "value": "1"
+      },
+      {
+        "key": "Type110",
+        "value": "1"
+      },
+      {
+        "key": "Type111",
+        "value": "1"
+      },
+      {
+        "key": "Type112",
+        "value": "1"
+      },
+      {
+        "key": "Type113",
+        "value": "1"
+      },
+      {
+        "key": "Type114",
+        "value": "1"
+      },
+      {
+        "key": "Type115",
+        "value": "1"
+      },
+      {
+        "key": "Type116",
+        "value": "1"
+      },
+      {
+        "key": "Type117",
+        "value": "1"
+      },
+      {
+        "key": "Type118",
+        "value": "1"
+      },
+      {
+        "key": "Type119",
+        "value": "1"
+      },
+      {
+        "key": "Type120",
+        "value": "1"
+      },
+      {
+        "key": "Type121",
+        "value": "1"
+      },
+      {
+        "key": "Type122",
+        "value": "1"
+      },
+      {
+        "key": "Type123",
+        "value": "1"
+      },
+      {
+        "key": "Type124",
+        "value": "1"
+      },
+      {
+        "key": "Type125",
+        "value": "1"
+      },
+      {
+        "key": "Type126",
+        "value": "1"
+      },
+      {
+        "key": "Type127",
+        "value": "1"
+      },
+      {
+        "key": "Type128",
+        "value": "1"
+      },
+      {
+        "key": "Type129",
+        "value": "1"
+      },
+      {
+        "key": "Type130",
+        "value": "1"
+      },
+      {
+        "key": "Type131",
+        "value": "1"
+      },
+      {
+        "key": "Type132",
+        "value": "1"
+      },
+      {
+        "key": "Type133",
+        "value": "1"
+      },
+      {
+        "key": "Type134",
+        "value": "1"
+      },
+      {
+        "key": "Type135",
+        "value": "1"
+      },
+      {
+        "key": "Type136",
+        "value": "1"
+      },
+      {
+        "key": "Type137",
+        "value": "1"
+      },
+      {
+        "key": "Type138",
+        "value": "1"
+      },
+      {
+        "key": "Type139",
+        "value": "1"
+      },
+      {
+        "key": "Type140",
+        "value": "1"
+      },
+      {
+        "key": "Type141",
+        "value": "1"
+      },
+      {
+        "key": "Type142",
+        "value": "1"
+      },
+      {
+        "key": "Type143",
+        "value": "1"
+      },
+      {
+        "key": "Type144",
+        "value": "1"
+      },
+      {
+        "key": "Type145",
+        "value": "1"
+      },
+      {
+        "key": "Type146",
+        "value": "1"
+      },
+      {
+        "key": "Type147",
+        "value": "1"
+      },
+      {
+        "key": "Type148",
+        "value": "1"
+      },
+      {
+        "key": "Type149",
+        "value": "1"
+      },
+      {
+        "key": "Type150",
+        "value": "1"
+      },
+      {
+        "key": "Type151",
+        "value": "1"
+      },
+      {
+        "key": "Type152",
+        "value": "1"
+      },
+      {
+        "key": "Type153",
+        "value": "1"
+      },
+      {
+        "key": "Type154",
+        "value": "1"
+      },
+      {
+        "key": "Type155",
+        "value": "1"
+      },
+      {
+        "key": "Type156",
+        "value": "1"
+      },
+      {
+        "key": "Type157",
+        "value": "1"
+      },
+      {
+        "key": "Type158",
+        "value": "1"
+      },
+      {
+        "key": "Type159",
+        "value": "1"
+      },
+      {
+        "key": "Type160",
+        "value": "1"
+      },
+      {
+        "key": "Type161",
+        "value": "1"
+      },
+      {
+        "key": "Type162",
+        "value": "1"
+      },
+      {
+        "key": "Type163",
+        "value": "1"
+      },
+      {
+        "key": "Type164",
+        "value": "1"
+      },
+      {
+        "key": "Type165",
+        "value": "1"
+      },
+      {
+        "key": "Type166",
+        "value": "1"
+      },
+      {
+        "key": "Type167",
+        "value": "1"
+      },
+      {
+        "key": "Type168",
+        "value": "1"
+      },
+      {
+        "key": "Type169",
+        "value": "1"
+      },
+      {
+        "key": "Type170",
+        "value": "1"
+      },
+      {
+        "key": "Type171",
+        "value": "1"
+      }
+    ],
+    "Difference Levels": [
+      {
+        "key": "Type1",
+        "value": "1"
+      },
+      {
+        "key": "Type2",
+        "value": "1"
+      },
+      {
+        "key": "Type3",
+        "value": "1"
+      },
+      {
+        "key": "Type4",
+        "value": "1"
+      },
+      {
+        "key": "Type5",
+        "value": "1"
+      },
+      {
+        "key": "Type6",
+        "value": "1"
+      },
+      {
+        "key": "Type7",
+        "value": "1"
+      },
+      {
+        "key": "Type8",
+        "value": "1"
+      },
+      {
+        "key": "Type9",
+        "value": "1"
+      },
+      {
+        "key": "Type10",
+        "value": "1"
+      },
+      {
+        "key": "Type11",
+        "value": "1"
+      },
+      {
+        "key": "Type12",
+        "value": "1"
+      },
+      {
+        "key": "Type13",
+        "value": "1"
+      },
+      {
+        "key": "Type14",
+        "value": "1"
+      },
+      {
+        "key": "Type15",
+        "value": "1"
+      },
+      {
+        "key": "Type16",
+        "value": "1"
+      },
+      {
+        "key": "Type17",
+        "value": "1"
+      },
+      {
+        "key": "Type18",
+        "value": "1"
+      },
+      {
+        "key": "Type19",
+        "value": "1"
+      },
+      {
+        "key": "Type20",
+        "value": "1"
+      },
+      {
+        "key": "Type21",
+        "value": "1"
+      },
+      {
+        "key": "Type22",
+        "value": "1"
+      },
+      {
+        "key": "Type23",
+        "value": "1"
+      },
+      {
+        "key": "Type24",
+        "value": "1"
+      },
+      {
+        "key": "Type25",
+        "value": "1"
+      },
+      {
+        "key": "Type26",
+        "value": "1"
+      },
+      {
+        "key": "Type27",
+        "value": "1"
+      },
+      {
+        "key": "Type28",
+        "value": "1"
+      },
+      {
+        "key": "Type29",
+        "value": "1"
+      },
+      {
+        "key": "Type30",
+        "value": "1"
+      },
+      {
+        "key": "Type31",
+        "value": "1"
+      },
+      {
+        "key": "Type32",
+        "value": "1"
+      },
+      {
+        "key": "Type33",
+        "value": "1"
+      },
+      {
+        "key": "Type34",
+        "value": "1"
+      },
+      {
+        "key": "Type35",
+        "value": "1"
+      },
+      {
+        "key": "Type36",
+        "value": "1"
+      },
+      {
+        "key": "Type37",
+        "value": "1"
+      },
+      {
+        "key": "Type38",
+        "value": "1"
+      },
+      {
+        "key": "Type39",
+        "value": "1"
+      },
+      {
+        "key": "Type40",
+        "value": "1"
+      },
+      {
+        "key": "Type41",
+        "value": "1"
+      },
+      {
+        "key": "Type42",
+        "value": "1"
+      },
+      {
+        "key": "Type43",
+        "value": "1"
+      },
+      {
+        "key": "Type44",
+        "value": "1"
+      },
+      {
+        "key": "Type45",
+        "value": "1"
+      },
+      {
+        "key": "Type46",
+        "value": "1"
+      },
+      {
+        "key": "Type47",
+        "value": "1"
+      },
+      {
+        "key": "Type48",
+        "value": "1"
+      },
+      {
+        "key": "Type49",
+        "value": "1"
+      },
+      {
+        "key": "Type50",
+        "value": "1"
+      },
+      {
+        "key": "Type51",
+        "value": "1"
+      },
+      {
+        "key": "Type52",
+        "value": "1"
+      },
+      {
+        "key": "Type53",
+        "value": "1"
+      },
+      {
+        "key": "Type54",
+        "value": "1"
+      },
+      {
+        "key": "Type55",
+        "value": "1"
+      },
+      {
+        "key": "Type56",
+        "value": "1"
+      },
+      {
+        "key": "Type57",
+        "value": "1"
+      },
+      {
+        "key": "Type58",
+        "value": "1"
+      },
+      {
+        "key": "Type59",
+        "value": "1"
+      },
+      {
+        "key": "Type60",
+        "value": "1"
+      },
+      {
+        "key": "Type61",
+        "value": "1"
+      },
+      {
+        "key": "Type62",
+        "value": "1"
+      },
+      {
+        "key": "Type63",
+        "value": "1"
+      },
+      {
+        "key": "Type64",
+        "value": "1"
+      },
+      {
+        "key": "Type65",
+        "value": "1"
+      },
+      {
+        "key": "Type66",
+        "value": "1"
+      },
+      {
+        "key": "Type67",
+        "value": "1"
+      },
+      {
+        "key": "Type68",
+        "value": "1"
+      },
+      {
+        "key": "Type69",
+        "value": "1"
+      },
+      {
+        "key": "Type70",
+        "value": "1"
+      },
+      {
+        "key": "Type71",
+        "value": "1"
+      },
+      {
+        "key": "Type72",
+        "value": "1"
+      },
+      {
+        "key": "Type73",
+        "value": "1"
+      },
+      {
+        "key": "Type74",
+        "value": "1"
+      },
+      {
+        "key": "Type75",
+        "value": "1"
+      },
+      {
+        "key": "Type76",
+        "value": "1"
+      },
+      {
+        "key": "Type77",
+        "value": "1"
+      },
+      {
+        "key": "Type78",
+        "value": "1"
+      },
+      {
+        "key": "Type79",
+        "value": "1"
+      },
+      {
+        "key": "Type80",
+        "value": "1"
+      },
+      {
+        "key": "Type81",
+        "value": "1"
+      },
+      {
+        "key": "Type82",
+        "value": "1"
+      },
+      {
+        "key": "Type83",
+        "value": "1"
+      },
+      {
+        "key": "Type84",
+        "value": "1"
+      },
+      {
+        "key": "Type85",
+        "value": "1"
+      },
+      {
+        "key": "Type86",
+        "value": "1"
+      },
+      {
+        "key": "Type87",
+        "value": "1"
+      },
+      {
+        "key": "Type88",
+        "value": "1"
+      },
+      {
+        "key": "Type89",
+        "value": "1"
+      },
+      {
+        "key": "Type90",
+        "value": "1"
+      },
+      {
+        "key": "Type91",
+        "value": "1"
+      },
+      {
+        "key": "Type92",
+        "value": "1"
+      },
+      {
+        "key": "Type93",
+        "value": "1"
+      },
+      {
+        "key": "Type94",
+        "value": "1"
+      },
+      {
+        "key": "Type95",
+        "value": "1"
+      }
+    ],
+    "Electrical Rules Check": [
+      {
+        "key": "Type1",
+        "value": "1"
+      },
+      {
+        "key": "Type2",
+        "value": "1"
+      },
+      {
+        "key": "Type3",
+        "value": "2"
+      },
+      {
+        "key": "Type4",
+        "value": "1"
+      },
+      {
+        "key": "Type5",
+        "value": "2"
+      },
+      {
+        "key": "Type6",
+        "value": "2"
+      },
+      {
+        "key": "Type7",
+        "value": "0"
+      },
+      {
+        "key": "Type8",
+        "value": "1"
+      },
+      {
+        "key": "Type9",
+        "value": "1"
+      },
+      {
+        "key": "Type10",
+        "value": "1"
+      },
+      {
+        "key": "Type11",
+        "value": "2"
+      },
+      {
+        "key": "Type12",
+        "value": "2"
+      },
+      {
+        "key": "Type13",
+        "value": "2"
+      },
+      {
+        "key": "Type14",
+        "value": "1"
+      },
+      {
+        "key": "Type15",
+        "value": "1"
+      },
+      {
+        "key": "Type16",
+        "value": "1"
+      },
+      {
+        "key": "Type17",
+        "value": "1"
+      },
+      {
+        "key": "Type18",
+        "value": "1"
+      },
+      {
+        "key": "Type19",
+        "value": "1"
+      },
+      {
+        "key": "Type20",
+        "value": "0"
+      },
+      {
+        "key": "Type21",
+        "value": "0"
+      },
+      {
+        "key": "Type22",
+        "value": "0"
+      },
+      {
+        "key": "Type23",
+        "value": "0"
+      },
+      {
+        "key": "Type24",
+        "value": "1"
+      },
+      {
+        "key": "Type25",
+        "value": "2"
+      },
+      {
+        "key": "Type26",
+        "value": "0"
+      },
+      {
+        "key": "Type27",
+        "value": "2"
+      },
+      {
+        "key": "Type28",
+        "value": "1"
+      },
+      {
+        "key": "Type29",
+        "value": "1"
+      },
+      {
+        "key": "Type30",
+        "value": "1"
+      },
+      {
+        "key": "Type31",
+        "value": "1"
+      },
+      {
+        "key": "Type32",
+        "value": "2"
+      },
+      {
+        "key": "Type33",
+        "value": "0"
+      },
+      {
+        "key": "Type34",
+        "value": "2"
+      },
+      {
+        "key": "Type35",
+        "value": "1"
+      },
+      {
+        "key": "Type36",
+        "value": "2"
+      },
+      {
+        "key": "Type37",
+        "value": "1"
+      },
+      {
+        "key": "Type38",
+        "value": "2"
+      },
+      {
+        "key": "Type39",
+        "value": "2"
+      },
+      {
+        "key": "Type40",
+        "value": "2"
+      },
+      {
+        "key": "Type41",
+        "value": "0"
+      },
+      {
+        "key": "Type42",
+        "value": "2"
+      },
+      {
+        "key": "Type43",
+        "value": "1"
+      },
+      {
+        "key": "Type44",
+        "value": "0"
+      },
+      {
+        "key": "Type45",
+        "value": "0"
+      },
+      {
+        "key": "Type46",
+        "value": "0"
+      },
+      {
+        "key": "Type47",
+        "value": "0"
+      },
+      {
+        "key": "Type48",
+        "value": "0"
+      },
+      {
+        "key": "Type49",
+        "value": "0"
+      },
+      {
+        "key": "Type50",
+        "value": "2"
+      },
+      {
+        "key": "Type51",
+        "value": "0"
+      },
+      {
+        "key": "Type52",
+        "value": "0"
+      },
+      {
+        "key": "Type53",
+        "value": "1"
+      },
+      {
+        "key": "Type54",
+        "value": "1"
+      },
+      {
+        "key": "Type55",
+        "value": "1"
+      },
+      {
+        "key": "Type56",
+        "value": "2"
+      },
+      {
+        "key": "Type57",
+        "value": "1"
+      },
+      {
+        "key": "Type58",
+        "value": "1"
+      },
+      {
+        "key": "Type59",
+        "value": "2"
+      },
+      {
+        "key": "Type60",
+        "value": "0"
+      },
+      {
+        "key": "Type61",
+        "value": "0"
+      },
+      {
+        "key": "Type62",
+        "value": "0"
+      },
+      {
+        "key": "Type63",
+        "value": "0"
+      },
+      {
+        "key": "Type64",
+        "value": "0"
+      },
+      {
+        "key": "Type65",
+        "value": "2"
+      },
+      {
+        "key": "Type66",
+        "value": "3"
+      },
+      {
+        "key": "Type67",
+        "value": "2"
+      },
+      {
+        "key": "Type68",
+        "value": "2"
+      },
+      {
+        "key": "Type69",
+        "value": "0"
+      },
+      {
+        "key": "Type70",
+        "value": "2"
+      },
+      {
+        "key": "Type71",
+        "value": "2"
+      },
+      {
+        "key": "Type72",
+        "value": "2"
+      },
+      {
+        "key": "Type73",
+        "value": "2"
+      },
+      {
+        "key": "Type74",
+        "value": "1"
+      },
+      {
+        "key": "Type75",
+        "value": "2"
+      },
+      {
+        "key": "Type76",
+        "value": "1"
+      },
+      {
+        "key": "Type77",
+        "value": "1"
+      },
+      {
+        "key": "Type78",
+        "value": "1"
+      },
+      {
+        "key": "Type79",
+        "value": "1"
+      },
+      {
+        "key": "Type80",
+        "value": "2"
+      },
+      {
+        "key": "Type81",
+        "value": "3"
+      },
+      {
+        "key": "Type82",
+        "value": "3"
+      },
+      {
+        "key": "Type83",
+        "value": "3"
+      },
+      {
+        "key": "Type84",
+        "value": "3"
+      },
+      {
+        "key": "Type85",
+        "value": "3"
+      },
+      {
+        "key": "Type86",
+        "value": "2"
+      },
+      {
+        "key": "Type87",
+        "value": "2"
+      },
+      {
+        "key": "Type88",
+        "value": "2"
+      },
+      {
+        "key": "Type89",
+        "value": "1"
+      },
+      {
+        "key": "Type90",
+        "value": "1"
+      },
+      {
+        "key": "Type91",
+        "value": "3"
+      },
+      {
+        "key": "Type92",
+        "value": "3"
+      },
+      {
+        "key": "Type93",
+        "value": "2"
+      },
+      {
+        "key": "Type94",
+        "value": "2"
+      },
+      {
+        "key": "Type95",
+        "value": "2"
+      },
+      {
+        "key": "Type96",
+        "value": "2"
+      },
+      {
+        "key": "Type97",
+        "value": "2"
+      },
+      {
+        "key": "Type98",
+        "value": "0"
+      },
+      {
+        "key": "Type99",
+        "value": "1"
+      },
+      {
+        "key": "Type100",
+        "value": "2"
+      },
+      {
+        "key": "Type101",
+        "value": "0"
+      },
+      {
+        "key": "Type102",
+        "value": "2"
+      },
+      {
+        "key": "Type103",
+        "value": "2"
+      },
+      {
+        "key": "Type104",
+        "value": "1"
+      },
+      {
+        "key": "Type105",
+        "value": "2"
+      },
+      {
+        "key": "Type106",
+        "value": "2"
+      },
+      {
+        "key": "Type107",
+        "value": "2"
+      },
+      {
+        "key": "Type108",
+        "value": "2"
+      },
+      {
+        "key": "Type109",
+        "value": "1"
+      },
+      {
+        "key": "Type110",
+        "value": "1"
+      },
+      {
+        "key": "Type111",
+        "value": "1"
+      },
+      {
+        "key": "Type112",
+        "value": "1"
+      },
+      {
+        "key": "Type113",
+        "value": "1"
+      },
+      {
+        "key": "Type114",
+        "value": "2"
+      },
+      {
+        "key": "Type115",
+        "value": "2"
+      },
+      {
+        "key": "Type116",
+        "value": "2"
+      },
+      {
+        "key": "Type117",
+        "value": "3"
+      },
+      {
+        "key": "Type118",
+        "value": "3"
+      },
+      {
+        "key": "Type119",
+        "value": "3"
+      },
+      {
+        "key": "MultiChannelAlternate",
+        "value": "0"
+      },
+      {
+        "key": "AlternateItemFail",
+        "value": "3"
+      },
+      {
+        "key": "Type122",
+        "value": "2"
+      },
+      {
+        "key": "Type123",
+        "value": "1"
+      },
+      {
+        "key": "Type124",
+        "value": "1"
+      },
+      {
+        "key": "Type125",
+        "value": "1"
+      },
+      {
+        "key": "Type126",
+        "value": "1"
+      },
+      {
+        "key": "Type127",
+        "value": "1"
+      },
+      {
+        "key": "Type128",
+        "value": "2"
+      },
+      {
+        "key": "Type129",
+        "value": "2"
+      },
+      {
+        "key": "Type130",
+        "value": "2"
+      },
+      {
+        "key": "Type131",
+        "value": "2"
+      },
+      {
+        "key": "Type132",
+        "value": "2"
+      },
+      {
+        "key": "Type133",
+        "value": "2"
+      },
+      {
+        "key": "Type134",
+        "value": "2"
+      },
+      {
+        "key": "Type135",
+        "value": "2"
+      },
+      {
+        "key": "Type136",
+        "value": "2"
+      },
+      {
+        "key": "Type137",
+        "value": "2"
+      },
+      {
+        "key": "Type138",
+        "value": "1"
+      },
+      {
+        "key": "Type139",
+        "value": "1"
+      },
+      {
+        "key": "Type140",
+        "value": "1"
+      },
+      {
+        "key": "Type141",
+        "value": "1"
+      },
+      {
+        "key": "Type142",
+        "value": "1"
+      },
+      {
+        "key": "Type143",
+        "value": "1"
+      },
+      {
+        "key": "Type144",
+        "value": "1"
+      },
+      {
+        "key": "Type145",
+        "value": "1"
+      },
+      {
+        "key": "Type146",
+        "value": "1"
+      },
+      {
+        "key": "Type147",
+        "value": "2"
+      },
+      {
+        "key": "Type148",
+        "value": "2"
+      },
+      {
+        "key": "Type149",
+        "value": "2"
+      },
+      {
+        "key": "Type150",
+        "value": "2"
+      },
+      {
+        "key": "Type151",
+        "value": "2"
+      },
+      {
+        "key": "Type152",
+        "value": "1"
+      },
+      {
+        "key": "Type153",
+        "value": "1"
+      },
+      {
+        "key": "Type154",
+        "value": "0"
+      },
+      {
+        "key": "Type155",
+        "value": "0"
+      },
+      {
+        "key": "Type156",
+        "value": "0"
+      },
+      {
+        "key": "Type157",
+        "value": "0"
+      },
+      {
+        "key": "Type158",
+        "value": "0"
+      },
+      {
+        "key": "Type159",
+        "value": "0"
+      },
+      {
+        "key": "Type160",
+        "value": "0"
+      },
+      {
+        "key": "Type161",
+        "value": "0"
+      },
+      {
+        "key": "Type162",
+        "value": "1"
+      },
+      {
+        "key": "Type163",
+        "value": "1"
+      },
+      {
+        "key": "Type164",
+        "value": "1"
+      },
+      {
+        "key": "Type165",
+        "value": "2"
+      },
+      {
+        "key": "Type166",
+        "value": "2"
+      },
+      {
+        "key": "Type167",
+        "value": "2"
+      }
+    ],
+    "ERC Connection Matrix": [
+      {
+        "key": "L1",
+        "value": "NNNNNNNNNNNWNNNWW"
+      },
+      {
+        "key": "L2",
+        "value": "NNWNNNNWWWNWNWNWN"
+      },
+      {
+        "key": "L3",
+        "value": "NWEENEEEENEWNEEWN"
+      },
+      {
+        "key": "L4",
+        "value": "NNENNNWEENNWNENWN"
+      },
+      {
+        "key": "L5",
+        "value": "NNNNNNNNNNNNNNNNN"
+      },
+      {
+        "key": "L6",
+        "value": "NNENNNNEENNWNENWN"
+      },
+      {
+        "key": "L7",
+        "value": "NNEWNNWEENNWNENWN"
+      },
+      {
+        "key": "L8",
+        "value": "NWEENEENEEENNEENN"
+      },
+      {
+        "key": "L9",
+        "value": "NWEENEEEENEWNEEWW"
+      },
+      {
+        "key": "L10",
+        "value": "NWNNNNNENNEWNNEWN"
+      },
+      {
+        "key": "L11",
+        "value": "NNENNNNEEENWNENWN"
+      },
+      {
+        "key": "L12",
+        "value": "WWWWNWWNWWWNWWWNN"
+      },
+      {
+        "key": "L13",
+        "value": "NNNNNNNNNNNWNNNWW"
+      },
+      {
+        "key": "L14",
+        "value": "NWEENEEEENEWNEEWW"
+      },
+      {
+        "key": "L15",
+        "value": "NNENNNNEEENWNENWW"
+      },
+      {
+        "key": "L16",
+        "value": "WWWWNWWNWWWNWWWNW"
+      },
+      {
+        "key": "L17",
+        "value": "WNNNNNNNWNNNWWWWN"
+      }
+    ],
+    "Annotate": [
+      {
+        "key": "SortOrder",
+        "value": "3"
+      },
+      {
+        "key": "SortLocation",
+        "value": "0"
+      },
+      {
+        "key": "ReplaceSubparts",
+        "value": "0"
+      },
+      {
+        "key": "MatchParameter1",
+        "value": "Comment"
+      },
+      {
+        "key": "MatchStrictly1",
+        "value": "1"
+      },
+      {
+        "key": "MatchParameter2",
+        "value": "Library Reference"
+      },
+      {
+        "key": "MatchStrictly2",
+        "value": "1"
+      },
+      {
+        "key": "PhysicalNamingFormat",
+        "value": "$Component_$RoomName"
+      },
+      {
+        "key": "GlobalIndexSortOrder",
+        "value": "3"
+      },
+      {
+        "key": "GlobalIndexSortLocation",
+        "value": "0"
+      }
+    ],
+    "PrjClassGen": [
+      {
+        "key": "CompClassManualEnabled",
+        "value": "0"
+      },
+      {
+        "key": "CompClassManualRoomEnabled",
+        "value": "0"
+      },
+      {
+        "key": "NetClassAutoBusEnabled",
+        "value": "1"
+      },
+      {
+        "key": "NetClassAutoCompEnabled",
+        "value": "0"
+      },
+      {
+        "key": "NetClassAutoNamedHarnessEnabled",
+        "value": "0"
+      },
+      {
+        "key": "NetClassManualEnabled",
+        "value": "1"
+      },
+      {
+        "key": "NetClassSeparateForBusSections",
+        "value": "0"
+      }
+    ],
+    "LibraryUpdateOptions": [
+      {
+        "key": "SelectedOnly",
+        "value": "0"
+      },
+      {
+        "key": "UpdateVariants",
+        "value": "1"
+      },
+      {
+        "key": "UpdateToLatestRevision",
+        "value": "1"
+      },
+      {
+        "key": "PartTypes",
+        "value": "0"
+      },
+      {
+        "key": "FullReplace",
+        "value": "1"
+      },
+      {
+        "key": "UpdateDesignatorLock",
+        "value": "1"
+      },
+      {
+        "key": "UpdatePartIDLock",
+        "value": "1"
+      },
+      {
+        "key": "PreserveParameterLocations",
+        "value": "1"
+      },
+      {
+        "key": "PreserveParameterVisibility",
+        "value": "1"
+      },
+      {
+        "key": "DoGraphics",
+        "value": "1"
+      },
+      {
+        "key": "DoParameters",
+        "value": "1"
+      },
+      {
+        "key": "DoModels",
+        "value": "1"
+      },
+      {
+        "key": "AddParameters",
+        "value": "0"
+      },
+      {
+        "key": "RemoveParameters",
+        "value": "0"
+      },
+      {
+        "key": "AddModels",
+        "value": "1"
+      },
+      {
+        "key": "RemoveModels",
+        "value": "1"
+      },
+      {
+        "key": "UpdateCurrentModels",
+        "value": "1"
+      }
+    ],
+    "DatabaseUpdateOptions": [
+      {
+        "key": "SelectedOnly",
+        "value": "0"
+      },
+      {
+        "key": "UpdateVariants",
+        "value": "1"
+      },
+      {
+        "key": "UpdateToLatestRevision",
+        "value": "1"
+      },
+      {
+        "key": "PartTypes",
+        "value": "0"
+      }
+    ],
+    "Comparison Options": [
+      {
+        "key": "ComparisonOptions0",
+        "value": "Kind=Net|MinPercent=75|MinMatch=3|ShowMatch=0|UseName=-1|InclAllRules=0"
+      },
+      {
+        "key": "ComparisonOptions1",
+        "value": "Kind=Net Class|MinPercent=75|MinMatch=3|ShowMatch=0|UseName=-1|InclAllRules=0"
+      },
+      {
+        "key": "ComparisonOptions2",
+        "value": "Kind=Component Class|MinPercent=75|MinMatch=3|ShowMatch=0|UseName=-1|InclAllRules=0"
+      },
+      {
+        "key": "ComparisonOptions3",
+        "value": "Kind=Rule|MinPercent=75|MinMatch=3|ShowMatch=0|UseName=-1|InclAllRules=0"
+      },
+      {
+        "key": "ComparisonOptions4",
+        "value": "Kind=Differential Pair|MinPercent=50|MinMatch=1|ShowMatch=0|UseName=0|InclAllRules=0"
+      },
+      {
+        "key": "ComparisonOptions5",
+        "value": "Kind=Structure Class|MinPercent=75|MinMatch=3|ShowMatch=0|UseName=-1|InclAllRules=0"
+      }
+    ],
+    "SmartPDF": [
+      {
+        "key": "PageOptions",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      }
+    ]
+  },
+  "OutJob": {
+    "OutputJobFile": [
+      {
+        "key": "Version",
+        "value": "1.0"
+      },
+      {
+        "key": "Caption",
+        "value": ""
+      },
+      {
+        "key": "Description",
+        "value": ""
+      },
+      {
+        "key": "VaultGUID",
+        "value": ""
+      },
+      {
+        "key": "ItemGUID",
+        "value": ""
+      },
+      {
+        "key": "ItemHRID",
+        "value": ""
+      },
+      {
+        "key": "RevisionGUID",
+        "value": ""
+      },
+      {
+        "key": "RevisionId",
+        "value": ""
+      },
+      {
+        "key": "VaultHRID",
+        "value": ""
+      },
+      {
+        "key": "AutoItemHRID",
+        "value": ""
+      },
+      {
+        "key": "NextRevId",
+        "value": ""
+      },
+      {
+        "key": "FolderGUID",
+        "value": ""
+      },
+      {
+        "key": "LifeCycleDefinitionGUID",
+        "value": ""
+      },
+      {
+        "key": "RevisionNamingSchemeGUID",
+        "value": ""
+      }
+    ],
+    "PublishSettings": [
+      {
+        "key": "OutputFilePath2",
+        "value": "\\RTQI_Jetson_HAT.pdf"
+      },
+      {
+        "key": "ReleaseManaged2",
+        "value": "1"
+      },
+      {
+        "key": "OutputBasePath2",
+        "value": "Project Outputs for RTQI_Jetson_HAT"
+      },
+      {
+        "key": "OutputPathMedia2",
+        "value": ""
+      },
+      {
+        "key": "OutputPathMediaValue2",
+        "value": ""
+      },
+      {
+        "key": "OutputPathOutputer2",
+        "value": "[Output Type]"
+      },
+      {
+        "key": "OutputPathOutputerPrefix2",
+        "value": ""
+      },
+      {
+        "key": "OutputPathOutputerValue2",
+        "value": ""
+      },
+      {
+        "key": "OutputFileName2",
+        "value": "RTQI_Jetson_HAT.pdf"
+      },
+      {
+        "key": "OutputFileNameMulti2",
+        "value": ""
+      },
+      {
+        "key": "UseOutputNameForMulti2",
+        "value": "1"
+      },
+      {
+        "key": "OutputFileNameSpecial2",
+        "value": ""
+      },
+      {
+        "key": "OpenOutput2",
+        "value": "0"
+      },
+      {
+        "key": "PromptOverwrite2",
+        "value": "0"
+      },
+      {
+        "key": "PublishMethod2",
+        "value": "0"
+      },
+      {
+        "key": "ZoomLevel2",
+        "value": "50"
+      },
+      {
+        "key": "FitSCHPrintSizeToDoc2",
+        "value": "1"
+      },
+      {
+        "key": "FitPCBPrintSizeToDoc2",
+        "value": "1"
+      },
+      {
+        "key": "GenerateNetsInfo2",
+        "value": "1"
+      },
+      {
+        "key": "MarkPins2",
+        "value": "1"
+      },
+      {
+        "key": "MarkNetLabels2",
+        "value": "1"
+      },
+      {
+        "key": "MarkPortsId2",
+        "value": "1"
+      },
+      {
+        "key": "GenerateTOC2",
+        "value": "1"
+      },
+      {
+        "key": "ShowComponentParameters2",
+        "value": "1"
+      },
+      {
+        "key": "GlobalBookmarks2",
+        "value": "0"
+      },
+      {
+        "key": "PDFACompliance2",
+        "value": "Disabled"
+      },
+      {
+        "key": "PDFVersion2",
+        "value": "Default"
+      },
+      {
+        "key": "OutputFilePath3",
+        "value": "D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\Project Outputs for RTQI_Jetson_HAT\\"
+      },
+      {
+        "key": "ReleaseManaged3",
+        "value": "1"
+      },
+      {
+        "key": "OutputBasePath3",
+        "value": "Project Outputs for RTQI_Jetson_HAT"
+      },
+      {
+        "key": "OutputPathMedia3",
+        "value": ""
+      },
+      {
+        "key": "OutputPathMediaValue3",
+        "value": ""
+      },
+      {
+        "key": "OutputPathOutputer3",
+        "value": "[Output Type]"
+      },
+      {
+        "key": "OutputPathOutputerPrefix3",
+        "value": ""
+      },
+      {
+        "key": "OutputPathOutputerValue3",
+        "value": ""
+      },
+      {
+        "key": "OutputFileName3",
+        "value": ""
+      },
+      {
+        "key": "OutputFileNameMulti3",
+        "value": ""
+      },
+      {
+        "key": "UseOutputNameForMulti3",
+        "value": "1"
+      },
+      {
+        "key": "OutputFileNameSpecial3",
+        "value": ""
+      },
+      {
+        "key": "OpenOutput3",
+        "value": "0"
+      },
+      {
+        "key": "OutputFilePath4",
+        "value": ""
+      },
+      {
+        "key": "ReleaseManaged4",
+        "value": "1"
+      },
+      {
+        "key": "OutputBasePath4",
+        "value": "Project Outputs for RTQI_Jetson_HAT"
+      },
+      {
+        "key": "OutputPathMedia4",
+        "value": ""
+      },
+      {
+        "key": "OutputPathMediaValue4",
+        "value": ""
+      },
+      {
+        "key": "OutputPathOutputer4",
+        "value": "[Output Type]"
+      },
+      {
+        "key": "OutputPathOutputerPrefix4",
+        "value": ""
+      },
+      {
+        "key": "OutputPathOutputerValue4",
+        "value": ""
+      },
+      {
+        "key": "OutputFileName4",
+        "value": ""
+      },
+      {
+        "key": "OutputFileNameMulti4",
+        "value": ""
+      },
+      {
+        "key": "UseOutputNameForMulti4",
+        "value": "1"
+      },
+      {
+        "key": "OutputFileNameSpecial4",
+        "value": ""
+      },
+      {
+        "key": "OpenOutput4",
+        "value": "1"
+      },
+      {
+        "key": "PromptOverwrite4",
+        "value": "1"
+      },
+      {
+        "key": "PublishMethod4",
+        "value": "5"
+      },
+      {
+        "key": "ZoomLevel4",
+        "value": "50"
+      },
+      {
+        "key": "FitSCHPrintSizeToDoc4",
+        "value": "1"
+      },
+      {
+        "key": "FitPCBPrintSizeToDoc4",
+        "value": "1"
+      },
+      {
+        "key": "GenerateNetsInfo4",
+        "value": "1"
+      },
+      {
+        "key": "MarkPins4",
+        "value": "1"
+      },
+      {
+        "key": "MarkNetLabels4",
+        "value": "1"
+      },
+      {
+        "key": "MarkPortsId4",
+        "value": "1"
+      },
+      {
+        "key": "MediaFormat4",
+        "value": "Windows Media file (*.wmv,*.wma,*.asf)"
+      },
+      {
+        "key": "FixedDimensions4",
+        "value": "1"
+      },
+      {
+        "key": "Width4",
+        "value": "352"
+      },
+      {
+        "key": "Height4",
+        "value": "288"
+      },
+      {
+        "key": "MultiFile4",
+        "value": "0"
+      },
+      {
+        "key": "FramesPerSecond4",
+        "value": "25"
+      },
+      {
+        "key": "FramesPerSecondDenom4",
+        "value": "1"
+      },
+      {
+        "key": "AviPixelFormat4",
+        "value": "7"
+      },
+      {
+        "key": "AviCompression4",
+        "value": "MP42 MS-MPEG4 V2"
+      },
+      {
+        "key": "AviQuality4",
+        "value": "100"
+      },
+      {
+        "key": "FFmpegVideoCodecId4",
+        "value": "12"
+      },
+      {
+        "key": "FFmpegPixelFormat4",
+        "value": "0"
+      },
+      {
+        "key": "FFmpegQuality4",
+        "value": "80"
+      },
+      {
+        "key": "WmvVideoCodecName4",
+        "value": "Windows Media Video V7"
+      },
+      {
+        "key": "WmvQuality4",
+        "value": "80"
+      }
+    ],
+    "GeneratedFilesSettings": [
+      {
+        "key": "RelativeOutputPath2",
+        "value": "\\RTQI_Jetson_HAT.pdf"
+      },
+      {
+        "key": "OpenOutputs2",
+        "value": "0"
+      },
+      {
+        "key": "RelativeOutputPath3",
+        "value": "D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\Project Outputs for RTQI_Jetson_HAT\\"
+      },
+      {
+        "key": "OpenOutputs3",
+        "value": "0"
+      },
+      {
+        "key": "AddToProject3",
+        "value": "0"
+      },
+      {
+        "key": "TimestampFolder3",
+        "value": "0"
+      },
+      {
+        "key": "UseOutputName3",
+        "value": "0"
+      },
+      {
+        "key": "OpenODBOutput3",
+        "value": "0"
+      },
+      {
+        "key": "OpenGerberOutput3",
+        "value": "0"
+      },
+      {
+        "key": "OpenNCDrillOutput3",
+        "value": "0"
+      },
+      {
+        "key": "OpenIPCOutput3",
+        "value": "0"
+      },
+      {
+        "key": "EnableReload3",
+        "value": "0"
+      },
+      {
+        "key": "RelativeOutputPath4",
+        "value": ""
+      },
+      {
+        "key": "OpenOutputs4",
+        "value": "1"
+      }
+    ],
+    "OutputGroup1": [
+      {
+        "key": "Name",
+        "value": "RTQI_Jetson_HAT.OutJob"
+      },
+      {
+        "key": "Description",
+        "value": ""
+      },
+      {
+        "key": "TargetOutputMedium",
+        "value": "PDF"
+      },
+      {
+        "key": "VariantName",
+        "value": "Rev2_Prod"
+      },
+      {
+        "key": "VariantScope",
+        "value": "1"
+      },
+      {
+        "key": "CurrentConfigurationName",
+        "value": ""
+      },
+      {
+        "key": "TargetPrinter",
+        "value": "Virtual Printer"
+      },
+      {
+        "key": "PrinterOptions",
+        "value": "Record=PrinterOptions|Copies=1|Duplex=1|TrueTypeOptions=3|Collate=1|PrintJobKind=1|PrintWhat=1"
+      },
+      {
+        "key": "OutputMedium1",
+        "value": "Print Job"
+      },
+      {
+        "key": "OutputMedium1_Type",
+        "value": "Printer"
+      },
+      {
+        "key": "OutputMedium1_Printer",
+        "value": ""
+      },
+      {
+        "key": "OutputMedium1_PrinterOptions",
+        "value": "Record=PrinterOptions|Copies=1|Duplex=1|TrueTypeOptions=3|Collate=1|PrintJobKind=1|PrintWhat=1"
+      },
+      {
+        "key": "OutputMedium2",
+        "value": "PDF"
+      },
+      {
+        "key": "OutputMedium2_Type",
+        "value": "Publish"
+      },
+      {
+        "key": "OutputMedium3",
+        "value": "Folder Structure"
+      },
+      {
+        "key": "OutputMedium3_Type",
+        "value": "GeneratedFiles"
+      },
+      {
+        "key": "OutputMedium4",
+        "value": "Video"
+      },
+      {
+        "key": "OutputMedium4_Type",
+        "value": "Multimedia"
+      },
+      {
+        "key": "OutputType1",
+        "value": "Gerber"
+      },
+      {
+        "key": "OutputName1",
+        "value": "Gerber Files"
+      },
+      {
+        "key": "OutputCategory1",
+        "value": "Fabrication"
+      },
+      {
+        "key": "OutputDocumentPath1",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName1",
+        "value": ""
+      },
+      {
+        "key": "OutputEnabled1",
+        "value": "0"
+      },
+      {
+        "key": "OutputEnabled1_OutputMedium1",
+        "value": "0"
+      },
+      {
+        "key": "OutputEnabled1_OutputMedium2",
+        "value": "0"
+      },
+      {
+        "key": "OutputEnabled1_OutputMedium3",
+        "value": "1"
+      },
+      {
+        "key": "OutputEnabled1_OutputMedium4",
+        "value": "0"
+      },
+      {
+        "key": "OutputDefault1",
+        "value": "0"
+      },
+      {
+        "key": "Configuration1_Name1",
+        "value": "OutputConfigurationParameter1"
+      },
+      {
+        "key": "Configuration1_Item1",
+        "value": "AddToAllLayerClasses.Set= |AddToAllPlots.Set=SerializeLayerHash.Version~2,ClassName~TLayerToBoolean|CentrePlots=False|DrillDrawingSymbol=GraphicsSymbol|DrillDrawingSymbolSize=500000|EmbeddedApertures=True|FilmBorderSize=10000000|FilmXSize=200000000|FilmYSize=160000000|FlashAllFills=False|FlashPadShapes=True|G54OnApertureChange=False|GenerateDRCRulesFile=False|GenerateReliefShapes=True|GerberUnit=Imperial|IncludeUnconnectedMidLayerPads=False|LayerClassesMirror.Set= |LayerClassesPlot.Set= |LeadingAndTrailingZeroesMode=SuppressLeadingZeroes|MaxApertureSize=2500000|MinusApertureTolerance=50|Mirror.Set=SerializeLayerHash.Version~2,ClassName~TLayerToBoolean|MirrorDrillDrawingPlots=False|MirrorDrillGuidePlots=False|NumberOfDecimals=5|OptimizeChangeLocationCommands=True|OriginPosition=Relative|Panelize=False|Plot.Set=SerializeLayerHash.Version~2,ClassName~TLayerToBoolean,16777217~1,16777218~1,16777219~1,16842751~1,16973830~1,16973831~1,16973832~1,16973833~1,16973834~1,16973835~1,16973837~1,16908289~1|PlotPositivePlaneLayers=False|PlotUsedDrillDrawingLayerPairs=False|PlotUsedDrillGuideLayerPairs=False|PlusApertureTolerance=50|Record=GerberView|SoftwareArcs=False|Sorted=False|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "OutputType2",
+        "value": "NC Drill"
+      },
+      {
+        "key": "OutputName2",
+        "value": "NC Drill Files"
+      },
+      {
+        "key": "OutputCategory2",
+        "value": "Fabrication"
+      },
+      {
+        "key": "OutputDocumentPath2",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName2",
+        "value": ""
+      },
+      {
+        "key": "OutputEnabled2",
+        "value": "0"
+      },
+      {
+        "key": "OutputEnabled2_OutputMedium1",
+        "value": "0"
+      },
+      {
+        "key": "OutputEnabled2_OutputMedium2",
+        "value": "0"
+      },
+      {
+        "key": "OutputEnabled2_OutputMedium3",
+        "value": "2"
+      },
+      {
+        "key": "OutputEnabled2_OutputMedium4",
+        "value": "0"
+      },
+      {
+        "key": "OutputDefault2",
+        "value": "0"
+      },
+      {
+        "key": "Configuration2_Name1",
+        "value": "OutputConfigurationParameter1"
+      },
+      {
+        "key": "Configuration2_Item1",
+        "value": "BoardEdgeRoutToolDia=2000000|GenerateBoardEdgeRout=False|GenerateDrilledSlotsG85=False|GenerateEIADrillFile=False|GenerateSeparatePlatedNonPlatedFiles=True|NumberOfDecimals=5|NumberOfUnits=2|OptimizeChangeLocationCommands=True|OriginPosition=Relative|Record=DrillView|Units=Imperial|ZeroesMode=SuppressLeadingZeroes|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "OutputType3",
+        "value": "Pick Place"
+      },
+      {
+        "key": "OutputName3",
+        "value": "Generates pick and place files"
+      },
+      {
+        "key": "OutputCategory3",
+        "value": "Assembly"
+      },
+      {
+        "key": "OutputDocumentPath3",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName3",
+        "value": ""
+      },
+      {
+        "key": "OutputEnabled3",
+        "value": "0"
+      },
+      {
+        "key": "OutputEnabled3_OutputMedium1",
+        "value": "0"
+      },
+      {
+        "key": "OutputEnabled3_OutputMedium2",
+        "value": "0"
+      },
+      {
+        "key": "OutputEnabled3_OutputMedium3",
+        "value": "3"
+      },
+      {
+        "key": "OutputEnabled3_OutputMedium4",
+        "value": "0"
+      },
+      {
+        "key": "OutputDefault3",
+        "value": "0"
+      },
+      {
+        "key": "Configuration3_Name1",
+        "value": "OutputConfigurationParameter1"
+      },
+      {
+        "key": "Configuration3_Item1",
+        "value": "Record=PickPlaceView|Units=Metric|GenerateCSVFormat=True|GenerateTextFormat=False|ShowUnits=False|Separator=.|ExcludeFilterParam=True|IncludeVariations=False|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.PcbDoc"
+      },
+      {
+        "key": "OutputType4",
+        "value": "SimpleBOM"
+      },
+      {
+        "key": "OutputName4",
+        "value": "Simple BOM"
+      },
+      {
+        "key": "OutputCategory4",
+        "value": "Report"
+      },
+      {
+        "key": "OutputDocumentPath4",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName4",
+        "value": ""
+      },
+      {
+        "key": "OutputEnabled4",
+        "value": "0"
+      },
+      {
+        "key": "OutputEnabled4_OutputMedium1",
+        "value": "0"
+      },
+      {
+        "key": "OutputEnabled4_OutputMedium2",
+        "value": "0"
+      },
+      {
+        "key": "OutputEnabled4_OutputMedium3",
+        "value": "4"
+      },
+      {
+        "key": "OutputEnabled4_OutputMedium4",
+        "value": "0"
+      },
+      {
+        "key": "OutputDefault4",
+        "value": "0"
+      },
+      {
+        "key": "Configuration4_Name1",
+        "value": "OutputConfigurationParameter1"
+      },
+      {
+        "key": "Configuration4_Item1",
+        "value": "Record=SimpleBOMView|SimpleBOMMode=0|DocumentPath=[Project]"
+      },
+      {
+        "key": "OutputType5",
+        "value": "Schematic Print"
+      },
+      {
+        "key": "OutputName5",
+        "value": "Schematic Prints"
+      },
+      {
+        "key": "OutputCategory5",
+        "value": "Documentation"
+      },
+      {
+        "key": "OutputDocumentPath5",
+        "value": ""
+      },
+      {
+        "key": "OutputVariantName5",
+        "value": ""
+      },
+      {
+        "key": "OutputEnabled5",
+        "value": "1"
+      },
+      {
+        "key": "OutputEnabled5_OutputMedium1",
+        "value": "0"
+      },
+      {
+        "key": "OutputEnabled5_OutputMedium2",
+        "value": "1"
+      },
+      {
+        "key": "OutputEnabled5_OutputMedium3",
+        "value": "0"
+      },
+      {
+        "key": "OutputEnabled5_OutputMedium4",
+        "value": "0"
+      },
+      {
+        "key": "OutputDefault5",
+        "value": "0"
+      },
+      {
+        "key": "PageOptions5",
+        "value": "Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-3|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9"
+      },
+      {
+        "key": "Configuration5_Name1",
+        "value": "OutputConfigurationParameter1"
+      },
+      {
+        "key": "Configuration5_Item1",
+        "value": "Record=SchPrintView|ShowNoERC=True|ShowParamSet=True|ShowProbe=True|ShowBlanket=True|NoERCSymbolsToShow=\"Thin Cross\",\"Thick Cross\",\"Small Cross\",Checkbox,Triangle|ShowNote=True|ShowNoteCollapsed=True|ShowOpenEnds=True|ExpandDesignator=True|ExpandNetLabel=False|ExpandPort=False|ExpandSheetNum=False|ExpandDocNum=False|PrintArea=0|PrintAreaRect.X1=0|PrintAreaRect.Y1=0|PrintAreaRect.X2=0|PrintAreaRect.Y2=0|DocumentPath=D:\\Addl\\RTQI\\PCB\\Jetson_HAT\\RTQI_Jetson_HAT.SchDoc"
+      }
+    ]
+  },
+  "PrjPcbStructure": [
+    "Record=TopLevelDocument|FileName=RTQI_Jetson_HAT.SchDoc|SheetNumber=1"
+  ]
+}

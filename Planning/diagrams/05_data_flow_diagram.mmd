@@ -1,0 +1,26 @@
+flowchart LR
+    CAM["Camera\n(/dev/video* or Mock)"] -->|"Raw Frame +\nMonotonic NS"| FP["FrameProcessor\n(ROI, Letterbox 640x640,\nCLAHE, Laplacian Blur)"]
+    FP -->|"ProcessedFrame"| AI["AIInferenceEngine\n(YOLOv8n ONNX/TRT/Mock)"]
+    FP -.->|"Raw Intact Frame"| EVM["EvidenceManager"]
+    AI -->|"Candidate BBoxes\n+ Confidence"| TRK["DetectionTracker\n(IoU/Centroid,\nmin_frames>=3, Cooldown)"]
+    TRK -->|"Confirmed Tracks"| VAL["DetectionValidator &\nSeverityEstimator"]
+
+    GNSS["U1 NEO-F10N UART\n(/dev/ttyTHS1)"] -->|"NMEA GGA/RMC/GSA"| GPS["GPSManager"]
+    GPS -->|"Timestamped Fixes"| TS["TimeSyncManager\n(exact_sync / interpolated /\nnearest_within_window / unavailable)"]
+    IMU["U2/U3/U4 HAT Sensors\n(SPI0/I2C1)"] -->|"imu_accel_z_peak_g\n& RTC UTC"| EVT["EventManager"]
+
+    VAL -->|"Validated Event +\nseverity_basis"| EVT
+    TS -->|"GPS Coords & Accuracy\n(Never Fabricated)"| EVT
+    EVT -->|"Capture Trigger"| EVM
+    EVM -->|"original + annotated\n+ thumbnail + SHA-256"| LDB[("SQLite WAL Outbox\nedge_detection_events\nedge_evidence_files\nedge_gps_observations")]
+    EVT -->|"Atomic Transaction\n(sync_status='pending')"| LDB
+
+    LDB -->|"Pending Items"| UPQ["UploadQueueManager\n(Exp Backoff Retry +\nFIFO Completed-Only Prune)"]
+    UPQ -->|"HTTPS + Idempotency Key\nPOST /detection-events\nPOST /detection-events/{event_id}/evidence"| API["Server FastAPI\nValidation & Security"]
+
+    API -->|"Validate & Deduplicate"| ASSOC["Pothole Association\n(Haversine 8m + Track/Heading\n+ Auto Model Register)"]
+    ASSOC -->|"Pothole_Entities +\nDetection_Events"| PG[("PostgreSQL 15+\n(11 Tables)")]
+    API -->|"Verify Magic Bytes,\nSHA-256, Path Guard"| EFS[("Evidence Filesystem\nImmutable Originals")]
+
+    PG -->|"Filtered GeoJSON/JSON\n(lat IS NULL -> Unlocated)"| MAP["Dashboard GIS Map\n(Leaflet + Heat + Cluster)"]
+    EFS -->|"Bearer Blob Stream"| MAP

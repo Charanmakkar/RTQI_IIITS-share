@@ -1,0 +1,27 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: RTQI_Jetson_HAT.PcbDoc   17-12-2026  07:09:13 PM
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII Plated RoundHoles File : RTQI_Jetson_HAT-RoundHoles-Plated.TXT
+ASCII Non-Plated RoundHoles File : RTQI_Jetson_HAT-RoundHoles-NonPlated.TXT
+ASCII Plated SlotHoles File : RTQI_Jetson_HAT-SlotHoles-Plated.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      12mil (0.3mm)                                             Round             6         PTH        3.89inch (98.75mm)
+T2      12mil (0.305mm)                                           Round             151       PTH        31.05inch (788.63mm)
+T3      14mil (0.356mm)                                           Round             5         PTH        3.12inch (79.32mm)
+T4      16mil (0.406mm)                                           Round             7         PTH        2.15inch (54.50mm)
+T5      18mil (0.457mm)                                           Round             17        PTH        3.97inch (100.83mm)
+T6      24mil (0.6mm)                                             Slot              4         PTH        1.50inch (38.17mm)
+T7      39mil (1mm)                                               Round             2         PTH        0.43inch (11.00mm)
+T8      40mil (1.02mm)                                            Round             40        PTH        5.22inch (132.68mm)
+T9      43mil (1.1mm)                                             Round             6         PTH        4.35inch (110.54mm)
+T10     67mil (1.7mm)                                             Round             2         PTH        0.20inch (5.00mm)
+T11     26mil (0.65mm)                                            Round             2         NPTH       0.23inch (5.78mm)
+T12     108mil (2.743mm)                                          Round             4         NPTH       9.06inch (230.02mm)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              246
+
+Total Processing Time (hh:mm:ss) : 00:00:00

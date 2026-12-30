@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V3 Beginner Setup Guide — RTQI_IIITS</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="mobile-bar">
+  <a class="mobile-bar-title" href="../../../index.html">RTQI_IIITS</a>
+  <div class="mobile-bar-actions">
+    <button type="button" class="mobile-icon-btn" data-search-trigger aria-label="Search documentation"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <button type="button" class="mobile-icon-btn" data-theme-toggle data-icon-only aria-label="Toggle dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    <button type="button" class="menu-btn" aria-controls="sidebar" aria-expanded="false"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg><span>Menu</span></button>
+  </div>
+</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+    <div class="brand">
+      <a class="brand-link" href="../../../index.html">
+        <div class="brand-badge">Dec 2026 • v2.0 Unified</div>
+        <div class="brand-title">RTQI_IIITS</div>
+        <p>Real-Time Quality Inspection<br>Master Engineering Portal</p>
+      </a>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-label">Overview</div>
+      <a href="../../../index.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Project Home</a>
+      <div class="nav-label">Full Portals (Complete)</div>
+      <a href="../../../hw-portal/index.html" class="nav-portal-hw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>HW Engineering Portal</a>
+      <a href="../../../sw-portal/index.html" class="nav-portal-sw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>SW Engineering Portal</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="../../../pages/evaluation.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>RPi 5 vs Jetson Nano</a>
+      <a href="../../../pages/rpi5-4gb-plan.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering Summaries</div>
+      <a href="../../../pages/hardware.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>Hardware (RPi5_HAT)</a>
+      <a href="../../../pages/software.html" class="active" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Software (RTQI_SW)</a>
+      <a href="../../../pages/planning.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><path d="M9 3v15M15 6v15"/></svg></span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Library</div>
+      <a href="../../../pages/budget.html"><span class="nav-icon"><span class="nav-icon-rupee" aria-hidden="true">₹</span></span>Budget &amp; Costing (INR)</a>
+      <a href="../../../pages/reports.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>All Web Docs (38+14)</a>
+    </nav>
+    <div class="sidebar-footer"><strong>SW Release:</strong> RTQI_SW V3 (v1.0.0)<br><strong>Verified:</strong> 33.0 FPS NCNN • 23/23 Pass</div>
+  </aside>
+  <main class="main" id="main-content" tabindex="-1">
+    <div class="topbar" role="region" aria-label="Portal controls">
+      <div class="topbar-left"><span class="topbar-context">V3 Beginner Setup Guide</span></div>
+      <div class="topbar-actions">
+        <button type="button" class="tb-btn tb-search" data-search-trigger aria-label="Search all 81 pages">
+          <span class="tb-search-label"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search all docs…</span></span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button type="button" class="tb-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark Mode</span></button>
+        <button type="button" class="tb-btn" onclick="window.print()" aria-label="Print or save as PDF"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+      </div>
+    </div>
+    <div class="content-wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../../index.html">Home</a><span class="sep">/</span>
+        <a href="../../../pages/software.html">Software (V3)</a><span class="sep">/</span>
+        <span>V3 Beginner Setup Guide</span>
+      </nav>
+      <header class="hero hero-purple">
+        <span class="hero-tag">RTQI_SW V3 • Start Here</span>
+        <h1>V3 Step-by-Step Beginner Setup &amp; Run Guide</h1>
+        <p>Go from a fresh Raspberry Pi 5 (or Linux/Windows PC) to real-time NCNN pothole detection with one-command ./setup.sh and independent control scripts.</p>
+        <div class="meta-bar"><span class="meta-chip">RTQI_SW/V3</span><span class="meta-chip">Python 3.10+ (3.13.5 verified)</span><span class="meta-chip">23/23 pytest</span></div>
+        <div class="hero-actions">
+          <a href="../../../sw-portal/index.html" class="btn btn-primary">← SW V3 Portal</a>
+          <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+          <a href="../../../pages/reports.html" class="btn">All Docs</a>
+        </div>
+      </header>
+      <nav class="portal-context-nav pcn-sw" aria-label="SW V3 cross-navigation"><div class="pcn-links"><span class="pcn-label">SW V3 Portal</span><a class="pcn-pill pcn-primary" href="../../../sw-portal/index.html">← SW V3 Portal</a><a class="pcn-pill" href="../../../pages/docs/software/v3-beginner-setup-guide.html">Setup Guide</a><a class="pcn-pill" href="../../../pages/docs/software/v3-config-and-model-guide.html">Config &amp; Models</a><a class="pcn-pill" href="../../../pages/docs/software/v3-benchmarks-and-results.html">33 FPS Results</a><a class="pcn-pill" href="../../../pages/docs/software/v3-scripts-and-artifacts.html">Scripts &amp; Artifacts</a><a class="pcn-pill" href="../../../pages/software.html">SW Summary</a></div><span style="font-size:11.5px;color:var(--muted);font-weight:600;">RTQI_SW V3 Docs (1/13)</span></nav>
+      <div class="card">
+        <div class="doc-body">
+<div class="callout callout-tip"><strong>Who is this for?</strong> Anyone cloning this repository for the first time who wants to go from a fresh Raspberry Pi 5 (or Linux/Windows PC) to a working pothole-detection system in one go — no prior experience assumed.</div>
+<div class="img-card" style="margin:14px 0 18px;"><img src="../../../sw-portal/assets/images/v3_lifecycle_scripts.png" alt="RTQI_SW V3 Lifecycle Scripts"><div class="cap">RTQI_SW V3 Lifecycle Scripts — Click to zoom</div></div>
+<hr>
+<h2 id="1-what-rtqi-sw-v3-does">1. What RTQI_SW V3 Does</h2>
+<p><strong>RTQI_SW V3</strong> watches a camera or video feed, detects road potholes in real time using a YOLO object detector accelerated with <strong>NCNN</strong> on Raspberry Pi 5, tracks each pothole with <strong>ByteTrack</strong> so it is <strong>counted only once</strong>, attaches <strong>GPS</strong> and <strong>IMU (accelerometer/gyro)</strong> readings, saves annotated JPEG evidence to <code>results/images/YYYY-MM-DD/</code>, and logs everything into a local SQLite database (<code>data/rtqi.db</code>).</p>
+<div class="img-card" style="margin:14px 0 18px;"><img src="../../../sw-portal/assets/images/v3_architecture_flowchart.png" alt="RTQI_SW V3 Multi-Threaded Architecture"><div class="cap">RTQI_SW V3 Multi-Threaded Architecture — Click to zoom</div></div>
+<h3 id="how-v3-looks-when-running">How V3 looks when running</h3>
+<div class="grid-3" style="margin:14px 0 18px;"><div class="img-card"><img src="../../../sw-portal/assets/images/v3_gui_live_screenshot.png" alt="RTQI_SW V3 Live Detection GUI"><div class="cap">RTQI_SW V3 Live Detection GUI</div></div><div class="img-card"><img src="../../../sw-portal/assets/images/v3_gui_dashboard_screenshot.png" alt="RTQI_SW V3 Analytics &amp; Reports Dashboard"><div class="cap">RTQI_SW V3 Analytics &amp; Reports Dashboard</div></div><div class="img-card"><img src="../../../sw-portal/assets/images/v3_hud_preview.png" alt="RTQI_SW V3 Real FrameAnnotator HUD Output"><div class="cap">RTQI_SW V3 Real FrameAnnotator HUD Output</div></div></div>
+<div class="callout callout-tip"><strong>Note:</strong> The GUI screenshots and road preview above are generated directly by V3's real PySide6 <code>MainWindow</code> and <code>FrameAnnotator</code> (<code>detection/annotator.py</code>) using illustrative sample data.</div>
+<hr>
+<h2 id="2-what-you-need-before-starting">2. What You Need Before Starting</h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Minimum / Recommended</th></tr></thead><tbody><tr><td><strong>Computer</strong></td><td><strong>Raspberry Pi 5</strong> (4 GB or 8 GB, active cooler recommended) running <strong>Raspberry Pi OS 64-bit (Bookworm/Trixie)</strong> — <em>or</em> Windows 10/11 / Ubuntu Linux PC for dev</td></tr><tr><td><strong>Python</strong></td><td>Python <code>3.10+</code> (verified on RPi5 with Python <code>3.13.5</code>)</td></tr><tr><td><strong>Storage</strong></td><td>At least 3–5 GB free disk space (high-endurance microSD or NVMe for vehicle use)</td></tr><tr><td><strong>Internet</strong></td><td>Needed once during <code>./setup.sh</code> to download Python packages</td></tr><tr><td><strong>Camera</strong> <em>(for live mode)</em></td><td>USB webcam (<code>/dev/video0</code>), Raspberry Pi CSI Camera (<code>picamera2</code>), RTSP IP camera, or a local <code>.mp4</code> video placed in <code>sample_inputs/</code></td></tr><tr><td><strong>Sensors</strong> <em>(optional)</em></td><td>Serial NMEA GPS (<code>/dev/ttyAMA0</code> or <code>/dev/ttyUSB0</code>) and I²C IMU MPU6050/MPU9250 (<code>/dev/i2c-1</code>). Without hardware, switch modes to <code>static</code> or <code>mock_route</code> / <code>mock_vibration</code>.</td></tr></tbody></table></div>
+<hr>
+<h2 id="3-one-command-setup-recommended-for-linux-raspberry-pi-5">3. One-Command Setup (Recommended for Linux / Raspberry Pi 5)</h2>
+<p>Copy/clone the repo, enter <code>V3</code>, and run <strong><code>./setup.sh</code></strong>:</p>
+<div class="code-toolbar"><span>BASH</span><button class="copy-btn" type="button" data-copy-target="#sw0-1">Copy</button></div><pre><code id="sw0-1">cd /home/pi/RTQI_SW/V3
+chmod +x *.sh
+./setup.sh</code></pre>
+<h3 id="what-setup-sh-does-automatically-6-steps">What <code>./setup.sh</code> does automatically (6 steps)</h3>
+<ol><li><strong>Checks OS packages (<code>apt</code>)</strong>: Installs <code>python3-full</code>, <code>python3-venv</code>, and (on ARM/RPi5) <code>python3-picamera2</code> if missing.</li><li><strong>Creates <code>.venv</code></strong>: Runs <code>python3 -m venv --system-site-packages .venv</code> so apt-installed <code>picamera2</code> is accessible inside the isolated virtual environment.</li><li><strong>Installs all Python libraries</strong>:</li></ol>
+<ul><li>On <strong>ARM64 / RPi5</strong>: installs <a href="v3-scripts-and-artifacts.html#sheet-reqs"><code>requirements-rpi5.txt</code></a> (CPU-only PyTorch <code>2.16.0+cpu</code>, OpenCV, Ultralytics, PySide6, Matplotlib, PyYAML, Pytest, ONNX Runtime, <strong>NCNN</strong>, <code>portalocker</code>, <code>pyserial</code>, <code>pynmea2</code>, <code>smbus2</code>, <code>psutil</code>, <code>reportlab</code>, <code>pypdf</code>).</li><li>On <strong>x86 Linux</strong>: installs <a href="v3-scripts-and-artifacts.html#sheet-reqs"><code>requirements.txt</code></a> plus <code>reportlab</code>, <code>psutil</code>, <code>pypdf</code>, and <code>onnxruntime</code>.</li></ul>
+<ol><li><strong>Prepares directories &amp; permissions</strong>: Ensures <code>data/models/</code>, <code>results/images/</code>, <code>results/reports/</code>, <code>results/logs/</code>, and <code>sample_inputs/</code> exist and marks all <code>*.sh</code> scripts executable.</li><li><strong>Exports the model (if needed)</strong>: If <code>data/models/yolo11n_pothole.pt</code> exists and the exported NCNN folder (on ARM) or <code>.onnx</code> file (on x86) is missing, automatically runs <code>scripts/export_model.py</code> at <code>imgsz=416</code>.</li><li><strong>Verifies everything</strong>: Imports every required library and runs the full automated test suite (<code>python -m pytest tests -q</code> — expected: <strong><code>23 passed</code></strong>).</li></ol>
+<h3 id="useful-setup-sh-flags">Useful <code>./setup.sh</code> flags</h3>
+<div class="code-toolbar"><span>BASH</span><button class="copy-btn" type="button" data-copy-target="#sw0-2">Copy</button></div><pre><code id="sw0-2">./setup.sh --skip-apt       # Skip sudo apt package checks
+./setup.sh --skip-export    # Skip automatic .pt -&gt; NCNN/ONNX export
+./setup.sh --skip-test      # Skip pytest verification
+./setup.sh --imgsz 320      # Export NCNN/ONNX at 320 instead of 416 (higher FPS)
+./setup.sh --help           # Show usage summary</code></pre>
+<div class="callout callout-tip"><strong>Windows 10/11 Setup:</strong> ``<code>bat python -m venv .venv .venv\Scripts\activate pip install -r requirements.txt reportlab psutil pypdf onnxruntime python scripts\export_model.py --format onnx --imgsz 416 python -m pytest tests -q </code>``</div>
+<hr>
+<h2 id="4-check-your-model-weights">4. Check Your Model Weights</h2>
+<p>Look inside <code>data/models/</code>:</p>
+<div class="code-toolbar"><span>BASH</span><button class="copy-btn" type="button" data-copy-target="#sw0-3">Copy</button></div><pre><code id="sw0-3">ls -lh data/models/</code></pre>
+<p>You should see:</p>
+<ul><li><code>yolo11n_pothole.pt</code> — master PyTorch weights (<code>5.2 MB</code>, single class <code>0: pothole</code>).</li><li><code>yolo11n_pothole_ncnn_model/</code> — exported <strong>NCNN</strong> artifact for Raspberry Pi 5 (<code>9.2 MB</code>, <code>imgsz=416</code>), containing:</li><li><code>model.ncnn.param</code></li><li><code>model.ncnn.bin</code></li><li><code>metadata.yaml</code></li><li><code>model_ncnn.py</code></li></ul>
+<div class="callout callout-tip"><strong>Already included?</strong> In this V3 workspace, both <code>yolo11n_pothole.pt</code> and <code>yolo11n_pothole_ncnn_model/</code> are already built and verified. If you want to swap in a different <code>.pt</code> file, see <a href="v3-config-and-model-guide.html#6-how-to-change-or-replace-the-pt-model-file">V3 Configuration &amp; Model Guide</a>.</div>
+<hr>
+<h2 id="5-independent-control-scripts-start-restart-stop">5. Independent Control Scripts (Start / Restart / Stop)</h2>
+<p>V3 ships <strong>4 independent control scripts</strong> (plus the original all-in-one <a href="v3-scripts-and-artifacts.html#sheet-rtqish"><code>rtqi.sh</code></a> and Windows <a href="v3-scripts-and-artifacts.html#sheet-rtqibat"><code>rtqi.bat</code></a>):</p>
+<div class="table-wrap"><table><thead><tr><th>Action</th><th>Command</th><th>Default Config</th><th>What It Does</th></tr></thead><tbody><tr><td><strong>Setup (once)</strong></td><td><code>./setup.sh</code></td><td>—</td><td>Creates <code>.venv</code>, installs all libs, exports NCNN, runs <code>pytest</code></td></tr><tr><td><strong>Start Headless</strong></td><td><code>./start_headless.sh</code></td><td><code>config/settings.rpi5.yaml</code></td><td>Starts background CLI detection (<code>--headless</code>), writes <code>rtqi.pid</code> &amp; <code>rtqi.mode</code></td></tr><tr><td><strong>Start GUI</strong></td><td><code>./start_gui.sh</code></td><td><code>config/settings.yaml</code></td><td>Starts PySide6 desktop GUI (Live Monitor + Dashboard), checks <code>DISPLAY</code>/<code>WAYLAND_DISPLAY</code></td></tr><tr><td><strong>Restart</strong></td><td><code>./restart.sh</code></td><td><em>Last used mode &amp; config</em></td><td>Stops cleanly, waits 1s, restarts in last mode (or pass <code>headless</code> / <code>gui</code>)</td></tr><tr><td><strong>Stop</strong></td><td><code>./stop.sh</code></td><td>—</td><td>Sends <code>SIGTERM</code>, waits up to 5s to flush DB/images, <code>SIGKILL</code> fallback if hung</td></tr></tbody></table></div>
+<h3 id="examples">Examples</h3>
+<div class="code-toolbar"><span>BASH</span><button class="copy-btn" type="button" data-copy-target="#sw0-4">Copy</button></div><pre><code id="sw0-4"># 1. Start headless (recommended for Raspberry Pi 5 on a vehicle)
+./start_headless.sh
+
+# 2. Start headless with a custom YAML config
+./start_headless.sh config/settings.yaml
+
+# 3. Start GUI on a monitor / VNC desktop
+./start_gui.sh
+
+# 4. Restart in the SAME mode you started previously (great after editing YAML)
+./restart.sh
+
+# 5. Switch from headless to GUI (or vice versa)
+./restart.sh gui
+./restart.sh headless
+
+# 6. Stop cleanly
+./stop.sh</code></pre>
+<div class="callout callout-tip"><strong>Windows (<code>rtqi.bat</code>) equivalents:</strong> <code>rtqi.bat start</code> (GUI) • <code>rtqi.bat start headless</code> • <code>rtqi.bat status</code> • <code>rtqi.bat restart</code> • <code>rtqi.bat stop</code></div>
+<hr>
+<h2 id="6-how-to-verify-it-is-actually-detecting-working">6. How to Verify It Is Actually Detecting &amp; Working</h2>
+<h3 id="step-a-check-live-logs">Step A — Check live logs</h3>
+<div class="code-toolbar"><span>BASH</span><button class="copy-btn" type="button" data-copy-target="#sw0-5">Copy</button></div><pre><code id="sw0-5"># Lifecycle events (START / STOP / RESTART) + stdout/stderr
+tail -n 30 results/logs/runtime.log
+
+# Structured Python application log (follow live with -f)
+tail -f results/logs/rtqi.log</code></pre>
+<p><strong>Good signs in <code>results/logs/rtqi.log</code>:</strong></p>
+<ul><li><code>Loading YOLO11n model from data/models/yolo11n_pothole_ncnn_model (backend=ncnn, imgsz=416)</code></li><li><code>RTQIPipeline started (session_id=...)</code></li><li><strong>NO</strong> warning saying <code>Model weights not found ... Running in dry-run mode</code></li></ul>
+<h3 id="step-b-check-process-status">Step B — Check process status</h3>
+<div class="code-toolbar"><span>BASH</span><button class="copy-btn" type="button" data-copy-target="#sw0-6">Copy</button></div><pre><code id="sw0-6">./rtqi.sh status
+# Output: [RUNNING] RTQI_SW PID=... | Log: /home/pi/RTQI_SW/V3/results/logs/runtime.log</code></pre>
+<h3 id="step-c-run-the-automated-test-suite">Step C — Run the automated test suite</h3>
+<div class="code-toolbar"><span>BASH</span><button class="copy-btn" type="button" data-copy-target="#sw0-7">Copy</button></div><pre><code id="sw0-7">.venv/bin/python -m pytest tests/ -v</code></pre>
+<p>Expected result: <strong><code>23 passed</code></strong> (0 failed).</p>
+<h3 id="step-d-test-without-a-physical-camera-offline-video">Step D — Test without a physical camera (offline video)</h3>
+<ol><li>Copy any pothole road video to <code>sample_inputs/road_test.mp4</code>.</li><li>In <code>config/settings.yaml</code> (or <code>config/settings.rpi5.yaml</code>), set:</li></ol>
+<div class="code-toolbar"><span>YAML</span><button class="copy-btn" type="button" data-copy-target="#sw0-8">Copy</button></div><pre><code id="sw0-8">   camera:
+     source: &quot;sample_inputs/road_test.mp4&quot;
+     loop_video_file: true
+   sensors:
+     gps:
+       mode: &quot;mock_route&quot;
+     imu:
+       mode: &quot;mock_vibration&quot;</code></pre>
+<ol><li>Run <code>./restart.sh gui</code> (or <code>./restart.sh headless</code>).</li><li>Check <code>results/images/&lt;today&gt;/</code> for annotated JPEGs and open the <strong>Analytics &amp; Reports Dashboard</strong> tab in GUI mode to see the table, GPS scatter plot, and <strong>Export CSV / Export PDF</strong> buttons.</li></ol>
+<hr>
+<h2 id="7-quick-troubleshooting-beginner-faq">7. Quick Troubleshooting (Beginner FAQ)</h2>
+<div class="table-wrap"><table><thead><tr><th>Problem</th><th>Cause</th><th>Exact Fix</th></tr></thead><tbody><tr><td><code>Permission denied: ./setup.sh</code></td><td>Missing execute bit</td><td>Run <code>chmod +x *.sh</code></td></tr><tr><td><code>externally-managed-environment</code> error</td><td>Running system <code>pip3</code> instead of <code>.venv</code></td><td>Always use <code>./setup.sh</code> or <code>.venv/bin/python -m pip ...</code></td></tr><tr><td><code>Model weights not found ... dry-run mode</code></td><td>Missing <code>.pt</code> or <code>_ncnn_model</code></td><td>Place <code>.pt</code> in <code>data/models/</code> and run <code>.venv/bin/python scripts/export_model.py --format ncnn --imgsz 416</code></td></tr><tr><td><code>Camera unavailable; retrying in 3.0s...</code></td><td>No USB webcam at <code>/dev/video0</code> or CSI camera not selected</td><td>Check <code>ls /dev/video0</code> (USB) or set <code>camera.source: "picamera2"</code> (CSI)</td></tr><tr><td><code>Neither DISPLAY nor WAYLAND_DISPLAY is set</code></td><td>Running <code>./start_gui.sh</code> over plain SSH</td><td>Use <code>./start_headless.sh</code>, VNC desktop, or <code>DISPLAY=:0 ./start_gui.sh</code></td></tr><tr><td><code>I2C IMU unavailable ([Errno 2] or [Errno 11])</code></td><td>IMU not wired, wrong address, or I²C disabled</td><td>Enable I²C in <code>sudo raspi-config</code>, check <code>i2cdetect -y 1</code>, or set <code>imu.mode: "static"</code> / <code>"mock_vibration"</code></td></tr><tr><td><code>GPS serial unavailable</code></td><td>GPS module unplugged or wrong port</td><td>Check <code>ls /dev/ttyAMA* /dev/ttyUSB*</code>, or set <code>gps.mode: "static"</code> / <code>"mock_route"</code></td></tr><tr><td><code>.venv/bin/pip: bad interpreter</code></td><td><code>.venv</code> was copied from another folder path</td><td>Re-run <code>rm -rf .venv &amp;&amp; ./setup.sh</code> (or use <code>.venv/bin/python -m pip</code>)</td></tr><tr><td><code>.venv/bin/pytest</code> shows <code>ModuleNotFoundError: core</code></td><td>Direct <code>pytest</code> omits cwd from <code>sys.path</code></td><td>Always run <code>.venv/bin/python -m pytest tests/ -v</code></td></tr><tr><td>Thermal warning / throttling (<code>[THROTTLE]</code>)</td><td>RPi5 SoC ≥ <code>80°C</code></td><td>Check active cooler fan &amp; airflow; or export &amp; switch to <code>imgsz: 320</code></td></tr></tbody></table></div>
+<hr>
+<h2 id="8-optional-auto-start-headless-on-boot-systemd">8. Optional: Auto-Start Headless on Boot (<code>systemd</code>)</h2>
+<div class="code-toolbar"><span>BASH</span><button class="copy-btn" type="button" data-copy-target="#sw0-9">Copy</button></div><pre><code id="sw0-9">sudo tee /etc/systemd/system/rtqi-sw.service &gt; /dev/null &lt;&lt;&#x27;EOF&#x27;
+[Unit]
+Description=RTQI_SW V3 Headless Pothole Detection
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/RTQI_SW/V3
+ExecStart=/home/pi/RTQI_SW/V3/.venv/bin/python -u /home/pi/RTQI_SW/V3/main.py --headless --config config/settings.rpi5.yaml
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now rtqi-sw.service
+sudo systemctl status rtqi-sw.service</code></pre>
+<div class="callout callout-tip"><strong>Next Step:</strong> Read the complete <a href="v3-config-and-model-guide.html">V3 Configuration &amp; Model Switching Guide</a> to learn every single YAML setting, threshold, mode recipe, and how to swap <code>.pt</code> models.</div>
+        </div>
+      </div>
+      <nav class="pcn-pager" aria-label="Sibling document navigation"><a class="pcn-pager-link pcn-next" href="v3-config-and-model-guide.html"><span class="pcn-pager-dir">Next SW V3 Doc →</span><span class="pcn-pager-title">V3 Config &amp; Model Guide</span></a></nav>
+      <footer>RTQI_IIITS Portal • RTQI_SW V3 (v1.0.0) • V3 Beginner Setup Guide • <a href="../../../sw-portal/index.html">SW V3 Portal</a></footer>
+    </div>
+  </main>
+</div>
+<script src="../../../assets/js/search-index.js"></script>
+<script src="../../../assets/js/nav-tree.js"></script>
+<script src="../../../assets/js/portal-core.js"></script>
+<script src="../../../assets/js/app.js"></script>
+</body>
+</html>

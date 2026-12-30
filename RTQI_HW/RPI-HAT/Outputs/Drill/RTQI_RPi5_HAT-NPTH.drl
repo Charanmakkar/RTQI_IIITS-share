@@ -1,0 +1,11 @@
+M48
+; RTQI RPi5 HAT+ (2-Layer) Non-Plated Mounting Holes (4x M2.5, 58x49mm pitch)
+METRIC,TZ
+T1C2.750
+%
+T1
+X3.500Y3.500
+X61.500Y3.500
+X3.500Y52.500
+X61.500Y52.500
+M30

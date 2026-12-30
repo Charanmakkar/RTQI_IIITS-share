@@ -1,0 +1,3266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jetson HAT Net Fidelity Audit — RTQI_IIITS</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="mobile-bar">
+  <a class="mobile-bar-title" href="../../../index.html">RTQI_IIITS</a>
+  <div class="mobile-bar-actions">
+    <button type="button" class="mobile-icon-btn" data-search-trigger aria-label="Search documentation"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <button type="button" class="mobile-icon-btn" data-theme-toggle data-icon-only aria-label="Toggle dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    <button type="button" class="menu-btn" aria-controls="sidebar" aria-expanded="false"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg><span>Menu</span></button>
+  </div>
+</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+    <div class="brand">
+      <a class="brand-link" href="../../../index.html">
+        <div class="brand-badge">Dec 2026 • v2.0 Unified</div>
+        <div class="brand-title">RTQI_IIITS</div>
+        <p>Real-Time Quality Inspection<br>Master Engineering Portal</p>
+      </a>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-label">Overview</div>
+      <a href="../../../index.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Project Home</a>
+      <div class="nav-label">Full Portals (Complete)</div>
+      <a href="../../../hw-portal/index.html" class="nav-portal-hw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>HW Engineering Portal</a>
+      <a href="../../../sw-portal/index.html" class="nav-portal-sw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>SW Engineering Portal</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="../../../pages/evaluation.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>RPi 5 vs Jetson Nano</a>
+      <a href="../../../pages/rpi5-4gb-plan.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering Summaries</div>
+      <a href="../../../pages/hardware.html" class="active" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>Hardware (RPi5_HAT)</a>
+      <a href="../../../pages/software.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Software (RTQI_SW)</a>
+      <a href="../../../pages/planning.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><path d="M9 3v15M15 6v15"/></svg></span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Library</div>
+      <a href="../../../pages/budget.html"><span class="nav-icon"><span class="nav-icon-rupee" aria-hidden="true">₹</span></span>Budget &amp; Costing (INR)</a>
+      <a href="../../../pages/reports.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>All Web Docs (38+14)</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Web Edition:</strong> Full Content<br><strong>Offline Ready:</strong> Zero Raw Files</div>
+  </aside>
+  <main class="main" id="main-content" tabindex="-1">
+    <div class="topbar" role="region" aria-label="Portal controls">
+      <div class="topbar-left">
+        <span class="topbar-context">Jetson HAT Net Fidelity Audit</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="tb-btn tb-search" data-search-trigger aria-label="Search all 81 pages">
+          <span class="tb-search-label"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search all docs…</span></span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button type="button" class="tb-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark Mode</span></button>
+        <button type="button" class="tb-btn" onclick="window.print()" aria-label="Print or save as PDF"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+      </div>
+    </div>
+    <div class="content-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Home</a>
+      <span class="sep">/</span>
+      <a href="../../reports.html">Docs Library</a>
+      <span class="sep">/</span>
+      <a href="../../hardware.html">Hardware (RTQI_HW)</a>
+      <span class="sep">/</span>
+      <span>Jetson HAT Net Fidelity Audit</span>
+    </nav>
+    <header class="hero hero-blue">
+      <span class="hero-tag">Fidelity Audit • Web Edition</span>
+      <h1>Jetson HAT Net Fidelity Audit</h1>
+      <p>Complete Altium-to-KiCad net, component, and footprint fidelity audit record for RTQI Jetson HAT.</p>
+      <div class="meta-bar"><span class="meta-chip">3160 Lines</span><span class="meta-chip">96.0 KB</span></div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+        <a href="../../hardware.html" class="btn">← Hardware (RTQI_HW)</a>
+        <a href="../../reports.html" class="btn">All Documentation</a>
+      </div>
+    </header>
+    <nav class="portal-context-nav" aria-label="HW Portal cross-navigation"><div class="pcn-links"><span class="pcn-label">HW Portal</span><a class="pcn-pill pcn-primary" href="../../../hw-portal/index.html">← HW Engineering Portal</a><a class="pcn-pill" href="../../../hw-portal/pages/diagrams.html">Diagrams &amp; Renders</a><a class="pcn-pill" href="../../../hw-portal/3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">3D Viewer</a><a class="pcn-pill" href="../../../hw-portal/3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Zoned 3D</a><a class="pcn-pill" href="../../../hw-portal/pages/workbook.html">29-Sheet Workbook</a><a class="pcn-pill" href="../../../pages/hardware.html">RPi5_HAT Gallery</a></div><span style="font-size:11.5px;color:var(--muted);font-weight:600;">Jetson HAT Archive (8/8)</span></nav>
+    
+
+<div class="card">
+  <div class="section-head"><h2><span class="section-num">01</span>Structured Overview</h2><span class="section-sub">23 top-level fields</span></div>
+  <div class="table-wrap"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td><code>coordinate_translation_mm_after_Y_inversion</code></td><td>2 items</td></tr><tr><td><code>source_pcb_stream_counts</code></td><td>51 keys</td></tr><tr><td><code>source_schematic_record_counts</code></td><td>22 keys</td></tr><tr><td><code>copper_layers</code></td><td>4 items</td></tr><tr><td><code>placements_by_reference_side_angle_and_center</code></td><td>7 keys</td></tr><tr><td><code>straight_outline_edges</code></td><td>7 keys</td></tr><tr><td><code>routed_segments_by_net_layer_width_and_endpoints</code></td><td>7 keys</td></tr><tr><td><code>vias_by_net_position_diameter_drill_and_layer_pair</code></td><td>7 keys</td></tr><tr><td><code>pads_by_reference_pin_net_position_type_and_drill</code></td><td>7 keys</td></tr><tr><td><code>drill_features_by_center_size_and_type</code></td><td>7 keys</td></tr><tr><td><code>copper_zone_outline_net_and_layer</code></td><td>7 keys</td></tr><tr><td><code>copper_zone_count</code></td><td>7</td></tr><tr><td><code>copper_zones_with_stored_fill</code></td><td>7</td></tr><tr><td><code>keepout_count</code></td><td>2 keys</td></tr><tr><td><code>free_board_silkscreen_strokes</code></td><td>2 keys</td></tr><tr><td><code>stackup_copper_and_dielectric_thickness_mm</code></td><td>7 keys</td></tr><tr><td><code>board_model_instances</code></td><td>95</td></tr><tr><td><code>board_footprint_count</code></td><td>107</td></tr><tr><td><code>pcb_net_names</code></td><td>7 keys</td></tr><tr><td><code>schematic_component_units_by_reference</code></td><td>7 keys</td></tr><tr><td><code>schematic_wire_and_annotation_geometry</code></td><td>6 keys</td></tr><tr><td><code>schematic_net_groups_vs_pcb_source</code></td><td>8 keys</td></tr><tr><td><code>native_schematic_parity_classification</code></td><td>3 keys</td></tr></tbody></table></div>
+</div>
+<div class="card">
+  <div class="section-head"><h2><span class="section-num">02</span>Complete Verification Record</h2><span class="section-sub">3160 lines</span></div>
+  <div class="code-toolbar"><span>STRUCTURED DATA</span><button class="copy-btn" data-copy-target="#json-full">Copy All</button></div>
+  <pre><code id="json-full">{
+  &quot;coordinate_translation_mm_after_Y_inversion&quot;: [
+    73.1012,
+    169.9006
+  ],
+  &quot;source_pcb_stream_counts&quot;: {
+    &quot;Advanced Placer Options6&quot;: 0,
+    &quot;Arcs6&quot;: 33,
+    &quot;Board6&quot;: 1,
+    &quot;BoardRegions&quot;: 1,
+    &quot;Classes6&quot;: 15,
+    &quot;ComponentBodies6&quot;: 115,
+    &quot;Components6&quot;: 103,
+    &quot;Connections6&quot;: 0,
+    &quot;ConstraintManager&quot;: 1,
+    &quot;Coordinates6&quot;: 0,
+    &quot;Design Rule Checker Options6&quot;: 0,
+    &quot;DifferentialPairs6&quot;: 0,
+    &quot;Dimensions6&quot;: 0,
+    &quot;DrillManager&quot;: 1,
+    &quot;EmbeddedBoards6&quot;: 0,
+    &quot;EmbeddedFonts6&quot;: 1,
+    &quot;Embeddeds6&quot;: 0,
+    &quot;ExtendedPrimitiveInformation&quot;: 2,
+    &quot;FileVersionInfo&quot;: 1,
+    &quot;Fills6&quot;: 35,
+    &quot;FromTos6&quot;: 0,
+    &quot;LayerKindMapping&quot;: 1,
+    &quot;LettersGeometry&quot;: 2,
+    &quot;Models&quot;: 53,
+    &quot;ModelsNoEmbed&quot;: 0,
+    &quot;Nets6&quot;: 63,
+    &quot;PadViaCacheLibraryLinksSection&quot;: 568,
+    &quot;PadViaLibrary&quot;: 0,
+    &quot;PadViaLibraryCache&quot;: 71,
+    &quot;PadViaLibraryLinks&quot;: 0,
+    &quot;Pads6&quot;: 382,
+    &quot;Pin Swap Options6&quot;: 0,
+    &quot;PinPairsSection&quot;: 0,
+    &quot;Polygons6&quot;: 7,
+    &quot;PrimitiveGuids&quot;: 9038,
+    &quot;PrimitiveParameters&quot;: 309,
+    &quot;Regions6&quot;: 30,
+    &quot;Rules6&quot;: 41,
+    &quot;ShapeBasedComponentBodies6&quot;: 115,
+    &quot;ShapeBasedRegions6&quot;: 30,
+    &quot;SignalClasses&quot;: 1,
+    &quot;SmartUnions&quot;: 0,
+    &quot;Texts&quot;: 3,
+    &quot;Texts6&quot;: 222,
+    &quot;Textures&quot;: 0,
+    &quot;Tracks6&quot;: 7657,
+    &quot;UnionNames&quot;: 1,
+    &quot;UniqueIDPrimitiveInformation&quot;: 382,
+    &quot;Vias6&quot;: 186,
+    &quot;WaivedViolations&quot;: 0,
+    &quot;WideStrings6&quot;: 222
+  },
+  &quot;source_schematic_record_counts&quot;: {
+    &quot;header&quot;: 1,
+    &quot;31&quot;: 1,
+    &quot;41&quot;: 2149,
+    &quot;1&quot;: 104,
+    &quot;14&quot;: 54,
+    &quot;2&quot;: 439,
+    &quot;34&quot;: 104,
+    &quot;44&quot;: 104,
+    &quot;45&quot;: 135,
+    &quot;46&quot;: 135,
+    &quot;48&quot;: 135,
+    &quot;4&quot;: 12,
+    &quot;22&quot;: 43,
+    &quot;6&quot;: 94,
+    &quot;25&quot;: 102,
+    &quot;12&quot;: 38,
+    &quot;13&quot;: 270,
+    &quot;17&quot;: 48,
+    &quot;8&quot;: 11,
+    &quot;7&quot;: 2,
+    &quot;27&quot;: 221,
+    &quot;29&quot;: 110
+  },
+  &quot;copper_layers&quot;: [
+    &quot;F.Cu&quot;,
+    &quot;In1.Cu&quot;,
+    &quot;In2.Cu&quot;,
+    &quot;B.Cu&quot;
+  ],
+  &quot;placements_by_reference_side_angle_and_center&quot;: {
+    &quot;source&quot;: 103,
+    &quot;converted&quot;: 103,
+    &quot;identical&quot;: 102,
+    &quot;within_tolerance&quot;: 1,
+    &quot;largest_tolerated_delta&quot;: 2e-06,
+    &quot;missing&quot;: [],
+    &quot;extra&quot;: []
+  },
+  &quot;straight_outline_edges&quot;: {
+    &quot;source&quot;: 8,
+    &quot;converted&quot;: 8,
+    &quot;identical&quot;: 8,
+    &quot;within_tolerance&quot;: 0,
+    &quot;largest_tolerated_delta&quot;: 0.0,
+    &quot;missing&quot;: [],
+    &quot;extra&quot;: []
+  },
+  &quot;routed_segments_by_net_layer_width_and_endpoints&quot;: {
+    &quot;source&quot;: 1152,
+    &quot;converted&quot;: 1152,
+    &quot;identical&quot;: 807,
+    &quot;within_tolerance&quot;: 345,
+    &quot;largest_tolerated_delta&quot;: 5e-06,
+    &quot;missing&quot;: [],
+    &quot;extra&quot;: []
+  },
+  &quot;vias_by_net_position_diameter_drill_and_layer_pair&quot;: {
+    &quot;source&quot;: 186,
+    &quot;converted&quot;: 186,
+    &quot;identical&quot;: 171,
+    &quot;within_tolerance&quot;: 15,
+    &quot;largest_tolerated_delta&quot;: 4e-06,
+    &quot;missing&quot;: [],
+    &quot;extra&quot;: []
+  },
+  &quot;pads_by_reference_pin_net_position_type_and_drill&quot;: {
+    &quot;source&quot;: 382,
+    &quot;converted&quot;: 384,
+    &quot;identical&quot;: 133,
+    &quot;within_tolerance&quot;: 249,
+    &quot;largest_tolerated_delta&quot;: 4e-06,
+    &quot;missing&quot;: [],
+    &quot;extra&quot;: [
+      [
+        &quot;Q1&quot;,
+        &quot;5&quot;,
+        &quot;V_BUS&quot;,
+        [
+          42.8898,
+          -49.9372
+        ],
+        &quot;F.Cu&quot;,
+        []
+      ],
+      [
+        &quot;Q2&quot;,
+        &quot;5&quot;,
+        &quot;V_BUS&quot;,
+        [
+          48.818,
+          -42.331
+        ],
+        &quot;F.Cu&quot;,
+        []
+      ]
+    ]
+  },
+  &quot;drill_features_by_center_size_and_type&quot;: {
+    &quot;source&quot;: 246,
+    &quot;converted&quot;: 246,
+    &quot;identical&quot;: 215,
+    &quot;within_tolerance&quot;: 31,
+    &quot;largest_tolerated_delta&quot;: 4e-06,
+    &quot;missing&quot;: [],
+    &quot;extra&quot;: []
+  },
+  &quot;copper_zone_outline_net_and_layer&quot;: {
+    &quot;source&quot;: 7,
+    &quot;converted&quot;: 7,
+    &quot;identical&quot;: 7,
+    &quot;within_tolerance&quot;: 0,
+    &quot;largest_tolerated_delta&quot;: 0.0,
+    &quot;missing&quot;: [],
+    &quot;extra&quot;: []
+  },
+  &quot;copper_zone_count&quot;: 7,
+  &quot;copper_zones_with_stored_fill&quot;: 7,
+  &quot;keepout_count&quot;: {
+    &quot;source_tracks&quot;: 8,
+    &quot;converted_rule_areas&quot;: 8
+  },
+  &quot;free_board_silkscreen_strokes&quot;: {
+    &quot;F.SilkS&quot;: {
+      &quot;source&quot;: 1929,
+      &quot;converted&quot;: 1929,
+      &quot;identical&quot;: 1721,
+      &quot;within_tolerance&quot;: 208,
+      &quot;largest_tolerated_delta&quot;: 4e-06,
+      &quot;missing&quot;: [],
+      &quot;extra&quot;: [],
+      &quot;duplicate_source_strokes&quot;: 5
+    },
+    &quot;B.SilkS&quot;: {
+      &quot;source&quot;: 3127,
+      &quot;converted&quot;: 3127,
+      &quot;identical&quot;: 2396,
+      &quot;within_tolerance&quot;: 731,
+      &quot;largest_tolerated_delta&quot;: 4e-06,
+      &quot;missing&quot;: [],
+      &quot;extra&quot;: [],
+      &quot;duplicate_source_strokes&quot;: 184
+    }
+  },
+  &quot;stackup_copper_and_dielectric_thickness_mm&quot;: {
+    &quot;source&quot;: 7,
+    &quot;converted&quot;: 7,
+    &quot;identical&quot;: 7,
+    &quot;within_tolerance&quot;: 0,
+    &quot;largest_tolerated_delta&quot;: 0.0,
+    &quot;missing&quot;: [],
+    &quot;extra&quot;: []
+  },
+  &quot;board_model_instances&quot;: 95,
+  &quot;board_footprint_count&quot;: 107,
+  &quot;pcb_net_names&quot;: {
+    &quot;source&quot;: 63,
+    &quot;converted&quot;: 63,
+    &quot;identical&quot;: 63,
+    &quot;within_tolerance&quot;: 0,
+    &quot;largest_tolerated_delta&quot;: 0.0,
+    &quot;missing&quot;: [],
+    &quot;extra&quot;: []
+  },
+  &quot;schematic_component_units_by_reference&quot;: {
+    &quot;source&quot;: 104,
+    &quot;converted&quot;: 104,
+    &quot;identical&quot;: 104,
+    &quot;within_tolerance&quot;: 0,
+    &quot;largest_tolerated_delta&quot;: 0.0,
+    &quot;missing&quot;: [],
+    &quot;extra&quot;: []
+  },
+  &quot;schematic_wire_and_annotation_geometry&quot;: {
+    &quot;no_connect&quot;: {
+      &quot;source&quot;: 43,
+      &quot;converted&quot;: 43,
+      &quot;identical&quot;: 43,
+      &quot;within_tolerance&quot;: 0,
+      &quot;largest_tolerated_delta&quot;: 0.0,
+      &quot;missing&quot;: [],
+      &quot;extra&quot;: []
+    },
+    &quot;label&quot;: {
+      &quot;source&quot;: 102,
+      &quot;converted&quot;: 102,
+      &quot;identical&quot;: 102,
+      &quot;within_tolerance&quot;: 0,
+      &quot;largest_tolerated_delta&quot;: 0.0,
+      &quot;missing&quot;: [],
+      &quot;extra&quot;: []
+    },
+    &quot;junction&quot;: {
+      &quot;source&quot;: 110,
+      &quot;converted&quot;: 110,
+      &quot;identical&quot;: 110,
+      &quot;within_tolerance&quot;: 0,
+      &quot;largest_tolerated_delta&quot;: 0.0,
+      &quot;missing&quot;: [],
+      &quot;extra&quot;: []
+    },
+    &quot;power_port&quot;: {
+      &quot;source&quot;: 48,
+      &quot;converted&quot;: 48,
+      &quot;identical&quot;: 48,
+      &quot;within_tolerance&quot;: 0,
+      &quot;largest_tolerated_delta&quot;: 0.0,
+      &quot;missing&quot;: [],
+      &quot;extra&quot;: []
+    },
+    &quot;wire_segments&quot;: {
+      &quot;source&quot;: 396,
+      &quot;converted&quot;: 396,
+      &quot;identical&quot;: 396,
+      &quot;within_tolerance&quot;: 0,
+      &quot;largest_tolerated_delta&quot;: 0.0,
+      &quot;missing&quot;: [],
+      &quot;extra&quot;: []
+    },
+    &quot;wire_geometry_union&quot;: {
+      &quot;source&quot;: 301,
+      &quot;converted&quot;: 301,
+      &quot;identical&quot;: 301,
+      &quot;within_tolerance&quot;: 0,
+      &quot;largest_tolerated_delta&quot;: 0.0,
+      &quot;missing&quot;: [],
+      &quot;extra&quot;: []
+    }
+  },
+  &quot;schematic_net_groups_vs_pcb_source&quot;: {
+    &quot;original_pcb_named_nets&quot;: 63,
+    &quot;converted_pcb_named_nets&quot;: 63,
+    &quot;schematic_nets_with_original_pcb_pins&quot;: 63,
+    &quot;matched_source_groups&quot;: 63,
+    &quot;verified_source_to_kicad_net_names&quot;: {
+      &quot;3V3_GNSS&quot;: &quot;/3V3_GNSS&quot;,
+      &quot;3V3_IMU&quot;: &quot;/3V3_IMU&quot;,
+      &quot;3V3_SENS&quot;: &quot;3V3_SENS&quot;,
+      &quot;5V_JETSON_HDR&quot;: &quot;/5V_JETSON_HDR&quot;,
+      &quot;5V_SYS&quot;: &quot;/5V_SYS&quot;,
+      &quot;BT1_POS&quot;: &quot;/BT1_POS&quot;,
+      &quot;BUCK_BOOT&quot;: &quot;/BUCK_BOOT&quot;,
+      &quot;BUCK_EN&quot;: &quot;/BUCK_EN&quot;,
+      &quot;BUCK_FB&quot;: &quot;/BUCK_FB&quot;,
+      &quot;BUCK_SW&quot;: &quot;/BUCK_SW&quot;,
+      &quot;BUCK_VCC&quot;: &quot;/BUCK_VCC&quot;,
+      &quot;CH224K_VDD&quot;: &quot;/CH224K_VDD&quot;,
+      &quot;GND&quot;: &quot;GND&quot;,
+      &quot;GNSS_1PPS&quot;: &quot;/GNSS_1PPS&quot;,
+      &quot;GNSS_PWR_EN&quot;: &quot;/GNSS_PWR_EN&quot;,
+      &quot;GNSS_RST_N&quot;: &quot;/GNSS_RST_N&quot;,
+      &quot;GNSS_RX_HOST_TX&quot;: &quot;/GNSS_RX_HOST_TX&quot;,
+      &quot;GNSS_SAFEBOOT_N&quot;: &quot;/GNSS_SAFEBOOT_N&quot;,
+      &quot;GNSS_TX_HOST_RX&quot;: &quot;/GNSS_TX_HOST_RX&quot;,
+      &quot;I2C_SCL&quot;: &quot;/I2C_SCL&quot;,
+      &quot;I2C_SDA&quot;: &quot;/I2C_SDA&quot;,
+      &quot;IDEAL_B_GATE&quot;: &quot;/IDEAL_B_GATE&quot;,
+      &quot;IDEAL_B_VCAP&quot;: &quot;/IDEAL_B_VCAP&quot;,
+      &quot;IDEAL_GATE&quot;: &quot;/IDEAL_GATE&quot;,
+      &quot;IDEAL_VCAP&quot;: &quot;/IDEAL_VCAP&quot;,
+      &quot;IMU_CS_N&quot;: &quot;/IMU_CS_N&quot;,
+      &quot;IMU_INT1&quot;: &quot;/IMU_INT1&quot;,
+      &quot;IMU_INT2&quot;: &quot;/IMU_INT2&quot;,
+      &quot;IMU_MISO&quot;: &quot;/IMU_MISO&quot;,
+      &quot;IMU_MOSI&quot;: &quot;/IMU_MOSI&quot;,
+      &quot;IMU_PWR_EN&quot;: &quot;/IMU_PWR_EN&quot;,
+      &quot;IMU_SCLK&quot;: &quot;/IMU_SCLK&quot;,
+      &quot;NetC1_1&quot;: &quot;Net-(C1-Pad1)&quot;,
+      &quot;NetC32_1&quot;: &quot;Net-(U10-CT)&quot;,
+      &quot;NetC35_1&quot;: &quot;Net-(U11-CT)&quot;,
+      &quot;NetC3_1&quot;: &quot;Net-(U1-VCC)&quot;,
+      &quot;NetC8_1&quot;: &quot;Net-(U3-C1)&quot;,
+      &quot;NetD3_1&quot;: &quot;Net-(D3-A)&quot;,
+      &quot;NetD7_2&quot;: &quot;Net-(D7-A)&quot;,
+      &quot;NetD8_2&quot;: &quot;Net-(D8-A)&quot;,
+      &quot;NetD9_A&quot;: &quot;Net-(D9-PadA)&quot;,
+      &quot;NetR1_1&quot;: &quot;Net-(U1-TIMEPULSE)&quot;,
+      &quot;NetR23_1&quot;: &quot;Net-(U8-VBUS)&quot;,
+      &quot;NetR24_2&quot;: &quot;Net-(U8-CFG1)&quot;,
+      &quot;NetR2_1&quot;: &quot;Net-(U1-VCC_RF)&quot;,
+      &quot;NetR3_1&quot;: &quot;Net-(U1-TXD)&quot;,
+      &quot;NetR4_1&quot;: &quot;Net-(U1-RXD)&quot;,
+      &quot;NetTP2_1&quot;: &quot;Net-(TP2-TP)&quot;,
+      &quot;NetU8_4&quot;: &quot;Net-(U8-DM)&quot;,
+      &quot;PD_PG_N&quot;: &quot;/PD_PG_N&quot;,
+      &quot;PG_5V&quot;: &quot;/PG_5V&quot;,
+      &quot;RF_ANT&quot;: &quot;/RF_ANT&quot;,
+      &quot;RTC_INT_N&quot;: &quot;/RTC_INT_N&quot;,
+      &quot;SHUB_SCL&quot;: &quot;/SHUB_SCL&quot;,
+      &quot;SHUB_SDA&quot;: &quot;/SHUB_SDA&quot;,
+      &quot;USBC_CC1&quot;: &quot;/USBC_CC1&quot;,
+      &quot;USBC_CC2&quot;: &quot;/USBC_CC2&quot;,
+      &quot;USBC_FUSED&quot;: &quot;/USBC_FUSED&quot;,
+      &quot;USBC_IN&quot;: &quot;/USBC_IN&quot;,
+      &quot;VBATT_IN&quot;: &quot;/VBATT_IN&quot;,
+      &quot;V_BCKP&quot;: &quot;/V_BCKP&quot;,
+      &quot;V_BUS&quot;: &quot;/V_BUS&quot;,
+      &quot;V_FUSED&quot;: &quot;/V_FUSED&quot;
+    },
+    &quot;source_groups_missing_or_changed&quot;: {},
+    &quot;extra_or_changed_schematic_groups&quot;: {},
+    &quot;nets_unexpectedly_using_originally_unassigned_pcb_pads&quot;: {}
+  },
+  &quot;native_schematic_parity_classification&quot;: {
+    &quot;diagnostic_counts&quot;: {
+      &quot;net_conflict&quot;: 199
+    },
+    &quot;net_conflict_classes&quot;: {
+      &quot;root_sheet_prefix&quot;: 136,
+      &quot;equivalent_automatic_net_name&quot;: 30,
+      &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;: 33
+    },
+    &quot;individual_net_conflict_classification&quot;: [
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (BT1_POS) doesn&#x27;t match net given by schematic (/BT1_POS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [BT1_POS] of BT1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 180.9872,
+              &quot;y&quot;: 133.6167
+            },
+            &quot;uuid&quot;: &quot;b9385679-52e9-45b0-82c2-e3768c345925&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (BT1_POS) doesn&#x27;t match net given by schematic (/BT1_POS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [BT1_POS] of BT1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 159.0172,
+              &quot;y&quot;: 133.6167
+            },
+            &quot;uuid&quot;: &quot;349fe82d-4a42-43d5-a115-15222bab4c82&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetC1_1) doesn&#x27;t match net given by schematic (Net-(C1-Pad1))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [NetC1_1] of C1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 109.8622,
+              &quot;y&quot;: 100.3046
+            },
+            &quot;uuid&quot;: &quot;ed88c1b4-2451-47eb-a918-d1fc8015a396&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_BCKP) doesn&#x27;t match net given by schematic (/V_BCKP)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [V_BCKP] of C2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 107.071,
+              &quot;y&quot;: 75.9968
+            },
+            &quot;uuid&quot;: &quot;0faeec04-8976-408b-91bc-53253887deda&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetC3_1) doesn&#x27;t match net given by schematic (Net-(U1-VCC))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [NetC3_1] of C3 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 106.796,
+              &quot;y&quot;: 72.9996
+            },
+            &quot;uuid&quot;: &quot;3a570233-3ee2-49c7-ba79-46c529ca236f&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetC3_1) doesn&#x27;t match net given by schematic (Net-(U1-VCC))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [NetC3_1] of C4 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 107.306,
+              &quot;y&quot;: 70.5104
+            },
+            &quot;uuid&quot;: &quot;d1aa4db7-a802-4a58-90d3-ed46a4252b11&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (3V3_IMU) doesn&#x27;t match net given by schematic (/3V3_IMU)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [3V3_IMU] of C5 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 181.3216,
+              &quot;y&quot;: 89.0016
+            },
+            &quot;uuid&quot;: &quot;5e32c75c-cd0d-4290-9d93-a77c26854402&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (3V3_IMU) doesn&#x27;t match net given by schematic (/3V3_IMU)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [3V3_IMU] of C6 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 181.3216,
+              &quot;y&quot;: 86.0044
+            },
+            &quot;uuid&quot;: &quot;94bca63e-2267-4f93-b51a-41672171ecb3&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (3V3_IMU) doesn&#x27;t match net given by schematic (/3V3_IMU)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [3V3_IMU] of C7 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 180.8616,
+              &quot;y&quot;: 82.4992
+            },
+            &quot;uuid&quot;: &quot;1e093679-25df-42fc-9ac0-7cd2bc3f3752&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetC8_1) doesn&#x27;t match net given by schematic (Net-(U3-C1))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [NetC8_1] of C8 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 181.33304,
+              &quot;y&quot;: 104.4956
+            },
+            &quot;uuid&quot;: &quot;c960ec74-06c2-482d-981d-d977c6c6bcb3&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (3V3_IMU) doesn&#x27;t match net given by schematic (/3V3_IMU)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [3V3_IMU] of C9 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 181.3216,
+              &quot;y&quot;: 101.7016
+            },
+            &quot;uuid&quot;: &quot;b44e609a-ad2c-4961-b589-69658dc46ae7&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (3V3_IMU) doesn&#x27;t match net given by schematic (/3V3_IMU)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [3V3_IMU] of C10 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 180.8616,
+              &quot;y&quot;: 75.0062
+            },
+            &quot;uuid&quot;: &quot;cd6ba74b-2e1c-4715-a37c-89563b863674&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_FUSED) doesn&#x27;t match net given by schematic (/V_FUSED)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [V_FUSED] of C12 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 111.7092,
+              &quot;y&quot;: 121.7322
+            },
+            &quot;uuid&quot;: &quot;34d5a8fc-f2d9-481e-a387-0565fa15e4a7&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IDEAL_VCAP) doesn&#x27;t match net given by schematic (/IDEAL_VCAP)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [IDEAL_VCAP] of C13 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 110.0074,
+              &quot;y&quot;: 129.1236
+            },
+            &quot;uuid&quot;: &quot;ba8d306e-a48a-474c-bd1d-99d426010bd9&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_FUSED) doesn&#x27;t match net given by schematic (/V_FUSED)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [V_FUSED] of C13 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 110.0074,
+              &quot;y&quot;: 127.8736
+            },
+            &quot;uuid&quot;: &quot;097c1cfa-a06d-4124-9d89-539cf3a24221&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_BUS) doesn&#x27;t match net given by schematic (/V_BUS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [V_BUS] of C14 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 117.4556,
+              &quot;y&quot;: 133.5024
+            },
+            &quot;uuid&quot;: &quot;a35770c5-34da-48c0-a5e8-f3c89e05314d&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_BUS) doesn&#x27;t match net given by schematic (/V_BUS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [V_BUS] of C15 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 133.2992,
+              &quot;y&quot;: 128.142
+            },
+            &quot;uuid&quot;: &quot;88013434-cc66-49e6-8d2a-14abe797052a&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_BUS) doesn&#x27;t match net given by schematic (/V_BUS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [V_BUS] of C16 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 137.4902,
+              &quot;y&quot;: 128.142
+            },
+            &quot;uuid&quot;: &quot;fc8ccf91-0cbb-4758-afd3-291f5ca48035&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_BUS) doesn&#x27;t match net given by schematic (/V_BUS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [V_BUS] of C17 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 137.4902,
+              &quot;y&quot;: 131.6836
+            },
+            &quot;uuid&quot;: &quot;781d7358-fa9d-4288-ab73-f98512fafdd5&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (BUCK_VCC) doesn&#x27;t match net given by schematic (/BUCK_VCC)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [BUCK_VCC] of C18 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 141.2414,
+              &quot;y&quot;: 135.7122
+            },
+            &quot;uuid&quot;: &quot;6b926b1a-7dc4-4ca1-9f66-ae496f866434&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (BUCK_SW) doesn&#x27;t match net given by schematic (/BUCK_SW)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [BUCK_SW] of C19 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 142.58009,
+              &quot;y&quot;: 121.9962
+            },
+            &quot;uuid&quot;: &quot;db1cf551-d6ab-4493-b3a9-9287355628b5&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (BUCK_BOOT) doesn&#x27;t match net given by schematic (/BUCK_BOOT)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [BUCK_BOOT] of C19 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 144.03351,
+              &quot;y&quot;: 121.9962
+            },
+            &quot;uuid&quot;: &quot;dfbddbc3-f8e5-4ada-845b-6a63b2f5bd0e&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (5V_SYS) doesn&#x27;t match net given by schematic (/5V_SYS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [5V_SYS] of C20 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 154.2658,
+              &quot;y&quot;: 121.3104
+            },
+            &quot;uuid&quot;: &quot;5d05e0ad-de86-4c2d-b286-af76076e54fa&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (5V_SYS) doesn&#x27;t match net given by schematic (/5V_SYS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [5V_SYS] of C21 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 147.5762,
+              &quot;y&quot;: 121.1072
+            },
+            &quot;uuid&quot;: &quot;c6b526d9-7e28-4e84-a35f-0b745d621be7&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (5V_SYS) doesn&#x27;t match net given by schematic (/5V_SYS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [5V_SYS] of C22 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 147.5762,
+              &quot;y&quot;: 116.9924
+            },
+            &quot;uuid&quot;: &quot;0f476a0c-a764-4a2c-a99f-92ef0be6b57f&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (5V_SYS) doesn&#x27;t match net given by schematic (/5V_SYS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [5V_SYS] of C23 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 147.5762,
+              &quot;y&quot;: 112.903
+            },
+            &quot;uuid&quot;: &quot;6b9c509b-1460-45cf-8c3a-5a72a2a33b5e&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (BUCK_FB) doesn&#x27;t match net given by schematic (/BUCK_FB)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [BUCK_FB] of C24 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 146.0844,
+              &quot;y&quot;: 134.2898
+            },
+            &quot;uuid&quot;: &quot;9c0604ce-f70d-4045-9543-363afb198b6e&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (5V_SYS) doesn&#x27;t match net given by schematic (/5V_SYS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [5V_SYS] of C24 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 145.3044,
+              &quot;y&quot;: 134.2898
+            },
+            &quot;uuid&quot;: &quot;7b1f54c5-a9db-4e8f-90e2-57d2e56c4f43&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (5V_SYS) doesn&#x27;t match net given by schematic (/5V_SYS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [5V_SYS] of C25 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 153.9864,
+              &quot;y&quot;: 112.4966
+            },
+            &quot;uuid&quot;: &quot;083dfe1d-f14e-40b2-83dc-cae4f10d35b9&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (CH224K_VDD) doesn&#x27;t match net given by schematic (/CH224K_VDD)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [CH224K_VDD] of C27 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 107.1234,
+              &quot;y&quot;: 108.3056
+            },
+            &quot;uuid&quot;: &quot;146635b4-9ce4-44d8-b68c-d6fde7b8d5f4&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (USBC_FUSED) doesn&#x27;t match net given by schematic (/USBC_FUSED)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [USBC_FUSED] of C28 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 124.5462,
+              &quot;y&quot;: 119.6086
+            },
+            &quot;uuid&quot;: &quot;688b57b7-80ca-4aa3-a7c0-8c12e86b743a&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (USBC_FUSED) doesn&#x27;t match net given by schematic (/USBC_FUSED)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [USBC_FUSED] of C29 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 131.2772,
+              &quot;y&quot;: 118.4656
+            },
+            &quot;uuid&quot;: &quot;42c4a4c1-c962-4270-85c3-ff68fa5e435b&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IDEAL_B_VCAP) doesn&#x27;t match net given by schematic (/IDEAL_B_VCAP)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [IDEAL_B_VCAP] of C29 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 132.5272,
+              &quot;y&quot;: 118.4656
+            },
+            &quot;uuid&quot;: &quot;7e0e7442-4534-456a-af9e-57dc7a127075&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (3V3_GNSS) doesn&#x27;t match net given by schematic (/3V3_GNSS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [3V3_GNSS] of C31 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 151.3432,
+              &quot;y&quot;: 140.6398
+            },
+            &quot;uuid&quot;: &quot;a1b36747-b89d-4cca-8d74-2a18ce1fdfc3&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetC32_1) doesn&#x27;t match net given by schematic (Net-(U10-CT))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [NetC32_1] of C32 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 155.15121,
+              &quot;y&quot;: 140.6398
+            },
+            &quot;uuid&quot;: &quot;6249502d-aaec-47a3-9fd1-384467beacf2&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (3V3_IMU) doesn&#x27;t match net given by schematic (/3V3_IMU)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [3V3_IMU] of C34 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 184.8612,
+              &quot;y&quot;: 114.7726
+            },
+            &quot;uuid&quot;: &quot;4d03440e-164c-4630-8e11-27b0bbde70d5&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetC35_1) doesn&#x27;t match net given by schematic (Net-(U11-CT))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [NetC35_1] of C35 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 184.8104,
+              &quot;y&quot;: 118.96559
+            },
+            &quot;uuid&quot;: &quot;c55fdaf0-78d4-4e2f-9012-dca850b0d119&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (RF_ANT) doesn&#x27;t match net given by schematic (/RF_ANT)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [RF_ANT] of D1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 105.41,
+              &quot;y&quot;: 98.6182
+            },
+            &quot;uuid&quot;: &quot;59e1af7a-4b25-46aa-93da-c9f85b570989&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_BCKP) doesn&#x27;t match net given by schematic (/V_BCKP)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [V_BCKP] of D2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 176.7078,
+              &quot;y&quot;: 117.7288
+            },
+            &quot;uuid&quot;: &quot;d7020622-179e-4a45-9264-e68dfe7088fb&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetD3_1) doesn&#x27;t match net given by schematic (Net-(D3-A))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [NetD3_1] of D3 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 176.7078,
+              &quot;y&quot;: 114.8844
+            },
+            &quot;uuid&quot;: &quot;b7f4ba65-de07-4b61-94be-833e560dc0ba&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_BCKP) doesn&#x27;t match net given by schematic (/V_BCKP)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [V_BCKP] of D3 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 176.7078,
+              &quot;y&quot;: 111.7344
+            },
+            &quot;uuid&quot;: &quot;6e927207-30a8-4449-92de-1fa93d741d1a&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_FUSED) doesn&#x27;t match net given by schematic (/V_FUSED)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [V_FUSED] of D4 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 115.191,
+              &quot;y&quot;: 114.3
+            },
+            &quot;uuid&quot;: &quot;5d623577-f1f4-488d-bee0-90662501035a&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetD7_2) doesn&#x27;t match net given by schematic (Net-(D7-A))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [NetD7_2] of D7 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 131.0506,
+              &quot;y&quot;: 141.7066
+            },
+            &quot;uuid&quot;: &quot;72abd3cb-6ed3-4838-b742-ad6c651fb034&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetD8_2) doesn&#x27;t match net given by schematic (Net-(D8-A))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [NetD8_2] of D8 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 139.0516,
+              &quot;y&quot;: 141.7066
+            },
+            &quot;uuid&quot;: &quot;f12cc409-61d6-4a8f-bf88-f2066a6d274a&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetD9_A) doesn&#x27;t match net given by schematic (Net-(D9-PadA))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad A [NetD9_A] of D9 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 123.0396,
+              &quot;y&quot;: 141.7066
+            },
+            &quot;uuid&quot;: &quot;94939f35-4993-43b4-bd0f-e56539fd2ccf&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (PD_PG_N) doesn&#x27;t match net given by schematic (/PD_PG_N)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad C [PD_PG_N] of D9 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 124.5596,
+              &quot;y&quot;: 141.7066
+            },
+            &quot;uuid&quot;: &quot;d5172862-a313-44d7-8245-a5a8faec1456&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (USBC_FUSED) doesn&#x27;t match net given by schematic (/USBC_FUSED)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [USBC_FUSED] of D10 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 125.3002,
+              &quot;y&quot;: 113.1316
+            },
+            &quot;uuid&quot;: &quot;79f289d9-69b9-4650-a6c8-28116a0cc2a0&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (VBATT_IN) doesn&#x27;t match net given by schematic (/VBATT_IN)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [VBATT_IN] of F1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 110.998,
+              &quot;y&quot;: 117.5112
+            },
+            &quot;uuid&quot;: &quot;b7ba32cf-8f06-42fd-b39e-901ae7571ea6&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_FUSED) doesn&#x27;t match net given by schematic (/V_FUSED)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [V_FUSED] of F1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 110.998,
+              &quot;y&quot;: 112.5112
+            },
+            &quot;uuid&quot;: &quot;7b252041-b86a-4e94-a53d-c2bbaa5995de&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (USBC_FUSED) doesn&#x27;t match net given by schematic (/USBC_FUSED)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [USBC_FUSED] of F2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 129.6162,
+              &quot;y&quot;: 131.5866
+            },
+            &quot;uuid&quot;: &quot;88d63b44-b389-475b-9bd9-f77ce34eb7fc&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (USBC_IN) doesn&#x27;t match net given by schematic (/USBC_IN)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [USBC_IN] of F2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 129.6162,
+              &quot;y&quot;: 136.5866
+            },
+            &quot;uuid&quot;: &quot;38da9dd8-2467-496b-be3a-40eb2112a70f&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (3V3_GNSS) doesn&#x27;t match net given by schematic (/3V3_GNSS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [3V3_GNSS] of FB1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 107.021,
+              &quot;y&quot;: 67.9958
+            },
+            &quot;uuid&quot;: &quot;8b554052-27b0-4c9d-a138-f7c5500cc7bf&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetC3_1) doesn&#x27;t match net given by schematic (Net-(U1-VCC))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [NetC3_1] of FB1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 108.371,
+              &quot;y&quot;: 67.9958
+            },
+            &quot;uuid&quot;: &quot;e59ba3e0-eb60-42a8-84cf-f598c0232841&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (RF_ANT) doesn&#x27;t match net given by schematic (/RF_ANT)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [RF_ANT] of J1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 103.2266,
+              &quot;y&quot;: 101.2952
+            },
+            &quot;uuid&quot;: &quot;36acf60d-9552-4f5f-b555-2bf3971f1f3f&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (GNSS_SAFEBOOT_N) doesn&#x27;t match net given by schematic (/GNSS_SAFEBOOT_N)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 1 [GNSS_SAFEBOOT_N] of J2&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 101.2952,
+              &quot;y&quot;: 75.438
+            },
+            &quot;uuid&quot;: &quot;c98cf730-8100-4869-9922-8a478c4dbbc7&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (VBATT_IN) doesn&#x27;t match net given by schematic (/VBATT_IN)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad P [VBATT_IN] of J3&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 113.124,
+              &quot;y&quot;: 140.2696
+            },
+            &quot;uuid&quot;: &quot;af5013fb-ee71-40ef-9db1-e11cb60d0543&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (USBC_IN) doesn&#x27;t match net given by schematic (/USBC_IN)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad A4_B9 [USBC_IN] of J4 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 105.6692,
+              &quot;y&quot;: 113.9066
+            },
+            &quot;uuid&quot;: &quot;ca7e0e3c-67da-4fc9-a13c-d8f607f2b52d&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (USBC_CC1) doesn&#x27;t match net given by schematic (/USBC_CC1)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad A5 [USBC_CC1] of J4 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 105.6692,
+              &quot;y&quot;: 115.0566
+            },
+            &quot;uuid&quot;: &quot;36fca04e-e77e-4605-9470-9b42820cd11a&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J4-DP1-PadA6))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad A6 [&lt;no net&gt;] of J4 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 105.6692,
+              &quot;y&quot;: 116.0566
+            },
+            &quot;uuid&quot;: &quot;73788eae-a6f1-4f09-bad8-c17c6794eb7c&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J4-DN1-PadA7))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad A7 [&lt;no net&gt;] of J4 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 105.6692,
+              &quot;y&quot;: 116.5566
+            },
+            &quot;uuid&quot;: &quot;70de27ef-9fd9-43e4-a37a-d38d47077bd2&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J4-SBU1-PadA8))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad A8 [&lt;no net&gt;] of J4 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 105.6692,
+              &quot;y&quot;: 117.5566
+            },
+            &quot;uuid&quot;: &quot;f167aec9-9846-4e35-9eff-bb9d33cbb535&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (USBC_IN) doesn&#x27;t match net given by schematic (/USBC_IN)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad B4_A9 [USBC_IN] of J4 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 105.6692,
+              &quot;y&quot;: 118.7066
+            },
+            &quot;uuid&quot;: &quot;696f9400-5327-4e15-9366-b66e48cb1488&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (USBC_CC2) doesn&#x27;t match net given by schematic (/USBC_CC2)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad B5 [USBC_CC2] of J4 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 105.6692,
+              &quot;y&quot;: 118.0566
+            },
+            &quot;uuid&quot;: &quot;da0adeef-c3b0-4d74-84b6-e6b1c1a54e9f&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J4-DP2-PadB6))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad B6 [&lt;no net&gt;] of J4 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 105.6692,
+              &quot;y&quot;: 117.0566
+            },
+            &quot;uuid&quot;: &quot;e04a478d-c917-4429-95c9-a7f4118e9c23&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J4-DN2-PadB7))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad B7 [&lt;no net&gt;] of J4 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 105.6692,
+              &quot;y&quot;: 115.5566
+            },
+            &quot;uuid&quot;: &quot;29db9923-c2fd-4ce0-8b2a-de3978143977&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J4-SBU2-PadB8))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad B8 [&lt;no net&gt;] of J4 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 105.6692,
+              &quot;y&quot;: 114.5566
+            },
+            &quot;uuid&quot;: &quot;506fe1c0-05b8-4e57-b553-deeddbeca9f9&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (5V_SYS) doesn&#x27;t match net given by schematic (/5V_SYS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 1 [5V_SYS] of J5&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 195.7832,
+              &quot;y&quot;: 120.777
+            },
+            &quot;uuid&quot;: &quot;dabb8e95-75ce-4e52-b876-c7ba166ec8ea&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (5V_JETSON_HDR) doesn&#x27;t match net given by schematic (/5V_JETSON_HDR)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 2 [5V_JETSON_HDR] of J5&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 193.2432,
+              &quot;y&quot;: 120.777
+            },
+            &quot;uuid&quot;: &quot;bc8f6470-149d-44d9-a99e-ff3f644e7901&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (5V_SYS) doesn&#x27;t match net given by schematic (/5V_SYS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 3 [5V_SYS] of J5&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 195.7832,
+              &quot;y&quot;: 118.237
+            },
+            &quot;uuid&quot;: &quot;b5ba0393-6af6-49d4-89bb-b504552bf2d5&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (5V_JETSON_HDR) doesn&#x27;t match net given by schematic (/5V_JETSON_HDR)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 4 [5V_JETSON_HDR] of J5&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 193.2432,
+              &quot;y&quot;: 118.237
+            },
+            &quot;uuid&quot;: &quot;41e40ebd-07df-48cf-a7ae-136fef5e50f4&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J6-Pad01))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 01 [&lt;no net&gt;] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 189.7634,
+              &quot;y&quot;: 122.6312
+            },
+            &quot;uuid&quot;: &quot;528b7325-04d3-40c0-8b59-87de0fea98a9&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (5V_JETSON_HDR) doesn&#x27;t match net given by schematic (/5V_JETSON_HDR)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 02 [5V_JETSON_HDR] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 187.2234,
+              &quot;y&quot;: 122.6312
+            },
+            &quot;uuid&quot;: &quot;fadc850b-3028-4d88-aba7-bf0562a18e81&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (I2C_SDA) doesn&#x27;t match net given by schematic (/I2C_SDA)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 03 [I2C_SDA] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 189.7634,
+              &quot;y&quot;: 120.0912
+            },
+            &quot;uuid&quot;: &quot;49b7110b-100d-4324-8233-7a3a10101b15&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (5V_JETSON_HDR) doesn&#x27;t match net given by schematic (/5V_JETSON_HDR)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 04 [5V_JETSON_HDR] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 187.2234,
+              &quot;y&quot;: 120.0912
+            },
+            &quot;uuid&quot;: &quot;dabf6d95-c0a1-4ebc-bc12-d7274f1217c3&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (I2C_SCL) doesn&#x27;t match net given by schematic (/I2C_SCL)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 05 [I2C_SCL] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 189.7634,
+              &quot;y&quot;: 117.5512
+            },
+            &quot;uuid&quot;: &quot;e3c6de94-c8fb-411a-a917-f57a0f08717c&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (RTC_INT_N) doesn&#x27;t match net given by schematic (/RTC_INT_N)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 07 [RTC_INT_N] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 189.7634,
+              &quot;y&quot;: 115.0112
+            },
+            &quot;uuid&quot;: &quot;ec434f90-f9b4-49bb-996d-35d699ef0cee&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (GNSS_RX_HOST_TX) doesn&#x27;t match net given by schematic (/GNSS_RX_HOST_TX)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 08 [GNSS_RX_HOST_TX] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 187.2234,
+              &quot;y&quot;: 115.0112
+            },
+            &quot;uuid&quot;: &quot;861acd5d-1c92-4958-b575-b941eb0b2ee0&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (GNSS_TX_HOST_RX) doesn&#x27;t match net given by schematic (/GNSS_TX_HOST_RX)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 10 [GNSS_TX_HOST_RX] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 187.2234,
+              &quot;y&quot;: 112.4712
+            },
+            &quot;uuid&quot;: &quot;8d5042ec-7e85-4457-9007-70562884b7f9&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (GNSS_PWR_EN) doesn&#x27;t match net given by schematic (/GNSS_PWR_EN)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 11 [GNSS_PWR_EN] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 189.7634,
+              &quot;y&quot;: 109.9312
+            },
+            &quot;uuid&quot;: &quot;dc50d602-396f-479d-a3b8-36e1519a7d31&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IMU_PWR_EN) doesn&#x27;t match net given by schematic (/IMU_PWR_EN)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 12 [IMU_PWR_EN] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 187.2234,
+              &quot;y&quot;: 109.9312
+            },
+            &quot;uuid&quot;: &quot;69dfa9af-aba2-4755-b5e5-6d6c3721a9b1&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J6-Pad13))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 13 [&lt;no net&gt;] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 189.7634,
+              &quot;y&quot;: 107.3912
+            },
+            &quot;uuid&quot;: &quot;6b551f32-bcca-4134-b4cd-2aadd99d8a62&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (GNSS_RST_N) doesn&#x27;t match net given by schematic (/GNSS_RST_N)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 15 [GNSS_RST_N] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 189.7634,
+              &quot;y&quot;: 104.8512
+            },
+            &quot;uuid&quot;: &quot;8745561f-3f8b-4112-bda3-312ac1490036&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J6-Pad16))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 16 [&lt;no net&gt;] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 187.2234,
+              &quot;y&quot;: 104.8512
+            },
+            &quot;uuid&quot;: &quot;013f1d3a-2fe5-4381-8f32-5fef52aa823d&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J6-Pad17))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 17 [&lt;no net&gt;] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 189.7634,
+              &quot;y&quot;: 102.3112
+            },
+            &quot;uuid&quot;: &quot;6be31df7-4335-493f-a691-9693a5bc99de&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J6-Pad18))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 18 [&lt;no net&gt;] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 187.2234,
+              &quot;y&quot;: 102.3112
+            },
+            &quot;uuid&quot;: &quot;2237883f-0840-4eea-9cec-1acc6188aab7&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IMU_MOSI) doesn&#x27;t match net given by schematic (/IMU_MOSI)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 19 [IMU_MOSI] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 189.7634,
+              &quot;y&quot;: 99.7712
+            },
+            &quot;uuid&quot;: &quot;5f0219e0-296f-41ba-8500-a3896ded291f&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IMU_MISO) doesn&#x27;t match net given by schematic (/IMU_MISO)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 21 [IMU_MISO] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 189.7634,
+              &quot;y&quot;: 97.2312
+            },
+            &quot;uuid&quot;: &quot;98728ef9-1e3c-43ba-b244-95654221e2e8&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J6-Pad22))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 22 [&lt;no net&gt;] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 187.2234,
+              &quot;y&quot;: 97.2312
+            },
+            &quot;uuid&quot;: &quot;a55c5fd8-055d-4b44-a2cf-0473ac737596&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IMU_SCLK) doesn&#x27;t match net given by schematic (/IMU_SCLK)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 23 [IMU_SCLK] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 189.7634,
+              &quot;y&quot;: 94.6912
+            },
+            &quot;uuid&quot;: &quot;054b8ece-ade7-4e1b-9502-f01423bf4c20&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IMU_CS_N) doesn&#x27;t match net given by schematic (/IMU_CS_N)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 24 [IMU_CS_N] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 187.2234,
+              &quot;y&quot;: 94.6912
+            },
+            &quot;uuid&quot;: &quot;cc2a17cd-b0d1-4e4d-8d17-ff89e093e386&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J6-Pad26))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 26 [&lt;no net&gt;] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 187.2234,
+              &quot;y&quot;: 92.1512
+            },
+            &quot;uuid&quot;: &quot;cd34ec08-e6fb-43da-9402-b2e04d7f8918&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J6-Pad27))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 27 [&lt;no net&gt;] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 189.7634,
+              &quot;y&quot;: 89.6112
+            },
+            &quot;uuid&quot;: &quot;17fa72dd-7bbb-4b0a-9246-6695d139976c&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J6-Pad28))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 28 [&lt;no net&gt;] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 187.2234,
+              &quot;y&quot;: 89.6112
+            },
+            &quot;uuid&quot;: &quot;c3bf3637-bcad-43da-b7f9-87c170ca0008&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IMU_INT1) doesn&#x27;t match net given by schematic (/IMU_INT1)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 29 [IMU_INT1] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 189.7634,
+              &quot;y&quot;: 87.0712
+            },
+            &quot;uuid&quot;: &quot;f604dfd8-0b04-4cf9-a98a-213cd7dbcae6&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IMU_INT2) doesn&#x27;t match net given by schematic (/IMU_INT2)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 31 [IMU_INT2] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 189.7634,
+              &quot;y&quot;: 84.5312
+            },
+            &quot;uuid&quot;: &quot;3a514eb7-f9ab-46ce-a484-eb3d003df979&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (GNSS_1PPS) doesn&#x27;t match net given by schematic (/GNSS_1PPS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 32 [GNSS_1PPS] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 187.2234,
+              &quot;y&quot;: 84.5312
+            },
+            &quot;uuid&quot;: &quot;b0ca735f-d6fe-42c5-bc0c-9e46cad99eba&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J6-Pad33))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 33 [&lt;no net&gt;] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 189.7634,
+              &quot;y&quot;: 81.9912
+            },
+            &quot;uuid&quot;: &quot;21250b5e-84e0-4a8d-b3f1-eae834f0fed9&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J6-Pad35))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 35 [&lt;no net&gt;] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 189.7634,
+              &quot;y&quot;: 79.4512
+            },
+            &quot;uuid&quot;: &quot;e6fe1b90-ebe1-4895-a5a3-330922d3294a&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J6-Pad36))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 36 [&lt;no net&gt;] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 187.2234,
+              &quot;y&quot;: 79.4512
+            },
+            &quot;uuid&quot;: &quot;7987bf72-9a3d-4c2c-b60b-90e9e10173a6&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J6-Pad37))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 37 [&lt;no net&gt;] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 189.7634,
+              &quot;y&quot;: 76.9112
+            },
+            &quot;uuid&quot;: &quot;a705acd2-30bb-4aa6-9840-4ef97f067e98&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J6-Pad38))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 38 [&lt;no net&gt;] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 187.2234,
+              &quot;y&quot;: 76.9112
+            },
+            &quot;uuid&quot;: &quot;728e5489-3446-447a-baef-85ce91ff8682&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(J6-Pad40))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;PTH pad 40 [&lt;no net&gt;] of J6&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 187.2234,
+              &quot;y&quot;: 74.3712
+            },
+            &quot;uuid&quot;: &quot;fd3042e4-e89c-484d-bc4c-af492749e3a2&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetC1_1) doesn&#x27;t match net given by schematic (Net-(C1-Pad1))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [NetC1_1] of L1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 107.696,
+              &quot;y&quot;: 99.71716
+            },
+            &quot;uuid&quot;: &quot;555d4ae8-c3a8-4589-8128-5c429c250460&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (RF_ANT) doesn&#x27;t match net given by schematic (/RF_ANT)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [RF_ANT] of L1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 107.696,
+              &quot;y&quot;: 98.86004
+            },
+            &quot;uuid&quot;: &quot;2468ab38-5711-4c36-9237-fe955c55296e&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (BUCK_SW) doesn&#x27;t match net given by schematic (/BUCK_SW)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [BUCK_SW] of L2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 147.772,
+              &quot;y&quot;: 127.9906
+            },
+            &quot;uuid&quot;: &quot;6bdbc020-7a95-4334-a963-5076192d52ae&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (5V_SYS) doesn&#x27;t match net given by schematic (/5V_SYS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [5V_SYS] of L2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 153.472,
+              &quot;y&quot;: 127.9906
+            },
+            &quot;uuid&quot;: &quot;cd5e0b26-5b5b-4d58-94e6-f88f7742f87e&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_BUS) doesn&#x27;t match net given by schematic (/V_BUS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 5 [V_BUS] of Q1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 115.991,
+              &quot;y&quot;: 119.9634
+            },
+            &quot;uuid&quot;: &quot;15b65b25-2e4c-457c-a250-5efba87288e9&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_FUSED) doesn&#x27;t match net given by schematic (/V_FUSED)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [V_FUSED] of Q1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 116.586,
+              &quot;y&quot;: 125.8034
+            },
+            &quot;uuid&quot;: &quot;ea542b63-74a7-46ce-8c4e-2eb8548c4966&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_FUSED) doesn&#x27;t match net given by schematic (/V_FUSED)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [V_FUSED] of Q1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 117.856,
+              &quot;y&quot;: 125.8034
+            },
+            &quot;uuid&quot;: &quot;8c7afe98-c3a8-4d89-982f-e79b8ec7ec58&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_FUSED) doesn&#x27;t match net given by schematic (/V_FUSED)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 3 [V_FUSED] of Q1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 119.126,
+              &quot;y&quot;: 125.8034
+            },
+            &quot;uuid&quot;: &quot;dce787f3-81f1-4256-ad0e-54759c65dbcf&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IDEAL_GATE) doesn&#x27;t match net given by schematic (/IDEAL_GATE)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 4 [IDEAL_GATE] of Q1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 120.396,
+              &quot;y&quot;: 125.8034
+            },
+            &quot;uuid&quot;: &quot;576638d7-ecb9-43a2-8d27-dbd50a15c8be&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_BUS) doesn&#x27;t match net given by schematic (/V_BUS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 5 [V_BUS] of Q1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 118.491,
+              &quot;y&quot;: 122.01857
+            },
+            &quot;uuid&quot;: &quot;d051c23b-fbfe-45ab-8c3a-6f8fd80b1477&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_BUS) doesn&#x27;t match net given by schematic (/V_BUS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 5 [V_BUS] of Q2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 121.9192,
+              &quot;y&quot;: 127.5696
+            },
+            &quot;uuid&quot;: &quot;0d3f2ea4-df3e-44a3-bab0-b43a90c33dc4&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (USBC_FUSED) doesn&#x27;t match net given by schematic (/USBC_FUSED)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [USBC_FUSED] of Q2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 127.7592,
+              &quot;y&quot;: 126.9746
+            },
+            &quot;uuid&quot;: &quot;f504475b-7ed5-46eb-b4b0-db1ea7c203f8&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (USBC_FUSED) doesn&#x27;t match net given by schematic (/USBC_FUSED)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [USBC_FUSED] of Q2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 127.7592,
+              &quot;y&quot;: 125.7046
+            },
+            &quot;uuid&quot;: &quot;324bc236-ab9e-4027-bd0e-a114560de2ae&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (USBC_FUSED) doesn&#x27;t match net given by schematic (/USBC_FUSED)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 3 [USBC_FUSED] of Q2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 127.7592,
+              &quot;y&quot;: 124.4346
+            },
+            &quot;uuid&quot;: &quot;ad4eb39d-5c05-4d20-a035-884b0aeb4bb5&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IDEAL_B_GATE) doesn&#x27;t match net given by schematic (/IDEAL_B_GATE)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 4 [IDEAL_B_GATE] of Q2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 127.7592,
+              &quot;y&quot;: 123.1646
+            },
+            &quot;uuid&quot;: &quot;1bcfc1ee-336c-4017-9513-11106a0f62f7&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_BUS) doesn&#x27;t match net given by schematic (/V_BUS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 5 [V_BUS] of Q2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 123.97437,
+              &quot;y&quot;: 125.0696
+            },
+            &quot;uuid&quot;: &quot;ff238855-0283-4353-a9b0-7773d5959d0c&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetR1_1) doesn&#x27;t match net given by schematic (Net-(U1-TIMEPULSE))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [NetR1_1] of R1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 107.5508,
+              &quot;y&quot;: 78.994
+            },
+            &quot;uuid&quot;: &quot;e648a8a3-1ee8-4874-86f3-cfb43588a6a3&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (GNSS_1PPS) doesn&#x27;t match net given by schematic (/GNSS_1PPS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [GNSS_1PPS] of R1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 108.4508,
+              &quot;y&quot;: 78.994
+            },
+            &quot;uuid&quot;: &quot;f34f4864-e73e-4bf3-8b61-91f480c9128d&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetR2_1) doesn&#x27;t match net given by schematic (Net-(U1-VCC_RF))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [NetR2_1] of R2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 111.7248,
+              &quot;y&quot;: 102.3112
+            },
+            &quot;uuid&quot;: &quot;a0b0554c-b712-4ca4-9aa4-aa38cc170596&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetC1_1) doesn&#x27;t match net given by schematic (Net-(C1-Pad1))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [NetC1_1] of R2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 113.6748,
+              &quot;y&quot;: 102.3112
+            },
+            &quot;uuid&quot;: &quot;8112209b-c386-4bf9-9ec2-32a2c261d3b6&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetR3_1) doesn&#x27;t match net given by schematic (Net-(U1-TXD))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [NetR3_1] of R3 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 110.2432,
+              &quot;y&quot;: 78.994
+            },
+            &quot;uuid&quot;: &quot;e0833aea-20b7-4da1-a025-c99ac7df113e&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (GNSS_TX_HOST_RX) doesn&#x27;t match net given by schematic (/GNSS_TX_HOST_RX)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [GNSS_TX_HOST_RX] of R3 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 111.1432,
+              &quot;y&quot;: 78.994
+            },
+            &quot;uuid&quot;: &quot;4e7d99c8-b2be-4325-b9d1-3d29035bb73d&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetR4_1) doesn&#x27;t match net given by schematic (Net-(U1-RXD))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [NetR4_1] of R4 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 110.2432,
+              &quot;y&quot;: 75.9968
+            },
+            &quot;uuid&quot;: &quot;1719f988-cc12-40dc-92d2-6af526abeaba&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (GNSS_RX_HOST_TX) doesn&#x27;t match net given by schematic (/GNSS_RX_HOST_TX)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [GNSS_RX_HOST_TX] of R4 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 111.1432,
+              &quot;y&quot;: 75.9968
+            },
+            &quot;uuid&quot;: &quot;36e5ffd8-d83c-4d41-b235-8a430f9e1790&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (3V3_IMU) doesn&#x27;t match net given by schematic (/3V3_IMU)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [3V3_IMU] of R5 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 180.9616,
+              &quot;y&quot;: 112.4966
+            },
+            &quot;uuid&quot;: &quot;a6581a5c-7ee3-4714-b319-f4a4a38432d3&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (SHUB_SCL) doesn&#x27;t match net given by schematic (/SHUB_SCL)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [SHUB_SCL] of R5 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 182.4616,
+              &quot;y&quot;: 112.4966
+            },
+            &quot;uuid&quot;: &quot;38978dd7-c5d4-4aaa-9697-262de44944c9&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (3V3_IMU) doesn&#x27;t match net given by schematic (/3V3_IMU)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [3V3_IMU] of R6 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 180.9616,
+              &quot;y&quot;: 115.4938
+            },
+            &quot;uuid&quot;: &quot;03554550-860e-49e1-b65d-49e9445b1c5c&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (SHUB_SDA) doesn&#x27;t match net given by schematic (/SHUB_SDA)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [SHUB_SDA] of R6 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 182.4616,
+              &quot;y&quot;: 115.4938
+            },
+            &quot;uuid&quot;: &quot;f754e2bd-430d-4a45-abbb-5b7cfbe0d209&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (3V3_IMU) doesn&#x27;t match net given by schematic (/3V3_IMU)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [3V3_IMU] of R7 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 180.9616,
+              &quot;y&quot;: 78.5114
+            },
+            &quot;uuid&quot;: &quot;c6052e13-60be-4f02-b446-cee9c500416f&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IMU_CS_N) doesn&#x27;t match net given by schematic (/IMU_CS_N)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [IMU_CS_N] of R7 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 182.4616,
+              &quot;y&quot;: 78.5114
+            },
+            &quot;uuid&quot;: &quot;b436ea53-c9b4-416d-87f7-9d73d865f140&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (RTC_INT_N) doesn&#x27;t match net given by schematic (/RTC_INT_N)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [RTC_INT_N] of R8 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 162.2418,
+              &quot;y&quot;: 124.0028
+            },
+            &quot;uuid&quot;: &quot;636dac4a-b714-455c-8b4e-24e3eac56980&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (I2C_SDA) doesn&#x27;t match net given by schematic (/I2C_SDA)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [I2C_SDA] of R9 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 166.255,
+              &quot;y&quot;: 124.0028
+            },
+            &quot;uuid&quot;: &quot;38e1a785-2691-4247-8e59-40ad5209a695&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (I2C_SCL) doesn&#x27;t match net given by schematic (/I2C_SCL)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [I2C_SCL] of R10 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 170.2428,
+              &quot;y&quot;: 124.0028
+            },
+            &quot;uuid&quot;: &quot;62ac162f-ea82-42df-a379-10b1c9b8ab01&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (BT1_POS) doesn&#x27;t match net given by schematic (/BT1_POS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [BT1_POS] of R11 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 174.9418,
+              &quot;y&quot;: 124.206
+            },
+            &quot;uuid&quot;: &quot;70408201-ff5d-44c5-a56b-3a3c5f04229e&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetD3_1) doesn&#x27;t match net given by schematic (Net-(D3-A))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [NetD3_1] of R11 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 176.4418,
+              &quot;y&quot;: 124.206
+            },
+            &quot;uuid&quot;: &quot;b373a48e-48a5-49c2-9d03-9bc20e24e9e6&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_BUS) doesn&#x27;t match net given by schematic (/V_BUS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [V_BUS] of R12 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 133.7056,
+              &quot;y&quot;: 134.7604
+            },
+            &quot;uuid&quot;: &quot;c94ba9f0-668a-4dc7-9912-dd0795698b16&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (BUCK_EN) doesn&#x27;t match net given by schematic (/BUCK_EN)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [BUCK_EN] of R12 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 133.7056,
+              &quot;y&quot;: 133.2604
+            },
+            &quot;uuid&quot;: &quot;2f7b3d1a-a1a7-4899-9ef9-6e6473690e3e&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (BUCK_EN) doesn&#x27;t match net given by schematic (/BUCK_EN)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [BUCK_EN] of R13 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 136.7402,
+              &quot;y&quot;: 136.7028
+            },
+            &quot;uuid&quot;: &quot;1d28f1e8-4ddd-4b18-8c86-a33b97e685bc&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (5V_SYS) doesn&#x27;t match net given by schematic (/5V_SYS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [5V_SYS] of R14 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 148.6544,
+              &quot;y&quot;: 134.2898
+            },
+            &quot;uuid&quot;: &quot;6ee819ee-4220-42a8-babe-4803e8570e47&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (BUCK_FB) doesn&#x27;t match net given by schematic (/BUCK_FB)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [BUCK_FB] of R14 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 150.3544,
+              &quot;y&quot;: 134.2898
+            },
+            &quot;uuid&quot;: &quot;a8985f6b-198f-4eb7-850c-edb6eed6f266&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (BUCK_FB) doesn&#x27;t match net given by schematic (/BUCK_FB)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [BUCK_FB] of R15 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 153.289,
+              &quot;y&quot;: 135.1398
+            },
+            &quot;uuid&quot;: &quot;790fee8b-45ae-4019-96c1-f8e5ec2cf275&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (PG_5V) doesn&#x27;t match net given by schematic (/PG_5V)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [PG_5V] of R16 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 150.2544,
+              &quot;y&quot;: 137.6934
+            },
+            &quot;uuid&quot;: &quot;311a195c-717a-4e9c-9636-0308ce31e706&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (5V_SYS) doesn&#x27;t match net given by schematic (/5V_SYS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [5V_SYS] of R19 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 127.2406,
+              &quot;y&quot;: 141.7066
+            },
+            &quot;uuid&quot;: &quot;efd2eebc-5392-4882-8055-b711c322ac06&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetD7_2) doesn&#x27;t match net given by schematic (Net-(D7-A))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [NetD7_2] of R19 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 128.7406,
+              &quot;y&quot;: 141.7066
+            },
+            &quot;uuid&quot;: &quot;84822572-82bb-4952-880b-5261d66ff6d7&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetD8_2) doesn&#x27;t match net given by schematic (Net-(D8-A))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [NetD8_2] of R20 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 136.60133,
+              &quot;y&quot;: 141.7066
+            },
+            &quot;uuid&quot;: &quot;85868716-6cd7-4a1f-9532-34f2ab8e69ab&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (CH224K_VDD) doesn&#x27;t match net given by schematic (/CH224K_VDD)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [CH224K_VDD] of R21 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 119.2396,
+              &quot;y&quot;: 141.7066
+            },
+            &quot;uuid&quot;: &quot;dcadda2c-551e-4dbd-8fb0-21922315aefc&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetD9_A) doesn&#x27;t match net given by schematic (Net-(D9-PadA))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [NetD9_A] of R21 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 120.7396,
+              &quot;y&quot;: 141.7066
+            },
+            &quot;uuid&quot;: &quot;f4de82a9-1bf8-4338-8b6e-3454638e9227&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (CH224K_VDD) doesn&#x27;t match net given by schematic (/CH224K_VDD)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [CH224K_VDD] of R22 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 110.617,
+              &quot;y&quot;: 105.5116
+            },
+            &quot;uuid&quot;: &quot;b13ff690-d2de-4a1d-bba4-915d29181be1&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (USBC_IN) doesn&#x27;t match net given by schematic (/USBC_IN)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [USBC_IN] of R22 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 113.6142,
+              &quot;y&quot;: 105.5116
+            },
+            &quot;uuid&quot;: &quot;880d8b73-30e8-491e-952c-c46288759493&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetR23_1) doesn&#x27;t match net given by schematic (Net-(U8-VBUS))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [NetR23_1] of R23 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 110.6036,
+              &quot;y&quot;: 108.3056
+            },
+            &quot;uuid&quot;: &quot;be774615-ad7f-48d5-85aa-95f4150bfd62&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (USBC_IN) doesn&#x27;t match net given by schematic (/USBC_IN)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [USBC_IN] of R23 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 112.1036,
+              &quot;y&quot;: 108.3056
+            },
+            &quot;uuid&quot;: &quot;860ab107-4226-435b-ad73-70b92f266089&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetR24_2) doesn&#x27;t match net given by schematic (Net-(U8-CFG1))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [NetR24_2] of R24 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 107.7976,
+              &quot;y&quot;: 106.1616
+            },
+            &quot;uuid&quot;: &quot;1179a63e-720f-46e1-ac73-33b21ed53753&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (GNSS_PWR_EN) doesn&#x27;t match net given by schematic (/GNSS_PWR_EN)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [GNSS_PWR_EN] of R25 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 151.2182,
+              &quot;y&quot;: 143.1036
+            },
+            &quot;uuid&quot;: &quot;29aa3d5c-d2b4-4ee6-b57d-06e68a6c1421&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (3V3_GNSS) doesn&#x27;t match net given by schematic (/3V3_GNSS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [3V3_GNSS] of R26 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 156.5282,
+              &quot;y&quot;: 143.1036
+            },
+            &quot;uuid&quot;: &quot;aeeb2620-7ced-4196-ad35-77e96dba2d51&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IMU_PWR_EN) doesn&#x27;t match net given by schematic (/IMU_PWR_EN)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [IMU_PWR_EN] of R27 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 182.7142,
+              &quot;y&quot;: 124.0536
+            },
+            &quot;uuid&quot;: &quot;861585b9-3fae-4a67-91b0-908f5b873fda&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (3V3_IMU) doesn&#x27;t match net given by schematic (/3V3_IMU)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [3V3_IMU] of R28 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 184.9,
+              &quot;y&quot;: 121.6914
+            },
+            &quot;uuid&quot;: &quot;fe78a003-94c1-4ab4-b02e-6c23d6d8d2b9&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (GNSS_1PPS) doesn&#x27;t match net given by schematic (/GNSS_1PPS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [GNSS_1PPS] of TP1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 113.3094,
+              &quot;y&quot;: 78.994
+            },
+            &quot;uuid&quot;: &quot;3c4e8bca-01a7-4ba9-a699-8a883ad3e466&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetTP2_1) doesn&#x27;t match net given by schematic (Net-(TP2-TP))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [NetTP2_1] of TP2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 105.3084,
+              &quot;y&quot;: 78.994
+            },
+            &quot;uuid&quot;: &quot;55d2cdf1-ea65-450d-82eb-b43ab26275ad&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IMU_INT1) doesn&#x27;t match net given by schematic (/IMU_INT1)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [IMU_INT1] of TP3 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 183.4896,
+              &quot;y&quot;: 97.9932
+            },
+            &quot;uuid&quot;: &quot;0c47eddf-9d11-4c00-853c-c3dbcadcf854&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IMU_INT2) doesn&#x27;t match net given by schematic (/IMU_INT2)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [IMU_INT2] of TP4 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 179.705,
+              &quot;y&quot;: 97.9932
+            },
+            &quot;uuid&quot;: &quot;34ee346a-a65e-4ee2-a91e-2d437eacb5ed&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_BUS) doesn&#x27;t match net given by schematic (/V_BUS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [V_BUS] of TP5 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 137.9982,
+              &quot;y&quot;: 119.9896
+            },
+            &quot;uuid&quot;: &quot;e0b9619e-b3e7-4f06-b664-f672ffb75a27&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (PG_5V) doesn&#x27;t match net given by schematic (/PG_5V)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [PG_5V] of TP6 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 139.7,
+              &quot;y&quot;: 122.301
+            },
+            &quot;uuid&quot;: &quot;af413e88-40fa-4a96-9f81-15e0c9902a7b&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (5V_SYS) doesn&#x27;t match net given by schematic (/5V_SYS)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [5V_SYS] of TP7 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 143.9926,
+              &quot;y&quot;: 141.7066
+            },
+            &quot;uuid&quot;: &quot;dfa66ad5-8913-4de9-aa89-c22257037c31&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (USBC_FUSED) doesn&#x27;t match net given by schematic (/USBC_FUSED)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [USBC_FUSED] of TP9 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 116.4082,
+              &quot;y&quot;: 141.7066
+            },
+            &quot;uuid&quot;: &quot;6a5f5ad5-5a94-411c-8a40-2b18d8c86a10&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (GNSS_SAFEBOOT_N) doesn&#x27;t match net given by schematic (/GNSS_SAFEBOOT_N)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [GNSS_SAFEBOOT_N] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 100.9086,
+              &quot;y&quot;: 81.4936
+            },
+            &quot;uuid&quot;: &quot;0ccbb812-85c2-4040-a0dc-58278e44ba38&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(U1-RESERVED_1-Pad2))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [&lt;no net&gt;] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 100.9086,
+              &quot;y&quot;: 82.5936
+            },
+            &quot;uuid&quot;: &quot;e35cff0a-0451-46cd-80d2-6ace8cf73ae9&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetR1_1) doesn&#x27;t match net given by schematic (Net-(U1-TIMEPULSE))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 3 [NetR1_1] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 100.9086,
+              &quot;y&quot;: 83.6936
+            },
+            &quot;uuid&quot;: &quot;70373b1e-8847-4b04-8e5b-1de2ce73d808&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetTP2_1) doesn&#x27;t match net given by schematic (Net-(TP2-TP))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 4 [NetTP2_1] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 100.9086,
+              &quot;y&quot;: 84.7936
+            },
+            &quot;uuid&quot;: &quot;b3e609e7-aa9e-4b9f-8d68-b1cb26dbb797&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(U1-RESERVED_2-Pad5))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 5 [&lt;no net&gt;] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 100.9086,
+              &quot;y&quot;: 85.8936
+            },
+            &quot;uuid&quot;: &quot;0c6020f9-7541-4175-b194-c839a5025c32&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(U1-RESERVED_3-Pad6))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 6 [&lt;no net&gt;] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 100.9086,
+              &quot;y&quot;: 86.9936
+            },
+            &quot;uuid&quot;: &quot;6c19cae2-3655-4bbf-bee2-3da7a884dbff&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(U1-RESERVED_4-Pad7))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 7 [&lt;no net&gt;] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 100.9086,
+              &quot;y&quot;: 88.0936
+            },
+            &quot;uuid&quot;: &quot;4077c9bc-54d0-4df7-ab8e-b7e640bc401a&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (GNSS_RST_N) doesn&#x27;t match net given by schematic (/GNSS_RST_N)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 8 [GNSS_RST_N] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 100.9086,
+              &quot;y&quot;: 91.0936
+            },
+            &quot;uuid&quot;: &quot;bd66ae73-3c41-40b5-8fda-390dc62dc0ac&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetR2_1) doesn&#x27;t match net given by schematic (Net-(U1-VCC_RF))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 9 [NetR2_1] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 100.9086,
+              &quot;y&quot;: 92.1936
+            },
+            &quot;uuid&quot;: &quot;63193785-5cf8-4bd2-9fd1-7a74ed2f7547&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (RF_ANT) doesn&#x27;t match net given by schematic (/RF_ANT)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 11 [RF_ANT] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 100.9086,
+              &quot;y&quot;: 94.3936
+            },
+            &quot;uuid&quot;: &quot;26a88fca-aae7-4390-8a86-4fa039649a85&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(U1-LNA_EN-Pad14))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 14 [&lt;no net&gt;] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 112.9086,
+              &quot;y&quot;: 94.3936
+            },
+            &quot;uuid&quot;: &quot;76c8ac93-aa9e-4ea7-8a1a-ae797e471d58&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(U1-RESERVED_5-Pad15))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 15 [&lt;no net&gt;] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 112.9086,
+              &quot;y&quot;: 93.2936
+            },
+            &quot;uuid&quot;: &quot;c4cc5bad-de46-473a-be1b-4872032bf0b6&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(U1-RESERVED_6-Pad16))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 16 [&lt;no net&gt;] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 112.9086,
+              &quot;y&quot;: 92.1936
+            },
+            &quot;uuid&quot;: &quot;b7b9a23b-0c4a-4ae4-8891-7f8e4a661a55&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(U1-RESERVED_7-Pad17))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 17 [&lt;no net&gt;] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 112.9086,
+              &quot;y&quot;: 91.0936
+            },
+            &quot;uuid&quot;: &quot;5f6f00aa-7831-4de1-b6af-03bb9af2f98c&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(U1-RESERVED_8-Pad18))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 18 [&lt;no net&gt;] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 112.9086,
+              &quot;y&quot;: 88.0936
+            },
+            &quot;uuid&quot;: &quot;f30b02ee-5dfb-4ce9-b510-17beb4137085&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(U1-RESERVED_9-Pad19))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 19 [&lt;no net&gt;] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 112.9086,
+              &quot;y&quot;: 86.9936
+            },
+            &quot;uuid&quot;: &quot;584f79d1-15f1-477a-bc66-11fe63c7f25f&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetR3_1) doesn&#x27;t match net given by schematic (Net-(U1-TXD))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 20 [NetR3_1] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 112.9086,
+              &quot;y&quot;: 85.8936
+            },
+            &quot;uuid&quot;: &quot;aeb1d9ab-c0fb-496e-bb85-a45d3c2e4868&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetR4_1) doesn&#x27;t match net given by schematic (Net-(U1-RXD))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 21 [NetR4_1] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 112.9086,
+              &quot;y&quot;: 84.7936
+            },
+            &quot;uuid&quot;: &quot;7ebca327-ded6-492b-b2a7-8d4b30d2351d&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (V_BCKP) doesn&#x27;t match net given by schematic (/V_BCKP)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 22 [V_BCKP] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 112.9086,
+              &quot;y&quot;: 83.6936
+            },
+            &quot;uuid&quot;: &quot;d6989625-3890-4a98-afb8-9d94284ca845&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;equivalent_automatic_net_name&quot;,
+        &quot;description&quot;: &quot;Pad net (NetC3_1) doesn&#x27;t match net given by schematic (Net-(U1-VCC))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 23 [NetC3_1] of U1 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 112.9086,
+              &quot;y&quot;: 82.5936
+            },
+            &quot;uuid&quot;: &quot;54502549-4427-4fbb-8ebc-a7950fe407df&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IMU_MISO) doesn&#x27;t match net given by schematic (/IMU_MISO)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [IMU_MISO] of U2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 180.5491,
+              &quot;y&quot;: 92.7474
+            },
+            &quot;uuid&quot;: &quot;c8559f7e-0e4d-4ea4-b271-bfeff355c0bb&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (SHUB_SDA) doesn&#x27;t match net given by schematic (/SHUB_SDA)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 2 [SHUB_SDA] of U2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 180.5491,
+              &quot;y&quot;: 93.2474
+            },
+            &quot;uuid&quot;: &quot;c780e178-6475-4eb6-9ced-5bf7d0270d49&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (SHUB_SCL) doesn&#x27;t match net given by schematic (/SHUB_SCL)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 3 [SHUB_SCL] of U2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 180.5491,
+              &quot;y&quot;: 93.7474
+            },
+            &quot;uuid&quot;: &quot;60b3747b-9d43-4551-a195-1c87f3b7200c&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IMU_INT1) doesn&#x27;t match net given by schematic (/IMU_INT1)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 4 [IMU_INT1] of U2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 180.5491,
+              &quot;y&quot;: 94.2474
+            },
+            &quot;uuid&quot;: &quot;b1410451-bafb-4e3c-b2d8-c7a758787612&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (3V3_IMU) doesn&#x27;t match net given by schematic (/3V3_IMU)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 5 [3V3_IMU] of U2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 181.2116,
+              &quot;y&quot;: 94.4099
+            },
+            &quot;uuid&quot;: &quot;4e6220f4-e607-43e9-a01f-c68a35955794&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (3V3_IMU) doesn&#x27;t match net given by schematic (/3V3_IMU)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 8 [3V3_IMU] of U2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 182.8741,
+              &quot;y&quot;: 94.2474
+            },
+            &quot;uuid&quot;: &quot;6311af22-552b-43f6-9a11-7a1a15b9a12f&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IMU_INT2) doesn&#x27;t match net given by schematic (/IMU_INT2)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 9 [IMU_INT2] of U2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 182.8741,
+              &quot;y&quot;: 93.7474
+            },
+            &quot;uuid&quot;: &quot;340182a3-7e2c-4f9a-8235-72be82285b45&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(U2-OCS_Aux-Pad10))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 10 [&lt;no net&gt;] of U2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 182.8741,
+              &quot;y&quot;: 93.2474
+            },
+            &quot;uuid&quot;: &quot;15a7b776-0eba-4f72-a0f8-5437ff375135&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;isolated_schematic_pin_and_unassigned_source_pad&quot;,
+        &quot;description&quot;: &quot;Pad missing net given by schematic (unconnected-(U2-SDO_Aux-Pad11))&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 11 [&lt;no net&gt;] of U2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 182.8741,
+              &quot;y&quot;: 92.7474
+            },
+            &quot;uuid&quot;: &quot;9a60bb0f-de1a-488e-9eb6-0e89f4aa92dd&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IMU_CS_N) doesn&#x27;t match net given by schematic (/IMU_CS_N)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 12 [IMU_CS_N] of U2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 182.2116,
+              &quot;y&quot;: 92.5849
+            },
+            &quot;uuid&quot;: &quot;5d3bc4d5-52df-44ce-965f-044922aa1997&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IMU_SCLK) doesn&#x27;t match net given by schematic (/IMU_SCLK)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 13 [IMU_SCLK] of U2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 181.7116,
+              &quot;y&quot;: 92.5849
+            },
+            &quot;uuid&quot;: &quot;0446d9a8-87c0-485d-9f02-f8b6525c986b&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (IMU_MOSI) doesn&#x27;t match net given by schematic (/IMU_MOSI)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 14 [IMU_MOSI] of U2 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 181.2116,
+              &quot;y&quot;: 92.5849
+            },
+            &quot;uuid&quot;: &quot;fb70fad0-3f58-412e-afe0-38b9cba866b3&quot;
+          }
+        ]
+      },
+      {
+        &quot;classification&quot;: &quot;root_sheet_prefix&quot;,
+        &quot;description&quot;: &quot;Pad net (SHUB_SCL) doesn&#x27;t match net given by schematic (/SHUB_SCL)&quot;,
+        &quot;pads&quot;: [
+          {
+            &quot;description&quot;: &quot;Pad 1 [SHUB_SCL] of U3 on Top Layer&quot;,
+            &quot;pos&quot;: {
+              &quot;x&quot;: 180.9491,
+              &quot;y&quot;: 107.5556
+            },
+            &quot;uuid&quot;: &quot;e8cef087-3e9f-4df5-be2f-31f587e85f0e&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+</div>
+    <nav class="pcn-pager" aria-label="Sibling document navigation"><a class="pcn-pager-link" href="rtqi-jetson-hat-npth-drill.html"><span class="pcn-pager-dir">← Previous in Jetson HAT Archive</span><span class="pcn-pager-title">NPTH Mounting Holes (Drill)</span></a></nav>
+    
+    <footer>RTQI_IIITS Portal • Jetson HAT Net Fidelity Audit • <a href="../../reports.html">Back to Docs Library</a> • <a href="../../../index.html">Home</a></footer>
+  </div></main>
+</div>
+<script src="../../../assets/js/search-index.js"></script>
+<script src="../../../assets/js/nav-tree.js"></script>
+<script src="../../../assets/js/portal-core.js"></script>
+<script src="../../../assets/js/app.js"></script>
+</body>
+</html>

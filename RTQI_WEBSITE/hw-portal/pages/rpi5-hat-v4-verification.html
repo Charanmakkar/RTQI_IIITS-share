@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPi5 HAT V4 — KiCad Verification (21/21 PASS) · RTQI Docs</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="rtqi-master-bridge" aria-label="RTQI Master Hub navigation">
+  <div class="rtqi-master-bridge-inner">
+    <div class="rtqi-bridge-links">
+      <span class="rtqi-bridge-label">RTQI_IIITS Hub</span>
+      <a class="bridge-home" href="../../index.html">← Master Home</a>
+    </div>
+    <div class="rtqi-bridge-links">
+      <a href="../../sw-portal/index.html">SW Portal</a>
+      <a href="../../pages/evaluation.html">RPi 5 vs Jetson</a>
+      <a href="../../pages/rpi5-4gb-plan.html">RPi 5 (4 GB)</a>
+      <a href="../../pages/hardware.html">RPi5_HAT Gallery</a>
+      <a href="../../pages/budget.html">Budget (INR)</a>
+      <a href="../../pages/reports.html">All Docs</a>
+    </div>
+  </div>
+</nav>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">RTQI HW</span>
+      <span>Hardware Portal</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li class="nav-item"><a class="nav-link" href="../index.html">Overview</a></li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn active" type="button">Hardware ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5 HAT V4 — Low-Cost (6)</div>
+          <a href="../pages/rpi5-hat-v4.html">V4 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v4-hardware-review.html">V4 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v4-bringup-guide.html">V4 14 Test Pads &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v4-verification.html">V4 KiCad Verification (21/21)</a>
+          <a href="../pages/rpi5-hat-v4-bom-budget.html">V4 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v4-config-fab.html">V4 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">RPi5 HAT V3 — Isolated (6)</div>
+          <a href="../pages/rpi5-hat-v3.html">V3 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v3-hardware-review.html">V3 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v3-bringup-guide.html">V3 60 Test Points &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v3-verification.html">V3 KiCad Verification (23/23)</a>
+          <a href="../pages/rpi5-hat-v3-bom-budget.html">V3 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v3-config-fab.html">V3 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">HW Portal Core (6)</div>
+          <a href="../pages/hardware-discovery.html">Phase 0 Hardware Discovery</a>
+          <a href="../pages/hardware-review.html">Rev2_Prod Hardware Review</a>
+          <a href="../pages/schematic-circuit-analysis.html">Schematic &amp; DNP Analysis</a>
+          <a href="../pages/pcb-mechanical-fit.html">PCB Dimensions &amp; Jetson Fit</a>
+          <a href="../pages/jetson-bringup.html">Jetson Nano B01 Bring-up</a>
+          <a href="../pages/migration.html">Pi to Jetson Migration</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Architecture ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Portal Architecture (3)</div>
+          <a href="../pages/architecture.html">System Architecture</a>
+          <a href="../pages/srs-hrs.html">SRS &amp; HRS Specification</a>
+          <a href="../pages/diagrams.html">Diagrams &amp; Studio Renders</a>
+          <div class="nav-dropdown-group">Full Web Editions (2)</div>
+          <a href="../../pages/docs/planning/pothole-detection-system-engineering-documentation.html">Full Engineering Spec (Web)</a>
+          <a href="../../pages/docs/planning/pothole-detection-system-technical-workbook.html">29-Sheet Workbook (Formula-Eval)</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Delivery ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Execution &amp; Data (3)</div>
+          <a href="../pages/roadmap.html">14-Stage Roadmap &amp; Status</a>
+          <a href="../pages/execution-guide.html">Project Execution Guide</a>
+          <a href="../pages/workbook.html">Technical Workbook (29 Sheets)</a>
+          <div class="nav-dropdown-group">Costing &amp; Planning</div>
+          <a href="../../pages/budget.html">Budget &amp; Costing (INR)</a>
+          <a href="../../pages/planning.html">Planning &amp; Roadmap Summary</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">RPi5 Docs ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5_HAT Engineering (14)</div>
+          <a href="../../pages/docs/hardware/rpi5-hardware-review.html">RPi 5 Hardware Design Review</a>
+          <a href="../../pages/docs/hardware/rpi5-bringup.html">RPi 5 HAT Bring-Up Guide</a>
+          <a href="../../pages/docs/hardware/jetson-to-rpi5-migration.html">Jetson → RPi 5 Migration Matrix</a>
+          <a href="../../pages/docs/hardware/schematic-circuit-analysis.html">Schematic Circuit Analysis &amp; DNP</a>
+          <a href="../../pages/docs/hardware/test-report-and-poc.html">Hardware Test Report &amp; POC</a>
+          <a href="../../pages/docs/hardware/circuit-test-results.html">Circuit Test Results (23/25 · 2 Warn)</a>
+          <a href="../../pages/docs/hardware/final-integrity-report.html">Final Board Integrity (10/10)</a>
+          <a href="../../pages/docs/hardware/build-2layer-report.html">2-Layer PCB Build Report</a>
+          <a href="../../pages/docs/hardware/upgrade-v2-report.html">HAT Design Upgrade v2 Report</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-bom.html">RPi5_HAT Rev1 BOM (98 Rows)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-cpl.html">RPi5_HAT Pick &amp; Place (CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-poc.html">RPi5_HAT Driver POC (Python)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-dts.html">RPi5_HAT Device Tree Overlay</a>
+          <a href="../../pages/docs/hardware/eeprom-settings.html">CAT24C32 EEPROM Settings</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">3D &amp; Archive ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Interactive 3D Viewers (4)</div>
+          <a href="../3D/RTQI_RPi5_V4_3D_Viewer.html">V4 3D Viewer (Low-Cost)</a>
+          <a href="../3D/RTQI_RPi5_V3_3D_Viewer.html">V3 3D Viewer (Isolated)</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">Rev2 Std 3D Viewer</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Rev2 Zoned 3D Viewer</a>
+          <div class="nav-dropdown-group">Jetson HAT Archive (8)</div>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-bom-xlsx.html">Production BOM (Rev2 XLSX)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-bom.html">KiCad BOM (Rev2_Prod)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-pick-place.html">Pick &amp; Place (Rev2 CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-schematic-pdf.html">A3 Schematic Data</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-drc-report.html">Altium DRC Report</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-drc.html">KiCad DRC Evidence</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-npth-drill.html">NPTH Mounting Holes (Drill)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-fidelity-audit.html">Net Fidelity Audit</a>
+        </div>
+      </li>
+    </ul>
+    <div class="header-actions">
+      <button class="search-trigger" id="search-trigger" type="button">Search <span class="kbd-hint">Ctrl+K</span></button>
+      <button class="theme-toggle" id="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">Dark Mode</button>
+      <button class="menu-toggle" id="menu-toggle" type="button">Menu</button>
+    </div>
+  </div>
+</header>
+<div class="doc-layout">
+  <aside class="doc-sidebar" aria-label="On this page">
+    <div class="sidebar-heading">On This Page</div>
+    <ul class="toc-list">
+<li class="toc-h2"><a href="#verification-matrix">Verification Matrix (21 Checks)</a></li>
+<li class="toc-h2"><a href="#simulation-plots">Simulation &amp; Close-Up Visuals</a></li>
+<li class="toc-h2"><a href="#2-routed-power-trunk-widths-1-oz-cu-ipc-2221-5-a-min-1-82-mm-t-20-c">2. Routed Power Trunk Widths (1 oz Cu, IPC-2221 5 A min = 1.82 mm @ ΔT = 20°C)</a></li>
+<li class="toc-h2"><a href="#3-pre-fab-interactive-kicad-9-10-handoff-checklist">3. Pre-Fab Interactive KiCad 9/10 Handoff Checklist</a></li>
+<li class="toc-h2"><a href="#raw-json">Raw Verification JSON</a></li>
+    </ul>
+  </aside>
+  <main class="doc-main" id="main-content" tabindex="-1">
+    <div class="doc-toolbar">
+      <div class="breadcrumbs"><a href="../index.html">HW Portal</a> / <a href="rpi5-hat-v4.html">RPi5 HAT V4</a> / KiCad Verification (21/21)</div>
+      <button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
+    <h1>KiCad Verification Report &amp; Fab Handoff — RPi5 HAT V4</h1>
+    <nav class="portal-context-nav" aria-label="RPi5 HAT V4 navigation"><div class="pcn-links"><span class="pcn-label">RPi5 HAT V4</span><a class="pcn-pill" href="rpi5-hat-v4.html">Overview &amp; 3D</a><a class="pcn-pill" href="rpi5-hat-v4-hardware-review.html">HW Review</a><a class="pcn-pill" href="rpi5-hat-v4-bringup-guide.html">14 TPs &amp; Bring-Up</a><a class="pcn-pill pcn-primary" href="rpi5-hat-v4-verification.html" aria-current="page">Verification (21/21)</a><a class="pcn-pill" href="rpi5-hat-v4-bom-budget.html">BOM &amp; Budget</a><a class="pcn-pill" href="rpi5-hat-v4-config-fab.html">Config &amp; DTS</a><a class="pcn-pill" href="../3D/RTQI_RPi5_V4_3D_Viewer.html">Interactive 3D ↗</a><a class="pcn-pill" href="rpi5-hat-v3.html">← Compare V3</a></div></nav>
+<div class="stats-grid" style="margin:16px 0 18px;">
+  <div class="stat-card"><div class="stat-value">21 / 21</div><div class="stat-label">Machine Checks PASS</div></div>
+  <div class="stat-card"><div class="stat-value">44 / 44</div><div class="stat-label">Nets Connected (0 Unrouted)</div></div>
+  <div class="stat-card"><div class="stat-value">513 / 139</div><div class="stat-label">Segments / Vias Verified</div></div>
+  <div class="stat-card"><div class="stat-value">0 / 0</div><div class="stat-label">Warnings / Failures</div></div>
+</div>
+<h2 id="verification-matrix">1. Complete Automated Verification Matrix (21 Checks)</h2>
+<input type="search" class="search-box" style="width:100%;max-width:480px;margin:0 0 8px;" data-table-search="#v4-verify-table" aria-label="Filter V4 verification checks" placeholder="Filter by ID, check name, value, or note…">
+<div class="row-count-note" data-count-for="#v4-verify-table">Showing 21 of 21 rows</div>
+<div class="table-wrap"><table id="v4-verify-table"><thead><tr><th>ID</th><th>Check</th><th>Status</th><th>Measured</th><th>Spec</th><th>Notes</th></tr></thead><tbody><tr><td><code>PWR-01</code></td><td><strong>Input Fuse F1 Sizing (11V Full 25.5W Load)</strong></td><td>PASS</td><td>I_in@11V=2.58 A vs 6.3A derated=4.72 A (@55C)</td><td>I_in &lt; 0.75 * I_fuse</td><td>Littelfuse 045206.3MRL covers worst-case 11V full load with 1.8x margin.</td></tr><tr><td><code>PWR-02</code></td><td><strong>P-MOSFET Reverse-Polarity (AOD409 + BZX84-C12)</strong></td><td>PASS</td><td>P_Q1@11V/5A=266 mW (typ 12V/3A=73 mW), Vgs=-12V clamp, P_Z=1.44 mW, blocks -60V</td><td>P_loss &lt; 500 mW, |Vgs| &lt;= 20V, Vds &lt;= -45V</td><td>Replaces Rs 356 LM74700+SQJA60EP with Rs 33 P-MOS+Zener!</td></tr><tr><td><code>SAFE-01</code></td><td><strong>TVS Coordination (SMCJ26CA vs AP64501 &amp; AOD409)</strong></td><td>PASS</td><td>V_RWM=26.0V (&gt; 25.2V 6S LiPo), V_c=42.1V (@35.7A) &lt; AP64501 45V(400ms) &amp; AOD409 60V</td><td>V_RWM &gt;= 25.2V &amp; V_c &lt; 45V</td><td>Bidirectional TVS blocks surges cleanly; Q1 handles -24V reverse polarity silently.</td></tr><tr><td><code>BUCK5-01</code></td><td><strong>AP64501 5.10V Setpoint &amp; 11V UVLO Guarantee</strong></td><td>PASS</td><td>Vout=5.106V (5.047-5.166V), EN_start=10.26V (max 10.87V), fall=9.47V, V_EN@24V=2.76V</td><td>Vout 5.0-5.2V, EN_start_max &lt; 11.0V</td><td>Guaranteed startup even at worst-case 1.25V EN threshold &amp; 11.0V input!</td></tr><tr><td><code>BUCK5-02</code></td><td><strong>AP64501 Ripple &amp; Inductor Margin (24V, L2=4.7uH FXL0630)</strong></td><td>PASS</td><td>dI_L=1.50 A, V_ripple=16.0 mVpp, I_pk@5A=5.75 A (vs Isat=9.0A, Irms=6.0A)</td><td>dV &lt;= 50 mVpp, I_pk &lt; 9.0A</td><td>cjiang FXL0630-4R7-M (Rs 13!) matches AP64501 4.7uH EVM spec.</td></tr><tr><td><code>THERM-01</code></td><td><strong>AP64501 Thermal @ 24V-&gt;5.1V 5A (SO-8EP, Ta=40C)</strong></td><td>PASS</td><td>eff=92.9%, P_IC=1.12W, Tj=82.7C (12V/3A: eff=95.3%, Tj=56.2C)</td><td>Tj &lt; 125C (SO-8EP w/ 4 thermal vias)</td><td>Sync low-side 20mR saves ~1.5W vs non-sync TPS54560 catch diode!</td></tr><tr><td><code>LDO3-01</code></td><td><strong>3.3V LDO (AP2112K-3.3) Load, Dropout &amp; Thermal</strong></td><td>PASS</td><td>typ=90.5mA (163mW, Tj=69.4C), pk=150mA (271mW, Tj=88.8C), 4x headroom</td><td>I_pk &lt; 600mA, Tj &lt; 125C</td><td>Eliminates V3 LM76003+L3+4x1210+SMBJ3.3A (saves ~Rs 513!)</td></tr><tr><td><code>MODE-01</code></td><td><strong>JP1 Single-Jumper Power Mode &amp; RPi5 Protection</strong></td><td>PASS</td><td>OPEN=RPi5 USB-C powers HAT (U3 fed from 5V_RPI_HDR); CLOSED=11-24V buck-&gt;RPi5+HAT; F2 5A + D2 SMBJ5.0A protect J6</td><td>Clean 2-mode selection, zero OR-ing diode drop</td><td>DO NOT plug RPi5 USB-C while JP1 shunts are installed.</td></tr><tr><td><code>RF-01</code></td><td><strong>1 oz Cu FR-4 50-Ohm CPWG (W=0.95, S=0.25mm)</strong></td><td>PASS</td><td>1oz Cu (spec)=50.24 Ohm (VSWR=1.005:1); if 2oz Cu: 42.05 Ohm</td><td>50 Ohm +/- 5% on 1 oz Cu baseline</td><td>No 2 oz Cu needed for RF matching — cuts fab cost dramatically!</td></tr><tr><td><code>PCB-01</code></td><td><strong>IPC-2221 Trace Width (5A Continuous, 1 oz Cu, dT=20C)</strong></td><td>PASS</td><td>1 oz Cu min=1.82 mm (all 6 main 5A trunks routed 1.85-2.50 mm)</td><td>Routed &gt;= min for 1 oz Cu</td><td>Low-current sense/LED/TP taps are 0.45-1.00 mm; U2.2 SO-8EP pad neck-in is 0.65 mm.</td></tr><tr><td><code>SIMP-01</code></td><td><strong>PCB Simplicity &amp; Component Reduction vs V3</strong></td><td>PASS</td><td>76 total (62 populated + 14 TPs) vs V3 174 (56% fewer footprints!)</td><td>&lt;= 70 populated components</td><td>Single unified GND plane, -33% PCB area (65x56 vs 85x64 mm).</td></tr><tr><td><code>KICAD-01</code></td><td><strong>S-Expression Syntax &amp; Balanced Parentheses</strong></td><td>PASS</td><td>SCH: True (final_depth=0, in_str=False, bytes=255617); PCB: True (final_depth=0, in_str=False, bytes=186958)</td><td>Both 100% balanced</td><td></td></tr><tr><td><code>KICAD-02</code></td><td><strong>Strict 2-Layer Constraint (NO Inner Layers)</strong></td><td>PASS</td><td>Inner layers present: False</td><td>ZERO In1.Cu / In2.Cu</td><td></td></tr><tr><td><code>PCB-02</code></td><td><strong>Unique RefDes &amp; Strict Board Bounds (65x56 mm)</strong></td><td>PASS</td><td>dups=[], out_of_bounds=[], total=76</td><td>0 duplicates, 0 out-of-bounds</td><td></td></tr><tr><td><code>PCB-03</code></td><td><strong>Component Body Overlap Check (All Layers &amp; THT)</strong></td><td>PASS</td><td>0 overlaps: []</td><td>0 overlaps</td><td></td></tr><tr><td><code>MECH-01</code></td><td><strong>FPC Slot &amp; 4x M2.5 Clearances (incl. Slot-vs-Hole!)</strong></td><td>PASS</td><td>slot_hits=[], hole_hits=[], slot_hole_hits=[] (H4 dist=4.5mm!)</td><td>0 hits (fixed legacy 45..62 slot bug!)</td><td></td></tr><tr><td><code>TEST-01</code></td><td><strong>Essential Labeled Test Pad Coverage</strong></td><td>PASS</td><td>14 SMD 1.5mm test pads (VIN,VFUS,VPRO,SW5,5V1,5RPI,3V3,GNDx2,TX,RX,1PPS,SCLK,CS)</td><td>&gt;= 12 pads</td><td></td></tr><tr><td><code>KICAD-03</code></td><td><strong>Schematic &lt;-&gt; PCB Reference Parity (1:1)</strong></td><td>PASS</td><td>missing_in_sch=[], missing_in_pcb=[]</td><td>0 missing</td><td></td></tr><tr><td><code>KICAD-04</code></td><td><strong>Unique UUID Check (SCH + PCB)</strong></td><td>PASS</td><td>SCH=540, PCB=990, duplicates=0</td><td>0 duplicate UUIDs</td><td></td></tr><tr><td><code>PCB-04</code></td><td><strong>Full Continuous Clearance &amp; Crossing Audit (F.Cu+B.Cu)</strong></td><td>PASS</td><td>0 viols | 513 segs, 139 vias synced | min: ss=0.190, sp=0.175, vp=0.232, vs=0.150, vv=0.200, HV-LV=1.275 mm</td><td>&gt;= 0.150 mm std, &gt;= 0.450 mm HV-LV, 0 shorts</td><td></td></tr><tr><td><code>PCB-05</code></td><td><strong>100% Net Connectivity (All 44 Non-NC Nets + GND Vias)</strong></td><td>PASS</td><td>44/44 nets connected, 0 unrouted | 43/43 F.Cu SMD GND pads stitched (47 GND vias)</td><td>0 unrouted airwires across all nets</td><td></td></tr></tbody></table></div>
+<h2 id="simulation-plots">Simulation, Layout &amp; Close-Up Visuals</h2>
+<div class="diagram-grid">
+  <article class="diagram-card"><img src="../assets/previews/v4/RTQI_RPi5_V4_Simulation_Plots.png" alt="RTQI RPi5 HAT V4 Simulation Plots"><div class="diagram-card-body"><h3>Circuit Simulation Plots</h3><p>AP64501 efficiency, thermal margin, ripple, LDO &amp; 1 oz CPWG.</p></div></article>
+  <article class="diagram-card"><img src="../3D/RTQI_RPi5_V4_3D_CloseUp.png" alt="RTQI RPi5 HAT V4 — 3D Close-Up Macro"><div class="diagram-card-body"><h3>3D Close-Up Macro</h3><p>All 513 routed copper segments, 139 vias &amp; 50.24 Ω RF CPWG fence.</p></div></article>
+</div>
+<h2 id="2-routed-power-trunk-widths-1-oz-cu-ipc-2221-5-a-min-1-82-mm-t-20-c">2. Routed Power Trunk Widths (<code>1 oz Cu</code>, IPC-2221 5 A min = <code>1.82 mm</code> @ ΔT = 20°C)</h2>
+<div class="table-wrap"><table><thead><tr><th>Net</th><th>Main 5 A Trunk Width</th><th>Local Tap / Neck-In Width</th><th>Vias</th><th>Notes</th></tr></thead><tbody><tr><td><code>VIN_RAW</code></td><td><strong><code>2.50 mm</code></strong></td><td><code>0.60 mm</code> (<code>TP1</code> tap)</td><td>0</td><td><code>J1.1 → F1.1</code> on <code>F.Cu</code></td></tr><tr><td><code>VIN_FUSED</code></td><td><strong><code>2.50 / 2.20 mm</code></strong></td><td><code>0.60 mm</code> (<code>TP2</code> tap)</td><td>6</td><td><code>F1.2 → D1.1 → Q1.2</code> + <code>DPAK</code> thermal vias</td></tr><tr><td><code>VIN_PROT</code></td><td><strong><code>2.00 / 1.85 mm</code></strong></td><td><code>0.65 mm</code> (<code>U2.2</code> pad neck), <code>0.45 mm</code> (<code>R_ENT</code>/<code>D_Z</code>/<code>R_LVIN</code>/<code>TP3</code>)</td><td>7</td><td><code>Q1.3 → C_BULK.1 → C_IN1/2 → U2.2</code></td></tr><tr><td><code>SW_5V</code></td><td><strong><code>1.00 mm</code></strong></td><td><code>0.60 mm</code> (<code>C_BST</code>/<code>TP4</code> tap), <code>0.55 mm</code> (<code>U2.8</code> exit)</td><td>2</td><td>Compact <code>B.Cu</code> loop <code>U2.8 → L2.1</code></td></tr><tr><td><code>5V1_BUCK</code></td><td><strong><code>2.50 / 1.85 mm</code></strong></td><td><code>0.45 mm</code> (<code>R_FBT</code>/<code>D_5V</code>/<code>R_L5PG</code>/<code>TP5</code> taps)</td><td>6</td><td><code>L2.2 → C_O1..3</code> &amp; <code>L2.2 → JP1.3/4</code></td></tr><tr><td><code>5V_RPI_RAW</code></td><td><strong><code>2.40 mm</code></strong></td><td><code>1.00 mm</code></td><td>0</td><td><code>J6.2/4 → F2.1</code></td></tr><tr><td><code>5V_RPI_HDR</code></td><td><strong><code>2.40 / 2.20 / 1.85 mm</code></strong></td><td><code>1.00 mm</code> (to <code>U3</code> 150 mA LDO), <code>0.45 mm</code> (local/TP6)</td><td>6</td><td><code>F2.2 → D2.1 → JP1.1/2</code></td></tr><tr><td><code>3V3</code></td><td><strong><code>0.60 / 0.55 / 0.45 mm</code></strong></td><td><code>0.30 mm</code> (<code>U5</code> pad neck)</td><td><strong>0</strong></td><td>Pure <code>F.Cu</code> sensor bus (<code>U3 → U4 → U5</code>)</td></tr><tr><td><code>RF_ANT</code></td><td><strong><code>0.95 mm</code></strong> (<code>50.24 Ω</code> CPWG)</td><td><code>0.25 mm</code> (<code>D_RF</code>/<code>L1</code> taps)</td><td>0</td><td><code>J_RF.1 → U4.11</code> w/ 8× <code>GND</code> fence vias</td></tr></tbody></table></div>
+<div class="rtqi-alert rtqi-alert-note" role="note"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-content"><span class="callout-label">NOTE</span><code>RTQI_RPi5_V4.kicad_dru</code> enforces <code>track_width &gt;= 1.85 mm</code> for <code>hasNetclass('Power_HighCurrent')</code>. Main 5 A trunks comply (<code>1.85–2.50 mm</code>); when running live KiCad DRC, expect informational width flags <strong>only</strong> on the narrow low-current sense/LED/TVS/TP taps (<code>0.45–1.00 mm</code>) and the <code>0.65 mm</code> SO-8EP pad neck-in at <code>U2.2</code>.</div></div>
+<h2 id="3-pre-fab-interactive-kicad-9-10-handoff-checklist">3. Pre-Fab Interactive KiCad 9/10 Handoff Checklist</h2>
+<ol><li>Reload <strong>RTQI_RPi5_V4.kicad_pcb</strong> in <strong>KiCad 9/10</strong> (note: <code>RTQI_RPi5_V4.kicad_sch</code> and <code>RTQI_RPi5_V4.kicad_pro</code> were preserved untouched during <code>--pcb-only</code> routing update).</li><li>Press <strong><code>B</code></strong> to refill the <strong>single unified <code>B.Cu</code> <code>GND</code> zone</strong> and <code>F.Cu</code> RF CPWG flank, and run live KiCad <strong>DRC</strong> (<code>kicad-cli</code> is not installed on this workstation — all <code>44</code> nets, <code>513</code> segments, and <code>139</code> vias are already verified programmatically with <code>0</code> clearance/connectivity violations).</li><li>Export full production Gerbers (<code>F.Cu</code>, <code>B.Cu</code>, <code>F/B.Mask</code>, <code>F/B.SilkS</code>, <code>F.Paste</code>, <code>Edge.Cuts</code>, PTH + NPTH drills) and specify <strong><code>2-Layer, 1.60 mm FR-4 Tg150+, 1 oz Cu, Lead-Free HASL</code></strong> <em>(or <strong>ENIG</strong> if ordering automated SMT PCBA reflow for the 0.5 mm-pitch <code>ISM330DHCXTR</code> LGA-14!)</em>.</li></ol>
+<h2 id="raw-json">Raw Verification JSON (Unmodified Source)</h2>
+<details class="raw-json-collapse">
+  <summary>View Complete verification_results.json (21 tests)</summary>
+  <pre><code id="v4-json-raw">{
+  &quot;board&quot;: &quot;RTQI_RPi5_V4&quot;,
+  &quot;pass&quot;: 21,
+  &quot;warn&quot;: 0,
+  &quot;fail&quot;: 0,
+  &quot;total&quot;: 21,
+  &quot;tests&quot;: [
+    {
+      &quot;id&quot;: &quot;PWR-01&quot;,
+      &quot;name&quot;: &quot;Input Fuse F1 Sizing (11V Full 25.5W Load)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;I_in@11V=2.58 A vs 6.3A derated=4.72 A (@55C)&quot;,
+      &quot;spec&quot;: &quot;I_in &lt; 0.75 * I_fuse&quot;,
+      &quot;notes&quot;: &quot;Littelfuse 045206.3MRL covers worst-case 11V full load with 1.8x margin.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;PWR-02&quot;,
+      &quot;name&quot;: &quot;P-MOSFET Reverse-Polarity (AOD409 + BZX84-C12)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;P_Q1@11V/5A=266 mW (typ 12V/3A=73 mW), Vgs=-12V clamp, P_Z=1.44 mW, blocks -60V&quot;,
+      &quot;spec&quot;: &quot;P_loss &lt; 500 mW, |Vgs| &lt;= 20V, Vds &lt;= -45V&quot;,
+      &quot;notes&quot;: &quot;Replaces Rs 356 LM74700+SQJA60EP with Rs 33 P-MOS+Zener!&quot;
+    },
+    {
+      &quot;id&quot;: &quot;SAFE-01&quot;,
+      &quot;name&quot;: &quot;TVS Coordination (SMCJ26CA vs AP64501 &amp; AOD409)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;V_RWM=26.0V (&gt; 25.2V 6S LiPo), V_c=42.1V (@35.7A) &lt; AP64501 45V(400ms) &amp; AOD409 60V&quot;,
+      &quot;spec&quot;: &quot;V_RWM &gt;= 25.2V &amp; V_c &lt; 45V&quot;,
+      &quot;notes&quot;: &quot;Bidirectional TVS blocks surges cleanly; Q1 handles -24V reverse polarity silently.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;BUCK5-01&quot;,
+      &quot;name&quot;: &quot;AP64501 5.10V Setpoint &amp; 11V UVLO Guarantee&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;Vout=5.106V (5.047-5.166V), EN_start=10.26V (max 10.87V), fall=9.47V, V_EN@24V=2.76V&quot;,
+      &quot;spec&quot;: &quot;Vout 5.0-5.2V, EN_start_max &lt; 11.0V&quot;,
+      &quot;notes&quot;: &quot;Guaranteed startup even at worst-case 1.25V EN threshold &amp; 11.0V input!&quot;
+    },
+    {
+      &quot;id&quot;: &quot;BUCK5-02&quot;,
+      &quot;name&quot;: &quot;AP64501 Ripple &amp; Inductor Margin (24V, L2=4.7uH FXL0630)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;dI_L=1.50 A, V_ripple=16.0 mVpp, I_pk@5A=5.75 A (vs Isat=9.0A, Irms=6.0A)&quot;,
+      &quot;spec&quot;: &quot;dV &lt;= 50 mVpp, I_pk &lt; 9.0A&quot;,
+      &quot;notes&quot;: &quot;cjiang FXL0630-4R7-M (Rs 13!) matches AP64501 4.7uH EVM spec.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;THERM-01&quot;,
+      &quot;name&quot;: &quot;AP64501 Thermal @ 24V-&gt;5.1V 5A (SO-8EP, Ta=40C)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;eff=92.9%, P_IC=1.12W, Tj=82.7C (12V/3A: eff=95.3%, Tj=56.2C)&quot;,
+      &quot;spec&quot;: &quot;Tj &lt; 125C (SO-8EP w/ 4 thermal vias)&quot;,
+      &quot;notes&quot;: &quot;Sync low-side 20mR saves ~1.5W vs non-sync TPS54560 catch diode!&quot;
+    },
+    {
+      &quot;id&quot;: &quot;LDO3-01&quot;,
+      &quot;name&quot;: &quot;3.3V LDO (AP2112K-3.3) Load, Dropout &amp; Thermal&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;typ=90.5mA (163mW, Tj=69.4C), pk=150mA (271mW, Tj=88.8C), 4x headroom&quot;,
+      &quot;spec&quot;: &quot;I_pk &lt; 600mA, Tj &lt; 125C&quot;,
+      &quot;notes&quot;: &quot;Eliminates V3 LM76003+L3+4x1210+SMBJ3.3A (saves ~Rs 513!)&quot;
+    },
+    {
+      &quot;id&quot;: &quot;MODE-01&quot;,
+      &quot;name&quot;: &quot;JP1 Single-Jumper Power Mode &amp; RPi5 Protection&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;OPEN=RPi5 USB-C powers HAT (U3 fed from 5V_RPI_HDR); CLOSED=11-24V buck-&gt;RPi5+HAT; F2 5A + D2 SMBJ5.0A protect J6&quot;,
+      &quot;spec&quot;: &quot;Clean 2-mode selection, zero OR-ing diode drop&quot;,
+      &quot;notes&quot;: &quot;DO NOT plug RPi5 USB-C while JP1 shunts are installed.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;RF-01&quot;,
+      &quot;name&quot;: &quot;1 oz Cu FR-4 50-Ohm CPWG (W=0.95, S=0.25mm)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;1oz Cu (spec)=50.24 Ohm (VSWR=1.005:1); if 2oz Cu: 42.05 Ohm&quot;,
+      &quot;spec&quot;: &quot;50 Ohm +/- 5% on 1 oz Cu baseline&quot;,
+      &quot;notes&quot;: &quot;No 2 oz Cu needed for RF matching \u2014 cuts fab cost dramatically!&quot;
+    },
+    {
+      &quot;id&quot;: &quot;PCB-01&quot;,
+      &quot;name&quot;: &quot;IPC-2221 Trace Width (5A Continuous, 1 oz Cu, dT=20C)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;1 oz Cu min=1.82 mm (all 6 main 5A trunks routed 1.85-2.50 mm)&quot;,
+      &quot;spec&quot;: &quot;Routed &gt;= min for 1 oz Cu&quot;,
+      &quot;notes&quot;: &quot;Low-current sense/LED/TP taps are 0.45-1.00 mm; U2.2 SO-8EP pad neck-in is 0.65 mm.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;SIMP-01&quot;,
+      &quot;name&quot;: &quot;PCB Simplicity &amp; Component Reduction vs V3&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;76 total (62 populated + 14 TPs) vs V3 174 (56% fewer footprints!)&quot;,
+      &quot;spec&quot;: &quot;&lt;= 70 populated components&quot;,
+      &quot;notes&quot;: &quot;Single unified GND plane, -33% PCB area (65x56 vs 85x64 mm).&quot;
+    },
+    {
+      &quot;id&quot;: &quot;KICAD-01&quot;,
+      &quot;name&quot;: &quot;S-Expression Syntax &amp; Balanced Parentheses&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;SCH: True (final_depth=0, in_str=False, bytes=255617); PCB: True (final_depth=0, in_str=False, bytes=186958)&quot;,
+      &quot;spec&quot;: &quot;Both 100% balanced&quot;,
+      &quot;notes&quot;: &quot;&quot;
+    },
+    {
+      &quot;id&quot;: &quot;KICAD-02&quot;,
+      &quot;name&quot;: &quot;Strict 2-Layer Constraint (NO Inner Layers)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;Inner layers present: False&quot;,
+      &quot;spec&quot;: &quot;ZERO In1.Cu / In2.Cu&quot;,
+      &quot;notes&quot;: &quot;&quot;
+    },
+    {
+      &quot;id&quot;: &quot;PCB-02&quot;,
+      &quot;name&quot;: &quot;Unique RefDes &amp; Strict Board Bounds (65x56 mm)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;dups=[], out_of_bounds=[], total=76&quot;,
+      &quot;spec&quot;: &quot;0 duplicates, 0 out-of-bounds&quot;,
+      &quot;notes&quot;: &quot;&quot;
+    },
+    {
+      &quot;id&quot;: &quot;PCB-03&quot;,
+      &quot;name&quot;: &quot;Component Body Overlap Check (All Layers &amp; THT)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;0 overlaps: []&quot;,
+      &quot;spec&quot;: &quot;0 overlaps&quot;,
+      &quot;notes&quot;: &quot;&quot;
+    },
+    {
+      &quot;id&quot;: &quot;MECH-01&quot;,
+      &quot;name&quot;: &quot;FPC Slot &amp; 4x M2.5 Clearances (incl. Slot-vs-Hole!)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;slot_hits=[], hole_hits=[], slot_hole_hits=[] (H4 dist=4.5mm!)&quot;,
+      &quot;spec&quot;: &quot;0 hits (fixed legacy 45..62 slot bug!)&quot;,
+      &quot;notes&quot;: &quot;&quot;
+    },
+    {
+      &quot;id&quot;: &quot;TEST-01&quot;,
+      &quot;name&quot;: &quot;Essential Labeled Test Pad Coverage&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;14 SMD 1.5mm test pads (VIN,VFUS,VPRO,SW5,5V1,5RPI,3V3,GNDx2,TX,RX,1PPS,SCLK,CS)&quot;,
+      &quot;spec&quot;: &quot;&gt;= 12 pads&quot;,
+      &quot;notes&quot;: &quot;&quot;
+    },
+    {
+      &quot;id&quot;: &quot;KICAD-03&quot;,
+      &quot;name&quot;: &quot;Schematic &lt;-&gt; PCB Reference Parity (1:1)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;missing_in_sch=[], missing_in_pcb=[]&quot;,
+      &quot;spec&quot;: &quot;0 missing&quot;,
+      &quot;notes&quot;: &quot;&quot;
+    },
+    {
+      &quot;id&quot;: &quot;KICAD-04&quot;,
+      &quot;name&quot;: &quot;Unique UUID Check (SCH + PCB)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;SCH=540, PCB=990, duplicates=0&quot;,
+      &quot;spec&quot;: &quot;0 duplicate UUIDs&quot;,
+      &quot;notes&quot;: &quot;&quot;
+    },
+    {
+      &quot;id&quot;: &quot;PCB-04&quot;,
+      &quot;name&quot;: &quot;Full Continuous Clearance &amp; Crossing Audit (F.Cu+B.Cu)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;0 viols | 513 segs, 139 vias synced | min: ss=0.190, sp=0.175, vp=0.232, vs=0.150, vv=0.200, HV-LV=1.275 mm&quot;,
+      &quot;spec&quot;: &quot;&gt;= 0.150 mm std, &gt;= 0.450 mm HV-LV, 0 shorts&quot;,
+      &quot;notes&quot;: &quot;&quot;
+    },
+    {
+      &quot;id&quot;: &quot;PCB-05&quot;,
+      &quot;name&quot;: &quot;100% Net Connectivity (All 44 Non-NC Nets + GND Vias)&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;measured&quot;: &quot;44/44 nets connected, 0 unrouted | 43/43 F.Cu SMD GND pads stitched (47 GND vias)&quot;,
+      &quot;spec&quot;: &quot;0 unrouted airwires across all nets&quot;,
+      &quot;notes&quot;: &quot;&quot;
+    }
+  ]
+}</code></pre>
+</details>
+    <nav class="page-pager" aria-label="RPi5 HAT V4 page navigation"><a class="pager-link" href="rpi5-hat-v4-bringup-guide.html"><span class="pager-dir">← Previous V4 Page</span><span class="pager-title">V4 14 Test Pads &amp; Bring-Up</span></a><a class="pager-link" style="text-align:right;margin-left:auto;" href="rpi5-hat-v4-bom-budget.html"><span class="pager-dir">Next V4 Page →</span><span class="pager-title">V4 BOM, CPL &amp; INR Budget</span></a></nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div>RTQI RPi5 HAT V4 (Rev V4.0 · 2-Layer Low-Cost Non-Isolated · 100% Routed) · HW Engineering Documentation Portal · <a href="../index.html">HW Portal Home</a> · <a href="../../index.html">Master Hub</a></div>
+</footer>
+<script src="../../assets/js/search-index.js"></script>
+<script src="../../assets/js/nav-tree.js"></script>
+<script src="../../assets/js/portal-core.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

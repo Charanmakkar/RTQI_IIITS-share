@@ -1,0 +1,177 @@
+{
+  "Header": {
+    "GenerationSoftware": {
+      "Vendor": "KiCad",
+      "Application": "Pcbnew",
+      "Version": "10.0.5"
+    },
+    "CreationDate": "2026-12-17T23:11:22+05:30"
+  },
+  "GeneralSpecs": {
+    "ProjectId": {
+      "Name": "RTQI_Jetson_HAT",
+      "GUID": "52545149-5f4a-4657-9473-6f6e5f484154",
+      "Revision": "rev?"
+    },
+    "Size": {
+      "X": 100.0498,
+      "Y": 79.044
+    },
+    "LayerNumber": 4,
+    "BoardThickness": 1.6354,
+    "Finish": "None"
+  },
+  "DesignRules": [
+    {
+      "Layers": "Outer",
+      "PadToPad": 0.0,
+      "PadToTrack": 0.0,
+      "TrackToTrack": 0.127,
+      "MinLineWidth": 0.1524,
+      "TrackToRegion": 0.127,
+      "RegionToRegion": 0.127
+    },
+    {
+      "Layers": "Inner",
+      "PadToPad": 0.0,
+      "PadToTrack": 0.0,
+      "TrackToTrack": 0.127,
+      "MinLineWidth": 0.2032,
+      "TrackToRegion": 0.127,
+      "RegionToRegion": 0.127
+    }
+  ],
+  "FilesAttributes": [
+    {
+      "Path": "RTQI_Jetson_HAT-Top Layer.gtl",
+      "FileFunction": "Copper,L1,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "RTQI_Jetson_HAT-Mid-Layer 1.g1",
+      "FileFunction": "Copper,L2,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "RTQI_Jetson_HAT-Mid-Layer 2.g2",
+      "FileFunction": "Copper,L3,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "RTQI_Jetson_HAT-Bottom Layer.gbl",
+      "FileFunction": "Copper,L4,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "RTQI_Jetson_HAT-Top Paste.gtp",
+      "FileFunction": "SolderPaste,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "RTQI_Jetson_HAT-Bottom Paste.gbp",
+      "FileFunction": "SolderPaste,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "RTQI_Jetson_HAT-Top Overlay.gto",
+      "FileFunction": "Legend,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "RTQI_Jetson_HAT-Bottom Overlay.gbo",
+      "FileFunction": "Legend,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "RTQI_Jetson_HAT-Top Solder.gts",
+      "FileFunction": "SolderMask,Top",
+      "FilePolarity": "Negative"
+    },
+    {
+      "Path": "RTQI_Jetson_HAT-Bottom Solder.gbs",
+      "FileFunction": "SolderMask,Bot",
+      "FilePolarity": "Negative"
+    },
+    {
+      "Path": "RTQI_Jetson_HAT-Edge_Cuts.gm1",
+      "FileFunction": "Profile",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "RTQI_Jetson_HAT-Mechanical 1.gbr",
+      "FileFunction": "Other,User",
+      "FilePolarity": "Positive"
+    }
+  ],
+  "MaterialStackup": [
+    {
+      "Type": "Legend",
+      "Name": "Top Silk Screen"
+    },
+    {
+      "Type": "SolderPaste",
+      "Name": "Top Solder Paste"
+    },
+    {
+      "Type": "SolderMask",
+      "Thickness": 0.0102,
+      "Material": "Solder Resist",
+      "Name": "Top Solder Mask"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0356,
+      "Name": "Top Layer"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.2032,
+      "Material": "FR-4 (7628)",
+      "Name": "Top Layer/Mid-Layer 1",
+      "Notes": "Type: dielectric layer 1 (from Top Layer to Mid-Layer 1)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0356,
+      "Name": "Mid-Layer 1"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 1.0668,
+      "Material": "FR-4 Core",
+      "Name": "Mid-Layer 1/Mid-Layer 2",
+      "Notes": "Type: dielectric layer 2 (from Mid-Layer 1 to Mid-Layer 2)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0356,
+      "Name": "Mid-Layer 2"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.2032,
+      "Material": "FR-4 (7628)",
+      "Name": "Mid-Layer 2/Bottom Layer",
+      "Notes": "Type: dielectric layer 3 (from Mid-Layer 2 to Bottom Layer)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.0356,
+      "Name": "Bottom Layer"
+    },
+    {
+      "Type": "SolderMask",
+      "Thickness": 0.0102,
+      "Material": "Solder Resist",
+      "Name": "Bottom Solder Mask"
+    },
+    {
+      "Type": "SolderPaste",
+      "Name": "Bottom Solder Paste"
+    },
+    {
+      "Type": "Legend",
+      "Name": "Bottom Silk Screen"
+    }
+  ]
+}

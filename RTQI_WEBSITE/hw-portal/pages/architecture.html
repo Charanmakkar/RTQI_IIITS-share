@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Architecture · RTQI Docs</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="rtqi-master-bridge" aria-label="RTQI Master Hub navigation">
+  <div class="rtqi-master-bridge-inner">
+    <div class="rtqi-bridge-links">
+      <span class="rtqi-bridge-label">RTQI_IIITS Hub</span>
+      <a class="bridge-home" href="../../index.html">← Master Home</a>
+    </div>
+    <div class="rtqi-bridge-links">
+      <a href="../../sw-portal/index.html">SW Portal</a>
+      <a href="../../pages/evaluation.html">RPi 5 vs Jetson</a>
+      <a href="../../pages/rpi5-4gb-plan.html">RPi 5 (4 GB)</a>
+      <a href="../../pages/hardware.html">RPi5_HAT Gallery</a>
+      <a href="../../pages/budget.html">Budget (INR)</a>
+      <a href="../../pages/reports.html">All Docs</a>
+    </div>
+  </div>
+</nav>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">RTQI HW</span>
+      <span>Hardware Portal</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li class="nav-item"><a class="nav-link" href="../index.html">Overview</a></li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Hardware ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5 HAT V4 — Low-Cost (6)</div>
+          <a href="../pages/rpi5-hat-v4.html">V4 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v4-hardware-review.html">V4 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v4-bringup-guide.html">V4 14 Test Pads &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v4-verification.html">V4 KiCad Verification (21/21)</a>
+          <a href="../pages/rpi5-hat-v4-bom-budget.html">V4 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v4-config-fab.html">V4 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">RPi5 HAT V3 — Isolated (6)</div>
+          <a href="../pages/rpi5-hat-v3.html">V3 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v3-hardware-review.html">V3 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v3-bringup-guide.html">V3 60 Test Points &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v3-verification.html">V3 KiCad Verification (23/23)</a>
+          <a href="../pages/rpi5-hat-v3-bom-budget.html">V3 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v3-config-fab.html">V3 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">HW Portal Core (6)</div>
+          <a href="../pages/hardware-discovery.html">Phase 0 Hardware Discovery</a>
+          <a href="../pages/hardware-review.html">Rev2_Prod Hardware Review</a>
+          <a href="../pages/schematic-circuit-analysis.html">Schematic &amp; DNP Analysis</a>
+          <a href="../pages/pcb-mechanical-fit.html">PCB Dimensions &amp; Jetson Fit</a>
+          <a href="../pages/jetson-bringup.html">Jetson Nano B01 Bring-up</a>
+          <a href="../pages/migration.html">Pi to Jetson Migration</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn active" type="button">Architecture ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Portal Architecture (3)</div>
+          <a href="../pages/architecture.html" class="active" aria-current="page">System Architecture</a>
+          <a href="../pages/srs-hrs.html">SRS &amp; HRS Specification</a>
+          <a href="../pages/diagrams.html">Diagrams &amp; Studio Renders</a>
+          <div class="nav-dropdown-group">Full Web Editions (2)</div>
+          <a href="../../pages/docs/planning/pothole-detection-system-engineering-documentation.html">Full Engineering Spec (Web)</a>
+          <a href="../../pages/docs/planning/pothole-detection-system-technical-workbook.html">29-Sheet Workbook (Formula-Eval)</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Delivery ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Execution &amp; Data (3)</div>
+          <a href="../pages/roadmap.html">14-Stage Roadmap &amp; Status</a>
+          <a href="../pages/execution-guide.html">Project Execution Guide</a>
+          <a href="../pages/workbook.html">Technical Workbook (29 Sheets)</a>
+          <div class="nav-dropdown-group">Costing &amp; Planning</div>
+          <a href="../../pages/budget.html">Budget &amp; Costing (INR)</a>
+          <a href="../../pages/planning.html">Planning &amp; Roadmap Summary</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">RPi5 Docs ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5_HAT Engineering (14)</div>
+          <a href="../../pages/docs/hardware/rpi5-hardware-review.html">RPi 5 Hardware Design Review</a>
+          <a href="../../pages/docs/hardware/rpi5-bringup.html">RPi 5 HAT Bring-Up Guide</a>
+          <a href="../../pages/docs/hardware/jetson-to-rpi5-migration.html">Jetson → RPi 5 Migration Matrix</a>
+          <a href="../../pages/docs/hardware/schematic-circuit-analysis.html">Schematic Circuit Analysis &amp; DNP</a>
+          <a href="../../pages/docs/hardware/test-report-and-poc.html">Hardware Test Report &amp; POC</a>
+          <a href="../../pages/docs/hardware/circuit-test-results.html">Circuit Test Results (23/25 · 2 Warn)</a>
+          <a href="../../pages/docs/hardware/final-integrity-report.html">Final Board Integrity (10/10)</a>
+          <a href="../../pages/docs/hardware/build-2layer-report.html">2-Layer PCB Build Report</a>
+          <a href="../../pages/docs/hardware/upgrade-v2-report.html">HAT Design Upgrade v2 Report</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-bom.html">RPi5_HAT Rev1 BOM (98 Rows)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-cpl.html">RPi5_HAT Pick &amp; Place (CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-poc.html">RPi5_HAT Driver POC (Python)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-dts.html">RPi5_HAT Device Tree Overlay</a>
+          <a href="../../pages/docs/hardware/eeprom-settings.html">CAT24C32 EEPROM Settings</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">3D &amp; Archive ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Interactive 3D Viewers (4)</div>
+          <a href="../3D/RTQI_RPi5_V4_3D_Viewer.html">V4 3D Viewer (Low-Cost)</a>
+          <a href="../3D/RTQI_RPi5_V3_3D_Viewer.html">V3 3D Viewer (Isolated)</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">Rev2 Std 3D Viewer</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Rev2 Zoned 3D Viewer</a>
+          <div class="nav-dropdown-group">Jetson HAT Archive (8)</div>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-bom-xlsx.html">Production BOM (Rev2 XLSX)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-bom.html">KiCad BOM (Rev2_Prod)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-pick-place.html">Pick &amp; Place (Rev2 CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-schematic-pdf.html">A3 Schematic Data</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-drc-report.html">Altium DRC Report</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-drc.html">KiCad DRC Evidence</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-npth-drill.html">NPTH Mounting Holes (Drill)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-fidelity-audit.html">Net Fidelity Audit</a>
+        </div>
+      </li>
+    </ul>
+    <div class="header-actions">
+      <button class="search-trigger" id="search-trigger" type="button">Search <span class="kbd-hint">Ctrl+K</span></button>
+      <button class="theme-toggle" id="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">Dark Mode</button>
+      <button class="menu-toggle" id="menu-toggle" type="button">Menu</button>
+    </div>
+  </div>
+</header>
+  <div class="doc-layout">
+<aside class="doc-sidebar">
+  <div class="sidebar-heading">On This Page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#1-five-layer-system-architecture-section-6">1. Five-Layer System Architecture (Section 6)</a></li>
+<li class="toc-h3"><a href="#11-layer-by-layer-architectural-contract">1.1 Layer-by-Layer Architectural Contract</a></li>
+<li class="toc-h2"><a href="#2-technology-decision-matrix-native-vs-docker-evaluation-sections-7-18">2. Technology Decision Matrix &amp; Native vs. Docker Evaluation (Sections 7 &amp; 18)</a></li>
+<li class="toc-h3"><a href="#21-technology-decision-matrix">2.1 Technology Decision Matrix</a></li>
+<li class="toc-h3"><a href="#22-native-vs-docker-evaluation-on-jetson-nano-4-gb-b01-section-18">2.2 Native vs. Docker Evaluation on Jetson Nano 4 GB B01 (Section 18)</a></li>
+<li class="toc-h2"><a href="#3-camera-computer-vision-pipeline-section-8">3. Camera &amp; Computer Vision Pipeline (Section 8)</a></li>
+<li class="toc-h3"><a href="#31-physical-mounting-geometry-vehicle-kinematics">3.1 Physical Mounting Geometry &amp; Vehicle Kinematics</a></li>
+<li class="toc-h3"><a href="#32-edge-cv-pipeline-stages-edgertqi-edgeframe-processorpy">3.2 Edge CV Pipeline Stages (edge/rtqi_edge/frame_processor.py)</a></li>
+<li class="toc-h2"><a href="#4-ai-model-development-association-severity-strategy-section-9">4. AI Model Development, Association &amp; Severity Strategy (Section 9)</a></li>
+<li class="toc-h3"><a href="#41-dataset-preparation-leakage-prevention-edgetoolsprepare-datasetpy">4.1 Dataset Preparation &amp; Leakage Prevention (edge/tools/prepare_dataset.py)</a></li>
+<li class="toc-h3"><a href="#42-model-selection-training-tensorrt-optimization">4.2 Model Selection, Training &amp; TensorRT Optimization</a></li>
+<li class="toc-h3"><a href="#43-two-tier-detection-event-vs-pothole-entity-association-specmd-25">4.3 Two-Tier Detection Event vs. Pothole Entity Association (SPEC.md §2.5)</a></li>
+<li class="toc-h3"><a href="#44-decoupled-severityestimator-edgertqi-edgedetection-validatorpy">4.4 Decoupled SeverityEstimator (edge/rtqi_edge/detection_validator.py)</a></li>
+<li class="toc-h3"><a href="#45-repeatable-model-evaluation-edgetoolsevaluate-modelpy">4.5 Repeatable Model Evaluation (edge/tools/evaluate_model.py)</a></li>
+<li class="toc-h2"><a href="#5-gps-time-synchronization-geolocation-section-10">5. GPS, Time Synchronization &amp; Geolocation (Section 10)</a></li>
+<li class="toc-h2"><a href="#6-evidence-management-privacy-section-11">6. Evidence Management &amp; Privacy (Section 11)</a></li>
+<li class="toc-h2"><a href="#7-edge-15-module-spec-concurrency-offline-first-sync-sections-12-13">7. Edge 15-Module Spec, Concurrency &amp; Offline-First Sync (Sections 12 &amp; 13)</a></li>
+<li class="toc-h3"><a href="#71-modular-structure-edgertqi-edgepy-concurrency-rationale">7.1 Modular Structure (edge/rtqi_edge/*.py) &amp; Concurrency Rationale</a></li>
+<li class="toc-h3"><a href="#72-all-15-edge-modules-edgertqi-edgepy-specmd-4">7.2 All 15 Edge Modules (edge/rtqi_edge/*.py, SPEC.md §4)</a></li>
+<li class="toc-h3"><a href="#73-offline-first-sync-power-loss-recovery-section-13">7.3 Offline-First Sync &amp; Power-Loss Recovery (Section 13)</a></li>
+<li class="toc-h2"><a href="#8-central-server-11-table-database-rest-api-architecture-sections-1416">8. Central Server, 11-Table Database &amp; REST API Architecture (Sections 14–16)</a></li>
+<li class="toc-h3"><a href="#81-server-deployment-comparison-option-a-vs-option-b-section-14">8.1 Server Deployment Comparison: Option A vs. Option B (Section 14)</a></li>
+<li class="toc-h3"><a href="#82-database-architecture-11-tables-specmd-24">8.2 Database Architecture (11 Tables — SPEC.md §2.4)</a></li>
+<li class="toc-h3"><a href="#83-rest-api-summary-apiv1-specmd-26">8.3 REST API Summary (/api/v1/* — SPEC.md §2.6)</a></li>
+<li class="toc-h2"><a href="#9-security-physical-access-threat-model-monitoring-future-expansion-sections-2123">9. Security, Physical-Access Threat Model, Monitoring &amp; Future Expansion (Sections 21–23)</a></li>
+<li class="toc-h3"><a href="#91-security-architecture-4-role-rbac-specmd-262">9.1 Security Architecture &amp; 4-Role RBAC (SPEC.md §2.6.2)</a></li>
+<li class="toc-h3"><a href="#92-practical-physical-access-threat-model-vehicle-deployment">9.2 Practical Physical-Access Threat Model (Vehicle Deployment)</a></li>
+<li class="toc-h3"><a href="#93-system-monitoring-observability-section-22">9.3 System Monitoring &amp; Observability (Section 22)</a></li>
+<li class="toc-h3"><a href="#94-current-scope-vs-future-expansion-section-23">9.4 Current Scope vs. Future Expansion (Section 23)</a></li></ul>
+</aside>
+<main class="doc-main" id="main-content" tabindex="-1">
+  <div class="doc-toolbar"><div class="breadcrumbs"><a href="../index.html">Home</a> / Architecture / System Architecture</div><button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button></div>
+  <h1 id="system-architecture-technical-design-specification-system-architecturemd">System Architecture &amp; Technical Design Specification (<code>SYSTEM_ARCHITECTURE.md</code>)</h1>
+<!-- RTQI_VISUAL_ENHANCEMENT_START -->
+<div class="visual-section">
+  <h2>Architecture Visual Overview</h2>
+  <div class="layer-stack">
+    <div class="layer-row"><div class="layer-name">Layer 1 · Edge Hardware</div><div class="layer-desc">Jetson Nano 4 GB (B01) + RTQI HAT Rev2_Prod (ISM330DHCX IMU, IIS2MDC Mag, RV-3028 RTC, NEO-F10N GNSS, 15V PD / 3S Buck) + Road Camera.</div></div>
+    <div class="layer-row"><div class="layer-name">Layer 2 · Edge Software</div><div class="layer-desc">Python 3.6.9 pipeline: CameraManager, TensorRT/ONNX inference, ByteTrack/IoU tracker, NMEA+1PPS time sync, SQLite WAL outbox.</div></div>
+    <div class="layer-row"><div class="layer-name">Layer 3 · Transport &amp; Sync</div><div class="layer-desc">HTTPS + Bearer Device Key, idempotent batch upload, exponential backoff retry, SHA-256 evidence integrity verification.</div></div>
+    <div class="layer-row"><div class="layer-name">Layer 4 · Server &amp; PostGIS</div><div class="layer-desc">FastAPI REST API (/api/v1/*), 11-table PostgreSQL + PostGIS spatial database, Alembic migrations, 4-role RBAC &amp; audit logs.</div></div>
+    <div class="layer-row"><div class="layer-name">Layer 5 · GIS Dashboard</div><div class="layer-desc">Leaflet interactive pothole map, Chart.js severity/trend analytics, device fleet monitor, and multi-format export center.</div></div>
+  </div>
+  <figure class="figure-embed">
+  <img src="../assets/diagrams/01_overall_system_architecture.png" alt="Figure 1 · Overall System Architecture">
+  <figcaption class="figure-caption">
+    <span><strong>Figure 1 · Overall System Architecture</strong> — 5-layer end-to-end architecture from vehicle edge to municipal server.</span>
+    <span>Click image to zoom</span>
+  </figcaption>
+</figure>
+  <div class="chart-grid">
+    <div class="chart-card">
+      <figure class="figure-embed">
+  <img src="../assets/diagrams/04_software_module_diagram.png" alt="Figure 4 · Software Module Diagram">
+  <figcaption class="figure-caption">
+    <span><strong>Figure 4 · Software Module Diagram</strong> — Edge, Server, and Dashboard module boundaries.</span>
+    <span>Click image to zoom</span>
+  </figcaption>
+</figure>
+    </div>
+    <div class="chart-card">
+      <figure class="figure-embed">
+  <img src="../assets/diagrams/05_data_flow_diagram.png" alt="Figure 5 · Data Flow Diagram">
+  <figcaption class="figure-caption">
+    <span><strong>Figure 5 · Data Flow Diagram</strong> — Frame capture to PostGIS spatial clustering.</span>
+    <span>Click image to zoom</span>
+  </figcaption>
+</figure>
+    </div>
+    <div class="chart-card">
+      <figure class="figure-embed">
+  <img src="../assets/diagrams/06_database_er_diagram.png" alt="Figure 6 · Database ER Diagram">
+  <figcaption class="figure-caption">
+    <span><strong>Figure 6 · Database ER Diagram</strong> — 11 server tables + 4 edge SQLite tables.</span>
+    <span>Click image to zoom</span>
+  </figcaption>
+</figure>
+    </div>
+    <div class="chart-card">
+      <figure class="figure-embed">
+  <img src="../assets/diagrams/07_deployment_architecture.png" alt="Figure 7 · Deployment Architecture">
+  <figcaption class="figure-caption">
+    <span><strong>Figure 7 · Deployment Architecture</strong> — Vehicle systemd units & server topology.</span>
+    <span>Click image to zoom</span>
+  </figcaption>
+</figure>
+    </div>
+  </div>
+  <figure class="figure-embed">
+  <img src="../assets/diagrams/08_sequence_diagram.png" alt="Figure 8 · End-to-End Runtime Sequence">
+  <figcaption class="figure-caption">
+    <span><strong>Figure 8 · End-to-End Runtime Sequence</strong> — Detection, offline buffering, idempotent sync, and dashboard query.</span>
+    <span>Click image to zoom</span>
+  </figcaption>
+</figure>
+</div>
+<!-- RTQI_VISUAL_ENHANCEMENT_END -->
+
+<p><strong>Project:</strong> AI-Powered Pothole Detection, Geo-Tagging &amp; Monitoring System (<code>RTQI_pcb</code>) <strong>Scope:</strong> Sections 6–16, 18 (Native vs Docker), 21, 22 &amp; 23 of <code>Planning/plan-prompt.md</code> <strong>Canonical Contracts:</strong> Synchronized with <code>SPEC.md</code> (<code>edge/</code>, <code>server/</code>, <code>dashboard/</code>)</p>
+<hr>
+<h2 id="1-five-layer-system-architecture-section-6">1. Five-Layer System Architecture (Section 6)</h2>
+<pre><code class="language-mermaid">flowchart TB
+    subgraph LayerA[&quot;Layer A: Hardware &amp; Edge Compute&quot;]
+        CAM[&quot;Road Camera (UVC/CSI) [UNVERIFIED]&quot;]
+        HAT[&quot;RTQI HAT Rev2_Prod (U1 NEO-F10N, U2/U3 IMU/Mag, U4 DS3231)&quot;]
+        PSU[&quot;Power (J3 XT30 &gt;11.4V / J4 15V PD / J25 5V4A)&quot;]
+        JET[&quot;NVIDIA Jetson Nano 4GB B01 (JetPack 4.6.6 / Python 3.6.9)&quot;]
+        CAM --&gt; JET
+        HAT &lt;--&gt;|&quot;J6↔J41 (I2C1/SPI0/UART2/1PPS)&quot;| JET
+        PSU --&gt; JET
+        PSU --&gt; HAT
+    end
+
+    subgraph LayerB[&quot;Layer B: Edge Application (edge/)&quot;]
+        CM[&quot;CameraManager + FrameProcessor&quot;] --&gt; AI[&quot;AIInferenceEngine (TRT/ONNX/Mock)&quot;]
+        AI --&gt; TRK[&quot;DetectionTracker + Validator + SeverityEstimator&quot;]
+        HAT --&gt;|&quot;NMEA/1PPS/RTC/IMU&quot;| GPS[&quot;GPSManager + TimeSync + HATSensors&quot;]
+        TRK --&gt; EVT[&quot;EventManager + EvidenceManager&quot;]
+        GPS --&gt; EVT
+        EVT --&gt; DB_E[&quot;LocalDatabaseManager (SQLite WAL)&quot;]
+        DB_E --&gt; UQ[&quot;UploadQueueManager + ServerClient&quot;]
+        HM[&quot;DeviceHealthMonitor + Logging + Config&quot;] --&gt; UQ
+    end
+
+    subgraph LayerC[&quot;Layer C: Central Local Server (server/)&quot;]
+        NGX[&quot;Nginx Reverse Proxy (HTTPS TLS 1.2+)&quot;] --&gt; API[&quot;FastAPI REST API (/api/v1/*)&quot;]
+        API --&gt; AUTH[&quot;JWT + Device Key Auth + 4-Role RBAC + Rate Limiter&quot;]
+        API --&gt; ASSOC[&quot;AssociationService + PotholeCode + Auto ModelReg&quot;]
+        API --&gt; STR[&quot;Evidence Storage (EVIDENCE_STORAGE_ROOT)&quot;]
+        API --&gt; PG[&quot;PostgreSQL 15+ (Prod) / SQLite (Dev) — 11 Tables&quot;]
+        API --&gt; EXP[&quot;Analytics &amp; Export Service (CSV/XLSX/PDF/ZIP)&quot;]
+    end
+
+    subgraph LayerD[&quot;Layer D: Web Dashboard (dashboard/)&quot;]
+        UI[&quot;HTML5/CSS3/ES6 SPA (No Build Step)&quot;]
+        MAP[&quot;Leaflet 1.9.4 + MarkerCluster + Heatmap + Unlocated Panel&quot;]
+        CHT[&quot;Chart.js 4.4.4 Analytics + Bearer-Blob Evidence Viewer&quot;]
+        UI --&gt; MAP
+        UI --&gt; CHT
+    end
+
+    subgraph LayerE[&quot;Layer E: Administration &amp; Maintenance&quot;]
+        MON[&quot;Fleet Health &amp; Offline Detection (&gt;120s)&quot;]
+        AUD[&quot;System_Audit_Logs &amp; Status History&quot;]
+        BKP[&quot;Encrypted Backups (backup_db.sh: openssl aes-256-cbc .tar.gz.enc)&quot;]
+        UPD[&quot;OTA/Manual Software &amp; Model Rollout&quot;]
+    end
+
+    UQ --&gt;|&quot;HTTPS REST + Idempotency Keys&quot;| NGX
+    NGX &lt;--&gt;|&quot;JWT Bearer + JSON/Blob&quot;| UI
+    LayerC --&gt; LayerE</code></pre>
+<h3 id="11-layer-by-layer-architectural-contract">1.1 Layer-by-Layer Architectural Contract</h3>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Responsibility</th><th>Inputs</th><th>Outputs</th><th>Communication</th><th>Dependencies</th><th>Failure Scenarios</th><th>Recovery Mechanism</th></tr></thead><tbody><tr><td><strong>A: Hardware &amp; Edge Compute</strong></td><td>Acquire optical road frames, L1/L5 GNSS + 1PPS, 9-axis IMU/mag, battery-backed UTC, and execute GPU/CPU workloads on Jetson Nano B01.</td><td>Road scene light, L1/L5 RF signals, vehicle vibration, 12–24 V / 15 V PD / 5 V power.</td><td>Raw video frames, NMEA UART (<code>38400 8N1</code>), 1PPS edges, SPI0 motion, I²C1 RTC.</td><td>USB 3.0 / MIPI CSI-2, <code>J6</code>↔<code>J41</code> (3.3 V UART2, SPI0, I²C1, GPIO), <code>J1</code> RF.</td><td>Clean power (<code>≥4.75 V</code> Jetson; <code>&gt;11.4 V</code> HAT), open-sky GNSS, <code>Jetson-IO</code> SPI0, <code>nvgetty</code> off.</td><td>Camera unplug, GNSS tunnel loss, 3S battery sag <code>&lt;11.4 V</code>, thermal throttling, sudden ignition cut.</td><td>Hardware TVS/fuses/ideal diodes; <code>DS3231</code> CR2032 time hold; <code>systemd</code> auto-start on power restore; active cooling.</td></tr><tr><td><strong>B: Edge Application</strong></td><td>Real-time preprocessing, detection, tracking, severity estimation, UTC/GNSS alignment, immutable evidence capture, SQLite WAL outbox, resilient sync, telemetry.</td><td>Video frames, NMEA stream, RTC/1PPS, IMU bursts, YAML/env config.</td><td><code>Detection_Events</code>, <code>original</code>/<code>annotated</code>/<code>thumbnail</code> JPEGs + SHA-256, <code>GPS_Observations</code>, heartbeats.</td><td>In-process queues &amp; SQLite <code>WAL</code>; outbound HTTPS JSON + <code>multipart/form-data</code> with <code>X-Device-ID</code>/<code>X-Device-Key</code>.</td><td>Python 3.6.9+, OpenCV/GStreamer, TensorRT/ONNX, <code>spidev</code>, <code>smbus2</code>, <code>pyserial</code>, SQLite3.</td><td>Network outage, server downtime, disk full, corrupt frame, process crash mid-upload.</td><td>Store-and-forward SQLite WAL; exponential backoff; startup <code>uploading</code>→<code>retry_scheduled</code> reclaim; FIFO pruning of <code>completed</code> images only.</td></tr><tr><td><strong>C: Central Local Server</strong></td><td>Authenticate devices &amp; users, validate &amp; deduplicate events/evidence, associate detections into unique <code>Pothole_Entities</code>, manage RBAC workflow, serve analytics &amp; exports.</td><td>Device REST payloads, multipart images, user JWT requests.</td><td>JSON responses, OpenAPI spec, CSV/XLSX/PDF/ZIP exports, streamed images.</td><td>HTTPS via Nginx (<code>TCP 443</code> → Uvicorn <code>127.0.0.1:8000</code>); SQLAlchemy ORM to DB; POSIX filesystem.</td><td>Python 3.10+, FastAPI, PostgreSQL 15+ (or SQLite dev), Alembic, Pillow, ReportLab, OpenPyXL.</td><td>DB transient lock/restart, duplicate retries, invalid/malicious upload, storage full, brute-force login.</td><td>Idempotency keys (<code>200 duplicate_ignored</code>), concurrent <code>pothole_code</code> retry loop, magic-byte/size/path guards, rate limiting, <code>systemd</code> restart.</td></tr><tr><td><strong>D: Web Application</strong></td><td>GIS map visualization, unlocated pothole queue, Bearer-blob evidence inspection, verification/merge/split/maintenance workflows, analytics &amp; exports.</td><td>User credentials, REST JSON + image blobs, OSM tiles (with offline canvas fallback).</td><td>Interactive map, KPI cards, Chart.js plots, status/merge/split mutations, downloaded reports.</td><td><code>fetch()</code> + <code>Authorization: Bearer &lt;JWT&gt;</code> → <code>URL.createObjectURL(blob)</code> (no query-string JWT).</td><td>Modern browser (ES6), Leaflet <code>1.9.4</code>, MarkerCluster, Leaflet.heat, Chart.js <code>4.4.4</code>.</td><td>OSM tile server offline, expired JWT, large dataset render lag, accidental double-submit.</td><td>Offline canvas map fallback, auto redirect to login on <code>401</code>, server-side pagination/bbox filtering, marker clustering.</td></tr><tr><td><strong>E: Administration &amp; Maintenance</strong></td><td>Fleet monitoring, offline alerting, RBAC user/device lifecycle, auditability, encrypted backups, version tracking.</td><td><code>Device_Health_Logs</code>, <code>System_Audit_Logs</code>, DB/image snapshots.</td><td>Offline alerts (<code>&gt;120 s</code>), audit trails, <code>.tar.gz.enc</code> + <code>.sha256</code> backups, rollout checklists.</td><td>Admin APIs, <code>systemd</code>/cron timers, <code>server/scripts/backup_db.sh</code> (<code>pg_dump</code>/<code>sqlite3</code> + <code>tar</code> + <code>openssl enc -aes-256-cbc -salt -pbkdf2</code>).</td><td><code>systemd</code>, cron/timers, <code>pg_dump</code>, <code>openssl</code>, off-host backup target.</td><td>Silent SD/disk wear, clock drift, unverified model drift, credential leak.</td><td>Scheduled SMART/storage checks, DS3231+NTP+PPS audit, <code>Model_Versions</code> tracking, key rotation.</td></tr></tbody></table></div>
+<hr>
+<h2 id="2-technology-decision-matrix-native-vs-docker-evaluation-sections-7-18">2. Technology Decision Matrix &amp; Native vs. Docker Evaluation (Sections 7 &amp; 18)</h2>
+<h3 id="21-technology-decision-matrix">2.1 Technology Decision Matrix</h3>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>Options Evaluated</th><th>Selected Technology</th><th>Reason</th><th>Version / Target</th><th>Mandatory / Optional</th></tr></thead><tbody><tr><td><strong>Edge Language</strong></td><td>Python 3.6.9, C++, Rust</td><td><strong>Python 3.6.9+</strong> (with native CUDA/TRT/OpenCV C++ bindings)</td><td>Stock JetPack 4.6.6 ships Python 3.6.9; rapid modularity across 15 services while TensorRT/GStreamer/OpenCV run in native C++/CUDA.</td><td>Python <code>3.6.9</code> (Edge)</td><td><strong>Mandatory</strong></td></tr><tr><td><strong>Vision &amp; Capture</strong></td><td>OpenCV+GStreamer, DeepStream, V4L2 C++</td><td>**OpenCV (<code>cv2</code>) + GStreamer** (with synthetic/mock adapter)</td><td>Directly supports USB UVC (<code>/dev/video*</code>) and Jetson CSI (<code>nvarguscamerasrc</code>) on JetPack without locking into DeepStream XML graphs.</td><td>OpenCV <code>4.1.1+</code></td><td><strong>Mandatory</strong></td></tr><tr><td><strong>AI Runtime (Edge)</strong></td><td>PyTorch, Ultralytics, ONNX Runtime, TensorRT, OpenCV DNN</td><td><strong>TensorRT (prod) / ONNX Runtime (portable) / Mock (CI)</strong></td><td>PyTorch/Ultralytics are heavy for 4 GB Nano runtime; exporting YOLOv8n/YOLO11n to ONNX → TensorRT FP16 maximizes Maxwell GPU FPS.</td><td>ONNX opset <code>12</code>; TRT <code>8.2.x</code></td><td><strong>Mandatory</strong> (<code>mock</code> for dev)</td></tr><tr><td><strong>Edge Local DB</strong></td><td>SQLite (WAL), TinyDB, JSON files, LevelDB</td><td>**SQLite 3 (<code>WAL</code> mode)**</td><td>Embedded ACID relational store (not &quot;MySQL Lite&quot;); zero daemon overhead, crash-safe atomic transactions, ideal for offline outbox.</td><td>SQLite <code>3.22+</code></td><td><strong>Mandatory</strong></td></tr><tr><td><strong>Edge Packaging</strong></td><td>Native <code>systemd</code> + venv, Docker (<code>nvidia-docker</code>)</td><td>**Native <code>systemd</code> + Python environment**</td><td>Avoids container overlay/RAM overhead on 4 GB Jetson Nano and simplifies <code>Jetson-IO</code> SPI/I²C/UART/GPIO/CSI device passthrough.</td><td><code>systemd</code> + <code>venv</code></td><td><strong>Mandatory</strong></td></tr><tr><td><strong>Backend API</strong></td><td>FastAPI, Flask, Django, Node.js</td><td><strong>Python FastAPI + Uvicorn</strong></td><td>Async-capable, automatic OpenAPI (<code>openapi.json</code>), strict Pydantic v2 validation, unified Python stack for CV/exports.</td><td>FastAPI <code>&gt;=0.100</code>, Pydantic <code>&gt;=2.0</code></td><td><strong>Mandatory</strong></td></tr><tr><td><strong>Server DB</strong></td><td>PostgreSQL, MySQL, SQLite</td><td><strong>PostgreSQL 15+ (Prod) / SQLite (Dev/Test)</strong> via SQLAlchemy 2 + Alembic</td><td>Superior geospatial indexing, concurrency, transactional integrity, and JSON/timestamp handling vs MySQL; SQLite keeps CI zero-setup.</td><td>PostgreSQL <code>15+</code>, SQLAlchemy <code>&gt;=2.0</code></td><td><strong>Mandatory</strong></td></tr><tr><td><strong>Web Frontend</strong></td><td>React+Vite+npm, Vue, Vanilla HTML/CSS/ES6 + Leaflet + Chart.js</td><td>**Vanilla HTML5/CSS3/ES6 + Leaflet <code>1.9.4</code> + Chart.js <code>4.4.4</code>**</td><td>Zero Node/npm build toolchain required; fast static serving directly from FastAPI <code>/</code>; lightweight and maintainable.</td><td>Leaflet <code>1.9.4</code>, Chart.js <code>4.4.4</code></td><td><strong>Mandatory</strong></td></tr><tr><td><strong>Reverse Proxy &amp; TLS</strong></td><td>Nginx, Caddy, Traefik</td><td><strong>Nginx</strong></td><td>Mature TLS 1.2/1.3 termination, <code>client_max_body_size</code> enforcement for 10 MiB evidence uploads, static caching, security headers.</td><td>Nginx <code>1.18+</code></td><td><strong>Mandatory (Prod)</strong></td></tr><tr><td><strong>Transport Protocol</strong></td><td>REST/HTTPS, MQTT, gRPC</td><td><strong>REST over HTTPS</strong> (with batch endpoints)</td><td>Request/response ACKs cleanly drive edge SQLite <code>event_synced</code> → <code>completed</code> state machine and multipart binary SHA-256 uploads.</td><td>HTTP/1.1 / HTTP/2 over TLS</td><td><strong>Mandatory</strong></td></tr></tbody></table></div>
+<h3 id="22-native-vs-docker-evaluation-on-jetson-nano-4-gb-b01-section-18">2.2 Native vs. Docker Evaluation on Jetson Nano 4 GB B01 (Section 18)</h3>
+<div class="table-wrap"><table><thead><tr><th>Criterion</th><th>Native Installation (<code>systemd</code> + <code>venv</code>) — <strong>SELECTED</strong></th><th>Docker (<code>nvidia-l4t</code> container)</th></tr></thead><tbody><tr><td><strong>RAM Footprint (4 GB total)</strong></td><td>~0 MB container daemon overhead; leaves maximum memory for TensorRT FP16 engine + OpenCV frame buffers.</td><td><code>dockerd</code> + <code>containerd</code> + overlayfs consume ~150–300 MB RAM continuously.</td></tr><tr><td><strong>Hardware Device Access</strong></td><td>Direct access to <code>/dev/spidev0.0</code>, <code>/dev/i2c-1</code>, <code>/dev/ttyTHS1</code>, <code>/dev/pps0</code>, <code>Jetson.GPIO</code>, <code>nvarguscamerasrc</code>, <code>tegrastats</code>.</td><td>Requires <code>--privileged</code> or brittle <code>--device</code> / cgroup / <code>nvargus-daemon</code> socket bind-mounts.</td></tr><tr><td><strong>JetPack 4.6.6 Compatibility</strong></td><td>Uses stock L4T R32.7.6 CUDA/TensorRT/OpenCV directly; no L4T base-image tag mismatch on EOL JetPack 4.</td><td>NVIDIA L4T base images are tied to exact L4T minor revisions; rebuilding TensorRT/PyCUDA inside ARM64 containers is slow on Nano.</td></tr><tr><td><strong>Operational Simplicity</strong></td><td>Single <code>install_jetson.sh</code> + <code>rtqi-edge.service</code> (<code>Restart=always</code>).</td><td>Adds container runtime debugging overhead in field vehicles.</td></tr></tbody></table></div>
+<p><strong>Recommendation:</strong> Use **Native <code>systemd</code> deployment on Jetson<strong> by default. On the </strong>Central Local Server** (Option A mini-PC with ≥8 GB RAM), native <code>systemd</code> (PostgreSQL + Uvicorn + Nginx) is primary, while Docker Compose remains an optional clean alternative if the operator prefers containerized server hosting.</p>
+<hr>
+<h2 id="3-camera-computer-vision-pipeline-section-8">3. Camera &amp; Computer Vision Pipeline (Section 8)</h2>
+<h3 id="31-physical-mounting-geometry-vehicle-kinematics">3.1 Physical Mounting Geometry &amp; Vehicle Kinematics</h3>
+<p>Because camera model and mounting dimensions are currently <strong>UNVERIFIED / MISSING</strong>, <code>FrameProcessor</code> parameterizes all geometry rather than hardcoding optics:</p>
+<ul>
+<li><strong>Recommended Mounting Position:</strong> Windshield interior (top-center behind rearview mirror, protected from weather) OR rigid exterior hood/bumper bracket angled downward <code>20°–35°</code> below horizontal, viewing the road surface <code>3 m – 12 m</code> ahead of the front axle.</li>
+<li><strong>Speed vs. Exposure &amp; Blur:</strong> At <code>60 km/h</code> (<code>16.7 m/s</code>), an exposure of <code>10 ms</code> smears road features by <code>16.7 cm</code>, causing false negatives or missed texture. Target shutter exposure **<code>≤1–2 ms</code>** (≤1.7–3.3 cm blur at 60 km/h) with global shutter preferred (or high-framerate rolling shutter ≥30–60 FPS under daylight).</li>
+<li><strong>Height, Angle &amp; Resolution Trade-off:</strong> At <code>1.4 m</code> camera height, <code>25°</code> downward pitch, and <code>70°</code> horizontal FOV at <code>1280×720</code> (<code>720p</code>) or <code>1920×1080</code> (<code>1080p</code>), a <code>30 cm</code> pothole <code>6 m</code> ahead spans ~45–80 px horizontally—sufficient for <code>640×640</code> letterboxed YOLO detection while keeping USB/CSI bandwidth sustainable on Jetson Nano.</li>
+<li><strong>Single vs. Multi-Camera Evaluation:</strong> A <strong>single forward-facing camera</strong> is sufficient for v1 lane-width road inspection and avoids saturating the Jetson Nano&#x27;s 4 GB RAM and single Maxwell GPU. Multi-camera support (<code>camera_id</code> in schemas and APIs) is built into the data contract for future multi-lane or stereo-depth expansion.</li>
+</ul>
+<h3 id="32-edge-cv-pipeline-stages-edgertqi-edgeframe-processorpy">3.2 Edge CV Pipeline Stages (<code>edge/rtqi_edge/frame_processor.py</code>)</h3>
+<ol>
+<li><strong>Capture &amp; Buffering:</strong> Bounded ring/latest-frame queue (<code>max_queue_size=2</code>) drops stale frames rather than accumulating multi-second pipeline lag.</li>
+<li><strong>Optional Undistortion:</strong> Applied via <code>cv2.undistort()</code> only when <code>camera_matrix_k</code> and <code>dist_coeffs</code> are provided (<code>null</code> by default until calibration).</li>
+<li><strong>ROI Cropping:</strong> Optional normalized polygon/rect <code>[x1, y1, x2, y2]</code> masks out vehicle hood, sky, and dashboards (reducing false positives and inference clutter).</li>
+<li><strong>Letterbox Resize:</strong> Aspect-ratio-preserving resize + <code>(114, 114, 114)</code> padding to <code>640×640</code>, outputting exact <code>scale_ratio</code> and <code>pad_xy</code> for mapping detections back to raw coordinates.</li>
+<li><strong>Low-Light &amp; Blur Quality:</strong> Optional CLAHE on L-channel (<code>enable_clahe</code>, default <code>False</code>) and Laplacian variance <code>blur_score</code> (<code>&lt; 50.0</code> flags <code>is_blurry</code>). Original raw frames remain completely untouched for <code>EvidenceManager</code>.</li>
+</ol>
+<hr>
+<h2 id="4-ai-model-development-association-severity-strategy-section-9">4. AI Model Development, Association &amp; Severity Strategy (Section 9)</h2>
+<h3 id="41-dataset-preparation-leakage-prevention-edgetoolsprepare-datasetpy">4.1 Dataset Preparation &amp; Leakage Prevention (<code>edge/tools/prepare_dataset.py</code>)</h3>
+<ul>
+<li>Combine public benchmarks (e.g., RDD2022, Kaggle/Roboflow pothole corpora) with local road video recordings.</li>
+<li><strong>Temporal Data Leakage Prevention:</strong> Video frames extracted from the same drive/sequence MUST be grouped by <code>recording_id</code>/<code>sequence_id</code> before splitting into Train (<code>70%</code>) / Val (<code>15%</code>) / Test (<code>15%</code>). Random frame-level splitting is forbidden because near-identical consecutive frames inflate validation mAP.</li>
+<li>Augmentations: brightness/contrast, motion blur, rain streaks, horizontal flip, mosaic (during training only; never distort aspect ratios unrecoverably).</li>
+</ul>
+<h3 id="42-model-selection-training-tensorrt-optimization">4.2 Model Selection, Training &amp; TensorRT Optimization</h3>
+<ul>
+<li><strong>Candidate Comparison:</strong> <code>YOLOv8n</code> / <code>YOLO11n</code> (<code>~3.2M</code> params, <code>~640×640</code>) vs <code>YOLOv5n</code> vs heavier <code>YOLOv8s</code>/<code>Faster R-CNN</code>. <strong>Selected:</strong> <code>YOLOv8n</code> / <code>YOLO11n</code> trained on workstation GPU (<code>edge/tools/train_model.py</code>), exported to ONNX <code>opset=12</code> (<code>edge/tools/export_onnx.py</code>), and compiled on-device via <code>trtexec --fp16</code> into a Jetson-specific <code>.engine</code> file.</li>
+<li><strong>Model Registry &amp; Manifest:</strong> <code>edge/models/model_manifest.yaml</code> tracks <code>version_tag</code>, <code>architecture</code>, <code>input_size</code>, <code>classes</code>, <code>sha256</code>, and <code>calibration_status</code>. Unknown <code>model_version_tag</code> strings arriving at the server are auto-registered in <code>model_versions</code>.</li>
+</ul>
+<h3 id="43-two-tier-detection-event-vs-pothole-entity-association-specmd-25">4.3 Two-Tier Detection Event vs. Pothole Entity Association (<code>SPEC.md</code> §2.5)</h3>
+<ol>
+<li>**Tier 1 — Edge Tracker (<code>edge/rtqi_edge/detection_tracker.py</code>):** Uses IoU + centroid distance matching across frames. Requires <code>min_consecutive_frames</code> (default <code>3</code>) before promoting a track to <code>confirmed</code>, then enforces <code>cooldown_seconds</code> (<code>5.0 s</code>) so one pass over a pothole yields **1 confirmed <code>Detection_Event</code>** (subsequent frames marked <code>duplicate_suppressed</code>).</li>
+<li>**Tier 2 — Server Entity Association (<code>server/app/services/association.py</code>):**</li>
+</ol>
+<ul>
+<li>Queries active (<code>merged_into_id IS NULL</code>) <code>Pothole_Entities</code> within <code>ASSOCIATION_RADIUS_M</code> (<code>8.0 m</code> Haversine).</li>
+<li><strong>Anti-Over-Merging Rule:</strong> Never merge solely on distance! Reject association if <code>detection_class</code> differs, GPS <code>location_accuracy_m</code> exceeds threshold, OR if two **distinct <code>track_id</code>s** from the same <code>device_id</code> appear within a short simultaneous pass window (<code>±10 s</code>), preserving side-by-side potholes as separate entities.</li>
+<li>Events with <code>gps_fix_status = &#x27;unavailable&#x27;</code> create an unlocated <code>Pothole_Entity</code> (<code>latitude=None, longitude=None</code>) for manual review/merge later.</li>
+</ul>
+<h3 id="44-decoupled-severityestimator-edgertqi-edgedetection-validatorpy">4.4 Decoupled <code>SeverityEstimator</code> (<code>edge/rtqi_edge/detection_validator.py</code>)</h3>
+<p>Model <code>confidence</code> measures <em>classifier certainty</em>, not physical road hazard! Severity is estimated independently:</p>
+<ul>
+<li>**Calibrated Mode (<code>severity_basis = &quot;calibrated_area&quot;</code> or <code>&quot;sensor_fused&quot;</code>):** When road-plane homography <code>H_road_plane</code> is calibrated, project bbox base/footprint to metric area (<code>m²</code>) and optionally fuse <code>imu_accel_z_peak_g</code>.</li>
+<li>**Uncalibrated Default (<code>severity_basis = &quot;uncalibrated_visual&quot;</code>):** Uses ROI-normalized perspective-weighted bbox footprint + internal contrast/edge-density texture score—explicitly labeled <code>uncalibrated_visual</code> so operators never mistake it for measured physical depth (<code>verified_physical_severity</code>).</li>
+</ul>
+<h3 id="45-repeatable-model-evaluation-edgetoolsevaluate-modelpy">4.5 Repeatable Model Evaluation (<code>edge/tools/evaluate_model.py</code>)</h3>
+<p>Computes <code>Precision</code>, <code>Recall</code>, <code>F1</code>, <code>mAP@50</code>, <code>mAP@50:95</code>, confusion matrix, FP/FN counts, FPS, and mean/p95 inference latency in milliseconds from deterministic prediction vs ground-truth JSON/YOLO sets.</p>
+<hr>
+<h2 id="5-gps-time-synchronization-geolocation-section-10">5. GPS, Time Synchronization &amp; Geolocation (Section 10)</h2>
+<ul>
+<li><strong>Interface:</strong> <code>U1</code> (<code>NEO-F10N-01B</code>) on <code>/dev/ttyTHS1</code> (<code>38,400 baud 8N1</code>), <code>nvgetty.service</code> disabled; optional <code>GNSS_1PPS</code> on physical <code>J41</code> pin 32 (<code>TP1</code>).</li>
+<li>**Time Hierarchy (<code>edge/rtqi_edge/time_sync.py</code>):**</li>
+</ul>
+<ol>
+<li>Elapsed intervals always use <code>int(time.monotonic() * 1_000_000_000)</code> (Python 3.6.9-safe).</li>
+<li>At boot without network NTP, read <code>U4</code> (<code>DS3231</code> @ <code>0x68</code> on <code>/dev/i2c-1</code>); trust only if Oscillator-Stop Flag (<code>OSF</code>, reg <code>0x0F</code> bit 7) is <code>0</code>. Once GNSS reports valid UTC or NTP syncs, discipline/update RTC.</li>
+<li>Kernel <code>pps-gpio</code> (future hardware step) or GPIO edge observer logs 1PPS offset.</li>
+</ol>
+<ul>
+<li>**Timestamp-Aligned Location Assignment (<code>edge/rtqi_edge/gps_manager.py</code> + <code>time_sync.py</code>):**</li>
+<li>Maintains a thread-safe rolling buffer of timestamped <code>GPSObservation</code> samples (<code>monotonic_ns</code>, <code>utc</code>).</li>
+<li>Matches detection <code>capture_monotonic_ns</code> via: <code>exact_sync</code> (<code>|Δt| ≤ 250 ms</code>), linear <code>interpolated</code> between bracketing valid fixes (<code>≤5.0 s</code> apart), or <code>nearest_within_window</code> (<code>max_sync_age_sec = 5.0 s</code> max age).</li>
+<li><strong>GPS Failure:</strong> If no valid fix exists within <code>5.0 s</code> (or <code>fix_quality == 0</code>), set <code>latitude=None, longitude=None, gps_fix_status=&#x27;unavailable&#x27;, location_assignment_method=&#x27;unavailable&#x27;</code>. <strong>Never fabricate coordinates or attach stale readings.</strong></li>
+</ul>
+<hr>
+<h2 id="6-evidence-management-privacy-section-11">6. Evidence Management &amp; Privacy (Section 11)</h2>
+<ul>
+<li>**Variants (<code>evidence_variant</code>):**</li>
+<li><code>original</code>: Unmodified raw camera frame saved at JPEG quality <code>95</code>, <code>is_immutable=True</code>.</li>
+<li><code>annotated</code>: Frame with bounding box, track ID, timestamp, GPS badge, and optional privacy blur (<code>privacy_blur_enabled</code>), JPEG quality <code>85</code>.</li>
+<li><code>thumbnail</code>: Max <code>320 px</code> width derivative (with optional privacy blur), JPEG quality <code>75</code>.</li>
+<li><strong>Naming &amp; Directory Structure:</strong></li>
+<li>Edge: <code>&lt;EVIDENCE_DIR&gt;/YYYY/MM/DD/&lt;event_id&gt;/&lt;evidence_id&gt;_&lt;variant&gt;.jpg</code></li>
+<li>Server: <code>&lt;EVIDENCE_STORAGE_ROOT&gt;/YYYY/MM/DD/&lt;device_id&gt;/&lt;event_id&gt;/&lt;evidence_id&gt;_&lt;variant&gt;.jpg</code></li>
+<li><strong>Integrity &amp; Privacy:</strong> SHA-256 checksum calculated at edge capture and verified on server ingestion. Edge <code>privacy_blur_enabled</code> hook blurs faces/license plates in upper-frame/non-road regions of <code>annotated</code>/<code>thumbnail</code> derivatives while <code>GET /api/v1/evidence/{id}/file</code> restricts <code>original</code> downloads to <code>reviewer</code>/<code>admin</code> by default (<code>ALLOW_VIEWER_ORIGINAL_EVIDENCE=false</code>).</li>
+</ul>
+<hr>
+<h2 id="7-edge-15-module-spec-concurrency-offline-first-sync-sections-12-13">7. Edge 15-Module Spec, Concurrency &amp; Offline-First Sync (Sections 12 &amp; 13)</h2>
+<h3 id="71-modular-structure-edgertqi-edgepy-concurrency-rationale">7.1 Modular Structure (<code>edge/rtqi_edge/*.py</code>) &amp; Concurrency Rationale</h3>
+<ul>
+<li><strong>Concurrency Model (Minimal &amp; Deterministic):</strong> Avoid heavy multiprocessing/IPC serialization on 4 GB Jetson Nano. Use <strong>3 lightweight threads</strong> sharing bounded queues + thread-safe SQLite WAL:</li>
+</ul>
+<ol>
+<li><strong>Main Pipeline Thread:</strong> <code>CameraManager</code> → <code>FrameProcessor</code> → <code>AIInferenceEngine</code> (releases GIL in C++/CUDA) → <code>DetectionTracker</code> → <code>DetectionValidator</code> → <code>EventManager</code> → <code>EvidenceManager</code> → <code>LocalDatabaseManager</code>.</li>
+<li><strong>GPS &amp; Sensor Poller Thread:</strong> <code>GPSManager</code> (blocking serial <code>readline</code>) + <code>HATSensors</code> (optional SPI IMU burst) → ring buffers.</li>
+<li><strong>Background Sync &amp; Health Thread:</strong> <code>UploadQueueManager</code> + <code>ServerClient</code> + <code>DeviceHealthMonitor</code> (non-blocking HTTP retries + 30 s heartbeats + FIFO pruning).</li>
+</ol>
+<h3 id="72-all-15-edge-modules-edgertqi-edgepy-specmd-4">7.2 All 15 Edge Modules (<code>edge/rtqi_edge/*.py</code>, <code>SPEC.md</code> §4)</h3>
+<ol>
+<li><code>edge/rtqi_edge/camera_manager.py</code> — Frame capture, reconnect backoff, UVC/CSI/video/synthetic backends.</li>
+<li><code>edge/rtqi_edge/frame_processor.py</code> — Undistort, ROI, letterbox, CLAHE, Laplacian blur score.</li>
+<li><code>edge/rtqi_edge/ai_inference.py</code> — Pluggable <code>tensorrt</code> / <code>onnx</code> / <code>ultralytics</code> / <code>mock</code> detector.</li>
+<li><code>edge/rtqi_edge/detection_tracker.py</code> — IoU + centroid tracker, <code>min_consecutive_frames</code>, <code>cooldown_seconds</code>.</li>
+<li><code>edge/rtqi_edge/detection_validator.py</code> — Confidence/area/NMS validation + decoupled <code>SeverityEstimator</code>.</li>
+<li><code>edge/rtqi_edge/gps_manager.py</code> — NMEA parser (<code>GGA</code>/<code>RMC</code>/<code>GSA</code>), rolling buffer, interpolation/window matching.</li>
+<li><code>edge/rtqi_edge/time_sync.py</code> — Monotonic ns helper (<code>int(time.monotonic()*1e9)</code>), UTC formatting, DS3231 RTC + 1PPS hook.</li>
+<li><code>edge/rtqi_edge/evidence_manager.py</code> — Saves <code>original</code>/<code>annotated</code>/<code>thumbnail</code> JPEGs, SHA-256, optional privacy blur.</li>
+<li><code>edge/rtqi_edge/event_manager.py</code> — Orchestrates confirmed track → GPS match → evidence → SQLite transaction.</li>
+<li><code>edge/rtqi_edge/local_db.py</code> — SQLite <code>WAL</code> manager (<code>edge_detection_events</code>, <code>edge_evidence_files</code>, <code>edge_gps_observations</code>, <code>edge_sync_logs</code>).</li>
+<li><code>edge/rtqi_edge/upload_queue.py</code> — Sync state machine (<code>pending</code> → <code>uploading</code> → <code>event_synced</code> → <code>completed</code>), exponential backoff, startup crash recovery, FIFO completed-only pruning.</li>
+<li><code>edge/rtqi_edge/server_client.py</code> — <code>requests.Session</code> HTTPS client with <code>X-Device-ID</code>/<code>X-Device-Key</code> headers.</li>
+<li><code>edge/rtqi_edge/health_monitor.py</code> — Collects CPU/GPU/RAM/temp/disk/GPS/FPS/queue metrics and dispatches heartbeats.</li>
+<li><code>edge/rtqi_edge/logging_manager.py</code> — Rotating structured JSON/text file + console logging with secret redaction.</li>
+<li><code>edge/rtqi_edge/config_manager.py</code> — Typed config loader merging YAML defaults + environment overrides.</li>
+</ol>
+<p>*(Plus <code>edge/rtqi_edge/hat_sensors.py</code> for <code>ISM330DHCX</code>/<code>IIS2MDC</code> SPI sensor-hub and <code>edge/main.py</code> CLI/daemon entrypoint.)*</p>
+<h3 id="73-offline-first-sync-power-loss-recovery-section-13">7.3 Offline-First Sync &amp; Power-Loss Recovery (Section 13)</h3>
+<pre><code class="language-mermaid">stateDiagram-v2
+    [*] --&gt; pending: Atomic SQLite WAL insert
+    pending --&gt; uploading: Worker claims batch/item
+    uploading --&gt; event_synced: POST /detection-events returns 200/201
+    uploading --&gt; retry_scheduled: Timeout / 5xx / Network error (backoff)
+    retry_scheduled --&gt; uploading: next_retry_at_utc reached
+    uploading --&gt; retry_scheduled: Startup crash recovery resets orphaned &#x27;uploading&#x27;
+    event_synced --&gt; completed: ALL linked edge_evidence_files upload_status == &#x27;completed&#x27;
+    completed --&gt; [*]: Eligible for FIFO disk pruning (&gt;80% watermark)</code></pre>
+<ul>
+<li><strong>Sudden Power Loss Recovery:</strong> On ignition cut, SQLite <code>WAL</code> preserves all committed <code>pending</code>/<code>event_synced</code> rows; uncommitted partial writes roll back cleanly. On reboot, <code>LocalDatabaseManager.recover_interrupted_uploads()</code> transitions any stale <code>uploading</code> rows back to <code>retry_scheduled</code> with <code>retry_count</code> preserved, and <code>UploadQueueManager</code> verifies local file existence before retrying idempotently.</li>
+</ul>
+<hr>
+<h2 id="8-central-server-11-table-database-rest-api-architecture-sections-1416">8. Central Server, 11-Table Database &amp; REST API Architecture (Sections 14–16)</h2>
+<h3 id="81-server-deployment-comparison-option-a-vs-option-b-section-14">8.1 Server Deployment Comparison: Option A vs. Option B (Section 14)</h3>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Option A: Dedicated Local Mini-PC / Server (<strong>RECOMMENDED</strong>)</th><th>Option B: Co-Hosted on Jetson Nano B01</th></tr></thead><tbody><tr><td><strong>Performance</strong></td><td>Dedicated x86_64/ARM64 CPU &amp; NVMe SSD; zero interference with TensorRT inference.</td><td>Competes with real-time AI/camera/GPS on 4 GB LPDDR4 and 4-core A57.</td></tr><tr><td><strong>Scalability &amp; Multi-Device</strong></td><td>Supports 1–25+ Jetson vehicles seamlessly; central PostgreSQL 15+.</td><td>Limited to single-device bench/field demo; SD card wear under heavy DB writes.</td></tr><tr><td><strong>Availability &amp; Cost</strong></td><td>Always-on office/depot server (<code>~$250–$450</code> mini-PC); Jetson can power off with vehicle.</td><td>Zero extra hardware cost, but dashboard unavailable whenever vehicle is powered down.</td></tr><tr><td><strong>Recommendation</strong></td><td><strong>Production / Multi-Vehicle Standard</strong></td><td><strong>Acceptable ONLY for single-device portable demo</strong> (use SQLite/lightweight Uvicorn with reduced FPS).</td></tr></tbody></table></div>
+<h3 id="82-database-architecture-11-tables-specmd-24">8.2 Database Architecture (11 Tables — <code>SPEC.md</code> §2.4)</h3>
+<p>All primary keys are UUIDv4 <code>String(36)</code> for seamless SQLite (dev/test) ↔ PostgreSQL 15+ (prod) portability via Alembic:</p>
+<ol>
+<li><code>devices</code> — Device registry, <code>device_id</code> slug, <code>api_key_hash</code>, <code>status</code>, <code>last_heartbeat_at</code>, <code>last_sync_at</code>.</li>
+<li><code>model_versions</code> — Registered &amp; auto-registered AI models (<code>version_tag</code>, metrics, <code>artifact_checksum</code>).</li>
+<li><code>users</code> — Dashboard accounts (<code>username</code>, <code>email</code>, <code>password_hash</code>, <code>role</code>, <code>is_active</code>).</li>
+<li><code>pothole_entities</code> — Unique physical potholes (<code>pothole_code</code> <code>PTH-YYYYMMDD-NNNN</code>, lat/lon nullable, <code>status</code>, <code>verification_status</code>, <code>estimated_visual_severity</code>, <code>verified_physical_severity</code>, <code>severity_basis</code>, <code>observation_count</code>, <code>primary_evidence_id</code>, <code>merged_into_id</code>).</li>
+<li><code>detection_events</code> — Individual device observations (<code>idempotency_key</code> unique, <code>pothole_id</code> FK, <code>device_id</code> FK, <code>model_version_id</code> FK, bbox, confidence, GPS quality, <code>location_assignment_method</code>, <code>imu_accel_z_peak_g</code>).</li>
+<li><code>detection_images</code> — Immutable <code>original</code> + <code>annotated</code>/<code>thumbnail</code> metadata (<code>storage_path</code>, <code>sha256_checksum</code>, <code>is_immutable</code>, unique <code>(event_id, variant)</code>).</li>
+<li><code>gps_observations</code> — Breadcrumb GPS track (<code>idempotency_key</code> unique, <code>device_id</code>, <code>observed_at</code>, fix metadata).</li>
+<li><code>pothole_status_history</code> — Immutable status/verification/severity transition log.</li>
+<li><code>device_health_logs</code> — Time-series telemetry (<code>cpu</code>, <code>gpu</code>, <code>ram</code>, <code>temp</code>, <code>storage</code>, <code>camera_status</code>, <code>gps_status</code>, <code>inference_fps</code>, <code>upload_queue_size</code>).</li>
+<li><code>system_audit_logs</code> — Security &amp; workflow audit trail (<code>actor_type</code>, <code>actor_id</code>, <code>action</code>, <code>resource_type</code>, <code>resource_id</code>, <code>details_json</code>, <code>ip_address</code>).</li>
+<li><code>upload_synchronization_logs</code> — Ingestion/idempotency audit (<code>operation</code>, <code>sync_status</code>, <code>http_status</code>).</li>
+</ol>
+<h3 id="83-rest-api-summary-apiv1-specmd-26">8.3 REST API Summary (<code>/api/v1/*</code> — <code>SPEC.md</code> §2.6)</h3>
+<ul>
+<li><strong>Auth &amp; Users:</strong> <code>POST /auth/login</code>, <code>GET /auth/me</code>, <code>GET/POST /users</code>, <code>PATCH /users/{user_id}</code>.</li>
+<li><strong>Devices &amp; Ingestion:</strong> <code>POST /devices/register</code>, <code>POST /devices/heartbeat</code>, <code>GET /devices</code>, <code>POST /detection-events</code>, <code>POST /detection-events/batch</code>, <code>POST /detection-events/{event_id}/evidence</code>, <code>GET /detection-events</code>, <code>POST /gps-observations</code>.</li>
+<li><strong>Potholes &amp; Evidence:</strong> <code>GET /potholes</code>, <code>GET /potholes/{pothole_id}</code>, <code>PATCH /potholes/{pothole_id}/status</code>, <code>POST /potholes/merge</code>, <code>POST /potholes/{pothole_id}/split</code>, <code>GET /evidence/{evidence_id}/file</code> (Bearer-only).</li>
+<li><strong>Analytics, Exports &amp; Health:</strong> <code>GET /analytics/summary</code> (10 KPIs), <code>GET /analytics/geo-distribution</code>, <code>GET /exports/{csv,xlsx,pdf,images}</code>, <code>GET /system/health</code>, <code>GET /audit-logs</code>.</li>
+</ul>
+<hr>
+<h2 id="9-security-physical-access-threat-model-monitoring-future-expansion-sections-2123">9. Security, Physical-Access Threat Model, Monitoring &amp; Future Expansion (Sections 21–23)</h2>
+<h3 id="91-security-architecture-4-role-rbac-specmd-262">9.1 Security Architecture &amp; 4-Role RBAC (<code>SPEC.md</code> §2.6.2)</h3>
+<ul>
+<li><strong>Authentication:</strong> Device headers <code>X-Device-ID</code> + <code>X-Device-Key</code> (PBKDF2-SHA256 verified via <code>hmac.compare_digest</code>); User JWT (<code>HS256</code>, configurable expiry, <code>Authorization: Bearer</code> header only — never URL query strings).</li>
+<li><strong>RBAC Hierarchy:</strong> <code>viewer</code> (read-only + <code>annotated</code>/<code>thumbnail</code> evidence + exports) &lt; <code>operator</code> (<code>open</code>/<code>in_progress</code>/<code>resolved</code>/<code>reopened</code> + maintenance notes) &lt; <code>reviewer</code> (verify/reject/dispute, <code>verified_physical_severity</code>, merge/split, <code>original</code> evidence, audit logs) &lt; <code>admin</code> (user &amp; device management).</li>
+<li><strong>Upload &amp; API Hardening:</strong> In-memory sliding-window rate limiter (<code>429</code> + <code>Retry-After</code>), <code>10 MiB</code> upload cap (<code>413</code>), JPEG/PNG magic-byte + Pillow decode validation, <code>Path.resolve()</code> containment inside <code>EVIDENCE_STORAGE_ROOT</code>.</li>
+</ul>
+<h3 id="92-practical-physical-access-threat-model-vehicle-deployment">9.2 Practical Physical-Access Threat Model (Vehicle Deployment)</h3>
+<div class="table-wrap"><table><thead><tr><th>Threat Scenario</th><th>Impact</th><th>Practical Mitigation Plan</th></tr></thead><tbody><tr><td><strong>T1: Unauthorized physical access to parked/unattended vehicle Jetson (microSD theft / USB shell)</strong></td><td>Extraction of device <code>X-Device-Key</code>, local SQLite outbox, or unblurred <code>original</code> images; tampering with <code>/etc/rtqi-edge/edge.yaml</code>.</td><td>1. Lockable tamper-resistant vehicle enclosure + disable auto-login on TTY/GUI.&lt;br&gt;2. Encrypt sensitive partitions/volumes (<code>LUKS</code> or <code>ecryptfs</code> for <code>/var/lib/rtqi-edge</code> when key management permits) and store <code>RTQI_DEVICE_API_KEY</code> in <code>chmod 600</code> root-owned <code>/etc/rtqi-edge/edge.env</code>.&lt;br&gt;3. Scope <code>X-Device-Key</code> strictly to **write-only ingestion for that single <code>device_id</code>** (edge key CANNOT read other devices, query server DB, or alter pothole status).&lt;br&gt;4. Rotate/revoke compromised <code>device_id</code> keys immediately via Admin API (<code>devices.status = &#x27;offline&#x27;</code>/<code>&#x27;unregistered&#x27;</code>).</td></tr><tr><td><strong>T2: Rogue device impersonating Jetson over network</strong></td><td>False pothole injection or storage exhaustion.</td><td>Enforce HTTPS/TLS 1.2+, per-device unique API keys, rate limiting, and image magic-byte/size validation.</td></tr><tr><td><strong>T3: Bystander face / license plate exposure in stored evidence</strong></td><td>Privacy compliance risk.</td><td>Enable <code>privacy_blur_enabled</code> on edge <code>annotated</code>/<code>thumbnail</code> derivatives; restrict <code>original</code> downloads to <code>reviewer</code>/<code>admin</code>; enforce retention purge policy on resolved/aged originals if required by local policy.</td></tr><tr><td><strong>T4: Backup media theft or unencrypted server dump</strong></td><td>Exposure of user password hashes, device keys, and full evidence history.</td><td><strong>Backup Encryption:</strong> Run <code>server/scripts/backup_db.sh</code> with <code>BACKUP_PASSPHRASE</code> to archive <code>pg_dump</code>/<code>sqlite3</code> + <code>EVIDENCE_STORAGE_ROOT</code> and encrypt via <code>openssl enc -aes-256-cbc -salt -pbkdf2</code> into <code>.tar.gz.enc</code> (+ <code>.sha256</code>) before writing to external/off-site media; store passphrase in separate vault.</td></tr></tbody></table></div>
+<h3 id="93-system-monitoring-observability-section-22">9.3 System Monitoring &amp; Observability (Section 22)</h3>
+<ul>
+<li><strong>Heartbeat Cadence:</strong> Every <code>30 s</code> (<code>HEARTBEAT_INTERVAL_SEC=30</code>), transmitting CPU%, GPU%, RAM%, SoC temp (°C), free/total storage, <code>camera_status</code>, <code>gps_status</code>, <code>gps_fix_status</code>, satellites, HDOP, inference FPS/latency, total detections, <code>upload_queue_size</code>, <code>software_version</code>, <code>model_version</code>, and <code>last_sync_at_utc</code>.</li>
+<li><strong>Offline Rule:</strong> Server flags <code>offline</code> when <code>now - last_heartbeat_at &gt; HEARTBEAT_OFFLINE_THRESHOLD_SEC</code> (<code>120 s</code>).</li>
+<li><strong>Sanitization:</strong> Logs and telemetry never include <code>X-Device-Key</code>, <code>JWT</code>, or <code>password</code> strings.</li>
+</ul>
+<h3 id="94-current-scope-vs-future-expansion-section-23">9.4 Current Scope vs. Future Expansion (Section 23)</h3>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Current Scope (v1.0)</th><th>Future Expansion (Architectural Hook Ready)</th></tr></thead><tbody><tr><td><strong>Fleet &amp; Sensors</strong></td><td>Single Jetson + single forward camera + optional IMU Z-peak.</td><td>Multi-vehicle fleet (<code>device_id</code>), multi-camera (<code>camera_id</code>), stereo/depth camera, full 9-axis sensor fusion (<code>U2</code>+<code>U3</code>).</td></tr><tr><td><strong>Defect Classes</strong></td><td><code>&quot;pothole&quot;</code> primary class.</td><td><code>&quot;crack&quot;</code>, <code>&quot;surface_damage&quot;</code> (<code>detection_class</code> enum &amp; <code>model_versions</code> already extensible).</td></tr><tr><td><strong>Analytics &amp; GIS</strong></td><td>Leaflet clustering/heatmaps, 10 KPIs, CSV/XLSX/PDF/ZIP.</td><td>PostGIS road-segment snapping, historical condition comparison, municipal work-order API webhooks, cloud sync mirror.</td></tr></tbody></table></div>
+
+  <nav class="page-pager" aria-label="Page navigation"><a class="pager-link" href="srs-hrs.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">SRS &amp; HRS Specification</span></a><a class="pager-link" href="diagrams.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Architecture Diagrams (8)</span></a></nav>
+</main>
+</div>
+  <footer class="site-footer">
+  <div>RTQI Jetson HAT (Rev2_Prod) &amp; AI Pothole Detection System · Engineering Documentation Portal</div>
+</footer>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
+  <img id="lightbox-img" src="" alt="Preview">
+</div>
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search Documentation">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span>Search:</span>
+      <input id="search-input" type="search" placeholder="Type to search pages and sections (Esc to close)...">
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<script src="../../assets/js/search-index.js"></script>
+  <script src="../../assets/js/nav-tree.js"></script>
+  <script src="../../assets/js/portal-core.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

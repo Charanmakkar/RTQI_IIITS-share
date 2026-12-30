@@ -1,0 +1,1245 @@
+{
+  "power_symbols_annotated": 48,
+  "instance_transforms": [
+    {
+      "reference": "C16",
+      "unit": 1,
+      "uuid": "085b190b-6c2b-4049-b2b5-f9e3dc63653b",
+      "original_at": [
+        147.32,
+        124.2822,
+        180
+      ],
+      "repaired_at": [
+        147.32,
+        124.2822,
+        90
+      ]
+    },
+    {
+      "reference": "L1",
+      "unit": 1,
+      "uuid": "0b07144c-162d-4b1c-9b9a-6b3d47b9b8df",
+      "original_at": [
+        109.22,
+        53.1622,
+        90
+      ],
+      "repaired_at": [
+        109.22,
+        53.1622,
+        0
+      ]
+    },
+    {
+      "reference": "C5",
+      "unit": 1,
+      "uuid": "0fe33083-dbbd-4dfd-935f-727533fe24d3",
+      "original_at": [
+        152.4,
+        40.4622,
+        180
+      ],
+      "repaired_at": [
+        152.4,
+        40.4622,
+        90
+      ]
+    },
+    {
+      "reference": "C10",
+      "unit": 1,
+      "uuid": "15106c77-3e50-4bf2-a862-5ead516bedc4",
+      "original_at": [
+        233.68,
+        48.0822,
+        90
+      ],
+      "repaired_at": [
+        233.68,
+        48.0822,
+        0
+      ]
+    },
+    {
+      "reference": "D4",
+      "unit": 1,
+      "uuid": "15a3c6b4-62ea-432f-9e35-57b10529cb4c",
+      "original_at": [
+        63.5,
+        114.1222,
+        90
+      ],
+      "repaired_at": [
+        63.5,
+        114.1222,
+        0
+      ]
+    },
+    {
+      "reference": "C7",
+      "unit": 1,
+      "uuid": "179ab7bb-024f-4986-8246-361fcae61733",
+      "original_at": [
+        137.16,
+        40.4622,
+        180
+      ],
+      "repaired_at": [
+        137.16,
+        40.4622,
+        90
+      ]
+    },
+    {
+      "reference": "U6",
+      "unit": 1,
+      "uuid": "1d4fbd9b-5473-42c9-9c27-8a897bd7749b",
+      "original_at": [
+        193.04,
+        114.1222,
+        90
+      ],
+      "repaired_at": [
+        193.04,
+        114.1222,
+        0
+      ]
+    },
+    {
+      "reference": "C26",
+      "unit": 1,
+      "uuid": "291223b1-3c01-4876-b621-f6473ed60b7c",
+      "original_at": [
+        170.18,
+        170.0022,
+        90
+      ],
+      "repaired_at": [
+        170.18,
+        170.0022,
+        0
+      ]
+    },
+    {
+      "reference": "U2",
+      "unit": 1,
+      "uuid": "2a6e70d1-af5b-4a3d-93ef-3ace9af8038b",
+      "original_at": [
+        154.94,
+        43.0022,
+        90
+      ],
+      "repaired_at": [
+        154.94,
+        43.0022,
+        0
+      ]
+    },
+    {
+      "reference": "C9",
+      "unit": 1,
+      "uuid": "2c4846ff-abc7-4c63-8d7a-df85b4d3c4eb",
+      "original_at": [
+        233.68,
+        37.9222,
+        90
+      ],
+      "repaired_at": [
+        233.68,
+        37.9222,
+        0
+      ]
+    },
+    {
+      "reference": "D9",
+      "unit": 1,
+      "uuid": "33af974c-3b65-42d0-8ca4-3ad2e5b4b438",
+      "original_at": [
+        129.54,
+        256.3622,
+        90
+      ],
+      "repaired_at": [
+        129.54,
+        256.3622,
+        0
+      ]
+    },
+    {
+      "reference": "C19",
+      "unit": 1,
+      "uuid": "373f4a7a-50e9-47ba-99dd-d9a36a04a9ac",
+      "original_at": [
+        256.54,
+        121.7422,
+        270
+      ],
+      "repaired_at": [
+        256.54,
+        121.7422,
+        180
+      ]
+    },
+    {
+      "reference": "D1",
+      "unit": 1,
+      "uuid": "3b1d5044-e871-443f-8616-84f6dca26c2a",
+      "original_at": [
+        78.74,
+        27.7622,
+        90
+      ],
+      "repaired_at": [
+        78.74,
+        27.7622,
+        0
+      ]
+    },
+    {
+      "reference": "C22",
+      "unit": 1,
+      "uuid": "3d514c7c-8bc7-4059-8eca-c6ec20219f05",
+      "original_at": [
+        274.32,
+        154.7622,
+        90
+      ],
+      "repaired_at": [
+        274.32,
+        154.7622,
+        0
+      ]
+    },
+    {
+      "reference": "J4",
+      "unit": 1,
+      "uuid": "3f254e2e-5471-4f6f-a67a-c2f1cb0b3c00",
+      "original_at": [
+        38.1,
+        215.7222,
+        90
+      ],
+      "repaired_at": [
+        38.1,
+        215.7222,
+        0
+      ]
+    },
+    {
+      "reference": "F2",
+      "unit": 1,
+      "uuid": "4797fb50-c537-4a1f-aeb0-b352317a153c",
+      "original_at": [
+        88.9,
+        210.6422,
+        90
+      ],
+      "repaired_at": [
+        88.9,
+        210.6422,
+        0
+      ]
+    },
+    {
+      "reference": "J5",
+      "unit": 1,
+      "uuid": "4b7850d2-2677-4fd0-95f4-0cc2c3674b5c",
+      "original_at": [
+        292.1,
+        177.6222,
+        90
+      ],
+      "repaired_at": [
+        292.1,
+        177.6222,
+        0
+      ]
+    },
+    {
+      "reference": "C6",
+      "unit": 1,
+      "uuid": "4b94603c-deb3-40fc-83cb-d665f85927ee",
+      "original_at": [
+        144.78,
+        40.4622,
+        180
+      ],
+      "repaired_at": [
+        144.78,
+        40.4622,
+        90
+      ]
+    },
+    {
+      "reference": "C21",
+      "unit": 1,
+      "uuid": "4d261084-0c68-494d-8cb0-c248a764fc15",
+      "original_at": [
+        274.32,
+        144.6022,
+        90
+      ],
+      "repaired_at": [
+        274.32,
+        144.6022,
+        0
+      ]
+    },
+    {
+      "reference": "C18",
+      "unit": 1,
+      "uuid": "551d3988-df59-4750-b775-cfb533e88b71",
+      "original_at": [
+        195.58,
+        103.9622,
+        90
+      ],
+      "repaired_at": [
+        195.58,
+        103.9622,
+        0
+      ]
+    },
+    {
+      "reference": "C1",
+      "unit": 1,
+      "uuid": "5a603723-76c0-4c35-854b-61c58873bc16",
+      "original_at": [
+        101.6,
+        50.6222,
+        180
+      ],
+      "repaired_at": [
+        101.6,
+        50.6222,
+        90
+      ]
+    },
+    {
+      "reference": "BT1",
+      "unit": 1,
+      "uuid": "5a7f90d9-ce74-4aed-b564-eba59cffc576",
+      "original_at": [
+        370.84,
+        70.9422,
+        90
+      ],
+      "repaired_at": [
+        370.84,
+        70.9422,
+        0
+      ]
+    },
+    {
+      "reference": "C34",
+      "unit": 1,
+      "uuid": "60484f74-d15e-4965-b88a-41e03caa3021",
+      "original_at": [
+        266.7,
+        223.3422,
+        90
+      ],
+      "repaired_at": [
+        266.7,
+        223.3422,
+        0
+      ]
+    },
+    {
+      "reference": "C28",
+      "unit": 1,
+      "uuid": "665c385e-d9a6-4741-86f2-0d5f34c64920",
+      "original_at": [
+        86.36,
+        236.0422,
+        90
+      ],
+      "repaired_at": [
+        86.36,
+        236.0422,
+        0
+      ]
+    },
+    {
+      "reference": "U3",
+      "unit": 1,
+      "uuid": "672c507b-45ab-41bd-89bd-281bd8630723",
+      "original_at": [
+        215.9,
+        55.7022,
+        90
+      ],
+      "repaired_at": [
+        215.9,
+        55.7022,
+        0
+      ]
+    },
+    {
+      "reference": "C23",
+      "unit": 1,
+      "uuid": "675f03cd-b0b7-4457-bbf6-bf8dc854f213",
+      "original_at": [
+        274.32,
+        164.9222,
+        90
+      ],
+      "repaired_at": [
+        274.32,
+        164.9222,
+        0
+      ]
+    },
+    {
+      "reference": "R2",
+      "unit": 1,
+      "uuid": "68565c71-2de6-414a-9b43-7ae59074faf5",
+      "original_at": [
+        83.82,
+        53.1622,
+        90
+      ],
+      "repaired_at": [
+        83.82,
+        53.1622,
+        0
+      ]
+    },
+    {
+      "reference": "TP8",
+      "unit": 1,
+      "uuid": "7110604c-918c-471e-bcca-3bcc77bc670a",
+      "original_at": [
+        292.1,
+        103.9622,
+        90
+      ],
+      "repaired_at": [
+        292.1,
+        103.9622,
+        0
+      ]
+    },
+    {
+      "reference": "U5",
+      "unit": 1,
+      "uuid": "71fb1042-a868-4082-8fae-abaf2af02839",
+      "original_at": [
+        27.94,
+        139.5222,
+        90
+      ],
+      "repaired_at": [
+        27.94,
+        139.5222,
+        0
+      ]
+    },
+    {
+      "reference": "TP3",
+      "unit": 1,
+      "uuid": "72aa8757-9352-4bc3-b939-dc4ca75e2490",
+      "original_at": [
+        198.12,
+        40.4622,
+        90
+      ],
+      "repaired_at": [
+        198.12,
+        40.4622,
+        0
+      ]
+    },
+    {
+      "reference": "C14",
+      "unit": 1,
+      "uuid": "7a26cda4-7123-4363-86c1-90611cd66eef",
+      "original_at": [
+        81.28,
+        152.2222,
+        0
+      ],
+      "repaired_at": [
+        81.28,
+        152.2222,
+        270
+      ]
+    },
+    {
+      "reference": "D3",
+      "unit": 1,
+      "uuid": "7a3ef740-6d72-4606-a87b-ee9e47ed27dc",
+      "original_at": [
+        368.3,
+        53.1622,
+        180
+      ],
+      "repaired_at": [
+        368.3,
+        53.1622,
+        90
+      ]
+    },
+    {
+      "reference": "Q2",
+      "unit": 1,
+      "uuid": "7ef6ee7c-f2a0-4217-9921-d281a8be1826",
+      "original_at": [
+        109.22,
+        210.6422,
+        90
+      ],
+      "repaired_at": [
+        109.22,
+        210.6422,
+        0
+      ]
+    },
+    {
+      "reference": "C17",
+      "unit": 1,
+      "uuid": "8365817b-3b37-4134-a5fe-b8f033c1af4c",
+      "original_at": [
+        147.32,
+        134.4422,
+        90
+      ],
+      "repaired_at": [
+        147.32,
+        134.4422,
+        0
+      ]
+    },
+    {
+      "reference": "C15",
+      "unit": 1,
+      "uuid": "86263a06-b136-4d5f-9ea6-f235b58c3065",
+      "original_at": [
+        147.32,
+        111.5822,
+        180
+      ],
+      "repaired_at": [
+        147.32,
+        111.5822,
+        90
+      ]
+    },
+    {
+      "reference": "C3",
+      "unit": 1,
+      "uuid": "87bac3cc-52cb-4bc2-a7bc-a9e21df309a7",
+      "original_at": [
+        60.96,
+        83.6422,
+        90
+      ],
+      "repaired_at": [
+        60.96,
+        83.6422,
+        0
+      ]
+    },
+    {
+      "reference": "TP4",
+      "unit": 1,
+      "uuid": "9428b499-b61e-401d-9013-c51350088c4f",
+      "original_at": [
+        198.12,
+        48.0822,
+        90
+      ],
+      "repaired_at": [
+        198.12,
+        48.0822,
+        0
+      ]
+    },
+    {
+      "reference": "C31",
+      "unit": 1,
+      "uuid": "9768f5fe-1a50-4275-b87d-6a19a640a24c",
+      "original_at": [
+        233.68,
+        261.4422,
+        90
+      ],
+      "repaired_at": [
+        233.68,
+        261.4422,
+        0
+      ]
+    },
+    {
+      "reference": "C4",
+      "unit": 1,
+      "uuid": "979f294c-b4d8-45d3-9001-7ebea5eaf367",
+      "original_at": [
+        73.66,
+        88.7222,
+        90
+      ],
+      "repaired_at": [
+        73.66,
+        88.7222,
+        0
+      ]
+    },
+    {
+      "reference": "TP9",
+      "unit": 1,
+      "uuid": "97c7f166-c221-47ba-978a-fe48c36bdc63",
+      "original_at": [
+        86.36,
+        246.2022,
+        90
+      ],
+      "repaired_at": [
+        86.36,
+        246.2022,
+        0
+      ]
+    },
+    {
+      "reference": "TP5",
+      "unit": 1,
+      "uuid": "a36ce4f0-f4e6-4023-ba06-36fde26f187b",
+      "original_at": [
+        111.76,
+        162.3822,
+        90
+      ],
+      "repaired_at": [
+        111.76,
+        162.3822,
+        0
+      ]
+    },
+    {
+      "reference": "U8",
+      "unit": 1,
+      "uuid": "ad199875-f8fc-4ffe-a8a1-6c55b2369191",
+      "original_at": [
+        27.94,
+        261.4422,
+        90
+      ],
+      "repaired_at": [
+        27.94,
+        261.4422,
+        0
+      ]
+    },
+    {
+      "reference": "D10",
+      "unit": 1,
+      "uuid": "b3197943-ebd0-4ae1-856a-782acdc5fb03",
+      "original_at": [
+        81.28,
+        225.8822,
+        90
+      ],
+      "repaired_at": [
+        81.28,
+        225.8822,
+        0
+      ]
+    },
+    {
+      "reference": "F1",
+      "unit": 1,
+      "uuid": "b346786e-e992-4e9d-8378-e25d83af05fd",
+      "original_at": [
+        38.1,
+        114.1222,
+        90
+      ],
+      "repaired_at": [
+        45.72,
+        114.1222,
+        0
+      ]
+    },
+    {
+      "reference": "U1",
+      "unit": 1,
+      "uuid": "b5b08940-9b57-4941-a3e7-dd56c86981f1",
+      "original_at": [
+        53.34,
+        63.3222,
+        90
+      ],
+      "repaired_at": [
+        53.34,
+        63.3222,
+        0
+      ]
+    },
+    {
+      "reference": "D2",
+      "unit": 1,
+      "uuid": "bd0881ba-cc73-44a4-98da-45835ba6eb53",
+      "original_at": [
+        350.52,
+        53.1622,
+        180
+      ],
+      "repaired_at": [
+        350.52,
+        53.1622,
+        90
+      ]
+    },
+    {
+      "reference": "C29",
+      "unit": 1,
+      "uuid": "bdd06e4e-a1cb-49b5-933e-124a93366ce4",
+      "original_at": [
+        121.92,
+        236.0422,
+        90
+      ],
+      "repaired_at": [
+        121.92,
+        236.0422,
+        0
+      ]
+    },
+    {
+      "reference": "D7",
+      "unit": 1,
+      "uuid": "bedf6710-d2fc-4e06-bd40-a79630512a9e",
+      "original_at": [
+        119.38,
+        284.3022,
+        90
+      ],
+      "repaired_at": [
+        119.38,
+        284.3022,
+        0
+      ]
+    },
+    {
+      "reference": "C13",
+      "unit": 1,
+      "uuid": "c137bac4-8d9c-4e83-a573-70d8e610eec8",
+      "original_at": [
+        10.16,
+        144.6022,
+        180
+      ],
+      "repaired_at": [
+        10.16,
+        144.6022,
+        90
+      ]
+    },
+    {
+      "reference": "U4",
+      "unit": 2,
+      "uuid": "c50f9fce-e7df-47c7-80c9-02148ae30c31",
+      "original_at": [
+        322.58,
+        25.2222,
+        90
+      ],
+      "repaired_at": [
+        322.58,
+        25.2222,
+        0
+      ]
+    },
+    {
+      "reference": "Q1",
+      "unit": 1,
+      "uuid": "ca3eae04-991c-4fb9-86a5-1d456daff273",
+      "original_at": [
+        88.9,
+        139.5222,
+        90
+      ],
+      "repaired_at": [
+        88.9,
+        139.5222,
+        0
+      ]
+    },
+    {
+      "reference": "L2",
+      "unit": 1,
+      "uuid": "cdf8ad5a-8cbc-42f7-89a4-7bac3d88b9fa",
+      "original_at": [
+        248.92,
+        129.3622,
+        90
+      ],
+      "repaired_at": [
+        248.92,
+        129.3622,
+        0
+      ]
+    },
+    {
+      "reference": "TP7",
+      "unit": 1,
+      "uuid": "d07e51d7-80b1-4944-bde4-24870e318d8f",
+      "original_at": [
+        271.78,
+        103.9622,
+        90
+      ],
+      "repaired_at": [
+        271.78,
+        103.9622,
+        0
+      ]
+    },
+    {
+      "reference": "J6",
+      "unit": 1,
+      "uuid": "d6da32bf-99d1-4501-9205-98791161ad4a",
+      "original_at": [
+        350.52,
+        131.9022,
+        90
+      ],
+      "repaired_at": [
+        350.52,
+        131.9022,
+        0
+      ]
+    },
+    {
+      "reference": "U4",
+      "unit": 1,
+      "uuid": "d8311e17-d069-4fa7-833e-d63f38d9c185",
+      "original_at": [
+        299.72,
+        50.6222,
+        90
+      ],
+      "repaired_at": [
+        309.88,
+        60.7822,
+        0
+      ]
+    },
+    {
+      "reference": "C11",
+      "unit": 1,
+      "uuid": "ddb11b16-8bea-4a13-b16b-bfad72981dbf",
+      "original_at": [
+        292.1,
+        68.4022,
+        0
+      ],
+      "repaired_at": [
+        292.1,
+        68.4022,
+        270
+      ]
+    },
+    {
+      "reference": "J3",
+      "unit": 1,
+      "uuid": "df445510-25ed-4c25-aec2-25311ac37e2d",
+      "original_at": [
+        78.74,
+        271.6022,
+        90
+      ],
+      "repaired_at": [
+        78.74,
+        271.6022,
+        0
+      ]
+    },
+    {
+      "reference": "C2",
+      "unit": 1,
+      "uuid": "e35981c7-e2f2-4ff3-ad3d-3541c2159be8",
+      "original_at": [
+        33.02,
+        86.1822,
+        90
+      ],
+      "repaired_at": [
+        33.02,
+        86.1822,
+        0
+      ]
+    },
+    {
+      "reference": "C8",
+      "unit": 1,
+      "uuid": "e3801605-7e8a-4998-9c70-00bcd869e688",
+      "original_at": [
+        213.36,
+        63.3222,
+        0
+      ],
+      "repaired_at": [
+        213.36,
+        63.3222,
+        270
+      ]
+    },
+    {
+      "reference": "C12",
+      "unit": 1,
+      "uuid": "e3fdfade-3cd7-4be4-8088-df72328c49f6",
+      "original_at": [
+        68.58,
+        124.2822,
+        90
+      ],
+      "repaired_at": [
+        68.58,
+        124.2822,
+        0
+      ]
+    },
+    {
+      "reference": "TP6",
+      "unit": 1,
+      "uuid": "edf011a1-2a6f-4a70-a001-c3ce86e87b69",
+      "original_at": [
+        254,
+        103.9622,
+        90
+      ],
+      "repaired_at": [
+        254.0,
+        103.9622,
+        0
+      ]
+    },
+    {
+      "reference": "U9",
+      "unit": 1,
+      "uuid": "efd2e527-38f6-4fb2-81d8-b838825297f9",
+      "original_at": [
+        134.62,
+        215.7222,
+        90
+      ],
+      "repaired_at": [
+        134.62,
+        215.7222,
+        0
+      ]
+    },
+    {
+      "reference": "D8",
+      "unit": 1,
+      "uuid": "f75a483a-4093-4354-af57-50b5e9dbc453",
+      "original_at": [
+        119.38,
+        269.0622,
+        90
+      ],
+      "repaired_at": [
+        119.38,
+        269.0622,
+        0
+      ]
+    },
+    {
+      "reference": "TP1",
+      "unit": 1,
+      "uuid": "f87e7461-71f7-4f14-8baf-ce07522b2589",
+      "original_at": [
+        104.14,
+        70.9422,
+        90
+      ],
+      "repaired_at": [
+        104.14,
+        70.9422,
+        0
+      ]
+    },
+    {
+      "reference": "TP2",
+      "unit": 1,
+      "uuid": "fa1a2202-391c-4ba7-b322-324ceb1c952a",
+      "original_at": [
+        104.14,
+        63.3222,
+        90
+      ],
+      "repaired_at": [
+        104.14,
+        63.3222,
+        0
+      ]
+    },
+    {
+      "reference": "U7",
+      "unit": 1,
+      "uuid": "fb117d65-d98f-41fc-bfab-820536c56253",
+      "original_at": [
+        134.62,
+        167.4622,
+        90
+      ],
+      "repaired_at": [
+        134.62,
+        167.4622,
+        0
+      ]
+    }
+  ],
+  "wire_segments_split": [
+    {
+      "uuid": "1784e59e-c285-4e4f-9c1b-9987ef3f3ed7",
+      "start": [
+        215.9,
+        68.4022
+      ],
+      "end": [
+        215.9,
+        73.4822
+      ],
+      "pins": [
+        [
+          "U3",
+          "11",
+          [
+            215.9,
+            70.9422
+          ]
+        ]
+      ]
+    },
+    {
+      "uuid": "3ce1c01a-1f08-47f5-b18f-3beaca082f74",
+      "start": [
+        238.76,
+        124.2822
+      ],
+      "end": [
+        238.76,
+        131.9022
+      ],
+      "pins": [
+        [
+          "U6",
+          "4",
+          [
+            238.76,
+            126.8222
+          ]
+        ]
+      ]
+    },
+    {
+      "uuid": "76e9bbd5-9a3f-4d47-aa36-e5a1a895f1a5",
+      "start": [
+        238.76,
+        167.4622
+      ],
+      "end": [
+        238.76,
+        182.7022
+      ],
+      "pins": [
+        [
+          "U6",
+          "13",
+          [
+            238.76,
+            170.0022
+          ]
+        ],
+        [
+          "U6",
+          "14",
+          [
+            238.76,
+            172.5422
+          ]
+        ],
+        [
+          "U6",
+          "15",
+          [
+            238.76,
+            175.0822
+          ]
+        ],
+        [
+          "U6",
+          "24",
+          [
+            238.76,
+            177.6222
+          ]
+        ],
+        [
+          "U6",
+          "25",
+          [
+            238.76,
+            180.1622
+          ]
+        ]
+      ]
+    },
+    {
+      "uuid": "983e9e82-b5d6-4fd5-9015-f46fcaf3056d",
+      "start": [
+        340.36,
+        27.7622
+      ],
+      "end": [
+        340.36,
+        40.4622
+      ],
+      "pins": [
+        [
+          "U4",
+          "10",
+          [
+            340.36,
+            30.3022
+          ]
+        ],
+        [
+          "U4",
+          "11",
+          [
+            340.36,
+            32.8422
+          ]
+        ],
+        [
+          "U4",
+          "12",
+          [
+            340.36,
+            35.3822
+          ]
+        ]
+      ]
+    },
+    {
+      "uuid": "9bf96dc4-317e-4aa5-9312-92646726c4c7",
+      "start": [
+        238.76,
+        119.2022
+      ],
+      "end": [
+        238.76,
+        124.2822
+      ],
+      "pins": [
+        [
+          "U6",
+          "2",
+          [
+            238.76,
+            121.7422
+          ]
+        ]
+      ]
+    },
+    {
+      "uuid": "c042706e-b362-42dd-a563-1e68270f7dba",
+      "start": [
+        312.42,
+        170.0022
+      ],
+      "end": [
+        312.42,
+        180.1622
+      ],
+      "pins": [
+        [
+          "J5",
+          "2",
+          [
+            312.42,
+            177.6222
+          ]
+        ]
+      ]
+    },
+    {
+      "uuid": "d313f656-e58a-45e8-807a-44b0386ed872",
+      "start": [
+        317.5,
+        27.7622
+      ],
+      "end": [
+        317.5,
+        40.4622
+      ],
+      "pins": [
+        [
+          "U4",
+          "6",
+          [
+            317.5,
+            30.3022
+          ]
+        ],
+        [
+          "U4",
+          "7",
+          [
+            317.5,
+            32.8422
+          ]
+        ],
+        [
+          "U4",
+          "8",
+          [
+            317.5,
+            35.3822
+          ]
+        ]
+      ]
+    },
+    {
+      "uuid": "f25e0d77-7243-4703-86f7-4b0cb093f6a7",
+      "start": [
+        193.04,
+        175.0822
+      ],
+      "end": [
+        193.04,
+        182.7022
+      ],
+      "pins": [
+        [
+          "U6",
+          "28",
+          [
+            193.04,
+            177.6222
+          ]
+        ],
+        [
+          "U6",
+          "29",
+          [
+            193.04,
+            180.1622
+          ]
+        ]
+      ]
+    }
+  ],
+  "uniform_sheet_y_translation_mm": 0.1778,
+  "uniformly_translated_coordinate_pairs": 3444,
+  "source_confirmed_unicode_repairs": [
+    "The 2.2 uF ceramic capacitor description used double-encoded micro and plus-minus symbols.",
+    "The 47 uF aluminum capacitor description used double-encoded micro and degree symbols."
+  ],
+  "restored_altium_junction_markers": 29,
+  "active_altium_schematic_pin_endpoints_matched": 373
+}

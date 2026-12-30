@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPi 5 (4 GB) Execution Plan — RTQI_IIITS</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="mobile-bar">
+  <a class="mobile-bar-title" href="../../../index.html">RTQI_IIITS</a>
+  <div class="mobile-bar-actions">
+    <button type="button" class="mobile-icon-btn" data-search-trigger aria-label="Search documentation"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <button type="button" class="mobile-icon-btn" data-theme-toggle data-icon-only aria-label="Toggle dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    <button type="button" class="menu-btn" aria-controls="sidebar" aria-expanded="false"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg><span>Menu</span></button>
+  </div>
+</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+    <div class="brand">
+      <a class="brand-link" href="../../../index.html">
+        <div class="brand-badge">Dec 2026 • v2.0 Unified</div>
+        <div class="brand-title">RTQI_IIITS</div>
+        <p>Real-Time Quality Inspection<br>Master Engineering Portal</p>
+      </a>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-label">Overview</div>
+      <a href="../../../index.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Project Home</a>
+      <div class="nav-label">Full Portals (Complete)</div>
+      <a href="../../../hw-portal/index.html" class="nav-portal-hw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>HW Engineering Portal</a>
+      <a href="../../../sw-portal/index.html" class="nav-portal-sw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>SW Engineering Portal</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="../../../pages/evaluation.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>RPi 5 vs Jetson Nano</a>
+      <a href="../../../pages/rpi5-4gb-plan.html" class="active" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering Summaries</div>
+      <a href="../../../pages/hardware.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>Hardware (RPi5_HAT)</a>
+      <a href="../../../pages/software.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Software (RTQI_SW)</a>
+      <a href="../../../pages/planning.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><path d="M9 3v15M15 6v15"/></svg></span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Library</div>
+      <a href="../../../pages/budget.html"><span class="nav-icon"><span class="nav-icon-rupee" aria-hidden="true">₹</span></span>Budget &amp; Costing (INR)</a>
+      <a href="../../../pages/reports.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>All Web Docs (38+14)</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Web Edition:</strong> Full Content<br><strong>Offline Ready:</strong> Zero Raw Files</div>
+  </aside>
+  <main class="main" id="main-content" tabindex="-1">
+    <div class="topbar" role="region" aria-label="Portal controls">
+      <div class="topbar-left">
+        <span class="topbar-context">RPi 5 (4 GB) Execution Plan</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="tb-btn tb-search" data-search-trigger aria-label="Search all 81 pages">
+          <span class="tb-search-label"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search all docs…</span></span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button type="button" class="tb-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark Mode</span></button>
+        <button type="button" class="tb-btn" onclick="window.print()" aria-label="Print or save as PDF"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+      </div>
+    </div>
+    <div class="content-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Home</a>
+      <span class="sep">/</span>
+      <a href="../../reports.html">Docs Library</a>
+      <span class="sep">/</span>
+      <a href="../../rpi5-4gb-plan.html">Platform Decisions</a>
+      <span class="sep">/</span>
+      <span>RPi 5 (4 GB) Execution Plan</span>
+    </nav>
+    <header class="hero">
+      <span class="hero-tag">Execution Plan • Web Edition</span>
+      <h1>RPi 5 (4 GB) Execution Plan</h1>
+      <p>Standalone Raspberry Pi 5 (4 GB) + RPi5_HAT + YOLO11n/NCNN deployment plan (no AI HAT required).</p>
+      <div class="meta-bar"><span class="meta-chip">184 Lines</span><span class="meta-chip">11.8 KB</span><span class="meta-chip">Full Document</span></div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+        <a href="../../rpi5-4gb-plan.html" class="btn">← Platform Decisions</a>
+        <a href="../../reports.html" class="btn">All Documentation</a>
+      </div>
+    </header>
+    <nav class="portal-context-nav pcn-sw" aria-label="SW Portal cross-navigation"><div class="pcn-links"><span class="pcn-label">SW Portal</span><a class="pcn-pill pcn-primary" href="../../../sw-portal/index.html">← SW Engineering Portal</a><a class="pcn-pill" href="../../../sw-portal/index.html#pipeline">Pipeline SVG</a><a class="pcn-pill" href="../../../sw-portal/index.html#dedup">YOLO11n &amp; Dedup</a><a class="pcn-pill" href="../../../sw-portal/index.html#database">SQLite Schema</a><a class="pcn-pill" href="../../../sw-portal/index.html#rpi5">RPi 5 Tuning</a><a class="pcn-pill" href="../../../pages/software.html">SW Summary</a></div><span style="font-size:11.5px;color:var(--muted);font-weight:600;">SW Related Plans (3/4)</span></nav>
+    <div class="card doc-body">
+<h2 id="rtqiiiits-execution-plan-raspberry-pi-5-4-gb-rpi5hat-rtqisw-no-ai-hat">RTQI_IIITS — Execution Plan: Raspberry Pi 5 (4 GB) + <code>RPi5_HAT</code> + <code>RTQI_SW</code> (No AI HAT)</h2>
+<p><strong>Date:</strong> December 25, 2026 <strong>Target Build:</strong> <strong>Raspberry Pi 5 (4 GB)</strong> + <strong>Active Cooler</strong> + <strong>2-Layer <code>RPi5_HAT</code> (<code>Rev1_2Layer</code>)</strong> + <strong>Headless <code>RTQI_SW</code></strong> <strong>AI Accelerator:</strong> <strong>None</strong> (100% ARM Cortex-A76 CPU inference via <strong>NCNN</strong>) <strong>Currency:</strong> All figures in <strong>Indian Rupees (INR <code>₹</code>)</strong> (<code>₹92.90 / USD</code> reference basis from <code>COST_ESTIMATE_REPORT.md</code>)</p>
+<hr>
+<h3 id="1-is-this-configuration-viable-as-a-real-product">1. Is This Configuration Viable as a Real Product?</h3>
+<blockquote><p><strong>YES — for urban, campus, and municipal road surveys at 15–45 km/h.</strong> Running <strong>headless</strong> (<code>--headless</code> via <code>systemd</code>) with <strong>NCNN</strong> (<code>YOLO11n</code> or <code>YOLOv8n</code> @ <code>imgsz=320</code> or <code>416</code>), the RPi 5 (4 GB) + <code>RPi5_HAT</code> + <code>RTQI_SW</code> delivers a <strong>cost-optimized, clean, self-contained, single-board product</strong> with zero extra AI HAT cost, zero PCIe ribbon clutter, and simple 2-layer PCB manufacturing.</p></blockquote>
+<h4 id="what-it-handles-well-vs-its-hard-limits">What It Handles Well vs. Its Hard Limits</h4>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Expected Result (RPi 5 4 GB, No AI HAT)</th><th>Status</th></tr></thead><tbody><tr><td><strong>Urban / Campus speed (15–45 km/h)</strong></td><td>8–18 FPS gives <strong>10–25 tracked frames per pothole</strong> (comfortably passes <code>min_confirm_frames: 3</code>)</td><td><strong>Great fit</strong></td></tr><tr><td><strong>Single 720p Camera + 10 Hz GNSS/IMU</strong></td><td>Stable parallel producer-consumer pipeline (<code>maxsize=2</code> drop-oldest)</td><td><strong>Great fit</strong></td></tr><tr><td><strong>Multi-pothole deduplication + JPEG + SQLite WAL</strong></td><td>Zero-duplicate counting, detection-only disk writes</td><td><strong>Great fit</strong></td></tr><tr><td><strong>4 GB RAM Budget (Headless)</strong></td><td><strong>~1.1–1.8 GB used → ~2.2–2.9 GB free</strong></td><td><strong>Comfortable</strong></td></tr><tr><td><strong>Highway speed (&gt;60 km/h)</strong></td><td>Needs faster FPS + global-shutter camera to prevent motion blur &amp; missed frames</td><td><strong>Limit</strong></td></tr><tr><td><strong>Multi-camera / Segmentation / VLM</strong></td><td>CPU will saturate; requires Hailo-8L AI HAT+ or Orin Nano Super</td><td><strong>Out of scope</strong></td></tr><tr><td><strong>On-vehicle PySide6 GUI + Browser</strong></td><td>Tight RAM (~2.5–3.2 GB) &amp; steals 10–15% CPU from inference</td><td><strong>Avoid in vehicle</strong></td></tr></tbody></table></div>
+<hr>
+<h3 id="2-exact-bill-of-materials-costing-inr">2. Exact Bill of Materials &amp; Costing (INR <code>₹</code>)</h3>
+<h4 id="a-single-vehicle-edge-unit-excluding-camera-enclosure">A. Single Vehicle Edge Unit (Excluding Camera &amp; Enclosure)</h4>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Specification</th><th>Prototype / 1-Unit (INR <code>₹</code>)</th><th>Pilot Volume 10–50 pcs (INR <code>₹</code>)</th></tr></thead><tbody><tr><td><strong>Compute Board</strong></td><td>Raspberry Pi 5 (<strong>4 GB</strong>)</td><td>₹5,800 – ₹7,000</td><td>₹5,500 – ₹6,500</td></tr><tr><td><strong>Cooling</strong></td><td>Official RPi 5 Active Cooler (PWM fan + heatsink)</td><td>₹500 – ₹650</td><td>₹450 – ₹550</td></tr><tr><td><strong>Storage</strong></td><td>64–128 GB High-Endurance / Industrial microSD</td><td>₹1,000 – ₹1,850</td><td>₹900 – ₹1,500</td></tr><tr><td><strong>Custom PCB (<code>RPi5_HAT</code>)</strong></td><td>2-layer FR-4 (<code>65 × 56 mm</code>, <code>Rev1_2Layer</code>) — see Section B</td><td>₹27,734 <em>(5-pc MOQ all-in)</em></td><td><strong>₹7,500 – ₹9,500</strong> <em>(generic <code>J6</code> header)</em></td></tr><tr><td><strong>Total (Ex-Camera / Enclosure / GST)</strong></td><td><strong>Complete Compute + HAT Stack</strong></td><td><em>Prototype batch covers 5 bare PCBs</em></td><td><strong>~₹14,350 – ₹18,050 / unit</strong></td></tr></tbody></table></div>
+<p><em>Note: Adding a typical CSI camera (e.g., IMX219 / Camera Module 3) adds ~₹1,500 – ₹3,000; an IP54 ventilated vehicle enclosure + mount adds ~₹1,200 – ₹2,500.</em></p>
+<h4 id="b-rpi5hat-prototype-cost-reference-savings-inr">B. <code>RPi5_HAT</code> Prototype Cost Reference &amp; Savings (INR <code>₹</code>)</h4>
+<p>From <a href="../budget/cost-estimate-report.html">COST_ESTIMATE_REPORT.md</a>:</p>
+<ul><li><strong>Raw BOM (LCSC):</strong> <code>₹6,826</code> <em>(1× board, ex-fab/shipping/tax)</em></li><li><strong>Raw BOM (India Domestic):</strong> <code>₹10,524</code></li><li><strong>All-In Prototype (JLCPCB + LCSC, 5-pc MOQ):</strong> <code>₹27,734</code> <em>(includes 45 W+ PD PSU)</em></li><li><strong>All-In Prototype (India Domestic — LionCircuits):</strong> <code>₹30,274</code> <em>(zero customs hassle)</em></li><li><strong>Immediate BOM Savings:</strong></li><li>Replace Samtec <code>J6</code> (<code>ESQ-120-44-G-D</code>, <code>₹1,254–₹1,375</code>) with a <strong>generic 15 mm stacking header (<code>~₹111</code>)</strong> → saves <strong><code>~₹1,200 / board</code></strong>.</li><li>Top 5 remaining cost drivers (~75% of BOM): <code>NEO-F10N-01B</code> GNSS (<code>₹1,291–₹1,507</code>), <code>DS3231SN#</code> RTC (<code>₹910–₹1,389</code>), <code>ISM330DHCXTR</code> IMU (<code>₹799–₹1,003</code>), <code>LM76005RNPR</code> 5 A buck (<code>₹567–₹657</code>).</li></ul>
+<hr>
+<h3 id="3-4-gb-ram-budget-headless-production-mode">3. 4 GB RAM Budget (Headless Production Mode)</h3>
+<p>Why <strong>4 GB is enough</strong> when you disable the desktop GUI and tune <code>RTQI_SW</code>:</p>
+<div class="table-wrap"><table><thead><tr><th>Process / Component</th><th>Estimated RAM</th><th>Notes</th></tr></thead><tbody><tr><td><strong>Debian 12 Bookworm Lite (64-bit, no desktop)</strong></td><td>~250 – 350 MB</td><td>Do <strong>not</strong> boot into Wayland/X11 desktop</td></tr><tr><td><strong>Python 3.11 + NumPy + OpenCV + Picamera2</strong></td><td>~350 – 500 MB</td><td><code>queue_max_frames: 2</code> caps frame buffer memory tightly</td></tr><tr><td><strong>NCNN Inference Engine + <code>YOLO11n</code>/<code>v8n</code> @ 416</strong></td><td>~300 – 550 MB</td><td>Much leaner than full PyTorch + CUDA</td></tr><tr><td><strong>ByteTrack + Dedup Cache (<code>dedup_cache_size: 5000</code>)</strong></td><td>~20 – 40 MB</td><td>Negligible footprint</td></tr><tr><td><strong>SQLite WAL + <code>StorageWorker</code> Queue (<code>maxsize=128</code>)</strong></td><td>~50 – 150 MB</td><td>Buffers confirmed pothole frames only</td></tr><tr><td><strong>Sensors (<code>NEO-F10N</code>, <code>ISM330DHCX</code>, <code>IIS2MDC</code>, <code>DS3231</code>) + Watchdog</strong></td><td>~30 – 60 MB</td><td>Lightweight I/O threads</td></tr><tr><td><strong>OS Page Cache / Headroom</strong></td><td><strong>~2,200 – 2,900 MB FREE</strong></td><td>Leaves generous margin for spikes &amp; SSH/OTA</td></tr><tr><td><strong>Total Active Footprint</strong></td><td><strong>~1.0 – 1.65 GB</strong></td><td><strong>~30% – 41% of 4 GB</strong></td></tr></tbody></table></div>
+<blockquote><p><strong>Rule:</strong> Flash <strong>Raspberry Pi OS Lite (64-bit Bookworm)</strong> — NOT the Desktop edition. Keep <code>PySide6</code> installed only on your dev laptop for viewing synced SQLite DBs and PDF/CSV reports.</p></blockquote>
+<hr>
+<h3 id="4-software-tuning-for-maximum-speed-without-an-ai-hat">4. Software Tuning for Maximum Speed Without an AI HAT</h3>
+<h4 id="4-1-recommended-yolo-version-why-ncnn-over-pt-critical">4.1 Recommended YOLO Version &amp; Why NCNN Over <code>.pt</code> (Critical!)</h4>
+<p><strong>Final Pick: <code>YOLO11n</code> (Nano) → NCNN (<code>imgsz=416</code>, or <code>320</code> if &gt;40 km/h)</strong> — drop-in compatible with <code>ultralytics&gt;=8.3.0</code> and <code>RTQI_SW/detection/detector.py</code>. It beats both <code>YOLOv8s</code> (too heavy for real-time CPU) and <code>YOLOv8n</code> (fewer params/FLOPs with slightly better mAP per FLOP), and avoids <code>YOLOv12n</code>&#x27;s slower Area Attention (<code>A2C2f</code>) blocks on ARM CPUs. For single-class <code>pothole</code> detection on RPi 5 CPU, <strong>keep Nano (<code>n</code>) only</strong> and invest effort in Indian-road training data (wet surfaces, shadows, tar patches, speed breakers as hard negatives).</p>
+<div class="table-wrap"><table><thead><tr><th>Model (NCNN Export)</th><th>Params / GFLOPs (@640)</th><th><code>imgsz</code></th><th>Expected FPS (RPi 5 CPU)</th><th>Recommendation</th></tr></thead><tbody><tr><td><strong><code>YOLO11n</code></strong></td><td><strong>~2.6 M / ~6.5</strong></td><td><code>416</code></td><td><strong>~8 – 12 FPS</strong></td><td><strong>#1 Final Choice (15–45 km/h)</strong></td></tr><tr><td><strong><code>YOLO11n</code></strong></td><td><strong>~2.6 M / ~6.5</strong></td><td><code>320</code></td><td><strong>~12 – 18 FPS</strong></td><td><strong>Best for speed (40–55 km/h)</strong></td></tr><tr><td><strong><code>YOLOv8n</code></strong></td><td>~3.2 M / ~8.7</td><td><code>416</code></td><td>~8 – 12 FPS</td><td><strong>#2 Safe Fallback</strong> (if NCNN quirk / existing ckpt)</td></tr><tr><td><strong><code>YOLOv12n</code></strong> <em>(legacy default)</em></td><td>—</td><td><code>416</code></td><td>~4 – 7 FPS</td><td>Benchmark only (<code>A2C2f</code> slow on ARM CPU)</td></tr><tr><td><strong><code>YOLOv8s</code> / <code>YOLO11s</code>+</strong></td><td>~11.2 M / ~28.6</td><td><code>416</code></td><td>~2 – 4 FPS</td><td><strong>Avoid</strong> without an AI HAT (too slow &amp; hot)</td></tr></tbody></table></div>
+<p><strong>Why Export to NCNN (Never Run <code>.pt</code> in Production):</strong></p>
+<ul><li><code>.pt</code> (PyTorch) is a <strong>training format</strong> with Python dispatcher overhead, generic CPU kernels, and a heavy runtime — typically <strong>2–4× slower (~3–5 FPS)</strong> and much higher RAM/heat on RPi 5 (4 GB).</li><li><strong>NCNN</strong> (<code>.param</code> + <code>.bin</code>) is a lightweight <strong>C++ inference engine</strong> tuned for <strong>ARM NEON SIMD &amp; FP16</strong> with <strong>operator fusion</strong> (Conv + BatchNorm + SiLU merged) → faster FPS, lower RAM headroom usage, cooler SoC, faster <code>systemd</code> cold boot, and virtually identical mAP with <code>half=True</code>.</li><li>Keep <code>.pt</code> <strong>only</strong> on your Windows PC/GPU for training, validation, and re-exporting. If an op ever fails to export to NCNN, fall back to <code>onnx</code> (<code>onnxruntime</code>).</li></ul>
+<p>Export commands (train on Windows PC/GPU, copy only <code>*_ncnn_model</code> to RPi 5):</p>
+<div class="code-toolbar"><span>BASH</span><button class="copy-btn" data-copy-target="#code-blk-1">Copy</button></div><pre><code id="code-blk-1">yolo export model=data/models/yolo11n_pothole.pt format=ncnn imgsz=416 half=True
+yolo export model=data/models/yolo11n_pothole.pt format=ncnn imgsz=320 half=True</code></pre>
+<h4 id="4-2-recommended-production-config-settings-yaml-overrides">4.2 Recommended Production <code>config/settings.yaml</code> Overrides</h4>
+<div class="code-toolbar"><span>YAML</span><button class="copy-btn" data-copy-target="#code-blk-2">Copy</button></div><pre><code id="code-blk-2">app:
+  device_name: &quot;rpi5-4gb-unit-01&quot;
+  headless: true
+
+camera:
+  source: &quot;picamera2&quot;      # 1280x720 CSI camera
+  width: 1280
+  height: 720
+  target_fps: 20           # Matches realistic CPU inference ceiling cleanly
+
+detector:
+  model_path: &quot;data/models/yolo11n_pothole_ncnn_model&quot;
+  backend: &quot;ncnn&quot;
+  device: &quot;cpu&quot;
+  imgsz: 416               # Drop to 320 if FPS &lt; 8
+  conf_threshold: 0.40
+  iou_threshold: 0.45
+
+tracker:
+  min_confirm_frames: 3    # Drop to 2 only if vehicle speed &gt; 45 km/h
+
+storage:
+  jpeg_quality: 85         # Saves disk space &amp; encode time
+  save_raw_alongside: false
+  hud_overlay_on_saved_image: true
+
+safety:
+  queue_max_frames: 2      # Drop-oldest bounded queue keeps RAM flat
+  storage_queue_max: 64    # Smaller queue for 4 GB safety margin
+  min_free_disk_mb: 500
+  rpi_temp_warn_c: 75.0
+  rpi_temp_throttle_c: 80.0
+  throttle_frame_skip: 2</code></pre>
+<h4 id="4-3-extra-os-level-optimizations-rpi-5-4-gb">4.3 Extra OS-Level Optimizations (RPi 5 4 GB)</h4>
+<ol><li><strong>Use Raspberry Pi OS Lite (64-bit Bookworm)</strong> — frees ~400–600 MB RAM and background CPU cycles immediately.</li><li><strong>Disable unused services:</strong> <code>sudo systemctl disable --now bluetooth avahi-daemon triggerhappy</code> (keep Wi-Fi/SSH only if needed for field sync).</li><li><strong>Verify <code>HAT+</code> ID EEPROM (<code>CAT24C32</code>)</strong> auto-loads UART0 (<code>/dev/ttyAMA0</code>), SPI0 (<code>/dev/spidev0.0</code>), I²C1 (<code>/dev/i2c-1</code>), and <code>pps-gpio</code> (<code>/dev/pps0</code>).</li><li><strong>Minimize SD card wear:</strong> Keep SQLite in <code>WAL</code> mode (already enabled), rotate logs (<code>max_bytes: 5242880</code>), and consider enabling <code>overlayfs</code> for the OS root partition with a dedicated <code>/data</code> partition for <code>rtqi.db</code> and <code>results/images/</code>.</li></ol>
+<hr>
+<h3 id="5-step-by-step-build-execution-checklist">5. Step-by-Step Build &amp; Execution Checklist</h3>
+<h4 id="step-1-hardware-fabrication-safe-bench-bring-up">Step 1: Hardware Fabrication &amp; Safe Bench Bring-Up</h4>
+<ul><li>☐ Order <code>RPi5_HAT</code> (<code>Rev1_2Layer</code>) — swap <code>J6</code> to generic 15 mm stacking header (<code>~₹1,200</code> saved/board).</li><li>☐ Keep <strong><code>J5</code> jumper OPEN</strong> initially; power RPi 5 (4 GB) via official USB-C PD PSU.</li><li>☐ Test <code>V_BUS</code> (15 V PD via <code>CH224K</code> and 3S/12 V XT30) and confirm regulated buck output is <strong>5.10 V ±1%</strong>.</li><li>☐ Load-test <code>LM76005RNPR</code> at 3–4 A electronic load and verify ripple/thermals <strong>before closing <code>J5</code></strong> on the RPi 5.</li><li>☐ Confirm all 4 HAT devices enumerate:</li><li>GNSS: <code>/dev/ttyAMA0</code> + <code>/dev/pps0</code> (1PPS tick every 1.000 s)</li><li>IMU: <code>/dev/spidev0.0</code> (<code>ISM330DHCX</code> WHO_AM_I)</li><li>Magnetometer: <code>IIS2MDC</code> via IMU sensor hub</li><li>RTC: <code>/dev/i2c-1</code> (<code>DS3231</code> at <code>0x68</code>) + EEPROM (<code>CAT24C32</code> at <code>0x50</code>)</li></ul>
+<h4 id="step-2-close-the-rtqisw-driver-gap">Step 2: Close the <code>RTQI_SW</code> Driver Gap</h4>
+<ul><li>☐ Port <code>ISM330DHCX</code> (SPI0), <code>IIS2MDC</code> (sensor hub), <code>DS3231</code> (RTC), and <code>NEO-F10N</code> (<code>pps-gpio</code> timestamping) from <code>RTQI_HW/RPi5_HAT/POC/rtqi_rpi5_hat_poc.py</code> into <code>RTQI_SW/sensors/</code>.</li><li>☐ Add new config modes in <code>config/settings.yaml</code> (e.g., <code>imu.mode: &quot;spi_ism330dhcx&quot;</code>).</li><li>☐ Verify 10 Hz lock-protected telemetry snapshot updates under full inference load.</li></ul>
+<h4 id="step-3-software-deploy-benchmark">Step 3: Software Deploy &amp; Benchmark</h4>
+<ul><li>☐ Flash <strong>Raspberry Pi OS Lite (64-bit Bookworm)</strong> onto a high-endurance microSD card.</li><li>☐ Install dependencies (<code>python3-picamera2</code>, <code>onnxruntime</code>, <code>pyserial</code>, <code>pynmea2</code>, <code>smbus2</code>) and <code>RTQI_SW</code>.</li><li>☐ Benchmark <code>YOLOv12n</code> vs <code>YOLO11n</code> vs <code>YOLOv8n</code> NCNN at <code>imgsz=416</code> and <code>imgsz=320</code>.</li><li>☐ Run a <strong>60-minute continuous soak test</strong> in a warm room and log FPS, CPU %, RAM MB, SoC °C, and dropped frames.</li><li>☐ Enable <code>systemd</code> auto-start (<code>rtqi.service</code> running <code>main.py --headless</code>).</li></ul>
+<h4 id="step-4-road-trial-acceptance-criteria-go-no-go">Step 4: Road Trial Acceptance Criteria (Go / No-Go)</h4>
+<div class="table-wrap"><table><thead><tr><th>Criterion</th><th>Target (Pass)</th><th>Action if Failed</th></tr></thead><tbody><tr><td><strong>Sustained FPS (15–45 km/h)</strong></td><td><strong>≥ 8 FPS</strong> (ideally 10–15 FPS)</td><td>Drop <code>imgsz</code> to <code>320</code>, switch to <code>YOLO11n</code>/<code>YOLOv8n</code></td></tr><tr><td><strong>Peak RAM Usage (60 min)</strong></td><td><strong>&lt; 2.2 GB</strong> (no growth / leak)</td><td>Verify <code>queue_max_frames: 2</code>, check dedup cache TTL</td></tr><tr><td><strong>Max SoC Temp (Active Cooler)</strong></td><td><strong>&lt; 75°C</strong> sustained</td><td>Improve enclosure airflow / ducting</td></tr><tr><td><strong>GNSS + 1PPS Sync</strong></td><td>Valid 3D fix + PPS lock &lt; 60 s outdoors</td><td>Check L1/L5 antenna placement &amp; CPWG cable</td></tr><tr><td><strong>Power-Loss Recovery</strong></td><td>Clean reboot &amp; intact <code>rtqi.db</code> after 5 hard power cuts</td><td>Verify SQLite WAL + industrial SD / <code>overlayfs</code></td></tr></tbody></table></div>
+<hr>
+<h3 id="6-clean-escape-hatch-if-requirements-grow-later">6. Clean Escape Hatch (If Requirements Grow Later)</h3>
+<p>Because you kept <strong>Raspberry Pi 5</strong> + <strong><code>RPi5_HAT</code></strong>, you are <strong>never locked in</strong>:</p>
+<ul><li>Need more RAM for Docker/web UI? Drop the exact same SD card &amp; <code>RPi5_HAT</code> onto an <strong>RPi 5 (8 GB)</strong> (<code>+~₹2,000–₹2,500</code>).</li><li>Need 30+ FPS for highway surveys? Add a <strong>Hailo-8L AI HAT+</strong> (<code>+~₹6,500–₹8,000</code>) with zero OS/HAT redesign (just verify mechanical standoff height).</li></ul>
+</div>
+    <nav class="pcn-pager" aria-label="Sibling document navigation"><a class="pcn-pager-link" href="../../../pages/docs/planning/roadmap.html"><span class="pcn-pager-dir">← Previous in SW Related Plans</span><span class="pcn-pager-title">Phased SW Roadmap</span></a><a class="pcn-pager-link pcn-next" href="rpi5-vs-jetson-nano-evaluation.html"><span class="pcn-pager-dir">Next in SW Related Plans →</span><span class="pcn-pager-title">RPi 5 vs Jetson Evaluation</span></a></nav>
+    
+    <footer>RTQI_IIITS Portal • RPi 5 (4 GB) Execution Plan • <a href="../../reports.html">Back to Docs Library</a> • <a href="../../../index.html">Home</a></footer>
+  </div></main>
+</div>
+<script src="../../../assets/js/search-index.js"></script>
+<script src="../../../assets/js/nav-tree.js"></script>
+<script src="../../../assets/js/portal-core.js"></script>
+<script src="../../../assets/js/app.js"></script>
+</body>
+</html>

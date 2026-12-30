@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schematic Circuit Analysis, DNP Impact &amp; 3D Gallery — RTQI_IIITS</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme-init.js"></script>
+  <style>
+    .sca-kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:0.85rem; margin:1.1rem 0 1.6rem; }
+    .sca-kpi { background:var(--surface, rgba(148,163,184,0.08)); border:1px solid var(--border, rgba(148,163,184,0.25)); border-radius:10px; padding:0.85rem 1rem; }
+    .sca-kpi-val { font-size:1.3rem; font-weight:800; color:#0d9488; letter-spacing:-0.02em; }
+    .sca-kpi-lbl { font-size:0.78rem; opacity:0.82; margin-top:0.2rem; line-height:1.35; }
+    .sca-badge { display:inline-block; padding:0.15rem 0.52rem; border-radius:999px; font-size:0.7rem; font-weight:700; text-transform:uppercase; white-space:nowrap; }
+    .b-crit { background:rgba(239,68,68,.16); color:#dc2626; border:1px solid rgba(239,68,68,.35); }
+    .b-cond { background:rgba(245,158,11,.16); color:#b45309; border:1px solid rgba(245,158,11,.35); }
+    .b-opt  { background:rgba(16,185,129,.16); color:#047857; border:1px solid rgba(16,185,129,.35); }
+    .b-dnp  { background:rgba(99,102,241,.16); color:#4338ca; border:1px solid rgba(99,102,241,.35); }
+    .b-warn { background:rgba(249,115,22,.16); color:#c2410c; border:1px solid rgba(249,115,22,.35); }
+    html[data-theme="dark"] .b-crit { color:#fca5a5; }
+    html[data-theme="dark"] .b-cond { color:#fcd34d; }
+    html[data-theme="dark"] .b-opt  { color:#6ee7b7; }
+    html[data-theme="dark"] .b-dnp  { color:#a5b4fc; }
+    html[data-theme="dark"] .b-warn { color:#fdba74; }
+    .sca-block { border:1px solid var(--border, rgba(148,163,184,.25)); border-left:4px solid #0d9488; border-radius:10px; padding:0.95rem 1.1rem; margin:0.95rem 0; }
+    .sca-block.is-crit { border-left-color:#ef4444; }
+    .sca-block.is-cond { border-left-color:#f59e0b; }
+    .sca-block.is-opt  { border-left-color:#10b981; }
+    .sca-block.is-dnp  { border-left-color:#6366f1; }
+    .sca-block-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.45rem; }
+    .sca-block-head h3 { margin:0; font-size:1.02rem; }
+    .sca-parts { font-family:ui-monospace,Consolas,monospace; font-size:0.78rem; opacity:0.86; margin-bottom:0.6rem; padding:0.3rem 0.55rem; background:rgba(148,163,184,.12); border-radius:6px; }
+    .sca-cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0.7rem; }
+    .sca-subcard { padding:0.6rem 0.75rem; border-radius:8px; background:rgba(148,163,184,.07); border:1px solid rgba(148,163,184,.18); font-size:0.86rem; line-height:1.45; }
+    .sca-subcard strong { display:block; font-size:0.74rem; text-transform:uppercase; opacity:0.8; margin-bottom:0.25rem; }
+    .sca-metrics { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.6rem; }
+    .sca-chip { font-size:0.73rem; font-family:ui-monospace,Consolas,monospace; padding:0.18rem 0.48rem; border-radius:6px; background:rgba(13,148,136,.12); border:1px solid rgba(13,148,136,.28); }
+    .sca-filter-bar { display:flex; flex-wrap:wrap; gap:0.45rem; margin:0.7rem 0 0.9rem; }
+    .sca-filter-btn { cursor:pointer; border:1px solid var(--border, rgba(148,163,184,.35)); background:transparent; color:inherit; padding:0.34rem 0.72rem; border-radius:999px; font-size:0.79rem; font-weight:600; }
+    .sca-filter-btn.active, .sca-filter-btn:hover { background:#0d9488; border-color:#0d9488; color:#fff; }
+    .sca-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:0.9rem; margin:0.9rem 0 1.4rem; }
+    .sca-gallery figure { margin:0; border:1px solid var(--border, rgba(148,163,184,.28)); border-radius:10px; overflow:hidden; background:#f8fafc; }
+    .sca-gallery img { width:100%; display:block; }
+    .sca-gallery figcaption { padding:0.45rem 0.7rem; font-size:0.79rem; color:#0f172a; font-weight:600; }
+    .sca-hidden { display:none !important; }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="mobile-bar">
+  <a class="mobile-bar-title" href="../../../index.html">RTQI_IIITS</a>
+  <div class="mobile-bar-actions">
+    <button type="button" class="mobile-icon-btn" data-search-trigger aria-label="Search documentation"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <button type="button" class="mobile-icon-btn" data-theme-toggle data-icon-only aria-label="Toggle dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    <button type="button" class="menu-btn" aria-controls="sidebar" aria-expanded="false"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg><span>Menu</span></button>
+  </div>
+</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+    <div class="brand">
+      <a class="brand-link" href="../../../index.html">
+        <div class="brand-badge">Dec 2026 • v2.0 Unified</div>
+        <div class="brand-title">RTQI_IIITS</div>
+        <p>Real-Time Quality Inspection<br>Master Engineering Portal</p>
+      </a>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-label">Overview</div>
+      <a href="../../../index.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Project Home</a>
+      <div class="nav-label">Full Portals (Complete)</div>
+      <a href="../../../hw-portal/index.html" class="nav-portal-hw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>HW Engineering Portal</a>
+      <a href="../../../sw-portal/index.html" class="nav-portal-sw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>SW Engineering Portal</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="../../../pages/evaluation.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>RPi 5 vs Jetson Nano</a>
+      <a href="../../../pages/rpi5-4gb-plan.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering Summaries</div>
+      <a href="../../../pages/hardware.html" class="active" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>Hardware (RPi5_HAT)</a>
+      <a href="../../../pages/software.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Software (RTQI_SW)</a>
+      <a href="../../../pages/planning.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><path d="M9 3v15M15 6v15"/></svg></span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Library</div>
+      <a href="../../../pages/budget.html"><span class="nav-icon"><span class="nav-icon-rupee" aria-hidden="true">₹</span></span>Budget &amp; Costing (INR)</a>
+      <a href="../../../pages/reports.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>All Web Docs (38+14)</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Active PCB:</strong> 2-Layer RPi5_HAT<br><strong>Legacy:</strong> 4-Layer Jetson_HAT</div>
+  </aside>
+
+  <main class="main" id="main-content" tabindex="-1">
+    <div class="topbar" role="region" aria-label="Portal controls">
+      <div class="topbar-left"><span class="topbar-context">Schematic Analysis, DNP Impact &amp; 3D Renders</span></div>
+      <div class="topbar-actions">
+        <button type="button" class="tb-btn tb-search" data-search-trigger aria-label="Search all docs">
+          <span class="tb-search-label"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search all docs…</span></span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button type="button" class="tb-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark Mode</span></button>
+        <button type="button" class="tb-btn" onclick="window.print()" aria-label="Print or save as PDF"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+      </div>
+    </div>
+
+    <div class="content-wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../../index.html">Home</a> / <a href="../../../pages/hardware.html">Hardware</a> / <span>Schematic Analysis &amp; 3D Renders</span>
+      </nav>
+
+      <header class="hero">
+        <span class="hero-tag">RTQI_HW • Deep Circuit Review · DNP Matrix · Studio WebGL2 3D</span>
+        <h1>Schematic Circuit Analysis, DNP Impact &amp; Realistic 3D Gallery</h1>
+        <p>Complete engineering breakdown of all 11 circuit blocks (<code>A–K</code>) across <strong>RPi5 HAT+ (<code>Rev2_RPi5_2Layer</code>)</strong> and <strong>Jetson HAT (<code>Rev2_Prod</code>)</strong>—what each block does, whether you can remove/DNP it, cascading effects on other PCB sections, raw verification data, and photorealistic 3D studio renders.</p>
+        <div class="hero-actions">
+          <a href="../../../hw-portal/3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html" class="btn btn-primary">Open Interactive 3D Viewer →</a>
+          <a href="../../../hw-portal/3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html" class="btn">Open Zoned 3D Viewer</a>
+          <a href="#dnp-matrix" class="btn">Jump to DNP Matrix</a>
+          <a href="circuit-test-results.html" class="btn">Full Circuit Tests JSON</a>
+        </div>
+      </header>
+    <nav class="portal-context-nav" aria-label="HW Portal cross-navigation"><div class="pcn-links"><span class="pcn-label">HW Portal</span><a class="pcn-pill pcn-primary" href="../../../hw-portal/index.html">← HW Engineering Portal</a><a class="pcn-pill" href="../../../hw-portal/pages/diagrams.html">Diagrams &amp; Renders</a><a class="pcn-pill" href="../../../hw-portal/3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">3D Viewer</a><a class="pcn-pill" href="../../../hw-portal/3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Zoned 3D</a><a class="pcn-pill" href="../../../hw-portal/pages/workbook.html">29-Sheet Workbook</a><a class="pcn-pill" href="../../../pages/hardware.html">RPi5_HAT Gallery</a></div><span style="font-size:11.5px;color:var(--muted);font-weight:600;">RPi5_HAT Docs (4/14)</span></nav>
+
+      <div class="sca-kpi-grid">
+        <div class="sca-kpi"><div class="sca-kpi-val">103 / 92</div><div class="sca-kpi-lbl">Jetson <code>Rev2_Prod</code> designators / populated (11 DNP)</div></div>
+        <div class="sca-kpi"><div class="sca-kpi-val">109 / 13</div><div class="sca-kpi-lbl">RPi5 <code>Rev2_RPi5_2Layer</code> footprints / native DNP</div></div>
+        <div class="sca-kpi"><div class="sca-kpi-val">23 / 25</div><div class="sca-kpi-lbl">Circuit sim PASS (2 WARN: <code>PWR-05</code>, <code>PWR-06</code>)</div></div>
+        <div class="sca-kpi"><div class="sca-kpi-val">10 / 10</div><div class="sca-kpi-lbl">Integrity audit PASS (2-layer, 0 crossings)</div></div>
+        <div class="sca-kpi"><div class="sca-kpi-val">50.09 &Omega;</div><div class="sca-kpi-lbl">2-layer CPWG RF feed (VSWR 1.002:1)</div></div>
+        <div class="sca-kpi"><div class="sca-kpi-val">11.38 V</div><div class="sca-kpi-lbl">LM76005 EN/UVLO rising start (~9.96 V fall)</div></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head"><h2><span class="section-num">01</span>Studio 3D RPi5 HAT+ Renders &amp; Zoned Silkscreen Copy</h2><span class="section-sub">WebGL2 PBR · 1920 px captures</span></div>
+        <p>Rendered directly from exact <code>RTQI_RPi5_HAT.kicad_pcb</code> coordinates (109 unique footprints) with Cook-Torrance GGX shading, studio softbox reflections, PCF soft shadows, and ACES filmic tone mapping. Zoned views show the <strong>19 white <code>F.SilkS</code> section divider lines</strong> separating Power, Sensor, and Support areas.</p>
+        <div class="sca-gallery">
+          <figure><img src="../../../assets/images/RTQI_RPi5_HAT_3D_Isometric.png" alt="RPi5 HAT+ 3D Isometric Studio Render"><figcaption>Isometric Assembly — Standard (<code>F.Cu</code>)</figcaption></figure>
+          <figure><img src="../../../assets/images/RTQI_RPi5_HAT_Zoned_3D_Isometric.png" alt="RPi5 HAT+ Zoned 3D Isometric Render"><figcaption>Isometric — Zoned White <code>F.SilkS</code> Dividers</figcaption></figure>
+          <figure><img src="../../../assets/images/RTQI_RPi5_HAT_3D_Top.png" alt="RPi5 HAT+ 3D Top Render"><figcaption>Top View (<code>F.Cu</code> + 50 &Omega; CPWG RF Feed)</figcaption></figure>
+          <figure><img src="../../../assets/images/RTQI_RPi5_HAT_Zoned_3D_Top.png" alt="RPi5 HAT+ Zoned 3D Top Render"><figcaption>Top View — Zoned Sections (Power / Sensor / Support)</figcaption></figure>
+          <figure><img src="../../../assets/images/RTQI_RPi5_HAT_3D_Bottom.png" alt="RPi5 HAT+ 3D Bottom Render"><figcaption>Bottom View (<code>B.Cu</code> + 5V Bus + 40-Pin <code>J6</code>)</figcaption></figure>
+          <figure><img src="../../../assets/images/RTQI_RPi5_HAT_3D_Side_Clearance.png" alt="RPi5 HAT+ 3D Side Stack Clearance"><figcaption>Side Stack-Up — RPi5 + Active Cooler + 15 mm Standoffs</figcaption></figure>
+          <figure><img src="../../../assets/images/RTQI_RPi5_HAT_Zoned_2D_Layout.png" alt="RPi5 HAT+ Zoned 2D Layout"><figcaption>2D Coordinate Map — Zoned White Silkscreen Copy</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head"><h2><span class="section-num">02</span>Jetson 4-Layer vs RPi5 2-Layer Differences</h2><span class="section-sub">Critical schematic deltas</span></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Design Area</th><th>Jetson HAT (<code>Rev2_Prod</code>)</th><th>RPi5 HAT+ (<code>Rev2_RPi5_2Layer</code>)</th><th>Engineering Reason</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Copper Layers</strong></td><td>4 layers (<code>F.Cu, In1.Cu, In2.Cu, B.Cu</code>)</td><td>2 layers ONLY (<code>F.Cu, B.Cu</code>)</td><td>Lower fab cost while preserving RF &amp; thermal paths</td></tr>
+            <tr><td><strong>Outline &amp; Holes</strong></td><td>100 &times; 79 mm w/ notch · 86 &times; 58 mm</td><td>65.0 &times; 56.0 mm, R3.0 · 58 &times; 49 mm + 17&times;3 mm FPC slot</td><td>Standard Raspberry Pi HAT+ form factor</td></tr>
+            <tr><td><strong>5 V Buck (<code>R14</code>)</strong></td><td><code>95.3 k&Omega;</code> &rarr; 5.001 V</td><td><code>97.6 k&Omega; 0.1%</code> &rarr; <strong>5.097 V</strong></td><td>Compensates 105–175 mV drop at 3–5 A RPi5 load</td></tr>
+            <tr><td><strong>I&sup2;C1 Pull-Ups (<code>R9/R10</code>)</strong></td><td><code>4.7 k&Omega;</code> populated</td><td><strong>DNP</strong> (native KiCad <code>dnp yes</code>)</td><td>Pi 5 has onboard <code>1.8 k&Omega;</code>; avoids back-powering</td></tr>
+            <tr><td><strong>HAT+ ID EEPROM</strong></td><td>Absent (pins 27/28 NC)</td><td><code>U12 CAT24C32</code> + <code>R29/R30 3.9 k&Omega;</code> + <code>R31 10 k&Omega;</code> + <code>J7</code></td><td>Auto Device Tree overlay on Bookworm</td></tr>
+            <tr><td><strong>50 &Omega; RF Feed</strong></td><td>13 mil microstrip (4-layer)</td><td>2-layer CPWG (<code>W=0.71, S=0.20 mm</code> &rarr; 50.09 &Omega;)</td><td>Naive 13 mil trace on 2-layer = <strong>126.8 &Omega;</strong> (18.9% refl.)</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head"><h2><span class="section-num">03</span>Block-by-Block Deep Analysis (<code>A–K</code>)</h2><span class="section-sub">Function · Removability · Cascading Effects</span></div>
+
+        <div class="sca-block is-cond"><div class="sca-block-head"><h3>A. XT30 Battery Input &amp; Ideal-Diode Path</h3><span class="sca-badge b-cond">Conditional</span></div>
+          <div class="sca-parts">J3 (XT30PW-M) · F1 (5 A) · D4 (5.0SMDJ28CA) · U5 (LM74700-Q1) · Q1 (SQJA60EP)</div>
+          <div class="sca-cols">
+            <div class="sca-subcard"><strong>Why Important</strong>Fusing, 28 V transient clamp, reverse-polarity protection &amp; reverse-current blocking against 15 V USB-C PD back-feeding a 3S LiPo.</div>
+            <div class="sca-subcard"><strong>Can Remove?</strong>Yes, ONLY if powering exclusively via USB-C PD (<code>J4</code>). Do not drop only <code>F1</code> or <code>D4</code>.</div>
+            <div class="sca-subcard"><strong>Effect if Omitted</strong>Entire block removal leaves <code>J4</code> unaffected. <strong>Never jumper across <code>Q1</code></strong> while both inputs exist.</div>
+          </div>
+        </div>
+
+        <div class="sca-block is-cond"><div class="sca-block-head"><h3>B. USB-C PD Input &amp; 15 V Negotiation</h3><span class="sca-badge b-cond">Conditional</span></div>
+          <div class="sca-parts">J4 (USB4105) · F2 (5 A) · D10 (28 V TVS) · U9 (LM74700) · Q2 (SQJA60EP) · U8 (CH224K) · R22–R24 · D9/R21</div>
+          <div class="sca-cols">
+            <div class="sca-subcard"><strong>Why Important</strong><code>U8</code> negotiates 15 V PD (plain 5 V cannot cross <code>U6</code> 11.38 V UVLO). <code>U9/Q2</code> blocks battery back-feed into charger.</div>
+            <div class="sca-subcard"><strong>Can Remove?</strong>Yes, ONLY if powering exclusively via <code>J3</code> (XT30). LED <code>D9/R21</code> always optional.</div>
+            <div class="sca-subcard"><strong>Effect if Omitted</strong>Removing only <code>U8</code> leaves USB-C at 5 V &rarr; buck never boots. Do NOT set <code>R24</code> to 20 V (<code>R22</code> hits 278.9 mW &gt; 250 mW).</div>
+          </div>
+          <div class="sca-metrics"><span class="sca-chip">R22 @ 15V: 136.9 mW (55%)</span><span class="sca-chip">R22 @ 20V: 278.9 mW (OVER)</span><span class="sca-chip">C_bulk: 67.1 &micro;F (6.9 mJ)</span></div>
+        </div>
+
+        <div class="sca-block is-crit"><div class="sca-block-head"><h3>C. 5 V / 5 A Synchronous Buck Converter</h3><span class="sca-badge b-crit">Critical</span></div>
+          <div class="sca-parts">U6 (LM76005) · L2 (6.8 &micro;H) · C14–C24 · R12–R16 · D7/R19</div>
+          <div class="sca-cols">
+            <div class="sca-subcard"><strong>Why Important</strong>Primary rail generator producing <code>5V_SYS</code> (5.00 V Jetson / 5.10 V RPi5) for <code>U7</code> LDO &amp; optional host power.</div>
+            <div class="sca-subcard"><strong>Can Remove?</strong><strong>No</strong> for standalone use. Only LED <code>D7/R19</code> &amp; <code>R16</code> (<code>PG_5V</code>) are optional.</div>
+            <div class="sca-subcard"><strong>Effect if Omitted</strong>All downstream rails and sensors die completely. Missing <code>C14–C17</code> / <code>C21–C23</code> causes instability/ripple.</div>
+          </div>
+          <div class="sca-metrics"><span class="sca-chip">Vout Pi5: 5.097 V</span><span class="sca-chip">UVLO: 11.38 V / 9.96 V</span><span class="sca-chip">Ripple: 9.8 mVpp</span><span class="sca-chip">Eff 3A/5A: 93.8% / 91.0%</span></div>
+        </div>
+
+        <div class="sca-block is-opt"><div class="sca-block-head"><h3>D. J5 5V SEL Host Power Bridge</h3><span class="sca-badge b-opt">Optional / Leave OPEN</span></div>
+          <div class="sca-parts">J5 (2&times;2 header): Pins 1/3 5V_SYS &harr; Pins 2/4 Host 5V</div>
+          <div class="sca-cols">
+            <div class="sca-subcard"><strong>Why Important</strong>Isolates HAT buck from host SBC 5 V supply (no second ideal diode between them).</div>
+            <div class="sca-subcard"><strong>Can Remove?</strong>Yes — leave shunts OPEN for dual-supply; safer during bring-up.</div>
+            <div class="sca-subcard"><strong>Effect if Omitted</strong>Zero negative effect on sensors. Never short while host has its own power supply attached.</div>
+          </div>
+        </div>
+
+        <div class="sca-block is-crit"><div class="sca-block-head"><h3>E. 3.3 V Sensor LDO</h3><span class="sca-badge b-crit">Critical</span></div>
+          <div class="sca-parts">U7 (TPS7A2033 300 mA) · C25 (1 &micro;F) · C26 (2.2 &micro;F) · D8/R20</div>
+          <div class="sca-cols">
+            <div class="sca-subcard"><strong>Why Important</strong>Low-noise <code>3V3_SENS</code> domain powering RTC and both load switches (105.3 mA peak = 35% of rating).</div>
+            <div class="sca-subcard"><strong>Can Remove?</strong><strong>No.</strong> Only LED <code>D8/R20</code> can be omitted.</div>
+            <div class="sca-subcard"><strong>Effect if Omitted</strong>All sensors dead; active host UART/SPI/I&sup2;C lines can back-power unpowered ICs through ESD diodes.</div>
+          </div>
+          <div class="sca-metrics"><span class="sca-chip">Peak: 105.3 mA (35.1%)</span><span class="sca-chip">Tj: 77.9 &deg;C @ 40 &deg;C</span></div>
+        </div>
+
+        <div class="sca-block is-cond"><div class="sca-block-head"><h3>F. Load Switches (U10 GNSS / U11 IMU+Mag)</h3><span class="sca-badge b-cond">Conditional</span></div>
+          <div class="sca-parts">U10, U11 (TPS22917) · R25/R27 (100 k&Omega;) · C30–C35 (1 nF soft-start) · R26/R28 (0 &Omega; bypass, DNP)</div>
+          <div class="sca-cols">
+            <div class="sca-subcard"><strong>Why Important</strong>Software power-gating and 0.59 ms soft-start inrush limit (&lt;65 mA). Default ON via <code>R25/R27</code>.</div>
+            <div class="sca-subcard"><strong>Can Remove?</strong>Only if you populate <code>0 &Omega;</code> bypass links <code>R26/R28</code>.</div>
+            <div class="sca-subcard"><strong>Effect if Omitted</strong>Without bypass, GNSS (<code>U10</code>) or IMU+Mag (<code>U11</code>) get zero power. Dropping <code>R25/R27</code> floats EN.</div>
+          </div>
+        </div>
+
+        <div class="sca-block is-cond"><div class="sca-block-head"><h3>G. Dual-Band L1/L5 GNSS &amp; RF Bias</h3><span class="sca-badge b-cond">Conditional</span></div>
+          <div class="sca-parts">U1 (NEO-F10N) · J1 (U.FL) · D1 (ESD) · L1 (47 nH) · C1 (10 nF) · R2 (10 &Omega;) · FB1 · R1/R3/R4 · J2</div>
+          <div class="sca-cols">
+            <div class="sca-subcard"><strong>Why Important</strong>L1/L5 fix &amp; <code>1PPS</code> sync. Supplies 3.03 V DC bias for active antennas over U.FL center pin.</div>
+            <div class="sca-subcard"><strong>Can Remove?</strong>Yes if no GNSS needed. <code>J2</code> optional. Bias tee removable only for passive antennas.</div>
+            <div class="sca-subcard"><strong>Effect if Omitted</strong>Zero effect on IMU/Mag/RTC/power. Dropping bias tee kills active antenna LNA (no fix).</div>
+          </div>
+          <div class="sca-metrics"><span class="sca-chip">CPWG: 50.09 &Omega; (RL 61.4 dB)</span><span class="sca-chip">Bias: 3.03 V @ 25 mA</span></div>
+        </div>
+
+        <div class="sca-block is-cond"><div class="sca-block-head"><h3>H. IMU (U2) &amp; Magnetometer (U3) Sensor Hub</h3><span class="sca-badge b-cond">U3 Opt · U2 Req for U3</span></div>
+          <div class="sca-parts">U2 (ISM330DHCX, SPI0 0x6B) · R7 (100 k&Omega; CS) · U3 (IIS2MDC, SHUB I&sup2;C 0x1E / 0x40) · R5/R6 (4.7 k&Omega;) · C8</div>
+          <div class="sca-cols">
+            <div class="sca-subcard"><strong>Why Important</strong><code>U3</code> sits behind <code>U2</code>'s Sensor Hub I&sup2;C—NOT directly on the host I&sup2;C bus.</div>
+            <div class="sca-subcard"><strong>Can Remove?</strong><code>U3</code> (+ <code>R5/R6/C8</code>) safely removable for 6-DOF only. Both removable if no IMU needed.</div>
+            <div class="sca-subcard"><strong>Effect if Omitted</strong>Dropping <code>U3</code> has zero effect. <strong>Dropping <code>U2</code> makes <code>U3</code> completely unreachable.</strong></div>
+          </div>
+        </div>
+
+        <div class="sca-block is-cond"><div class="sca-block-head"><h3>I. DS3231 RTC &amp; CR2032 Backup</h3><span class="sca-badge b-cond">Conditional</span></div>
+          <div class="sca-parts">U4 (DS3231, 0x68) · C11 · R8 (100 k&Omega;) · R9/R10 (DNP on RPi5!) · BT1 (CR2032) · D2/D3 · R11</div>
+          <div class="sca-cols">
+            <div class="sca-subcard"><strong>Why Important</strong>Holds time across outages &amp; shares <code>BT1</code> with GNSS <code>V_BCKP</code> (2.44 V, ~1.56 yr life).</div>
+            <div class="sca-subcard"><strong>Can Remove?</strong><code>R9/R10</code> MUST be DNP on RPi5. <code>U4</code> removable if NTP/GNSS suffices. If no <code>BT1</code>, tie <strong><code>VBAT &rarr; GND</code></strong>.</div>
+            <div class="sca-subcard"><strong>Effect if Omitted</strong><code>R9/R10</code> populated on Pi 5 drops pull-up to 1.30 k&Omega; &amp; back-powers Pi 5.</div>
+          </div>
+        </div>
+
+        <div class="sca-block is-opt"><div class="sca-block-head"><h3>J. HAT+ ID EEPROM (RPi5 Only) &amp; K. Test Points</h3><span class="sca-badge b-opt">Optional / Already DNP</span></div>
+          <div class="sca-parts">U12 (CAT24C32, 0x50) · C36 · R29/R30 (3.9 k&Omega;) · R31 (10 k&Omega; WP) · J7 · TP1–TP9 (bare copper pads)</div>
+          <div class="sca-cols">
+            <div class="sca-subcard"><strong>Why Important</strong>Enables automatic Bookworm DT overlay loading via pins 27/28. <code>TP1–TP9</code> aid bench probing.</div>
+            <div class="sca-subcard"><strong>Can Remove?</strong>Yes for prototypes — load overlays manually in <code>config.txt</code>. <code>TP1–TP9</code> already DNP.</div>
+            <div class="sca-subcard"><strong>Effect if Omitted</strong>Zero electrical effect on any rail or sensor.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="dnp-matrix">
+        <div class="section-head"><h2><span class="section-num">04</span>Interactive DNP / Removability Decision Matrix</h2><span class="section-sub">Filter by build strategy</span></div>
+        <div class="sca-filter-bar" role="group" aria-label="Filter components by removability">
+          <button class="sca-filter-btn active" type="button" data-filter="all">All (16)</button>
+          <button class="sca-filter-btn" type="button" data-filter="crit">Critical — Do NOT Remove</button>
+          <button class="sca-filter-btn" type="button" data-filter="cond">Conditional</button>
+          <button class="sca-filter-btn" type="button" data-filter="opt">Optional / Safe</button>
+          <button class="sca-filter-btn" type="button" data-filter="dnp">Already / Must DNP</button>
+        </div>
+        <div class="table-wrap"><table id="dnp-table">
+          <thead><tr><th>Component(s)</th><th>Status</th><th>Safe to Omit?</th><th>Cascade / Impact on Other PCB Sections</th></tr></thead>
+          <tbody>
+            <tr data-cat="dnp"><td><code>TP1–TP9</code></td><td><span class="sca-badge b-dnp">Already DNP</span></td><td>Yes</td><td>Zero impact; pads remain for probing</td></tr>
+            <tr data-cat="dnp"><td><code>R9, R10</code> (I&sup2;C1 4.7 k&Omega;)</td><td><span class="sca-badge b-dnp">Must DNP (RPi5)</span></td><td>Yes (RPi5)</td><td>Populating on Pi 5 causes 1.30 k&Omega; load &amp; back-powering</td></tr>
+            <tr data-cat="opt"><td><code>D7–D9 + R19–R21</code> (LEDs)</td><td><span class="sca-badge b-opt">Optional</span></td><td>Yes</td><td>Visual status only</td></tr>
+            <tr data-cat="opt"><td><code>J2</code> (SAFEBOOT)</td><td><span class="sca-badge b-opt">Optional</span></td><td>Yes</td><td>Needed only for u-blox recovery</td></tr>
+            <tr data-cat="opt"><td><code>J5</code> (5V SEL)</td><td><span class="sca-badge b-opt">Optional</span></td><td>Yes (OPEN)</td><td>Safer open for dual-supply</td></tr>
+            <tr data-cat="opt"><td><code>U12 + C36 + R29–R31 + J7</code></td><td><span class="sca-badge b-opt">Optional (proto)</span></td><td>Yes</td><td>Manual <code>config.txt</code> overlay</td></tr>
+            <tr data-cat="opt"><td><code>R16</code> (<code>PG_5V</code> pull-up)</td><td><span class="sca-badge b-opt">Optional</span></td><td>Yes</td><td>Zero impact unless probing <code>TP6</code></td></tr>
+            <tr data-cat="cond"><td><code>J3 + F1 + D4 + U5 + Q1</code></td><td><span class="sca-badge b-cond">Conditional</span></td><td>USB-C only</td><td>No effect on <code>J4</code>; never wire-bypass <code>Q1</code></td></tr>
+            <tr data-cat="cond"><td><code>J4 + F2 + D10 + U8 + U9 + Q2</code></td><td><span class="sca-badge b-cond">Conditional</span></td><td>XT30 only</td><td>Removing <code>U8</code> alone breaks buck boot</td></tr>
+            <tr data-cat="cond"><td><code>U3 + R5 + R6 + C8</code></td><td><span class="sca-badge b-cond">Conditional</span></td><td>6-DOF only</td><td>Zero impact on <code>U2</code>/GNSS/RTC</td></tr>
+            <tr data-cat="cond"><td><code>U1 + J1 + D1 + L1 + C1 + R1–R4 + FB1</code></td><td><span class="sca-badge b-cond">Conditional</span></td><td>No-GNSS</td><td>Keep host UART/RST high-Z</td></tr>
+            <tr data-cat="cond"><td><code>U4 + R8 + C11</code></td><td><span class="sca-badge b-cond">Conditional</span></td><td>No-RTC</td><td>Zero impact on GNSS/IMU</td></tr>
+            <tr data-cat="cond"><td><code>BT1</code> (CR2032)</td><td><span class="sca-badge b-cond">Conditional</span></td><td>If <code>VBAT&rarr;GND</code></td><td>Floating <code>VBAT</code> hurts <code>U4</code>; loses GNSS hot-start</td></tr>
+            <tr data-cat="cond"><td><code>U10, U11</code> (Load switches)</td><td><span class="sca-badge b-cond">Conditional</span></td><td>With <code>R26/R28</code></td><td>Without bypass, cuts GNSS / IMU+Mag power</td></tr>
+            <tr data-cat="crit"><td><code>U6 + L2 + C14–C24 + R12–R15</code></td><td><span class="sca-badge b-crit">Critical</span></td><td><strong>No</strong></td><td>Entire HAT loses <code>5V_SYS</code></td></tr>
+            <tr data-cat="crit"><td><code>U7 + C25–C26</code> &amp; <code>U2 + R7</code></td><td><span class="sca-badge b-crit">Critical</span></td><td><strong>No</strong></td><td>No <code>U7</code> = dead sensors; no <code>U2</code> = <code>U3</code> unreachable</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head"><h2><span class="section-num">05</span>Active Verification Advisories &amp; Safety Rules</h2><span class="section-sub">23 PASS · 2 WARN · 0 FAIL</span></div>
+        <div class="callout callout-warn"><strong>WARN · <code>PWR-05</code> (USB-C PD PSU):</strong> Official 27 W RPi5 PSU (15 V/1.8 A) delivers max 4.74 A @ 5.1 V through the buck. Use a <strong>45 W+ PD charger (15 V/3 A)</strong> when powering RPi5 via <code>J4+J5</code>.</div>
+        <div class="callout callout-warn"><strong>WARN · <code>PWR-06</code> (Cold-Plug Inrush):</strong> <code>Q2</code> body diode charges 67.1 &micro;F on <code>V_BUS</code> (6.9 mJ; est. 8–15 A damped). Validate cold-plug with intended PD charger.</div>
+        <div class="callout"><strong>4 Golden Rules:</strong> (1) Leave <code>J5</code> OPEN for dual-supply. (2) Never bypass <code>Q1</code>/<code>Q2</code> with wire. (3) Keep <code>R9/R10</code> DNP on RPi5. (4) Tie <code>U4 VBAT</code> to GND if omitting <code>BT1</code>.</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../../../assets/js/search-index.js"></script>
+<script src="../../../assets/js/nav-tree.js"></script>
+<script src="../../../assets/js/portal-core.js"></script>
+<script src="../../../assets/js/app.js"></script>
+<script>
+  document.querySelectorAll('.sca-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sca-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.getAttribute('data-filter');
+      document.querySelectorAll('#dnp-table tbody tr').forEach(r => {
+        r.classList.toggle('sca-hidden', f !== 'all' && r.getAttribute('data-cat') !== f);
+      });
+    });
+  });
+</script>
+</body>
+</html>

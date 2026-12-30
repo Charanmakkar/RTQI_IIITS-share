@@ -1,0 +1,15 @@
+# Raspberry Pi 5 Production Extras
+-r requirements.txt
+# Use the CPU-only ARM64 build; Raspberry Pi 5 has no NVIDIA CUDA GPU.
+--find-links https://download.pytorch.org/whl/cpu/torch/
+torch==2.16.0+cpu
+onnxruntime>=1.18.0
+ncnn>=1.0.20240410
+portalocker>=2.8.0
+pyserial>=3.5
+pynmea2>=1.19.0
+smbus2>=0.4.3
+psutil>=5.9.0
+reportlab>=4.0.0
+pypdf>=4.0.0
+# picamera2 is typically installed via apt: sudo apt install -y python3-picamera2

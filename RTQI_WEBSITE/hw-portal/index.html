@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home · RTQI Docs</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="rtqi-master-bridge" aria-label="RTQI Master Hub navigation">
+  <div class="rtqi-master-bridge-inner">
+    <div class="rtqi-bridge-links">
+      <span class="rtqi-bridge-label">RTQI_IIITS Hub</span>
+      <a class="bridge-home" href="../index.html">← Master Home</a>
+    </div>
+    <div class="rtqi-bridge-links">
+      <a href="../sw-portal/index.html">SW Portal</a>
+      <a href="../pages/evaluation.html">RPi 5 vs Jetson</a>
+      <a href="../pages/rpi5-4gb-plan.html">RPi 5 (4 GB)</a>
+      <a href="../pages/hardware.html">RPi5_HAT Gallery</a>
+      <a href="../pages/budget.html">Budget (INR)</a>
+      <a href="../pages/reports.html">All Docs</a>
+    </div>
+  </div>
+</nav>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">RTQI HW</span>
+      <span>Hardware Portal</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Overview</a></li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Hardware ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5 HAT V4 — Low-Cost (6)</div>
+          <a href="pages/rpi5-hat-v4.html">V4 Overview &amp; 3D Gallery</a>
+          <a href="pages/rpi5-hat-v4-hardware-review.html">V4 Hardware Design Review</a>
+          <a href="pages/rpi5-hat-v4-bringup-guide.html">V4 14 Test Pads &amp; Bring-Up</a>
+          <a href="pages/rpi5-hat-v4-verification.html">V4 KiCad Verification (21/21)</a>
+          <a href="pages/rpi5-hat-v4-bom-budget.html">V4 BOM, CPL &amp; INR Budget</a>
+          <a href="pages/rpi5-hat-v4-config-fab.html">V4 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">RPi5 HAT V3 — Isolated (6)</div>
+          <a href="pages/rpi5-hat-v3.html">V3 Overview &amp; 3D Gallery</a>
+          <a href="pages/rpi5-hat-v3-hardware-review.html">V3 Hardware Design Review</a>
+          <a href="pages/rpi5-hat-v3-bringup-guide.html">V3 60 Test Points &amp; Bring-Up</a>
+          <a href="pages/rpi5-hat-v3-verification.html">V3 KiCad Verification (23/23)</a>
+          <a href="pages/rpi5-hat-v3-bom-budget.html">V3 BOM, CPL &amp; INR Budget</a>
+          <a href="pages/rpi5-hat-v3-config-fab.html">V3 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">HW Portal Core (6)</div>
+          <a href="pages/hardware-discovery.html">Phase 0 Hardware Discovery</a>
+          <a href="pages/hardware-review.html">Rev2_Prod Hardware Review</a>
+          <a href="pages/schematic-circuit-analysis.html">Schematic &amp; DNP Analysis</a>
+          <a href="pages/pcb-mechanical-fit.html">PCB Dimensions &amp; Jetson Fit</a>
+          <a href="pages/jetson-bringup.html">Jetson Nano B01 Bring-up</a>
+          <a href="pages/migration.html">Pi to Jetson Migration</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Architecture ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Portal Architecture (3)</div>
+          <a href="pages/architecture.html">System Architecture</a>
+          <a href="pages/srs-hrs.html">SRS &amp; HRS Specification</a>
+          <a href="pages/diagrams.html">Diagrams &amp; Studio Renders</a>
+          <div class="nav-dropdown-group">Full Web Editions (2)</div>
+          <a href="../pages/docs/planning/pothole-detection-system-engineering-documentation.html">Full Engineering Spec (Web)</a>
+          <a href="../pages/docs/planning/pothole-detection-system-technical-workbook.html">29-Sheet Workbook (Formula-Eval)</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Delivery ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Execution &amp; Data (3)</div>
+          <a href="pages/roadmap.html">14-Stage Roadmap &amp; Status</a>
+          <a href="pages/execution-guide.html">Project Execution Guide</a>
+          <a href="pages/workbook.html">Technical Workbook (29 Sheets)</a>
+          <div class="nav-dropdown-group">Costing &amp; Planning</div>
+          <a href="../pages/budget.html">Budget &amp; Costing (INR)</a>
+          <a href="../pages/planning.html">Planning &amp; Roadmap Summary</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">RPi5 Docs ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5_HAT Engineering (14)</div>
+          <a href="../pages/docs/hardware/rpi5-hardware-review.html">RPi 5 Hardware Design Review</a>
+          <a href="../pages/docs/hardware/rpi5-bringup.html">RPi 5 HAT Bring-Up Guide</a>
+          <a href="../pages/docs/hardware/jetson-to-rpi5-migration.html">Jetson → RPi 5 Migration Matrix</a>
+          <a href="../pages/docs/hardware/schematic-circuit-analysis.html">Schematic Circuit Analysis &amp; DNP</a>
+          <a href="../pages/docs/hardware/test-report-and-poc.html">Hardware Test Report &amp; POC</a>
+          <a href="../pages/docs/hardware/circuit-test-results.html">Circuit Test Results (23/25 · 2 Warn)</a>
+          <a href="../pages/docs/hardware/final-integrity-report.html">Final Board Integrity (10/10)</a>
+          <a href="../pages/docs/hardware/build-2layer-report.html">2-Layer PCB Build Report</a>
+          <a href="../pages/docs/hardware/upgrade-v2-report.html">HAT Design Upgrade v2 Report</a>
+          <a href="../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-bom.html">RPi5_HAT Rev1 BOM (98 Rows)</a>
+          <a href="../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-cpl.html">RPi5_HAT Pick &amp; Place (CPL)</a>
+          <a href="../pages/docs/hardware/rtqi-rpi5-hat-poc.html">RPi5_HAT Driver POC (Python)</a>
+          <a href="../pages/docs/hardware/rtqi-rpi5-hat-dts.html">RPi5_HAT Device Tree Overlay</a>
+          <a href="../pages/docs/hardware/eeprom-settings.html">CAT24C32 EEPROM Settings</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">3D &amp; Archive ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Interactive 3D Viewers (4)</div>
+          <a href="3D/RTQI_RPi5_V4_3D_Viewer.html">V4 3D Viewer (Low-Cost)</a>
+          <a href="3D/RTQI_RPi5_V3_3D_Viewer.html">V3 3D Viewer (Isolated)</a>
+          <a href="3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">Rev2 Std 3D Viewer</a>
+          <a href="3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Rev2 Zoned 3D Viewer</a>
+          <div class="nav-dropdown-group">Jetson HAT Archive (8)</div>
+          <a href="../pages/docs/hardware/rtqi-jetson-hat-bom-xlsx.html">Production BOM (Rev2 XLSX)</a>
+          <a href="../pages/docs/hardware/rtqi-jetson-hat-kicad-bom.html">KiCad BOM (Rev2_Prod)</a>
+          <a href="../pages/docs/hardware/rtqi-jetson-hat-pick-place.html">Pick &amp; Place (Rev2 CPL)</a>
+          <a href="../pages/docs/hardware/rtqi-jetson-hat-schematic-pdf.html">A3 Schematic Data</a>
+          <a href="../pages/docs/hardware/rtqi-jetson-hat-drc-report.html">Altium DRC Report</a>
+          <a href="../pages/docs/hardware/rtqi-jetson-hat-kicad-drc.html">KiCad DRC Evidence</a>
+          <a href="../pages/docs/hardware/rtqi-jetson-hat-npth-drill.html">NPTH Mounting Holes (Drill)</a>
+          <a href="../pages/docs/hardware/rtqi-jetson-hat-fidelity-audit.html">Net Fidelity Audit</a>
+        </div>
+      </li>
+    </ul>
+    <div class="header-actions">
+      <button class="search-trigger" id="search-trigger" type="button">Search <span class="kbd-hint">Ctrl+K</span></button>
+      <button class="theme-toggle" id="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">Dark Mode</button>
+      <button class="menu-toggle" id="menu-toggle" type="button">Menu</button>
+    </div>
+  </div>
+</header>
+  <section class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">RTQI Jetson HAT · Rev2_Prod</span>
+    <h1>AI-Powered Pothole Detection &amp; RTQI Hardware Documentation</h1>
+    <p>Complete engineering portal for the NVIDIA Jetson Nano B01 RTQI HAT, hardware discovery, SRS/HRS specifications, 5-layer system architecture, 14-stage roadmap, and technical workbook.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="pages/hardware-discovery.html">Start with Phase 0 Discovery</a>
+      <a class="btn btn-outline" href="pages/rpi5-hat-v4.html">RPi5 HAT V4 (Low-Cost)</a>
+      <a class="btn btn-outline" href="pages/rpi5-hat-v3.html">RPi5 HAT V3 (Isolated)</a>
+      <a class="btn btn-outline" href="pages/diagrams.html">View Diagrams &amp; 3D</a>
+      <a class="btn btn-outline" href="../pages/docs/planning/pothole-detection-system-engineering-documentation.html">Read Full Web Spec</a>
+      <a class="btn btn-outline" href="../pages/docs/planning/pothole-detection-system-technical-workbook.html">Open 29-Sheet Workbook</a>
+    </div>
+  </div>
+</section>
+
+<main class="container" id="main-content" tabindex="-1">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value">103 / 92</div>
+      <div class="stat-label">PCB Designators / Rev2_Prod Placements</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">78 Pass</div>
+      <div class="stat-label">Software Tests (6 Hardware Skipped)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">8 Diagrams</div>
+      <div class="stat-label">Architecture, Pinout, ER &amp; Sequence</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">29 Sheets</div>
+      <div class="stat-label">Technical Workbook Matrices &amp; BOM</div>
+    </div>
+  </div>
+
+  <!-- RTQI_V3_V4_SPOTLIGHT_START -->
+  <section style="margin:24px 0 8px;">
+    <h2 class="section-title">Latest Raspberry Pi 5 HAT Revisions — V4 (Low-Cost) &amp; V3 (Isolated)</h2>
+    <div class="cards-grid">
+      <article class="card">
+        <div>
+          <span class="card-tag">Rev V4.0 · 100% Routed · 21/21 Pass</span>
+          <h3>RTQI RPi5 HAT V4 — Non-Isolated 2-Layer</h3>
+          <p><code>65 × 56 mm</code>, <code>1 oz Cu</code> LF-HASL, unified <code>GND</code>, <strong>44/44 nets routed</strong> (513 segs · 139 vias), <strong>76 items</strong> (14 TPs), <code>NEO-F10N</code> + <code>ISM330DHCX</code>, <code>AP64501</code> + <code>AP2112K</code>. <strong>Raw BOM ₹2,760</strong> · Landed ₹16,177 · 5× 4K PBR renders.</p>
+          <p style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:0.8rem;">
+            <a class="wb-jump" href="pages/rpi5-hat-v4-hardware-review.html">HW Review</a>
+            <a class="wb-jump" href="pages/rpi5-hat-v4-bringup-guide.html">14 TPs</a>
+            <a class="wb-jump" href="pages/rpi5-hat-v4-verification.html">21/21 Verify</a>
+            <a class="wb-jump" href="pages/rpi5-hat-v4-bom-budget.html">BOM/₹</a>
+            <a class="wb-jump" href="pages/rpi5-hat-v4-config-fab.html">DTS/Fab</a>
+            <a class="wb-jump" href="3D/RTQI_RPi5_V4_3D_Viewer.html">3D Viewer ↗</a>
+          </p>
+        </div>
+        <a class="card-link" href="pages/rpi5-hat-v4.html">Open V4 Overview &amp; 3D Artifacts →</a>
+      </article>
+      <article class="card">
+        <div>
+          <span class="card-tag">Rev V3.0 · 5 kVrms Isolated · 23/23 Pass</span>
+          <h3>RTQI RPi5 HAT V3 — Isolated Dual-Buck</h3>
+          <p><code>85 × 64 mm</code>, <code>2 oz Cu</code> ENIG, 2.5 mm isolation moat (<code>ISO7742</code> + <code>ISO7763</code>), <strong>174 footprints</strong>, dual bucks (<code>LM76005</code> + <code>LM76003</code>), <code>NEO-F10N</code> dual-band GNSS, <code>ISM330DHCX</code> + <code>IIS2MDC</code>, 60 ENIG TPs + 3 tap headers. <strong>Raw BOM ₹5,449</strong> · Landed ₹28,105.</p>
+          <p style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:0.8rem;">
+            <a class="wb-jump" href="pages/rpi5-hat-v3-hardware-review.html">HW Review</a>
+            <a class="wb-jump" href="pages/rpi5-hat-v3-bringup-guide.html">60 TPs</a>
+            <a class="wb-jump" href="pages/rpi5-hat-v3-verification.html">23/23 Verify</a>
+            <a class="wb-jump" href="pages/rpi5-hat-v3-bom-budget.html">BOM/₹</a>
+            <a class="wb-jump" href="pages/rpi5-hat-v3-config-fab.html">DTS/Fab</a>
+            <a class="wb-jump" href="3D/RTQI_RPi5_V3_3D_Viewer.html">3D Viewer ↗</a>
+          </p>
+        </div>
+        <a class="card-link" href="pages/rpi5-hat-v3.html">Open V3 Overview &amp; 3D Artifacts →</a>
+      </article>
+    </div>
+  </section>
+<!-- RTQI_V3_V4_SPOTLIGHT_END -->
+  <!-- RTQI_VISUAL_ENHANCEMENT_START -->
+  <section class="visual-section">
+    <h2 class="section-title">End-to-End System Flow</h2>
+    <div class="flow-pipeline">
+      <div class="flow-step">
+        <div class="flow-step-num">1</div>
+        <h4>Vehicle Sensors &amp; RTQI HAT</h4>
+        <p>Road camera + ISM330DHCX 6-axis IMU, IIS2MDC magnetometer, RV-3028 RTC, and NEO-F10N dual-band GNSS with 1PPS.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-num">2</div>
+        <h4>Jetson Nano Edge &amp; Outbox</h4>
+        <p>TensorRT/YOLOv8 pothole inference, GPS/IMU geo-tagging, privacy blur, and crash-safe SQLite WAL outbox buffering.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-num">3</div>
+        <h4>FastAPI &amp; PostGIS Server</h4>
+        <p>Idempotent batch ingestion, spatial clustering into pothole entities, 4-role RBAC, and CSV/XLSX/PDF/ZIP exports.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-num">4</div>
+        <h4>Municipal GIS Dashboard</h4>
+        <p>Interactive Leaflet severity map, device health telemetry, analytics charts, and maintenance workflow tracking.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Engineering Metrics &amp; Data Charts</h2>
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>System Power Budget (Estimated)</h3>
+        <p class="chart-subtitle">Subsystem power draw across 5V_SYS and 3V3 rails (mW)</p>
+        <svg viewBox="0 0 420 215" role="img" aria-label="Power Budget Chart">
+  <rect x="0" y="0" width="420" height="215" fill="transparent"/>
+  <!-- Gridlines -->
+  <line x1="150" y1="20" x2="150" y2="178" stroke="currentColor" stroke-opacity="0.2"/>
+  <line x1="212" y1="20" x2="212" y2="178" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3,3"/>
+  <line x1="275" y1="20" x2="275" y2="178" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3,3"/>
+  <line x1="337" y1="20" x2="337" y2="178" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3,3"/>
+  <line x1="400" y1="20" x2="400" y2="178" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3,3"/>
+  <!-- Bars (Scale: 10000 mW = 250px) -->
+  <text x="142" y="38" text-anchor="end" font-size="11" fill="currentColor">Jetson Nano (MAXN)</text>
+  <rect x="150" y="25" width="230" height="18" rx="4" fill="#0d9488"/>
+  <text x="385" y="38" font-size="10.5" font-weight="700" fill="#0d9488">10,000 mW</text>
+
+  <text x="142" y="70" text-anchor="end" font-size="11" fill="currentColor">Road Camera (UVC/CSI)</text>
+  <rect x="150" y="57" width="62" height="18" rx="4" fill="#0284c7"/>
+  <text x="218" y="70" font-size="10.5" font-weight="700" fill="#0284c7">2,500 mW</text>
+
+  <text x="142" y="102" text-anchor="end" font-size="11" fill="currentColor">NEO-F10N GNSS</text>
+  <rect x="150" y="89" width="12" height="18" rx="3" fill="#6366f1"/>
+  <text x="168" y="102" font-size="10.5" font-weight="700" fill="#6366f1">148.5 mW</text>
+
+  <text x="142" y="134" text-anchor="end" font-size="11" fill="currentColor">IMU + Magnetometer</text>
+  <rect x="150" y="121" width="6" height="18" rx="2" fill="#8b5cf6"/>
+  <text x="162" y="134" font-size="10.5" font-weight="700" fill="#8b5cf6">~15 mW</text>
+
+  <text x="142" y="166" text-anchor="end" font-size="11" fill="currentColor">RV-3028-C7 RTC</text>
+  <rect x="150" y="153" width="3" height="18" rx="2" fill="#10b981"/>
+  <text x="159" y="166" font-size="10.5" font-weight="700" fill="#10b981">&lt; 1 mW</text>
+
+  <text x="150" y="198" font-size="10" fill="currentColor" opacity="0.7">0 mW</text>
+  <text x="275" y="198" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.7">5,000 mW</text>
+  <text x="400" y="198" text-anchor="end" font-size="10" fill="currentColor" opacity="0.7">10,000+ mW</text>
+</svg>
+      </div>
+      <div class="chart-card">
+        <h3>Automated Test Verification</h3>
+        <p class="chart-subtitle">84 total cases: 78 software passed, 6 hardware-dependent skipped</p>
+        <svg viewBox="0 0 360 190" role="img" aria-label="Test Verification Donut Chart">
+  <!-- Ring centered at (95, 95), r=62, circumference=389.56 -->
+  <circle cx="95" cy="95" r="62" fill="none" stroke="#e2e8f0" stroke-width="22"/>
+  <circle cx="95" cy="95" r="62" fill="none" stroke="#0d9488" stroke-width="22"
+          stroke-dasharray="361.7 27.9" stroke-dashoffset="97.4" transform="rotate(-90 95 95)"/>
+  <circle cx="95" cy="95" r="62" fill="none" stroke="#f59e0b" stroke-width="22"
+          stroke-dasharray="27.9 361.7" stroke-dashoffset="-264.3" transform="rotate(-90 95 95)"/>
+  <text x="95" y="91" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">92.9%</text>
+  <text x="95" y="110" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.75">78 / 84 Tests</text>
+
+  <!-- Legend -->
+  <rect x="190" y="45" width="14" height="14" rx="3" fill="#0d9488"/>
+  <text x="212" y="56" font-size="12" font-weight="700" fill="currentColor">78 Passed (Software)</text>
+  <text x="212" y="72" font-size="10.5" fill="currentColor" opacity="0.75">Edge, Server, UI, Docs, DB</text>
+
+  <rect x="190" y="98" width="14" height="14" rx="3" fill="#f59e0b"/>
+  <text x="212" y="109" font-size="12" font-weight="700" fill="currentColor">6 Skipped (Hardware)</text>
+  <text x="212" y="125" font-size="10.5" fill="currentColor" opacity="0.75">Requires physical B01 + HAT</text>
+
+  <rect x="190" y="148" width="14" height="14" rx="3" fill="#ef4444"/>
+  <text x="212" y="159" font-size="12" font-weight="700" fill="currentColor">0 Failed</text>
+</svg>
+      </div>
+      <div class="chart-card">
+        <h3>Specification Requirements</h3>
+        <p class="chart-subtitle">76 formal requirements traced in SRS/HRS and Workbook RTM</p>
+        <svg viewBox="0 0 380 190" role="img" aria-label="Requirements Breakdown Chart">
+  <line x1="40" y1="150" x2="355" y2="150" stroke="currentColor" stroke-opacity="0.25"/>
+  <!-- FR: 38 -> h=110 -->
+  <rect x="65" y="40" width="52" height="110" rx="5" fill="#0d9488"/>
+  <text x="91" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="#0d9488">38</text>
+  <text x="91" y="168" text-anchor="middle" font-size="11" fill="currentColor">Functional</text>
+
+  <!-- NFR: 25 -> h=72 -->
+  <rect x="164" y="78" width="52" height="72" rx="5" fill="#0284c7"/>
+  <text x="190" y="71" text-anchor="middle" font-size="12" font-weight="800" fill="#0284c7">25</text>
+  <text x="190" y="168" text-anchor="middle" font-size="11" fill="currentColor">Non-Func</text>
+
+  <!-- HR: 13 -> h=38 -->
+  <rect x="263" y="112" width="52" height="38" rx="5" fill="#6366f1"/>
+  <text x="289" y="105" text-anchor="middle" font-size="12" font-weight="800" fill="#6366f1">13</text>
+  <text x="289" y="168" text-anchor="middle" font-size="11" fill="currentColor">Hardware</text>
+</svg>
+      </div>
+    </div>
+
+    <figure class="figure-embed">
+  <img src="assets/diagrams/01_overall_system_architecture.png" alt="Overall System Architecture">
+  <figcaption class="figure-caption">
+    <span><strong>Overall System Architecture</strong> — Complete 5-layer architecture connecting RTQI HAT sensors, Jetson Nano B01 edge pipeline, FastAPI + PostGIS backend, and GIS dashboard.</span>
+    <span>Click image to zoom</span>
+  </figcaption>
+</figure>
+  </section>
+<!-- RTQI_VISUAL_ENHANCEMENT_END -->
+
+  <h2 class="section-title">Documentation &amp; Engineering Deliverables</h2>
+  <div class="cards-grid">
+    <article class="card">
+  <div>
+    <span class="card-tag">Phase 0</span>
+    <h3>Phase 0 Hardware Discovery &amp; Pinout</h3>
+    <p>Rev2_Prod BOM inventory (103 designators / 92 placements), J6-to-J41 40-pin GPIO mapping, and hardware risk register.</p>
+  </div>
+  <a class="card-link" href="pages/hardware-discovery.html">Read Document &rarr;</a>
+</article><article class="card">
+  <div>
+    <span class="card-tag">PCB Review</span>
+    <h3>Rev2_Prod Hardware Review</h3>
+    <p>Power path analysis (15 V USB-C PD, 11.38 V buck UVLO, J5 5V shunts), connector orientation, and bench checks.</p>
+  </div>
+  <a class="card-link" href="pages/hardware-review.html">Read Document &rarr;</a>
+</article><article class="card">
+  <div>
+    <span class="card-tag">Mechanical</span>
+    <h3>PCB Dimensions &amp; Jetson Nano Fit</h3>
+    <p>100.00 × 78.99 mm outline, 62.69 × 43.48 mm heatsink cutout, 86.00 × 58.01 mm M2.5 mounting pitch, and J41 alignment.</p>
+  </div>
+  <a class="card-link" href="pages/pcb-mechanical-fit.html">Read Document &rarr;</a>
+</article><article class="card">
+  <div>
+    <span class="card-tag">Bring-up</span>
+    <h3>Jetson Nano B01 Bring-up Guide</h3>
+    <p>First power-up checklist, Jetson-IO pinmux configuration, SPI/I2C/UART verification, and Python sensor examples.</p>
+  </div>
+  <a class="card-link" href="pages/jetson-bringup.html">Read Document &rarr;</a>
+</article><article class="card">
+  <div>
+    <span class="card-tag">Migration</span>
+    <h3>Raspberry Pi to Jetson Migration</h3>
+    <p>Pinout, peripheral bus, and software migration notes from Raspberry Pi to NVIDIA Jetson Nano B01.</p>
+  </div>
+  <a class="card-link" href="pages/migration.html">Read Document &rarr;</a>
+</article><article class="card">
+  <div>
+    <span class="card-tag">Requirements</span>
+    <h3>SRS &amp; HRS Specification</h3>
+    <p>Functional (FR-001..038), Non-Functional (NFR-001..025), and Hardware (HR-001..013) requirements plus RTM.</p>
+  </div>
+  <a class="card-link" href="pages/srs-hrs.html">Read Document &rarr;</a>
+</article><article class="card">
+  <div>
+    <span class="card-tag">Architecture</span>
+    <h3>System Architecture</h3>
+    <p>5-layer architecture, CV/AI/GPS/Sync/DB/API design, security threat model, and technology decision matrix.</p>
+  </div>
+  <a class="card-link" href="pages/architecture.html">Read Document &rarr;</a>
+</article><article class="card">
+  <div>
+    <span class="card-tag">Roadmap</span>
+    <h3>14-Stage Roadmap &amp; Status Register</h3>
+    <p>14-stage implementation schedule, dependency Gantt, verification status, and engineering decision log.</p>
+  </div>
+  <a class="card-link" href="pages/roadmap.html">Read Document &rarr;</a>
+</article><article class="card">
+  <div>
+    <span class="card-tag">Operations</span>
+    <h3>Project Execution &amp; Deployment Guide</h3>
+    <p>Step-by-step setup, Edge/Server/Dashboard execution, database initialization, and test suite commands.</p>
+  </div>
+  <a class="card-link" href="pages/execution-guide.html">Read Document &rarr;</a>
+</article><article class="card">
+  <div>
+    <span class="card-tag">Visuals</span>
+    <h3>Architecture Diagrams &amp; 3D Previews</h3>
+    <p>Interactive gallery of all 8 system architecture, pinout, data-flow, ER, and sequence diagrams plus 3D PCB renders.</p>
+  </div>
+  <a class="card-link" href="pages/diagrams.html">Open Gallery &rarr;</a>
+</article><article class="card">
+  <div>
+    <span class="card-tag">Data</span>
+    <h3>Technical Workbook (29 Sheets)</h3>
+    <p>Interactive browser viewer for BOM, pinout, requirements, RTM, API endpoints, schema, and test registers.</p>
+  </div>
+  <a class="card-link" href="pages/workbook.html">Explore Workbook &rarr;</a>
+</article>
+  </div>
+
+  <h2 class="section-title">RTQI Jetson HAT 3D Hardware Previews</h2>
+  <div class="diagram-grid">
+    <article class="diagram-card">
+      <img class="preview-img" src="assets/previews/RTQI_Jetson_HAT_Top.png" alt="RTQI HAT Top">
+      <div class="diagram-card-body"><h3>Top View</h3><p>USB-C PD (J4), XT30 (J3), J5 5V shunts, GNSS (U1), IMU (U2), RTC (U4).</p></div>
+    </article>
+    <article class="diagram-card">
+      <img class="preview-img" src="assets/previews/RTQI_Jetson_HAT_Bottom.png" alt="RTQI HAT Bottom">
+      <div class="diagram-card-body"><h3>Bottom View</h3><p>40-pin Samtec ESQ-120-44-G-D receptacle (J6) mating to Jetson Nano J41.</p></div>
+    </article>
+    <article class="diagram-card">
+      <img class="preview-img" src="assets/previews/RTQI_Jetson_HAT_Isometric.png" alt="RTQI HAT Isometric">
+      <div class="diagram-card-body"><h3>Isometric View</h3><p>Complete 3D assembly of the Rev2_Prod RTQI Jetson HAT PCB.</p></div>
+    </article>
+  </div>
+</main>
+  <footer class="site-footer">
+  <div>RTQI Jetson HAT (Rev2_Prod) &amp; AI Pothole Detection System · Engineering Documentation Portal</div>
+</footer>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
+  <img id="lightbox-img" src="" alt="Preview">
+</div>
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search Documentation">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span>Search:</span>
+      <input id="search-input" type="search" placeholder="Type to search pages and sections (Esc to close)...">
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/nav-tree.js"></script>
+  <script src="../assets/js/portal-core.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

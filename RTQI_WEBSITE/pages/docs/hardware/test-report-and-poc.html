@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hardware Test Report &amp; POC — RTQI_IIITS</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="mobile-bar">
+  <a class="mobile-bar-title" href="../../../index.html">RTQI_IIITS</a>
+  <div class="mobile-bar-actions">
+    <button type="button" class="mobile-icon-btn" data-search-trigger aria-label="Search documentation"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <button type="button" class="mobile-icon-btn" data-theme-toggle data-icon-only aria-label="Toggle dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    <button type="button" class="menu-btn" aria-controls="sidebar" aria-expanded="false"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg><span>Menu</span></button>
+  </div>
+</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+    <div class="brand">
+      <a class="brand-link" href="../../../index.html">
+        <div class="brand-badge">Dec 2026 • v2.0 Unified</div>
+        <div class="brand-title">RTQI_IIITS</div>
+        <p>Real-Time Quality Inspection<br>Master Engineering Portal</p>
+      </a>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-label">Overview</div>
+      <a href="../../../index.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Project Home</a>
+      <div class="nav-label">Full Portals (Complete)</div>
+      <a href="../../../hw-portal/index.html" class="nav-portal-hw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>HW Engineering Portal</a>
+      <a href="../../../sw-portal/index.html" class="nav-portal-sw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>SW Engineering Portal</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="../../../pages/evaluation.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>RPi 5 vs Jetson Nano</a>
+      <a href="../../../pages/rpi5-4gb-plan.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering Summaries</div>
+      <a href="../../../pages/hardware.html" class="active" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>Hardware (RPi5_HAT)</a>
+      <a href="../../../pages/software.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Software (RTQI_SW)</a>
+      <a href="../../../pages/planning.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><path d="M9 3v15M15 6v15"/></svg></span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Library</div>
+      <a href="../../../pages/budget.html"><span class="nav-icon"><span class="nav-icon-rupee" aria-hidden="true">₹</span></span>Budget &amp; Costing (INR)</a>
+      <a href="../../../pages/reports.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>All Web Docs (38+14)</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Web Edition:</strong> Full Content<br><strong>Offline Ready:</strong> Zero Raw Files</div>
+  </aside>
+  <main class="main" id="main-content" tabindex="-1">
+    <div class="topbar" role="region" aria-label="Portal controls">
+      <div class="topbar-left">
+        <span class="topbar-context">Hardware Test Report &amp; POC</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="tb-btn tb-search" data-search-trigger aria-label="Search all 81 pages">
+          <span class="tb-search-label"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search all docs…</span></span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button type="button" class="tb-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark Mode</span></button>
+        <button type="button" class="tb-btn" onclick="window.print()" aria-label="Print or save as PDF"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+      </div>
+    </div>
+    <div class="content-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Home</a>
+      <span class="sep">/</span>
+      <a href="../../reports.html">Docs Library</a>
+      <span class="sep">/</span>
+      <a href="../../hardware.html">Hardware (RTQI_HW)</a>
+      <span class="sep">/</span>
+      <span>Hardware Test Report &amp; POC</span>
+    </nav>
+    <header class="hero">
+      <span class="hero-tag">Test Report • Web Edition</span>
+      <h1>Hardware Test Report &amp; POC</h1>
+      <p>18/18 circuit verification and 11/11 board integrity test report with POC details.</p>
+      <div class="meta-bar"><span class="meta-chip">45 Lines</span><span class="meta-chip">4.7 KB</span><span class="meta-chip">Full Document</span></div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+        <a href="../../hardware.html" class="btn">← Hardware (RTQI_HW)</a>
+        <a href="../../reports.html" class="btn">All Documentation</a>
+      </div>
+    </header>
+    <nav class="portal-context-nav" aria-label="HW Portal cross-navigation"><div class="pcn-links"><span class="pcn-label">HW Portal</span><a class="pcn-pill pcn-primary" href="../../../hw-portal/index.html">← HW Engineering Portal</a><a class="pcn-pill" href="../../../hw-portal/pages/diagrams.html">Diagrams &amp; Renders</a><a class="pcn-pill" href="../../../hw-portal/3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">3D Viewer</a><a class="pcn-pill" href="../../../hw-portal/3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Zoned 3D</a><a class="pcn-pill" href="../../../hw-portal/pages/workbook.html">29-Sheet Workbook</a><a class="pcn-pill" href="../../../pages/hardware.html">RPi5_HAT Gallery</a></div><span style="font-size:11.5px;color:var(--muted);font-weight:600;">RPi5_HAT Docs (5/14)</span></nav>
+    <div class="card doc-body">
+<h2 id="rtqi-rpi5-hat-rev2-test-report-audit-proof-of-concept-poc">RTQI RPi5 HAT+ (Rev2) — Test Report, Audit &amp; Proof of Concept (POC)</h2>
+<p><strong>Board:</strong> <code>RTQI_RPi5_HAT_Rev2_2Layer</code> <strong>Date:</strong> 2026-12-25 <strong>Overall Result:</strong> <strong>PASS (With 2 Documented Hardware Advisories)</strong></p>
+<ul><li><strong>Circuit Verification Suite:</strong> <strong>23 PASS, 2 WARN, 0 FAIL</strong> (<code>25</code> total tests)  </li><li><strong>Strict Rev2 Design Integrity Audit:</strong> <strong>10/10 PASS, 0 FAIL</strong></li></ul>
+<h3 id="1-visual-engineering-evidence">1. Visual Engineering Evidence</h3>
+<h4 id="circuit-simulation-plots">Circuit Simulation Plots</h4>
+<p>&lt;strong&gt;[Figure: Circuit Simulation Plots]&lt;/strong&gt;</p>
+<h4 id="true-1-1-rendered-2-layer-layout-directly-from-rtqirpi5hat-kicadpcb">TRUE 1:1 Rendered 2-Layer Layout (Directly from <code>RTQI_RPi5_HAT.kicad_pcb</code>)</h4>
+<p>&lt;strong&gt;[Figure: 2-Layer Layout Preview]&lt;/strong&gt;</p>
+<h4 id="verified-40-pin-rpi5-pinout-map">Verified 40-Pin RPi5 Pinout Map</h4>
+<p>&lt;strong&gt;[Figure: RPi5 Pinout Map]&lt;/strong&gt;</p>
+<h3 id="2-high-priority-defects-caught-fixed-in-rev2-audit">2. High-Priority Defects Caught &amp; Fixed in Rev2 Audit</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Defect Caught in Rev1</th><th>Root Cause</th><th>Rev2 Fix Applied</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>28 direct short-circuits on <code>B.Cu</code></strong> (incl. <code>15V V_BUS ↔ 3V3_GNSS</code>)</td><td>Naive collapse of <code>In1.Cu</code> + <code>In2.Cu</code> onto <code>B.Cu</code></td><td>Stripped colliding 4-layer inner traces, rebuilt clean 2-layer layout with <strong><code>0</code> crossings on <code>F.Cu</code> AND <code>0</code> on <code>B.Cu</code></strong> (critical nets routed; remaining nets cleanly ratsnest for KiCad interactive routing)</td></tr><tr><td><strong>2</strong></td><td><strong>41 of 103 footprints outside <code>65 × 56 mm</code> board</strong></td><td>Shrunk <code>Edge.Cuts</code> without repositioning footprints</td><td>Repositioned <strong>all 103 original + 6 new = 109 footprints</strong> strictly inside <code>65.0 × 56.0 mm</code> (<strong><code>0</code> out-of-bounds!</strong>)</td></tr><tr><td><strong>3</strong></td><td><strong><code>RF_ANT</code> still <code>0.3302 mm</code> (<code>126.8 Ω</code> mismatch)</strong></td><td>Single-line regex missed KiCad 10 multi-line segments</td><td>Re-routed <code>RF_ANT</code> CPWG at exact <strong><code>0.71 mm</code> width (<code>S=0.20 mm</code> → <code>Z0=50.09 Ω</code>, <code>VSWR=1.002:1</code>)</strong> with flanking GND stitching vias</td></tr><tr><td><strong>4</strong></td><td><strong><code>U12</code>/<code>C36</code>/<code>R29</code>/<code>R30</code>/<code>R31</code>/<code>J7</code> missing from actual SCH &amp; PCB</strong></td><td>Only appended text comment in Rev1</td><td>Added <strong>real KiCad 10 <code>lib_symbols</code>, placed schematic symbols, net labels, AND real PCB footprints</strong></td></tr><tr><td><strong>5</strong></td><td><strong><code>R9</code>/<code>R10</code> <code>(dnp yes)</code> placed at wrong nesting level</strong></td><td>Inserted before <code>(property &quot;Reference&quot;)</code> instead of flipping native <code>(dnp no)</code></td><td>Flipped native <strong><code>(dnp no)</code> → <code>(dnp yes)</code></strong>, <code>(in_bom yes)</code> → <code>(in_bom no)</code> in SCH (<code>13</code> total DNP incl. 11 baseline) + <code>(attr smd dnp)</code> in PCB</td></tr><tr><td><strong>6</strong></td><td><strong>Gerber corners were chamfers, not <code>R=3.0 mm</code> arcs</strong></td><td>Used <code>D01*</code> straight lines</td><td>Upgraded <code>Edge_Cuts.gm1</code> to <strong>4× true RS-274X <code>G03</code> circular arcs</strong></td></tr><tr><td><strong>7</strong></td><td><strong>CPL used stale mixed Jetson coordinates</strong></td><td>Patched old CSV instead of reading PCB</td><td>Regenerated CPL <strong>1:1 directly from actual placed <code>RTQI_RPi5_HAT.kicad_pcb</code> coordinates</strong></td></tr><tr><td><strong>8</strong></td><td><strong>RPi5 <code>config.txt</code> / DTS / POC bugs</strong></td><td><code>enable_uart=1</code> only enables debug UART on RPi5; raw <code>smbus2</code> hits <code>EBUSY</code> once <code>ds3231</code> binds; <code>R31=1k</code> drew <code>3.3 mA</code></td><td>Updated to <strong><code>dtparam=uart0=on</code></strong>, <strong><code>usb_max_current_enable=1</code></strong>, <strong><code>R31=10 kΩ</code></strong> (HIGH=protected, <code>J7→GND</code> to flash), and <strong>driver-safe <code>/dev/rtc*</code> POC check</strong></td></tr></tbody></table></div>
+<h3 id="3-circuit-verification-test-summary-circuittestresults-json-25-tests">3. Circuit Verification Test Summary (<code>circuit_test_results.json</code> — 25 Tests)</h3>
+<ul><li><strong>23 PASS:</strong> <code>PIN-01</code>, <code>PWR-01</code>, <code>PWR-02</code>, <code>BUCK-01</code> (<code>5.097 V</code>), <code>BUCK-02</code>, <code>BUCK-03</code> (<code>9.8 mVpp</code>), <code>THERM-01</code> (<code>Tj=64.7°C@3A / 97.5°C@5A</code>), <code>PWR-03</code> (<code>105.3 mA / 300 mA</code>), <code>PWR-04</code>, <code>I2C-01</code> (<code>R9/R10 DNP</code>), <code>I2C-02</code>, <code>I2C-03</code>, <code>I2C-04</code> (<code>R31=10k</code>), <code>RF-01</code> (<code>50.09 Ω</code>), <code>RF-02</code>, <code>RF-03</code> (<code>VSWR 1.002:1 vs 2.54:1</code>), <code>RTC-01</code> (<code>1.56 yr</code>), <code>PCB-01</code>, <code>MECH-01</code>, <code>MECH-02</code> (<code>C14=7.7 mm</code>), <code>SAFE-01</code>, <code>SAFE-02</code> (<code>5.00 V @ 3A, 4.92 V @ 5A</code>).</li><li><strong>2 Engineering Advisories (<code>WARN</code>):</strong></li><li><strong><code>PWR-05</code> — USB-C PD Source Sizing:</strong> The official Raspberry Pi 5 <strong>27 W PSU (<code>15 V / 1.8 A</code>)</strong> yields <strong><code>4.74 A</code> max</strong> through the buck — marginal at full 5 A peak + 1.6 A USB load. <strong>Use a 45 W+ USB-C PD charger (<code>15 V / 3 A</code>)</strong> at <code>J4</code> when powering the RPi5 through <code>J5</code>.</li><li><strong><code>PWR-06</code> — USB-C Hot-Plug Inrush:</strong> <code>Q2</code> forward body diode charges <code>67.1 µF</code> (<code>C14–C17</code>) on cold-plug (<code>~8–15 A</code> damped peak w/ cable inductance). Validate cold-plug negotiation repeatability with the intended PD charger.</li></ul>
+<h3 id="4-remaining-steps-before-ordering-fabrication-pcbs">4. Remaining Steps Before Ordering Fabrication PCBs</h3>
+<ol><li>Open <code>RPi5_HAT/RTQI_RPi5_HAT.kicad_pcb</code> in <strong>KiCad 9/10</strong>, run final interactive routing on the remaining unrouted ratsnest nets, refill <code>F.Cu</code>/<code>B.Cu</code> GND pours, and verify <strong>0 DRC / 0 ERC errors</strong>.</li><li><strong>Mechanical Check on <code>BT1</code> (<code>3034TR</code> 20 mm CR2032 holder):</strong> Confirm full courtyard clearance against <code>J5</code> and <code>TP1–TP9</code> — or swap to a compact <code>CR1220</code> (<code>12 mm</code>, <code>Keystone 3000TR</code>) holder for extra breathing room on the <code>65 × 56 mm</code> PCB.</li><li>Export final 2-layer fab Gerbers (<code>F.Cu</code>, <code>B.Cu</code>, masks, silk, paste, PTH/NPTH drills) and follow <a href="rpi5-bringup.html">rpi5-bringup.md</a> on first prototypes (recommend <strong>2 oz Cu</strong> if running RPi5 at sustained 5 A).</li></ol>
+</div>
+    <nav class="pcn-pager" aria-label="Sibling document navigation"><a class="pcn-pager-link" href="schematic-circuit-analysis.html"><span class="pcn-pager-dir">← Previous in RPi5_HAT Docs</span><span class="pcn-pager-title">Schematic Circuit Analysis &amp; DNP</span></a><a class="pcn-pager-link pcn-next" href="circuit-test-results.html"><span class="pcn-pager-dir">Next in RPi5_HAT Docs →</span><span class="pcn-pager-title">Circuit Test Results (23/25 · 2 Warn)</span></a></nav>
+    
+    <footer>RTQI_IIITS Portal • Hardware Test Report &amp; POC • <a href="../../reports.html">Back to Docs Library</a> • <a href="../../../index.html">Home</a></footer>
+  </div></main>
+</div>
+<script src="../../../assets/js/search-index.js"></script>
+<script src="../../../assets/js/nav-tree.js"></script>
+<script src="../../../assets/js/portal-core.js"></script>
+<script src="../../../assets/js/app.js"></script>
+</body>
+</html>

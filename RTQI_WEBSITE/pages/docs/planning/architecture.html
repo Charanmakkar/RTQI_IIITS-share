@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SW Architecture Overview (V3) — RTQI_IIITS</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="mobile-bar">
+  <a class="mobile-bar-title" href="../../../index.html">RTQI_IIITS</a>
+  <div class="mobile-bar-actions">
+    <button type="button" class="mobile-icon-btn" data-search-trigger aria-label="Search documentation"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <button type="button" class="mobile-icon-btn" data-theme-toggle data-icon-only aria-label="Toggle dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    <button type="button" class="menu-btn" aria-controls="sidebar" aria-expanded="false"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg><span>Menu</span></button>
+  </div>
+</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+    <div class="brand">
+      <a class="brand-link" href="../../../index.html">
+        <div class="brand-badge">Dec 2026 • v2.0 Unified</div>
+        <div class="brand-title">RTQI_IIITS</div>
+        <p>Real-Time Quality Inspection<br>Master Engineering Portal</p>
+      </a>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-label">Overview</div>
+      <a href="../../../index.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Project Home</a>
+      <div class="nav-label">Full Portals (Complete)</div>
+      <a href="../../../hw-portal/index.html" class="nav-portal-hw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>HW Engineering Portal</a>
+      <a href="../../../sw-portal/index.html" class="nav-portal-sw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>SW Engineering Portal</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="../../../pages/evaluation.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>RPi 5 vs Jetson Nano</a>
+      <a href="../../../pages/rpi5-4gb-plan.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering Summaries</div>
+      <a href="../../../pages/hardware.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>Hardware (RPi5_HAT)</a>
+      <a href="../../../pages/software.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Software (RTQI_SW)</a>
+      <a href="../../../pages/planning.html" class="active" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><path d="M9 3v15M15 6v15"/></svg></span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Library</div>
+      <a href="../../../pages/budget.html"><span class="nav-icon"><span class="nav-icon-rupee" aria-hidden="true">₹</span></span>Budget &amp; Costing (INR)</a>
+      <a href="../../../pages/reports.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>All Web Docs (38+14)</a>
+    </nav>
+    <div class="sidebar-footer"><strong>SW Release:</strong> RTQI_SW V3 (v1.0.0)<br><strong>Verified:</strong> 33.0 FPS NCNN • 23/23 Pass</div>
+  </aside>
+  <main class="main" id="main-content" tabindex="-1">
+    <div class="topbar" role="region" aria-label="Portal controls">
+      <div class="topbar-left"><span class="topbar-context">SW Architecture Overview (V3)</span></div>
+      <div class="topbar-actions">
+        <button type="button" class="tb-btn tb-search" data-search-trigger aria-label="Search all 81 pages">
+          <span class="tb-search-label"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search all docs…</span></span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button type="button" class="tb-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark Mode</span></button>
+        <button type="button" class="tb-btn" onclick="window.print()" aria-label="Print or save as PDF"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+      </div>
+    </div>
+    <div class="content-wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../../index.html">Home</a><span class="sep">/</span>
+        <a href="../../../pages/software.html">Software (V3)</a><span class="sep">/</span>
+        <span>SW Architecture Overview (V3)</span>
+      </nav>
+      <header class="hero hero-purple">
+        <span class="hero-tag">RTQI_SW V3 • Planning</span>
+        <h1>RTQI_SW V3 System Architecture Overview</h1>
+        <p>Zero-delay parallel producer-consumer worker design from RTQI_SW/V3/planning/architecture.md.</p>
+        <div class="meta-bar"><span class="meta-chip">RTQI_SW/V3</span><span class="meta-chip">5 Workers</span><span class="meta-chip">WAL DB</span></div>
+        <div class="hero-actions">
+          <a href="../../../sw-portal/index.html" class="btn btn-primary">← SW V3 Portal</a>
+          <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+          <a href="../../../pages/reports.html" class="btn">All Docs</a>
+        </div>
+      </header>
+      <nav class="portal-context-nav pcn-sw" aria-label="SW V3 cross-navigation"><div class="pcn-links"><span class="pcn-label">SW V3 Portal</span><a class="pcn-pill pcn-primary" href="../../../sw-portal/index.html">← SW V3 Portal</a><a class="pcn-pill" href="../../../pages/docs/software/v3-beginner-setup-guide.html">Setup Guide</a><a class="pcn-pill" href="../../../pages/docs/software/v3-config-and-model-guide.html">Config &amp; Models</a><a class="pcn-pill" href="../../../pages/docs/software/v3-benchmarks-and-results.html">33 FPS Results</a><a class="pcn-pill" href="../../../pages/docs/software/v3-scripts-and-artifacts.html">Scripts &amp; Artifacts</a><a class="pcn-pill" href="../../../pages/software.html">SW Summary</a></div><span style="font-size:11.5px;color:var(--muted);font-weight:600;">RTQI_SW V3 Planning</span></nav>
+      <div class="card">
+        <div class="doc-body-short">
+<div class="img-card" style="margin:0 0 16px;"><img src="../../../sw-portal/assets/images/v3_architecture_flowchart.png" alt="RTQI_SW V3 Pipeline Architecture"><div class="cap">RTQI_SW V3 Multi-Threaded Pipeline</div></div><h2 id="1-parallel-producer-consumer-design">1. Parallel Producer-Consumer Design</h2>
+<p>To guarantee zero-delay live video display and protect Raspberry Pi 5 CPU/memory:</p>
+<ol><li><strong>CaptureWorker (<code>core/pipeline.py</code>)</strong>: Reads frames from USB/CSI camera or video file into a bounded <code>queue.Queue(maxsize=2)</code> using a <strong>drop-oldest</strong> policy. Inference always receives the freshest frame.</li><li><strong>SensorWorker (<code>sensors/base.py</code>)</strong>: Polls GPS and 6/9-axis IMU at <code>poll_rate_hz</code> (default 10 Hz) and updates a lock-protected <code>TelemetrySnapshot</code>.</li><li><strong>InferenceWorker (<code>core/pipeline.py</code>)</strong>: Pulls the latest frame, runs <code>YOLO11n + ByteTrack</code>, passes detections through <code>PotholeDeduplicator</code>, burns the telemetry HUD onto the frame, emits a <code>LiveFramePacket</code> to the GUI, and pushes <strong>only newly confirmed unique potholes</strong> to <code>StorageWorker</code>.</li><li><strong>StorageWorker (<code>core/pipeline.py</code>)</strong>: Saves JPEG evidence to <code>results/images/YYYY-MM-DD/</code> and inserts rows into local SQLite (<code>data/rtqi.db</code>) in <strong>WAL mode</strong>.</li><li><strong>SystemWatchdog (<code>core/watchdog.py</code>)</strong>: Monitors CPU, RAM, free disk space, and RPi5 SoC temperature (<code>/sys/class/thermal/thermal_zone0/temp</code>), enabling adaptive frame-skip if thermal throttling is approached.</li></ol>
+        </div>
+      </div>
+      
+      <footer>RTQI_IIITS Portal • RTQI_SW V3 (v1.0.0) • SW Architecture Overview (V3) • <a href="../../../sw-portal/index.html">SW V3 Portal</a></footer>
+    </div>
+  </main>
+</div>
+<script src="../../../assets/js/search-index.js"></script>
+<script src="../../../assets/js/nav-tree.js"></script>
+<script src="../../../assets/js/portal-core.js"></script>
+<script src="../../../assets/js/app.js"></script>
+</body>
+</html>

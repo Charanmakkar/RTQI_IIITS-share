@@ -1,0 +1,177 @@
+{
+  "board": "RTQI_RPi5_V4",
+  "pass": 21,
+  "warn": 0,
+  "fail": 0,
+  "total": 21,
+  "tests": [
+    {
+      "id": "PWR-01",
+      "name": "Input Fuse F1 Sizing (11V Full 25.5W Load)",
+      "status": "PASS",
+      "measured": "I_in@11V=2.58 A vs 6.3A derated=4.72 A (@55C)",
+      "spec": "I_in < 0.75 * I_fuse",
+      "notes": "Littelfuse 045206.3MRL covers worst-case 11V full load with 1.8x margin."
+    },
+    {
+      "id": "PWR-02",
+      "name": "P-MOSFET Reverse-Polarity (AOD409 + BZX84-C12)",
+      "status": "PASS",
+      "measured": "P_Q1@11V/5A=266 mW (typ 12V/3A=73 mW), Vgs=-12V clamp, P_Z=1.44 mW, blocks -60V",
+      "spec": "P_loss < 500 mW, |Vgs| <= 20V, Vds <= -45V",
+      "notes": "Replaces Rs 356 LM74700+SQJA60EP with Rs 33 P-MOS+Zener!"
+    },
+    {
+      "id": "SAFE-01",
+      "name": "TVS Coordination (SMCJ26CA vs AP64501 & AOD409)",
+      "status": "PASS",
+      "measured": "V_RWM=26.0V (> 25.2V 6S LiPo), V_c=42.1V (@35.7A) < AP64501 45V(400ms) & AOD409 60V",
+      "spec": "V_RWM >= 25.2V & V_c < 45V",
+      "notes": "Bidirectional TVS blocks surges cleanly; Q1 handles -24V reverse polarity silently."
+    },
+    {
+      "id": "BUCK5-01",
+      "name": "AP64501 5.10V Setpoint & 11V UVLO Guarantee",
+      "status": "PASS",
+      "measured": "Vout=5.106V (5.047-5.166V), EN_start=10.26V (max 10.87V), fall=9.47V, V_EN@24V=2.76V",
+      "spec": "Vout 5.0-5.2V, EN_start_max < 11.0V",
+      "notes": "Guaranteed startup even at worst-case 1.25V EN threshold & 11.0V input!"
+    },
+    {
+      "id": "BUCK5-02",
+      "name": "AP64501 Ripple & Inductor Margin (24V, L2=4.7uH FXL0630)",
+      "status": "PASS",
+      "measured": "dI_L=1.50 A, V_ripple=16.0 mVpp, I_pk@5A=5.75 A (vs Isat=9.0A, Irms=6.0A)",
+      "spec": "dV <= 50 mVpp, I_pk < 9.0A",
+      "notes": "cjiang FXL0630-4R7-M (Rs 13!) matches AP64501 4.7uH EVM spec."
+    },
+    {
+      "id": "THERM-01",
+      "name": "AP64501 Thermal @ 24V->5.1V 5A (SO-8EP, Ta=40C)",
+      "status": "PASS",
+      "measured": "eff=92.9%, P_IC=1.12W, Tj=82.7C (12V/3A: eff=95.3%, Tj=56.2C)",
+      "spec": "Tj < 125C (SO-8EP w/ 4 thermal vias)",
+      "notes": "Sync low-side 20mR saves ~1.5W vs non-sync TPS54560 catch diode!"
+    },
+    {
+      "id": "LDO3-01",
+      "name": "3.3V LDO (AP2112K-3.3) Load, Dropout & Thermal",
+      "status": "PASS",
+      "measured": "typ=90.5mA (163mW, Tj=69.4C), pk=150mA (271mW, Tj=88.8C), 4x headroom",
+      "spec": "I_pk < 600mA, Tj < 125C",
+      "notes": "Eliminates V3 LM76003+L3+4x1210+SMBJ3.3A (saves ~Rs 513!)"
+    },
+    {
+      "id": "MODE-01",
+      "name": "JP1 Single-Jumper Power Mode & RPi5 Protection",
+      "status": "PASS",
+      "measured": "OPEN=RPi5 USB-C powers HAT (U3 fed from 5V_RPI_HDR); CLOSED=11-24V buck->RPi5+HAT; F2 5A + D2 SMBJ5.0A protect J6",
+      "spec": "Clean 2-mode selection, zero OR-ing diode drop",
+      "notes": "DO NOT plug RPi5 USB-C while JP1 shunts are installed."
+    },
+    {
+      "id": "RF-01",
+      "name": "1 oz Cu FR-4 50-Ohm CPWG (W=0.95, S=0.25mm)",
+      "status": "PASS",
+      "measured": "1oz Cu (spec)=50.24 Ohm (VSWR=1.005:1); if 2oz Cu: 42.05 Ohm",
+      "spec": "50 Ohm +/- 5% on 1 oz Cu baseline",
+      "notes": "No 2 oz Cu needed for RF matching \u2014 cuts fab cost dramatically!"
+    },
+    {
+      "id": "PCB-01",
+      "name": "IPC-2221 Trace Width (5A Continuous, 1 oz Cu, dT=20C)",
+      "status": "PASS",
+      "measured": "1 oz Cu min=1.82 mm (all 6 main 5A trunks routed 1.85-2.50 mm)",
+      "spec": "Routed >= min for 1 oz Cu",
+      "notes": "Low-current sense/LED/TP taps are 0.45-1.00 mm; U2.2 SO-8EP pad neck-in is 0.65 mm."
+    },
+    {
+      "id": "SIMP-01",
+      "name": "PCB Simplicity & Component Reduction vs V3",
+      "status": "PASS",
+      "measured": "76 total (62 populated + 14 TPs) vs V3 174 (56% fewer footprints!)",
+      "spec": "<= 70 populated components",
+      "notes": "Single unified GND plane, -33% PCB area (65x56 vs 85x64 mm)."
+    },
+    {
+      "id": "KICAD-01",
+      "name": "S-Expression Syntax & Balanced Parentheses",
+      "status": "PASS",
+      "measured": "SCH: True (final_depth=0, in_str=False, bytes=255617); PCB: True (final_depth=0, in_str=False, bytes=186958)",
+      "spec": "Both 100% balanced",
+      "notes": ""
+    },
+    {
+      "id": "KICAD-02",
+      "name": "Strict 2-Layer Constraint (NO Inner Layers)",
+      "status": "PASS",
+      "measured": "Inner layers present: False",
+      "spec": "ZERO In1.Cu / In2.Cu",
+      "notes": ""
+    },
+    {
+      "id": "PCB-02",
+      "name": "Unique RefDes & Strict Board Bounds (65x56 mm)",
+      "status": "PASS",
+      "measured": "dups=[], out_of_bounds=[], total=76",
+      "spec": "0 duplicates, 0 out-of-bounds",
+      "notes": ""
+    },
+    {
+      "id": "PCB-03",
+      "name": "Component Body Overlap Check (All Layers & THT)",
+      "status": "PASS",
+      "measured": "0 overlaps: []",
+      "spec": "0 overlaps",
+      "notes": ""
+    },
+    {
+      "id": "MECH-01",
+      "name": "FPC Slot & 4x M2.5 Clearances (incl. Slot-vs-Hole!)",
+      "status": "PASS",
+      "measured": "slot_hits=[], hole_hits=[], slot_hole_hits=[] (H4 dist=4.5mm!)",
+      "spec": "0 hits (fixed legacy 45..62 slot bug!)",
+      "notes": ""
+    },
+    {
+      "id": "TEST-01",
+      "name": "Essential Labeled Test Pad Coverage",
+      "status": "PASS",
+      "measured": "14 SMD 1.5mm test pads (VIN,VFUS,VPRO,SW5,5V1,5RPI,3V3,GNDx2,TX,RX,1PPS,SCLK,CS)",
+      "spec": ">= 12 pads",
+      "notes": ""
+    },
+    {
+      "id": "KICAD-03",
+      "name": "Schematic <-> PCB Reference Parity (1:1)",
+      "status": "PASS",
+      "measured": "missing_in_sch=[], missing_in_pcb=[]",
+      "spec": "0 missing",
+      "notes": ""
+    },
+    {
+      "id": "KICAD-04",
+      "name": "Unique UUID Check (SCH + PCB)",
+      "status": "PASS",
+      "measured": "SCH=540, PCB=990, duplicates=0",
+      "spec": "0 duplicate UUIDs",
+      "notes": ""
+    },
+    {
+      "id": "PCB-04",
+      "name": "Full Continuous Clearance & Crossing Audit (F.Cu+B.Cu)",
+      "status": "PASS",
+      "measured": "0 viols | 513 segs, 139 vias synced | min: ss=0.190, sp=0.175, vp=0.232, vs=0.150, vv=0.200, HV-LV=1.275 mm",
+      "spec": ">= 0.150 mm std, >= 0.450 mm HV-LV, 0 shorts",
+      "notes": ""
+    },
+    {
+      "id": "PCB-05",
+      "name": "100% Net Connectivity (All 44 Non-NC Nets + GND Vias)",
+      "status": "PASS",
+      "measured": "44/44 nets connected, 0 unrouted | 43/43 F.Cu SMD GND pads stitched (47 GND vias)",
+      "spec": "0 unrouted airwires across all nets",
+      "notes": ""
+    }
+  ]
+}

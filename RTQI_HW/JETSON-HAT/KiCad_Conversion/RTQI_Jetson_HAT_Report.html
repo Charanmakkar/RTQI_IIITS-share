@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Altium-to-KiCad migration, hardware architecture, board details, and verification for the RTQI Jetson Nano B01 HAT.">
+  <title>RTQI Jetson HAT | KiCad conversion report</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f2f5f3;
+      --paper: #fff;
+      --ink: #172622;
+      --muted: #52645f;
+      --line: #dce6e1;
+      --green: #126a56;
+      --deep: #0d3027;
+      --mint: #e9f5ef;
+      --amber: #735000;
+      --pale-amber: #fff5d9;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 16px;
+    }
+    * { box-sizing: border-box; }
+    body { color: var(--ink); background: var(--page); margin: 0; line-height: 1.55; }
+    a { color: var(--green); text-underline-offset: .16em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #c07808; outline-offset: 3px; }
+    .wrap { width: min(1180px, calc(100% - 2.5rem)); margin-inline: auto; }
+    .hero { background: var(--deep); color: #f4fff9; border-bottom: 5px solid #53b895; }
+    .hero .wrap { padding-block: 3.3rem 2.6rem; }
+    .hero h1 { font-size: clamp(2rem, 5.7vw, 3.8rem); line-height: 1.04; letter-spacing: -.055em; margin: 0 0 .75rem; }
+    .hero p { margin: 0; font-size: 1.1rem; color: #d6ece2; max-width: 63ch; }
+    .hero ul { display: flex; flex-wrap: wrap; gap: .45rem 1.8rem; padding: 0; margin: 1.5rem 0 0; list-style: none; color: #e1f2e9; }
+    .hero a { color: #e1f8ed; }
+    nav { background: var(--paper); border-bottom: 1px solid var(--line); }
+    nav .wrap { display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; padding-block: .85rem; }
+    nav a { font-weight: 600; font-size: .9rem; }
+    main { padding-block: 1.4rem 3rem; }
+    section { margin-top: 1.3rem; padding: clamp(1rem, 3vw, 2.15rem); background: var(--paper); border: 1px solid var(--line); border-radius: .8rem; scroll-margin-top: 1rem; }
+    h2, h3 { line-height: 1.2; letter-spacing: -.022em; }
+    h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); margin: 0 0 .9rem; }
+    h3 { font-size: 1.25rem; margin: 1.5rem 0 .55rem; }
+    h4 { margin: 0 0 .4rem; }
+    p { margin-block: .55rem .9rem; }
+    dt { font-weight: 700; }
+    dd { margin: .1rem 0 .85rem; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; padding: 0; margin: 1.1rem 0 1.4rem; list-style: none; }
+    .metrics li { background: var(--mint); border-radius: .55rem; padding: .8rem 1rem; color: #294b40; }
+    .metrics strong { display: block; color: var(--deep); font-size: 1.55rem; line-height: 1.15; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .85rem; }
+    .previews { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .card { border: 1px solid var(--line); border-radius: .55rem; padding: .85rem 1rem; }
+    .card h3:first-child { margin-top: .15rem; }
+    .card p:last-child { margin-bottom: 0; }
+    .table-wrap { overflow: auto; max-width: 100%; margin-block: .65rem 1.25rem; }
+    table { border-collapse: collapse; width: 100%; font-size: .91rem; }
+    caption { padding: .45rem 0; font-weight: 700; text-align: left; }
+    th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: .53rem .62rem; }
+    thead th { color: var(--deep); background: var(--mint); }
+    tbody tr:nth-child(even) { background: #f9fbfa; }
+    .mono, code { font-family: Consolas, "Liberation Mono", monospace; font-size: .92em; overflow-wrap: anywhere; }
+    .wide-table td { min-width: 6rem; }
+    .wide-table td:last-child { min-width: 14rem; }
+    .number { text-align: right; white-space: nowrap; }
+    .note { background: var(--mint); border-left: 4px solid var(--green); padding: .7rem .85rem; margin: 1rem 0; }
+    .warn { background: var(--pale-amber); border-left-color: #b2760a; }
+    .status { display: inline-block; color: var(--deep); background: var(--mint); font-weight: 700; font-size: .85em; margin-bottom: .16rem; border-radius: .25rem; padding: .1rem .4rem; white-space: nowrap; }
+    .status.review { background: var(--pale-amber); color: var(--amber); }
+    .muted, figcaption { color: var(--muted); }
+    details { margin-block: .75rem; border: 1px solid var(--line); border-radius: .45rem; padding: .75rem .9rem; }
+    summary { cursor: pointer; color: var(--deep); font-weight: 700; }
+    figure { margin: .55rem 0 1rem; }
+    figure img, figure svg { max-width: 100%; height: auto; }
+    figure svg { display: block; width: min(100%, 510px); margin-inline: auto; }
+    figcaption { font-size: .88rem; margin-top: .5rem; }
+    .route { padding: .65rem .8rem; border: 1px solid var(--line); background: #f8fbf9; margin-block: .45rem; border-radius: .4rem; }
+    .route .arrow { color: var(--green); display: inline-block; padding-inline: .15em; font-weight: 700; }
+    .links { padding-left: 1.25rem; }
+    .links li { margin-block: .28rem; }
+    footer { color: var(--muted); font-size: .9rem; padding-bottom: 1.55rem; }
+    @media (max-width: 760px) { .metrics { grid-template-columns: repeat(2, 1fr); } .grid { grid-template-columns: 1fr; } }
+    @media print {
+      :root { font-size: 10pt; }
+      body { background: #fff; }
+      .wrap { width: 100%; }
+      .hero { color: var(--ink); background: #fff; border-bottom: 2px solid var(--green); }
+      .hero .wrap { padding-block: 0 .65rem; }
+      .hero p, .hero ul, .hero a { color: var(--ink); }
+      nav { display: none; }
+      main { padding-block: 0; }
+      section { margin-top: .65rem; border: 0; padding: .15rem 0; }
+      h2, h3 { break-after: avoid; }
+      tbody tr, figure, .note, .card { break-inside: avoid; }
+      .table-wrap { overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="wrap">
+      <h1>RTQI Jetson HAT</h1>
+      <p>KiCad conversion report for the Real-Time Quality Inspection HAT for the NVIDIA Jetson Nano B01 carrier.</p>
+      <ul aria-label="Project metadata">
+        <li>Production assembly <strong>Rev2_Prod</strong></li>
+        <li>Source commit <code>2f30270</code></li>
+        <li>KiCad <strong>10.0.5</strong></li>
+      </ul>
+    </div>
+  </header>
+  <nav aria-label="Report sections">
+    <div class="wrap">
+      <a href="#package">KiCad package</a>
+      <a href="#migration">Migration coverage</a>
+      <a href="#verification">Verification</a>
+      <a href="#circuits">Circuits</a>
+      <a href="#interfaces">Interfaces</a>
+      <a href="#mechanical">Board and 3D</a>
+      <a href="#manufacturing">Manufacturing</a>
+      <a href="#sources">Sources</a>
+    </div>
+  </nav>
+  <main class="wrap">
+    <section id="package">
+      <h2>KiCad package</h2>
+      <ul class="metrics" aria-label="Source design summary">
+        <li><strong>1</strong> schematic sheet</li>
+        <li><strong>4</strong> copper layers</li>
+        <li><strong>103</strong> PCB designators</li>
+        <li><strong>92</strong> production placements</li>
+      </ul>
+      <p>The Altium project contains one top-level schematic, one routed PCB, a project symbol and footprint library, and a production output job. The conversion keeps the layout and schematic editable and uses project-local libraries and model assets.</p>
+      <!-- PACKAGE:START -->
+      <div class="grid">
+        <article class="card">
+          <h3>Editable design</h3>
+          <ul class="links">
+            <li><a href="RTQI_Jetson_HAT.kicad_pro">KiCad project</a></li>
+            <li><a href="RTQI_Jetson_HAT.kicad_sch">Single-sheet schematic</a></li>
+            <li><a href="RTQI_Jetson_HAT.kicad_pcb">Four-layer routed PCB</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Project setup</h3>
+          <ul class="links">
+            <li><a href="RTQI_Jetson_HAT.kicad_jobset">KiCad output jobset</a></li>
+            <li><a href="RTQI_Jetson_HAT.kicad_dru">Board design rules</a></li>
+            <li><a href="Outputs/RTQI_Jetson_HAT.pdf">Exported KiCad schematic PDF</a></li>
+          </ul>
+        </article>
+      </div>
+      <!-- PACKAGE:END -->
+    </section>
+
+    <section id="migration">
+      <h2>Migration coverage</h2>
+      <p>The source tree contains 42 native Altium files and 10 standalone STEP models. The inventory counts distinct source files even when a vendor supplies both loose and integrated libraries. <a href="Verification/source-conversion-manifest.json">Source-to-output manifest and SHA-256 checksums</a> · <a href="Verification/altium-project-settings.json">Archived Altium project settings</a></p>
+      <!-- COVERAGE:START -->
+      <div class="table-wrap"><table class="wide-table">
+        <thead><tr><th scope="col">Altium input</th><th scope="col" class="number">Files</th><th scope="col">KiCad representation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>.PrjPcb</code></th><td class="number">1</td><td>Native KiCad project tying together the schematic, PCB, libraries, project settings and assembly variant.</td></tr>
+          <tr><th scope="row"><code>.SchDoc</code> and <code>.PcbDoc</code></th><td class="number">2</td><td>Editable <code>.kicad_sch</code> and <code>.kicad_pcb</code> files.</td></tr>
+          <tr><th scope="row"><code>.SchLib</code> and <code>.PcbLib</code></th><td class="number">26</td><td>13 native symbol libraries and 13 native footprint libraries, including the project pair.</td></tr>
+          <tr><th scope="row"><code>.IntLib</code></th><td class="number">10</td><td>Each vendor package has its own native symbol library and footprint library, including the integrated-only 2309413-1.</td></tr>
+          <tr><th scope="row"><code>.PrjPcbStructure</code></th><td class="number">1</td><td>Single root sheet, page 1, represented in the native KiCad schematic.</td></tr>
+          <tr><th scope="row"><code>.PrjPcbVariants</code></th><td class="number">1</td><td>Native <code>Rev2_Prod</code> variant and instance overrides derived from the explicit variation list in <code>.PrjPcb</code>. The standalone companion’s internal placeholder symbol was also saved as a <a href="Libraries/Jetson_HAT/RTQI_Jetson_HAT_PrjPcbVariants.kicad_sym">supplementary KiCad symbol library</a>.</td></tr>
+          <tr><th scope="row"><code>.OutJob</code></th><td class="number">1</td><td>KiCad jobset for repeatable fabrication, assembly and documentation exports.</td></tr>
+          <tr><th scope="row"><code>.STEP</code> and <code>.stp</code></th><td class="number">10</td><td>Project-local source-model archive. Additional models are embedded in the Altium PCB and libraries.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Direct conversion produced 23 <code>.kicad_sym</code> files and 23 <code>.pretty</code> libraries. Their 76 native symbol entries represent 70 Altium source symbols because six symbols each have a second display style. The 23 source-derived footprint libraries contain 72 footprints. KiCad CLI also verified the project’s two generated symbol libraries and the nine recovered or matched footprint aliases for the original Vault footprint references.</p>
+      <ul class="links">
+        <li>Project-specific parts. <a href="Libraries/Jetson_HAT/RTQI_Jetson_HAT_1.kicad_sym">Project symbol library</a> · <a href="Libraries/Jetson_HAT/RTQI_Jetson_HAT1.pretty/">Project footprint library</a></li>
+        <li>Project-local library configuration. <a href="sym-lib-table">Symbol library table</a> · <a href="fp-lib-table">Footprint library table</a></li>
+        <li>Source-to-native cross references and checks. <a href="Verification/library-sources.json">Library file map</a> · <a href="Verification/library-components.json">Library components</a> · <a href="Verification/library-models.json">Library 3D model audit</a> · <a href="Verification/library-cli-validation.csv">Library CLI validation</a> · <a href="Verification/library-notes.md">Library mapping notes</a></li>
+      </ul>
+      <!-- COVERAGE:END -->
+      <details>
+        <summary>Vendor library inventory</summary>
+        <div class="table-wrap"><table class="wide-table">
+          <thead><tr><th scope="col">Part or library family</th><th scope="col">Loose symbol</th><th scope="col">Loose footprint</th><th scope="col">Integrated package</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0452005.MRL</th><td class="mono">0452005.MRL.SchLib</td><td class="mono">FUSC6127X294N.PcbLib</td><td>—</td></tr>
+            <tr><th scope="row">1729131</th><td class="mono">1729131.SchLib</td><td class="mono">PHOENIX_1729131.PcbLib</td><td class="mono">1729131.IntLib</td></tr>
+            <tr><th scope="row">2309413-1</th><td>—</td><td>—</td><td class="mono">2309413-1.IntLib</td></tr>
+            <tr><th scope="row">EEEFK1J470P</th><td class="mono">EEEFK1J470P.SchLib</td><td class="mono">CAP_EEEFK1J470P.PcbLib</td><td class="mono">EEEFK1J470P.IntLib</td></tr>
+            <tr><th scope="row">ESQ-120-XX-X-D-XX</th><td class="mono">ESQ-120-XX-X-D-XX.SchLib</td><td class="mono">SAMTEC_ESQ-120-XX-X-D-XX.PcbLib</td><td class="mono">ESQ-120-XX-X-D-XX.IntLib</td></tr>
+            <tr><th scope="row">GRM188R71A225KE15D</th><td class="mono">GRM188R71A225KE15D.SchLib</td><td class="mono">CAPC1608X90N.PcbLib</td><td class="mono">GRM188R71A225KE15D.IntLib</td></tr>
+            <tr><th scope="row">LTST-C191KFKT</th><td class="mono">LTST-C191KFKT.SchLib</td><td class="mono">LEDC1608X55N.PcbLib</td><td class="mono">LTST-C191KFKT.IntLib</td></tr>
+            <tr><th scope="row">NEO-F10N-00B</th><td class="mono">NEO-F10N-00B.SchLib</td><td class="mono">NEOF10N00B.PcbLib</td><td>—</td></tr>
+            <tr><th scope="row">RC0603FR-07560KL</th><td class="mono">RC0603FR-07560KL.SchLib</td><td class="mono">RESC1608X55N.PcbLib</td><td class="mono">RC0603FR-07560KL.IntLib</td></tr>
+            <tr><th scope="row">SRP7050TA-6R8M</th><td class="mono">SRP7050TA-6R8M.SchLib</td><td class="mono">INDPM7366X500N.PcbLib</td><td>—</td></tr>
+            <tr><th scope="row">SSQ-120-02-G-D</th><td class="mono">SSQ-120-02-G-D.SchLib</td><td class="mono">SAMTEC_SSQ-120-02-G-D.PcbLib</td><td class="mono">SSQ-120-02-G-D.IntLib</td></tr>
+            <tr><th scope="row">USB4105-GF-A</th><td class="mono">USB4105-GF-A.SchLib</td><td class="mono">GCT_USB4105-GF-A.PcbLib</td><td class="mono">USB4105-GF-A.IntLib</td></tr>
+            <tr><th scope="row">XT30PW-M</th><td class="mono">XT30PW-M.SchLib</td><td class="mono">AMASS_XT30PW-M.PcbLib</td><td class="mono">XT30PW-M.IntLib</td></tr>
+            <tr><th scope="row">Jetson HAT project libraries</th><td class="mono">RTQI_Jetson_HAT_1.SCHLIB</td><td class="mono">RTQI_Jetson_HAT1.PcbLib</td><td>—</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+      <h3>Assembly variant</h3>
+      <p><strong>Rev2_Prod</strong> omits R26 and R28, the 0 Ω load-switch bypasses, and TP1 through TP9. All 11 locations remain on the PCB. The Altium project’s <code>Sources</code> configuration uses the unvaried design. Its production output job selects <code>Rev2_Prod</code>, with fabrication enabled for that variant.</p>
+      <!-- VARIANT:START -->
+      <p>The converted project includes a KiCad <code>Rev2_Prod</code> variant. Each of the 11 source exclusions has a matching schematic DNP override and corresponding PCB footprint DNP override.</p>
+      <!-- VARIANT:END -->
+    </section>
+
+    <section id="verification">
+      <h2>Verification</h2>
+      <!-- VERIFICATION:START -->
+      <p>The archived Altium DRC dated 17 December 2026 records zero violations and zero waivers under the configured source rules. KiCad verification uses its own checks and report files.</p>
+      <div class="table-wrap"><table class="wide-table">
+        <thead><tr><th scope="col">Scope</th><th scope="col">Compared data</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Schematic</th><td>104 component units across 103 references. U4 has two units. The audit matched 373 active pin endpoints and directions, 396 wire segments across 301 merged spans, 110 explicit junctions, 102 net labels, 43 no-connect flags and 48 power ports.</td></tr>
+          <tr><th scope="row">Connectivity</th><td>All 63 Altium PCB net pin groups match the corrected native KiCad schematic netlist. The audit compares reference and pad membership, so net renaming alone cannot hide a mismatch.</td></tr>
+          <tr><th scope="row">Placement and outline</th><td>All 103 named footprint placements matched by reference, center, side and angle, with a maximum 2 nm rounding difference. All eight original outline edges matched exactly.</td></tr>
+          <tr><th scope="row">Routing and vias</th><td>All 1,152 routed track segments matched within 5 nm and all 186 drilled vias matched within 4 nm. Routing comprises 807 top, 18 first-inner, 149 second-inner and 178 bottom segments.</td></tr>
+          <tr><th scope="row">Pads and drill</th><td>All 382 original pad records and all 246 drill features matched within 4 nm. KiCad has two additional custom pad records for the original Q1/Q2 copper regions.</td></tr>
+          <tr><th scope="row">Zones, keepouts and stackup</th><td>Seven source polygon boundaries matched with stored fills, and eight keepout primitives became rule areas. All seven copper and dielectric thicknesses matched exactly.</td></tr>
+          <tr><th scope="row">Silkscreen</th><td>All unique free silkscreen strokes matched. There are 1,929 on the front and 3,127 on the back. Five exact duplicates on the front and 184 on the back were consolidated.</td></tr>
+          <tr><th scope="row">Assembly and libraries</th><td>11 schematic DNP overrides and 11 matching PCB DNP overrides for Rev2_Prod. Separate audit records map each library input to its native output.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The schematic import needed corrections to the anchors or angles of 66 units. Eight source wire strokes were split at 17 mid-wire pin endpoints so KiCad resolved the same joins. The conversion also restored 29 source junction markers, annotated 48 power ports and assigned the project-local symbol library entries. <a href="Verification/fidelity-audit.json">Source-to-KiCad fidelity audit</a> · <a href="Verification/schematic-netlist.xml">Native schematic netlist</a> · <a href="Verification/board-import.json">Board import diagnostics</a></p>
+      <p>Two exposed source copper regions on Q1 and Q2 are represented as additional custom pad 5 features on <code>V_BUS</code> in KiCad. The four mounting holes use anonymous footprint wrappers excluded from position files. <a href="Verification/fidelity-audit.json">PCB geometry audit</a></p>
+      <!-- CHECKS:START -->
+      <p class="note warn"><strong>Review before releasing the KiCad fabrication files.</strong> Native checking still reports 97 PCB errors and 15 schematic errors. The exported artwork and drill files accompany the editable conversion for comparison with the Altium production files.</p>
+      <div class="table-wrap"><table class="wide-table">
+        <thead><tr><th scope="col">KiCad check</th><th scope="col">Result</th><th scope="col">Findings</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">PCB connectivity</th><td><span class="status">0 unconnected</span></td><td>All 63 source physical net groups matched independently by pad membership.</td></tr>
+          <tr><th scope="row">PCB rule check</th><td><span class="status review">97 errors · 243 warnings</span></td><td>Errors are 51 malformed courtyards and 46 thermal-spoke checks. Warnings cover silkscreen, padstack, library footprint differences and dangling copper. <a href="Verification/DRC.json">KiCad DRC JSON</a></td></tr>
+          <tr><th scope="row">Schematic parity</th><td><span class="status review">199 warnings</span></td><td>136 slash-prefixed schematic net names, 30 differently named automatic nets with matching physical membership, and 33 no-connect pins checked against the original pad assignments. <a href="Verification/fidelity-audit.json">Parity classification</a></td></tr>
+          <tr><th scope="row">Schematic rule check</th><td><span class="status review">15 errors · 1 warning</span></td><td>KiCad reports 15 power-input pins without a declared driver and one dangling 2.54 mm wire preserved from the source. <a href="Verification/ERC.json">KiCad ERC JSON</a></td></tr>
+        </tbody>
+      </table></div>
+      <!-- CHECKS:END -->
+      <!-- VERIFICATION:END -->
+      <details>
+        <summary>Altium rule settings from the archived DRC</summary>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Scope</th><th scope="col">Rule</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">All nets</th><td>5 mil clearance. Track 6–200 mil, preferred 10 mil. Shortest topology. No shorts, unrouted nets, modified or shelved polygons, or net antenna beyond zero tolerance.</td></tr>
+            <tr><th scope="row"><code>3V3_SENS</code></th><td>12–100 mil track, preferred 25 mil.</td></tr>
+            <tr><th scope="row">Selected power nets</th><td>8–250 mil track, preferred 110 mil, for <code>VBATT_IN</code>, <code>V_FUSED</code>, <code>V_BUS</code>, <code>BUCK_SW</code>, <code>5V_SYS</code> and <code>5V_JETSON_HDR</code>.</td></tr>
+            <tr><th scope="row"><code>RF_ANT</code></th><td>13 mil track, fixed.</td></tr>
+            <tr><th scope="row">Plane connections</th><td>Relief connect with 20 mil expansion, 10 mil conductor, 10 mil air gap, four entries.</td></tr>
+            <tr><th scope="row">Holes and mask</th><td>8–200 mil hole size, 10 mil hole-to-hole clearance, 4 mil solder-mask sliver.</td></tr>
+            <tr><th scope="row">Silkscreen and height</th><td>4 mil silk-to-mask, 10 mil silk-to-silk, 0–1000 mil component height with 500 mil preferred.</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+      <p>The KiCad rule file implements direct equivalents, including the scoped track widths, clearances, via and hole constraints, and thermal settings. The package also records all 41 original rule definitions and 15 source class records. <a href="RTQI_Jetson_HAT.kicad_dru">KiCad rules</a> · <a href="Verification/altium-board-rules.json">Altium rule definitions</a> · <a href="Verification/altium-board-classes.json">Altium class definitions</a></p>
+    </section>
+
+    <section id="circuits">
+      <h2>Power and signal circuits</h2>
+      <p>The HAT combines an SPI inertial sensor, a sensor-hub magnetometer, a battery-backed I²C clock, L1/L5 GNSS over UART and an optional 5 V supply path to the Jetson.</p>
+      <div aria-label="Power paths">
+        <div class="route"><strong>Battery</strong> · J3 XT30 <span class="arrow">→</span> F1 and D4 <span class="arrow">→</span> U5 and Q1 <span class="arrow">→</span> <code>V_BUS</code></div>
+        <div class="route"><strong>USB-C PD</strong> · J4 and U8 <span class="arrow">→</span> F2 and D10 <span class="arrow">→</span> U9 and Q2 <span class="arrow">→</span> <code>V_BUS</code></div>
+        <div class="route"><strong>Jetson power</strong> · <code>V_BUS</code> <span class="arrow">→</span> U6 buck <span class="arrow">→</span> <code>5V_SYS</code> <span class="arrow">→</span> J5 shunts <span class="arrow">→</span> J6 pins 2 and 4</div>
+        <div class="route"><strong>Sensors</strong> · <code>5V_SYS</code> <span class="arrow">→</span> U7 LDO <span class="arrow">→</span> <code>3V3_SENS</code>, then U4 RTC directly, U10 to U1 GNSS, and U11 to U2/U3 IMU and magnetometer</div>
+      </div>
+      <h3>Supply protection and rail selection</h3>
+      <p>Each input path uses a 5 A fuse and a bidirectional TVS. The two LM74700-Q1 controllers and their MOSFETs OR the protected inputs onto <code>V_BUS</code>. The CH224K requests 15 V through a 56 kΩ CFG1 resistor. The USB-C receptacle carries PD and power, with its USB data and SBU pins open.</p>
+      <p>The LM76005 and 6.8 µH L2 generate about 5.0 V using a 95.3 kΩ/24 kΩ feedback divider. The 845 kΩ/100 kΩ enable divider gives an estimated 11.38 V typical startup threshold on <code>V_BUS</code>. TPS7A2033 U7 generates <code>3V3_SENS</code>. The TPS22917 switches U10 and U11 generate <code>3V3_GNSS</code> and <code>3V3_IMU</code>, with 100 kΩ enable pull-ups, 1 nF slew-rate capacitors and output discharge. D7, D8 and D9 indicate 5 V, 3.3 V and USB-C PD status respectively.</p>
+      <div class="grid">
+        <article class="card">
+          <h4>U2 · ISM330DHCX accelerometer and gyroscope</h4>
+          <p>Four-wire SPI to the Jetson. U2 carries SCLK, MOSI, MISO and active-low chip-select. INT1 and INT2 reach J6 and TP3/TP4. <code>WHO_AM_I</code> reports <code>0x6B</code> at register <code>0x0F</code>.</p>
+        </article>
+        <article class="card">
+          <h4>U3 · IIS2MDC magnetometer</h4>
+          <p>U2 owns the sensor-hub bus on <code>SHUB_SDA</code> and <code>SHUB_SCL</code>. R5/R6 provide 4.7 kΩ pull-ups. U3 uses I²C address <code>0x1E</code> and reports <code>0x40</code> at register <code>0x4F</code>.</p>
+        </article>
+        <article class="card">
+          <h4>U4 · DS3231 real-time clock</h4>
+          <p>U4 connects to Jetson I²C at <code>0x68</code>. R9/R10 pull SDA/SCL up and R8 pulls up the open-drain <code>RTC_INT_N</code>. BT1 feeds U4 VBAT and shares backup power with GNSS through R11 and D3.</p>
+        </article>
+        <article class="card">
+          <h4>U1 · NEO-F10N GNSS</h4>
+          <p>100 Ω resistors sit on UART TX/RX and TIMEPULSE. U1 connects to J6 PPS on pin 32 and receives RF through the U.FL at J1. The VCC_RF bias network uses R2 of 10 Ω, C1 of 10 nF and L1 of 47 nH. D1 provides RF-port ESD protection.</p>
+        </article>
+      </div>
+      <p class="note">The production assembly lists <code>NEO-F10N-01B</code>. The source symbol and footprint library names use <code>NEO-F10N-00B</code>.</p>
+      <p>Board-level electrical behavior, rail startup, RF impedance and thermal measurements are documented as bench-verification items in the <a href="../docs/hardware-review.md">hardware review</a> and <a href="../docs/jetson-bringup.md">Jetson bring-up guide</a>.</p>
+    </section>
+
+    <section id="interfaces">
+      <h2>Connector and test-point reference</h2>
+      <p>J6 is the bottom-mounted Samtec ESQ-120-44-G-D receptacle. In a view through the board from the component side, with the notch above, the right-hand column is odd and the left-hand column is even. Pad 1 is the square pad at the lower end near J5, at approximately <code>(116.662, 47.269) mm</code> in Altium coordinates. Pad 2 is at <code>(114.122, 47.269) mm</code>. Rows advance toward the notch at 2.54 mm pitch. The mating view mirrors the columns.</p>
+      <div class="table-wrap"><table>
+        <caption>J6 40-pin Jetson header. Directions are relative to the Jetson.</caption>
+        <thead><tr><th scope="col" class="number">Pin</th><th scope="col">Net and role</th><th scope="col" class="number">Pin</th><th scope="col">Net and role</th></tr></thead>
+        <tbody>
+          <tr><td class="number">1</td><td>NC</td><td class="number">2</td><td><code>5V_JETSON_HDR</code> via J5</td></tr>
+          <tr><td class="number">3</td><td><code>I2C_SDA</code> · I/O · RTC</td><td class="number">4</td><td><code>5V_JETSON_HDR</code> via J5</td></tr>
+          <tr><td class="number">5</td><td><code>I2C_SCL</code> · out · RTC clock</td><td class="number">6</td><td>GND</td></tr>
+          <tr><td class="number">7</td><td><code>RTC_INT_N</code> · in · RTC alarm or square wave</td><td class="number">8</td><td><code>GNSS_RX_HOST_TX</code> · out · U1 RX</td></tr>
+          <tr><td class="number">9</td><td>GND</td><td class="number">10</td><td><code>GNSS_TX_HOST_RX</code> · in · U1 TX</td></tr>
+          <tr><td class="number">11</td><td><code>GNSS_PWR_EN</code> · out when used</td><td class="number">12</td><td><code>IMU_PWR_EN</code> · out when used</td></tr>
+          <tr><td class="number">13</td><td>NC</td><td class="number">14</td><td>GND</td></tr>
+          <tr><td class="number">15</td><td><code>GNSS_RST_N</code> · out when used</td><td class="number">16</td><td>NC</td></tr>
+          <tr><td class="number">17</td><td>NC</td><td class="number">18</td><td>NC</td></tr>
+          <tr><td class="number">19</td><td><code>IMU_MOSI</code> · out</td><td class="number">20</td><td>GND</td></tr>
+          <tr><td class="number">21</td><td><code>IMU_MISO</code> · in</td><td class="number">22</td><td>NC</td></tr>
+          <tr><td class="number">23</td><td><code>IMU_SCLK</code> · out</td><td class="number">24</td><td><code>IMU_CS_N</code> · out</td></tr>
+          <tr><td class="number">25</td><td>GND</td><td class="number">26</td><td>NC</td></tr>
+          <tr><td class="number">27</td><td>NC</td><td class="number">28</td><td>NC</td></tr>
+          <tr><td class="number">29</td><td><code>IMU_INT1</code> · in</td><td class="number">30</td><td>GND</td></tr>
+          <tr><td class="number">31</td><td><code>IMU_INT2</code> · in</td><td class="number">32</td><td><code>GNSS_1PPS</code> · in</td></tr>
+          <tr><td class="number">33</td><td>NC</td><td class="number">34</td><td>GND</td></tr>
+          <tr><td class="number">35</td><td>NC</td><td class="number">36</td><td>NC</td></tr>
+          <tr><td class="number">37</td><td>NC</td><td class="number">38</td><td>NC</td></tr>
+          <tr><td class="number">39</td><td>GND</td><td class="number">40</td><td>NC</td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid">
+        <div>
+          <h3>Other connectors</h3>
+          <dl>
+            <dt>J1 · Active antenna U.FL</dt><dd>Pin 1 <code>RF_ANT</code> with DC bias, pins 2/3 GND.</dd>
+            <dt>J2 · GNSS SAFEBOOT</dt><dd>Pin 1 <code>GNSS_SAFEBOOT_N</code>, pin 2 GND. Open for normal operation.</dd>
+            <dt>J3 · XT30 battery input</dt><dd><code>P</code> to <code>VBATT_IN</code>, <code>N</code> to GND.</dd>
+            <dt>J4 · USB-C power delivery</dt><dd>VBUS pairs <code>A4/B9</code> and <code>B4/A9</code> to <code>USBC_IN</code>. A5 is CC1 and B5 is CC2. Ground pairs <code>A1/B12</code>, <code>B1/A12</code> and the shell go to GND.</dd>
+            <dt>J5 · 5 V source selection</dt><dd>Pins 1/3 <code>5V_SYS</code>, pins 2/4 <code>5V_JETSON_HDR</code>. The shunt positions are 1–2 and 3–4.</dd>
+            <dt>BT1 · 20 mm cell holder</dt><dd>Pad 2 <code>BT1_POS</code>, pad 1 GND.</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Test points</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Ref.</th><th scope="col">Net</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">TP1</th><td><code>GNSS_1PPS</code></td></tr>
+              <tr><th scope="row">TP2</th><td><code>NetTP2_1</code> · U1 EXTINT</td></tr>
+              <tr><th scope="row">TP3</th><td><code>IMU_INT1</code></td></tr>
+              <tr><th scope="row">TP4</th><td><code>IMU_INT2</code></td></tr>
+              <tr><th scope="row">TP5</th><td><code>V_BUS</code></td></tr>
+              <tr><th scope="row">TP6</th><td><code>PG_5V</code></td></tr>
+              <tr><th scope="row">TP7</th><td><code>5V_SYS</code></td></tr>
+              <tr><th scope="row">TP8</th><td><code>3V3_SENS</code></td></tr>
+              <tr><th scope="row">TP9</th><td><code>USBC_FUSED</code></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mechanical">
+      <h2>PCB construction and 3D</h2>
+      <div class="grid">
+        <figure>
+          <svg viewBox="0 0 110 90" role="img" aria-labelledby="outline-title outline-desc">
+            <title id="outline-title">RTQI Jetson HAT board outline viewed from the component side</title>
+            <desc id="outline-desc">Notched outline from the Altium GKO coordinates, with four mounting holes from source nonplated drill data and J6 pad columns on the right.</desc>
+            <path d="M5 84 V5 H21.51 V48.485 H84.197 V5 H105 V84 Z" fill="#d9ede4" stroke="#206952" stroke-width=".7" />
+            <g fill="#fff" stroke="#206952" stroke-width=".45">
+              <circle cx="8.988" cy="8.988" r="1.372" /><circle cx="94.992" cy="8.988" r="1.372" />
+              <circle cx="8.988" cy="67.001" r="1.372" /><circle cx="94.992" cy="67.001" r="1.372" />
+              <circle cx="11.093" cy="58.690" r=".325" /><circle cx="11.093" cy="52.910" r=".325" />
+            </g>
+            <g fill="none" stroke="#92711e" stroke-width="1.2" stroke-dasharray=".22 2.32" stroke-linecap="round">
+              <path d="M93.722 13.865v46.05" /><path d="M96.262 13.865v46.05" />
+            </g>
+            <rect x="95.712" y="61.575" width="1.1" height="1.1" fill="#92711e" />
+            <circle cx="93.722" cy="62.125" r=".54" fill="#92711e" />
+            <g fill="#224839" font-family="system-ui, sans-serif" font-size="3.2">
+              <text x="55" y="29" text-anchor="middle">Jetson carrier clearance</text>
+              <text x="92" y="32" text-anchor="end">J6</text>
+              <text x="91" y="63.2" text-anchor="end">Pad 1 row</text>
+              <text x="55" y="87.8" text-anchor="middle">100.00 mm nominal outline width</text>
+            </g>
+          </svg>
+          <figcaption>Component-side outline reconstructed from the source Keep-Out Gerber and nonplated drill coordinates. J6 is drawn as seen through the PCB from the same side.</figcaption>
+        </figure>
+        <div>
+          <h3>Mechanical envelope</h3>
+          <ul class="links">
+            <li>Outline about <strong>100.00 × 78.99 mm</strong>, with a <strong>62.69 × 43.48 mm</strong> upper-center notch.</li>
+            <li>Four 2.743 mm nonplated mounting holes form a rectangle about 86.00 × 58.01 mm. The drill file also lists two 0.65 mm nonplated holes.</li>
+            <li>Four 1.4 mil copper layers with 8/42/8 mil FR-4 between layers give about 1.62 mm board thickness before solder mask.</li>
+            <li><code>RF_ANT</code> uses 13 mil top copper, around 15.1 mm including branches, with no RF-net vias and an inner ground reference.</li>
+            <li><code>5V_SYS</code> includes a 65 mil bottom run and 25 mil sections. J5–J6 5 V uses 45 mil routing on top and bottom.</li>
+          </ul>
+        </div>
+      </div>
+      <details>
+        <summary>Native board stackup</summary>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Layer, top to bottom</th><th scope="col">Material</th><th scope="col" class="number">Thickness (mm)</th><th scope="col" class="number">Relative permittivity</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Top solder mask</th><td>Solder resist</td><td class="number">0.01016</td><td class="number">3.5</td></tr>
+            <tr><th scope="row">F.Cu</th><td>Copper</td><td class="number">0.03556</td><td class="number">—</td></tr>
+            <tr><th scope="row">Dielectric 1</th><td>FR-4 (7628) prepreg</td><td class="number">0.20320</td><td class="number">4.6</td></tr>
+            <tr><th scope="row">In1.Cu</th><td>Copper</td><td class="number">0.03556</td><td class="number">—</td></tr>
+            <tr><th scope="row">Dielectric 2</th><td>FR-4 core</td><td class="number">1.06680</td><td class="number">4.6</td></tr>
+            <tr><th scope="row">In2.Cu</th><td>Copper</td><td class="number">0.03556</td><td class="number">—</td></tr>
+            <tr><th scope="row">Dielectric 3</th><td>FR-4 (7628) prepreg</td><td class="number">0.20320</td><td class="number">4.6</td></tr>
+            <tr><th scope="row">B.Cu</th><td>Copper</td><td class="number">0.03556</td><td class="number">—</td></tr>
+            <tr><th scope="row">Bottom solder mask</th><td>Solder resist</td><td class="number">0.01016</td><td class="number">3.5</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+      <!-- MODELS:START -->
+      <h3>3D exports</h3>
+      <p>The 3D assembly retains 82 original embedded model placements and 33 native Altium extrusion bodies. The conversion rebuilt the extrusion bodies as 13 STEP models from their source vertices, heights and colors. Each of the 92 fitted references in Rev2_Prod has a model. <a href="Verification/altium-component-body-placements.json">Source component body placements</a> · <a href="Verification/reconstructed-3d-models.json">Reconstructed bodies</a></p>
+      <ul class="links">
+        <li>Reopened and verified with all 92 named production references, with J6 as the sole bottom-side reference. <a href="3D/Assembly/RTQI_Jetson_HAT_Rev2_Prod.step">Rev2_Prod STEP assembly</a></li>
+        <li>GLB v2 with 308 meshes and 533 nodes. KiCad logged two thin-surface self-intersection notices and completed the export. <a href="3D/Assembly/RTQI_Jetson_HAT_Rev2_Prod.glb">Rev2_Prod GLB assembly</a> · <a href="Verification/3d-glb.txt">GLB export log</a></li>
+        <li>Native KiCad bare STEP substrate, measuring 1.54432 mm. <a href="3D/Assembly/RTQI_Jetson_HAT_Bare.step">Bare PCB STEP</a></li>
+        <li>Full-stack mechanical envelope, nominal 1.63576 mm, with the same XY outline, holes and slots. <a href="3D/Assembly/RTQI_Jetson_HAT_Bare_Mechanical.step">Full-stack bare PCB STEP</a> · <a href="Verification/3d-export-validation.json">3D export measurements</a></li>
+      </ul>
+      <div class="grid previews">
+        <figure>
+          <a href="Previews/RTQI_Jetson_HAT_Top.png"><img src="Previews/RTQI_Jetson_HAT_Top.png" alt="KiCad render of the component side of the Jetson HAT"></a>
+          <figcaption>Top view.</figcaption>
+        </figure>
+        <figure>
+          <a href="Previews/RTQI_Jetson_HAT_Bottom.png"><img src="Previews/RTQI_Jetson_HAT_Bottom.png" alt="KiCad render of the Jetson HAT bottom, showing the J6 receptacle"></a>
+          <figcaption>Bottom view.</figcaption>
+        </figure>
+        <figure>
+          <a href="Previews/RTQI_Jetson_HAT_Isometric.png"><img src="Previews/RTQI_Jetson_HAT_Isometric.png" alt="Isometric KiCad render of the converted Jetson HAT"></a>
+          <figcaption>Isometric view.</figcaption>
+        </figure>
+      </div>
+      <h3>Source 3D model inventory</h3>
+      <p>The board archive contains all 53 indexed embedded STEP payloads from the Altium PCB, including 40 unique payloads. The separate library migration extracted 61 embedded STEP payloads from the footprint libraries and checked them against decompressed source SHA-256 values. The archive also preserves the original names and bytes for all 10 standalone STEP models. <a href="Verification/board-embedded-models.json">Board model inventory</a> · <a href="Verification/library-models.json">Library model inventory</a> · <a href="Verification/source-models.csv">Standalone-model checksums</a></p>
+      <p>Eight source extrusion bodies were also reconstructed for four reusable project footprint templates. Checks matched the resulting geometry and colors to the source and to their seven placed instances. <a href="Verification/library-extruded-bodies.json">Reusable footprint 3D reconstruction</a></p>
+      <details>
+        <summary>Ten standalone STEP files</summary>
+        <ul class="links">
+          <li>Fuse model in source library root. <a href="3D/SourceModels/0452005.MRL/0452005.MRL.STEP">0452005.MRL.STEP</a></li>
+          <li>Fuse model in source 3D folder. <a href="3D/SourceModels/0452005.MRL/3D/0452005.MRL.stp">0452005.MRL.stp</a></li>
+          <li>Bottom Jetson receptacle. <a href="3D/SourceModels/196909830-19-esq-120-44-g-d/esq-120-44-g-d.stp">esq-120-44-g-d.stp</a></li>
+          <li>Murata 2.2 µF capacitor. <a href="3D/SourceModels/GRM188R71A225KE15D/GRM188R71A225KE15D.STEP">GRM188R71A225KE15D.STEP</a></li>
+          <li>GNSS module source library model. <a href="3D/SourceModels/NEO-F10N-00B/3D/NEO-F10N-00B.stp">NEO-F10N-00B.stp</a></li>
+          <li>Yageo thick-film resistor. <a href="3D/SourceModels/RC0603FR-07560KL/RC0603FR-07560KL.STEP">RC0603FR-07560KL.STEP</a></li>
+          <li>Buck inductor. <a href="3D/SourceModels/SRP7050TA-6R8M/3D/SRP7050TA-6R8M.stp">SRP7050TA-6R8M.stp</a></li>
+          <li>Alternate 40-pin receptacle. <a href="3D/SourceModels/SSQ-120-02-G-D/SSQ-120-02-G-D.stp">SSQ-120-02-G-D.stp</a></li>
+          <li>USB-C input receptacle. <a href="3D/SourceModels/USB4105-GF-A--3DModel-STEP-510211.STEP">USB4105-GF-A--3DModel-STEP-510211.STEP</a></li>
+          <li>XT30 input connector. <a href="3D/SourceModels/XT30PW-M--3DModel-STEP-269445.STEP">XT30PW-M--3DModel-STEP-269445.STEP</a></li>
+        </ul>
+      </details>
+      <!-- MODELS:END -->
+    </section>
+
+    <section id="manufacturing">
+      <h2>Manufacturing and assembly outputs</h2>
+      <!-- OUTPUTS:START -->
+      <p>The Altium production job defines Gerber, NC drill, pick and place, Simple BOM and schematic print outputs. The committed archive has 28 files, including Gerber artwork and reports, drill programs and reports, a schematic PDF, spreadsheet BOM, Simple BOM, placement CSV and DRC in text and HTML.</p>
+      <p>The KiCad jobset produces corresponding Rev2_Prod files. The Excellon exports contain 240 plated holes, including four slots, and six nonplated holes. Their nominal tool sizes and counts agree with the Altium drill schedule below. The KiCad Gerbers use 4:5 mm coordinates, and the jobset Excellon uses 2:4 inch coordinates. A second Excellon export uses the Altium 2:5 inch coordinate format and all 12 original tool diameters at five decimal places. After translating the archived Altium origin by 1 inch on each axis, the four routed slots have exact endpoint matches and the round holes agree within 0.00001 inch per axis. All KiCad fabrication plots use the native board drill origin. <a href="Verification/drill-check.txt">KiCad drill check</a></p>
+      <ul class="links">
+        <li>Gerber artwork for all four copper layers, solder mask, paste, silkscreen, edge cuts and Mechanical 1. <a href="Outputs/Gerber/RTQI_Jetson_HAT-job.gbrjob">Gerber job</a> · <a href="Outputs/Gerber/">Gerber files</a></li>
+        <li>Separate plated and unplated drill files. <a href="Outputs/Drill/RTQI_Jetson_HAT-PTH.drl">Plated, round and slotted</a> · <a href="Outputs/Drill/RTQI_Jetson_HAT-NPTH.drl">Nonplated</a></li>
+        <li>Excellon exports at Altium precision. <a href="Outputs/Drill_Altium_Precision/RTQI_Jetson_HAT-PTH.drl">Plated</a> · <a href="Outputs/Drill_Altium_Precision/RTQI_Jetson_HAT-NPTH.drl">Nonplated</a> · <a href="Verification/drill-2_5-validation.json">Drill comparison</a></li>
+        <li>Production documentation and placement outputs. <a href="Outputs/RTQI_Jetson_HAT.pdf">Schematic PDF</a> · <a href="Outputs/RTQI_Jetson_HAT_Rev2_Prod_Assembly-all-pos.csv">KiCad pick and place CSV</a> · <a href="Outputs/RTQI_Jetson_HAT_Rev2_Prod_Altium_Centroids.csv">Altium-centered pick and place CSV</a> · <a href="Outputs/RTQI_Jetson_HAT_Rev2_Prod_BOM.csv">BOM CSV</a></li>
+      </ul>
+      <h3>Placement coordinates</h3>
+      <p>Both placement files have the same 92 fitted references, package names, sides and rotations as the original placement export. There are 91 top-side placements and one bottom-side placement, J6. The KiCad jobset CSV uses native footprint anchors. The companion CSV uses the archived Altium placement centers, subtracting 25.4000 mm on each axis to place them in the KiCad drill-origin coordinate frame. The origin is the lower-left outline corner, with positive X to the right and positive Y up in the component-side view.</p>
+      <p>The CSV columns are <code>Ref</code>, <code>Val</code>, <code>Package</code>, <code>PosX</code>, <code>PosY</code>, <code>Rot</code> and <code>Side</code>. Coordinates are in mm and rotations are in degrees. The companion retains KiCad values, packages, rotations and sides while replacing X and Y with the source-centered coordinates. The seven offsets above 0.001 mm and the smaller R20 export-rounding difference are below.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Reference</th><th scope="col" class="number">Centroid X (mm)</th><th scope="col" class="number">Centroid Y (mm)</th><th scope="col" class="number">Centroid − anchor X (mm)</th><th scope="col" class="number">Centroid − anchor Y (mm)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">BT1</th><td class="number">71.501000</td><td class="number">10.883900</td><td class="number">0.000000</td><td class="number">+0.673100</td></tr>
+          <tr><th scope="row">C3</th><td class="number">9.189800</td><td class="number">71.501000</td><td class="number">−0.005000</td><td class="number">0.000000</td></tr>
+          <tr><th scope="row">J1</th><td class="number">3.962900</td><td class="number">43.205400</td><td class="number">+0.762500</td><td class="number">0.000000</td></tr>
+          <tr><th scope="row">J3</th><td class="number">9.622800</td><td class="number">6.731000</td><td class="number">+5.000000</td><td class="number">0.000000</td></tr>
+          <tr><th scope="row">J4</th><td class="number">4.790500</td><td class="number">28.194000</td><td class="number">+2.377500</td><td class="number">0.000000</td></tr>
+          <tr><th scope="row">Q1</th><td class="number">19.989800</td><td class="number">20.589600</td><td class="number">0.000000</td><td class="number">−0.822600</td></tr>
+          <tr><th scope="row">Q2</th><td class="number">27.365600</td><td class="number">19.431000</td><td class="number">+0.822600</td><td class="number">0.000000</td></tr>
+          <tr><th scope="row">R20</th><td class="number">37.350100</td><td class="number">2.794000</td><td class="number">−0.000030</td><td class="number">0.000000</td></tr>
+        </tbody>
+      </table></div>
+      <!-- OUTPUTS:END -->
+      <!-- BOM:START -->
+      <details>
+        <summary>Rev2_Prod source BOM · 52 lines, 92 entries</summary>
+        <div class="table-wrap"><table class="wide-table">
+          <thead><tr><th scope="col">Source part or value</th><th scope="col">Source pattern</th><th scope="col" class="number">Qty.</th><th scope="col">References</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1N4148W-7-F</th><td><code>DIOD-SOD123-2_V</code></td><td class="number">2</td><td>D2, D3</td></tr>
+            <tr><th scope="row">5.0SMDJ28CA</th><td><code>FP-5_0SMDJ-CA-MFG</code></td><td class="number">2</td><td>D4, D10</td></tr>
+            <tr><th scope="row">220 nF</th><td><code>FP-GRM155-0_05-IPC_C</code></td><td class="number">1</td><td>C8</td></tr>
+            <tr><th scope="row">3034TR</th><td><code>FP-3034TR-MFG</code></td><td class="number">1</td><td>BT1</td></tr>
+            <tr><th scope="row">0452005.MRL</th><td><code>FUSC6127X294N</code></td><td class="number">2</td><td>F1, F2</td></tr>
+            <tr><th scope="row">61300211121</th><td><code>61300211121</code></td><td class="number">1</td><td>J2</td></tr>
+            <tr><th scope="row">61300421121</th><td><code>61300421121</code></td><td class="number">1</td><td>J5</td></tr>
+            <tr><th scope="row">AT0603BRD0724KL</th><td><code>FP-AT0603-MFG</code></td><td class="number">1</td><td>R15</td></tr>
+            <tr><th scope="row">AT0603BRD0795K3L</th><td><code>FP-AT0603-MFG</code></td><td class="number">1</td><td>R14</td></tr>
+            <tr><th scope="row">BLM18SG121TZ1D</th><td><code>FP-BLM18-0_15-t0_5-d1_2-MFG</code></td><td class="number">1</td><td>FB1</td></tr>
+            <tr><th scope="row">Capacitor 0.1 uF +/- 5% 16 V 0402</th><td><code>CAPC1005X56X25LL10T15</code></td><td class="number">5</td><td>C4, C5, C6, C9, C11</td></tr>
+            <tr><th scope="row">Capacitor 10 uF +/- 10% 16 V 0805</th><td><code>CAPC2013X135X45NL10T25</code></td><td class="number">2</td><td>C7, C10</td></tr>
+            <tr><th scope="row">Capacitor 10µF +/-20% 25V 0805</th><td><code>CAPC0805(2012)145_L</code></td><td class="number">1</td><td>C3</td></tr>
+            <tr><th scope="row">Capacitor 10nF +/-20% 50V 0402</th><td><code>CAPC0402(1005)60_L</code></td><td class="number">1</td><td>C1</td></tr>
+            <tr><th scope="row">Capacitor 100 nF +/-10% 50 V 0603</th><td><code>CAPC1608X90X40NL10T20</code></td><td class="number">8</td><td>C2, C12, C13, C17, C28, C29, C31, C34</td></tr>
+            <tr><th scope="row">CH224K</th><td><code>ESSOP-10_CH224K</code></td><td class="number">1</td><td>U8</td></tr>
+            <tr><th scope="row">CL10B102KB8NNNC</th><td><code>FP-CL10-IPC_C</code></td><td class="number">2</td><td>C32, C35</td></tr>
+            <tr><th scope="row">CRCW080510R0FKEAHP</th><td><code>FP-CRCW0805-HPe3-MFG</code></td><td class="number">1</td><td>R2</td></tr>
+            <tr><th scope="row">DS3231SN#</th><td><code>W16#H2_L</code></td><td class="number">1</td><td>U4</td></tr>
+            <tr><th scope="row">EEEFK1J470P</th><td><code>CAP_EEEFK1J470P</code></td><td class="number">1</td><td>C14</td></tr>
+            <tr><th scope="row">ESQ-120-44-G-D</th><td><code>SAMTEC_ESQ-120-XX-X-D-XX</code></td><td class="number">1</td><td>J6</td></tr>
+            <tr><th scope="row">GRM32ER61C476ME15L</th><td><code>MURA-1210_H_2.7_M</code></td><td class="number">3</td><td>C21, C22, C23</td></tr>
+            <tr><th scope="row">GRM32ER71H106KA12L</th><td><code>FP-GRM32-MFG</code></td><td class="number">2</td><td>C15, C16</td></tr>
+            <tr><th scope="row">GRM188R71A225KE15D</th><td><code>CAPC1608X90N</code></td><td class="number">1</td><td>C18</td></tr>
+            <tr><th scope="row">GRM188R71A225KE15D</th><td><code>FP-GRM188-0_1-e0_2_0_5-MFG</code></td><td class="number">1</td><td>C26</td></tr>
+            <tr><th scope="row">GRM188R71C105KA12D</th><td><code>CAPC1608X90X35ML10T15</code></td><td class="number">5</td><td>C20, C25, C27, C30, C33</td></tr>
+            <tr><th scope="row">GRM188R71C474KA88D</th><td><code>FP-GRM188-0_1-e0_2_0_5-IPC_B</code></td><td class="number">1</td><td>C19</td></tr>
+            <tr><th scope="row">GRM1555C1H470JA01D</th><td><code>CAPC1005X55X25LL05T10</code></td><td class="number">1</td><td>C24</td></tr>
+            <tr><th scope="row">IIS2MDCTR</th><td><code>FP-LGA-12-DM00170568-MFG</code></td><td class="number">1</td><td>U3</td></tr>
+            <tr><th scope="row">ISM330DHCXTR</th><td><code>FP-LGA-14L-DM00249496-MFG</code></td><td class="number">1</td><td>U2</td></tr>
+            <tr><th scope="row">LM74700QDBVRQ1</th><td><code>FP-DBV0006A-MFG</code></td><td class="number">2</td><td>U5, U9</td></tr>
+            <tr><th scope="row">LM76005RNPR</th><td><code>FP-RNP0030A-MFG</code></td><td class="number">1</td><td>U6</td></tr>
+            <tr><th scope="row">LQG15HS47NJ02J</th><td><code>FP-LQG15HH_02-IPC_B</code></td><td class="number">1</td><td>L1</td></tr>
+            <tr><th scope="row">LTST-C191KFKT</th><td><code>LEDC1608X55N</code></td><td class="number">1</td><td>D9</td></tr>
+            <tr><th scope="row">LTST-C191KGKT</th><td><code>FP-LTST-C191KGKT-MFG</code></td><td class="number">2</td><td>D7, D8</td></tr>
+            <tr><th scope="row">NEO-F10N-01B</th><td><code>NEOF10N00B</code></td><td class="number">1</td><td>U1</td></tr>
+            <tr><th scope="row">PESD0402-140</th><td><code>FP-PESD0402-MFG</code></td><td class="number">1</td><td>D1</td></tr>
+            <tr><th scope="row">RC0603FR-0756KL</th><td><code>RESC1608X55X25LL10T15</code></td><td class="number">1</td><td>R24</td></tr>
+            <tr><th scope="row">RC0603FR-07845KL</th><td><code>RESC1608X55X25ML10T15</code></td><td class="number">1</td><td>R12</td></tr>
+            <tr><th scope="row">Resistor 1k +/-1% 0603 100 mW</th><td><code>RESC1608X55X25ML10T15</code></td><td class="number">4</td><td>R11, R19, R20, R21</td></tr>
+            <tr><th scope="row">Resistor 1k +/-1% 1206 250 mW</th><td><code>RESC3116X70X50ML13T20</code></td><td class="number">1</td><td>R22</td></tr>
+            <tr><th scope="row">Resistor 4k7 +/-1% 0603 100 mW</th><td><code>RESC1608X55X25ML10T15</code></td><td class="number">4</td><td>R5, R6, R9, R10</td></tr>
+            <tr><th scope="row">Resistor 10k +/-1% 0603 100 mW</th><td><code>RESC1608X55X25ML10T15</code></td><td class="number">1</td><td>R23</td></tr>
+            <tr><th scope="row">Resistor 100k +/-1% 0603 100 mW</th><td><code>RESC1608X55X25ML10T15</code></td><td class="number">6</td><td>R7, R8, R13, R16, R25, R27</td></tr>
+            <tr><th scope="row">Resistor 100R +/-1 % 0402 63 mW</th><td><code>RESC0402(1005)_L</code></td><td class="number">3</td><td>R1, R3, R4</td></tr>
+            <tr><th scope="row">SQJA60EP-T1_GE3</th><td><code>FP-T16-0221-SINGLE-MFG</code></td><td class="number">2</td><td>Q1, Q2</td></tr>
+            <tr><th scope="row">SRP7050TA-6R8M</th><td><code>INDPM7366X500N</code></td><td class="number">1</td><td>L2</td></tr>
+            <tr><th scope="row">TPS7A2033PDBVR</th><td><code>FP-DBV0005A-MFG</code></td><td class="number">1</td><td>U7</td></tr>
+            <tr><th scope="row">TPS22917DBVR</th><td><code>FP-DBV0006A-IPC_A</code></td><td class="number">2</td><td>U10, U11</td></tr>
+            <tr><th scope="row">U.FL-R-SMT-1(10)</th><td><code>FP-U_FL-R-SMT-1_10-MFG</code></td><td class="number">1</td><td>J1</td></tr>
+            <tr><th scope="row">USB4105-GF-A</th><td><code>GCT_USB4105-GF-A</code></td><td class="number">1</td><td>J4</td></tr>
+            <tr><th scope="row">XT30PW-M</th><td><code>AMASS_XT30PW-M</code></td><td class="number">1</td><td>J3</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+      <!-- BOM:END -->
+      <details>
+        <summary>Altium source drill schedule · 246 total</summary>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col" class="number">Diameter (mm)</th><th scope="col" class="number">Count</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">T1</th><td>Plated round</td><td class="number">0.300</td><td class="number">6</td></tr>
+            <tr><th scope="row">T2</th><td>Plated round</td><td class="number">0.305</td><td class="number">151</td></tr>
+            <tr><th scope="row">T3</th><td>Plated round</td><td class="number">0.356</td><td class="number">5</td></tr>
+            <tr><th scope="row">T4</th><td>Plated round</td><td class="number">0.406</td><td class="number">7</td></tr>
+            <tr><th scope="row">T5</th><td>Plated round</td><td class="number">0.457</td><td class="number">17</td></tr>
+            <tr><th scope="row">T6</th><td>Plated slot</td><td class="number">0.600</td><td class="number">4</td></tr>
+            <tr><th scope="row">T7</th><td>Plated round</td><td class="number">1.000</td><td class="number">2</td></tr>
+            <tr><th scope="row">T8</th><td>Plated round</td><td class="number">1.020</td><td class="number">40</td></tr>
+            <tr><th scope="row">T9</th><td>Plated round</td><td class="number">1.100</td><td class="number">6</td></tr>
+            <tr><th scope="row">T10</th><td>Plated round</td><td class="number">1.700</td><td class="number">2</td></tr>
+            <tr><th scope="row">T11</th><td>Nonplated round</td><td class="number">0.650</td><td class="number">2</td></tr>
+            <tr><th scope="row">T12</th><td>Nonplated round</td><td class="number">2.743</td><td class="number">4</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+    </section>
+
+    <section id="sources">
+      <h2>Source evidence</h2>
+      <ul class="links">
+        <li>Original project configuration and production variation list. <a href="../Jetson_HAT/RTQI_Jetson_HAT.PrjPcb">Altium project</a></li>
+        <li>Editable circuit and machine-readable placement, geometry and connectivity. <a href="../Jetson_HAT/RTQI_Jetson_HAT.SchDoc">Altium schematic</a> · <a href="../Jetson_HAT/RTQI_Jetson_HAT.PcbDoc">Altium PCB</a></li>
+        <li>Output job and original production schematic. <a href="../Jetson_HAT/RTQI_Jetson_HAT.OutJob">Altium output job</a> · <a href="../Jetson_HAT/Project%20Outputs%20for%20RTQI_Jetson_HAT/RTQI_Jetson_HAT.pdf">Altium schematic PDF</a></li>
+        <li>Production assembly and circular or slotted drill evidence. <a href="../Jetson_HAT/Project%20Outputs%20for%20RTQI_Jetson_HAT/RTQI_Jetson_HAT.xlsx">Production BOM</a> · <a href="../Jetson_HAT/Project%20Outputs%20for%20RTQI_Jetson_HAT/Pick%20Place/Pick%20Place%20for%20RTQI_Jetson_HAT%28Rev2_Prod%29.csv">Production placements</a> · <a href="../Jetson_HAT/Project%20Outputs%20for%20RTQI_Jetson_HAT/NC%20Drill/RTQI_Jetson_HAT.DRR">Drill schedule</a></li>
+        <li>Original verification and board artwork. <a href="../Jetson_HAT/Project%20Outputs%20for%20RTQI_Jetson_HAT/Design%20Rule%20Check%20-%20RTQI_Jetson_HAT.html">Altium DRC</a> · <a href="../Jetson_HAT/Project%20Outputs%20for%20RTQI_Jetson_HAT/Gerber/RTQI_Jetson_HAT.GKO">Keep-Out Gerber</a></li>
+        <li>Project-specific analysis and device setup. <a href="../docs/hardware-review.md">Hardware review</a> · <a href="../docs/jetson-bringup.md">Jetson bring-up</a> · <a href="../examples/rtqi_hat.py">Host examples</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap"><a href="#top">Back to top</a> · RTQI Jetson HAT project report</footer>
+</body>
+</html>

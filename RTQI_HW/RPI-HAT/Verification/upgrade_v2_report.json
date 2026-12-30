@@ -1,0 +1,29 @@
+{
+  "revision": "Rev2_RPi5_2Layer",
+  "schematic": {
+    "net_5V_renamed": 3,
+    "R14_upgraded": 1,
+    "R9_R10_native_dnp_fixed": 2,
+    "new_schematic_symbols": [
+      "U12",
+      "C36",
+      "R29",
+      "R30",
+      "R31",
+      "J7"
+    ]
+  },
+  "pcb": {
+    "footprints_moved_inside_65x56": 103,
+    "new_footprints_added": [
+      "U12",
+      "C36",
+      "R29",
+      "R30",
+      "R31",
+      "J7"
+    ],
+    "unplaced_original_refs": [],
+    "total_footprints": 109
+  }
+}

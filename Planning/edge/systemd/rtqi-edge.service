@@ -1,0 +1,22 @@
+[Unit]
+Description=RTQI Edge Pothole Detection Service (Jetson Nano B01)
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=rtqi
+Group=rtqi
+SupplementaryGroups=dialout i2c spi gpio video
+WorkingDirectory=/opt/rtqi/edge
+EnvironmentFile=-/etc/rtqi-edge/edge.env
+ExecStart=/opt/rtqi/venv/bin/python3 /opt/rtqi/edge/main.py --config /etc/rtqi-edge/edge.yaml
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=15
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

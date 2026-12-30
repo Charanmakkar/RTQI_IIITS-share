@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YAML Configs (3 Profiles) — RTQI_IIITS</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="mobile-bar">
+  <a class="mobile-bar-title" href="../../../index.html">RTQI_IIITS</a>
+  <div class="mobile-bar-actions">
+    <button type="button" class="mobile-icon-btn" data-search-trigger aria-label="Search documentation"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <button type="button" class="mobile-icon-btn" data-theme-toggle data-icon-only aria-label="Toggle dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    <button type="button" class="menu-btn" aria-controls="sidebar" aria-expanded="false"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg><span>Menu</span></button>
+  </div>
+</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+    <div class="brand">
+      <a class="brand-link" href="../../../index.html">
+        <div class="brand-badge">Dec 2026 • v2.0 Unified</div>
+        <div class="brand-title">RTQI_IIITS</div>
+        <p>Real-Time Quality Inspection<br>Master Engineering Portal</p>
+      </a>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-label">Overview</div>
+      <a href="../../../index.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Project Home</a>
+      <div class="nav-label">Full Portals (Complete)</div>
+      <a href="../../../hw-portal/index.html" class="nav-portal-hw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>HW Engineering Portal</a>
+      <a href="../../../sw-portal/index.html" class="nav-portal-sw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>SW Engineering Portal</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="../../../pages/evaluation.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>RPi 5 vs Jetson Nano</a>
+      <a href="../../../pages/rpi5-4gb-plan.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering Summaries</div>
+      <a href="../../../pages/hardware.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>Hardware (RPi5_HAT)</a>
+      <a href="../../../pages/software.html" class="active" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Software (RTQI_SW)</a>
+      <a href="../../../pages/planning.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><path d="M9 3v15M15 6v15"/></svg></span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Library</div>
+      <a href="../../../pages/budget.html"><span class="nav-icon"><span class="nav-icon-rupee" aria-hidden="true">₹</span></span>Budget &amp; Costing (INR)</a>
+      <a href="../../../pages/reports.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>All Web Docs (38+14)</a>
+    </nav>
+    <div class="sidebar-footer"><strong>SW Release:</strong> RTQI_SW V3 (v1.0.0)<br><strong>Verified:</strong> 33.0 FPS NCNN • 23/23 Pass</div>
+  </aside>
+  <main class="main" id="main-content" tabindex="-1">
+    <div class="topbar" role="region" aria-label="Portal controls">
+      <div class="topbar-left"><span class="topbar-context">YAML Configs (3 Profiles)</span></div>
+      <div class="topbar-actions">
+        <button type="button" class="tb-btn tb-search" data-search-trigger aria-label="Search all 81 pages">
+          <span class="tb-search-label"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search all docs…</span></span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button type="button" class="tb-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark Mode</span></button>
+        <button type="button" class="tb-btn" onclick="window.print()" aria-label="Print or save as PDF"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+      </div>
+    </div>
+    <div class="content-wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../../index.html">Home</a><span class="sep">/</span>
+        <a href="../../../pages/software.html">Software (V3)</a><span class="sep">/</span>
+        <span>YAML Configs (3 Profiles)</span>
+      </nav>
+      <header class="hero hero-purple">
+        <span class="hero-tag">RTQI_SW V3 • Configuration Files</span>
+        <h1>Master YAML Configurations (3 Profiles)</h1>
+        <p>Complete unmodified snapshots of config/settings.yaml, config/settings.rpi5.yaml, and config/bytetrack.yaml.</p>
+        <div class="meta-bar"><span class="meta-chip">settings.yaml</span><span class="meta-chip">settings.rpi5.yaml</span><span class="meta-chip">bytetrack.yaml</span></div>
+        <div class="hero-actions">
+          <a href="../../../sw-portal/index.html" class="btn btn-primary">← SW V3 Portal</a>
+          <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+          <a href="../../../pages/reports.html" class="btn">All Docs</a>
+        </div>
+      </header>
+      <nav class="portal-context-nav pcn-sw" aria-label="SW V3 cross-navigation"><div class="pcn-links"><span class="pcn-label">SW V3 Portal</span><a class="pcn-pill pcn-primary" href="../../../sw-portal/index.html">← SW V3 Portal</a><a class="pcn-pill" href="../../../pages/docs/software/v3-beginner-setup-guide.html">Setup Guide</a><a class="pcn-pill" href="../../../pages/docs/software/v3-config-and-model-guide.html">Config &amp; Models</a><a class="pcn-pill" href="../../../pages/docs/software/v3-benchmarks-and-results.html">33 FPS Results</a><a class="pcn-pill" href="../../../pages/docs/software/v3-scripts-and-artifacts.html">Scripts &amp; Artifacts</a><a class="pcn-pill" href="../../../pages/software.html">SW Summary</a></div><span style="font-size:11.5px;color:var(--muted);font-weight:600;">RTQI_SW V3 Docs (12/13)</span></nav>
+      <div class="card">
+        <div class="doc-body">
+<div class="img-card" style="margin:0 0 16px;"><img src="../../../sw-portal/assets/images/v3_config_map.png" alt="RTQI_SW V3 Complete Configuration Map"><div class="cap">All 8 YAML sections + bytetrack.yaml overview map</div></div>
+<div class="sheet-nav">
+  <button class="sheet-tab active" data-sheet-tab="all">Show All (3)</button>
+  <button class="sheet-tab" data-sheet-tab="sheet-settings">settings.yaml (GUI/Dev)</button>
+  <button class="sheet-tab" data-sheet-tab="sheet-rpi5">settings.rpi5.yaml (Prod)</button>
+  <button class="sheet-tab" data-sheet-tab="sheet-bytetrack">bytetrack.yaml</button>
+</div>
+<div class="card sheet-section" id="sheet-settings" style="margin:12px 0;"><h3><code>config/settings.yaml</code> (Desktop / GUI Default)</h3><div class="code-toolbar"><span>YAML • SETTINGS.YAML</span><button class="copy-btn" type="button" data-copy-target="#yml-main">Copy</button></div><pre><code id="yml-main"># ==============================================================================
+# RTQI_SW - Master Configuration File
+# Supports seamless switching between Windows 10 (Dev) and Raspberry Pi 5 (Prod)
+# ==============================================================================
+
+app:
+  name: &quot;RTQI_SW&quot;
+  version: &quot;1.0.0&quot;
+  device_name: &quot;win10-dev&quot;          # Change to e.g. &quot;rpi5-unit-01&quot; on deployment
+  headless: false                   # Set true for headless RPi5 CLI operation
+
+camera:
+  # Source options:
+  #   0, 1, ...        -&gt; USB / built-in webcam index
+  #   &quot;picamera2&quot;      -&gt; Raspberry Pi Camera Module (CSI)
+  #   &quot;sample_inputs/road_test.mp4&quot; -&gt; Video file for offline testing
+  #   &quot;rtsp://...&quot;     -&gt; IP camera stream
+  source: 0
+  width: 1280                       # 16:9 widescreen capture (fills 1920x1080 display cleanly via MJPG)
+  height: 720
+  target_fps: 30
+  reconnect_delay_sec: 3.0
+  loop_video_file: true             # Loop when source is a local video file
+
+detector:
+  model_path: &quot;data/models/yolo11n_pothole.pt&quot;
+  backend: &quot;auto&quot;                   # &quot;auto&quot; (ARM: ncnn&gt;onnx&gt;pt, x86 CPU: onnx&gt;pt, CUDA: pt) | &quot;pytorch&quot; | &quot;onnx&quot; | &quot;ncnn&quot;
+  device: &quot;auto&quot;                    # &quot;auto&quot; | &quot;cpu&quot; | &quot;cuda:0&quot;
+  imgsz: 416                        # Best balance of accuracy &amp; speed (use 320 for max FPS)
+  conf_threshold: 0.35
+  iou_threshold: 0.45
+  target_classes:                   # Empty list = all classes in model; or e.g. [&quot;pothole&quot;]
+    - &quot;pothole&quot;
+  fallback_to_mock_if_missing: true # Allows GUI/pipeline testing before weights are added
+
+tracker:
+  tracker_config: &quot;config/bytetrack.yaml&quot;
+  min_confirm_frames: 3             # Frames a track_id must persist before counting
+  dedup_cache_size: 5000            # Max unique track IDs kept in rolling deduplication set
+  dedup_ttl_sec: 300.0              # Time window before an old track_id can be purged
+
+sensors:
+  poll_rate_hz: 10.0                # Sensor polling frequency
+  gps:
+    # Modes: &quot;static&quot; | &quot;mock_route&quot; | &quot;serial_nmea&quot;
+    mode: &quot;static&quot;
+    static_lat: 13.5556             # Default IIITS / test coordinates
+    static_lon: 80.0267
+    static_speed_kmh: 35.0
+    serial_port: &quot;COM3&quot;             # Windows: &quot;COM3&quot;, RPi5: &quot;/dev/ttyAMA0&quot; or &quot;/dev/ttyUSB0&quot;
+    baud_rate: 9600
+  imu:
+    # Modes: &quot;static&quot; | &quot;mock_vibration&quot; | &quot;i2c_mpu6050&quot; | &quot;i2c_mpu9250&quot;
+    mode: &quot;static&quot;
+    axes: 6                         # 6 (accel+gyro) or 9 (accel+gyro+mag)
+    static_accel: [0.02, -0.01, 9.81]
+    static_gyro: [0.0, 0.0, 0.0]
+    static_mag: [25.0, -5.0, 42.0]
+    i2c_bus: 1                      # RPi5 default I2C bus
+    i2c_address: 0x68               # MPU6050/MPU9250 default address
+    bump_threshold_g: 1.35          # Z-axis g-force threshold for severity boost
+
+storage:
+  db_path: &quot;data/rtqi.db&quot;
+  results_dir: &quot;results/images&quot;
+  reports_dir: &quot;results/reports&quot;
+  jpeg_quality: 88
+  save_raw_alongside: false         # Also save raw unannotated frame if true
+  hud_overlay_on_saved_image: true  # Burn GPS, IMU, timestamp &amp; count onto saved evidence
+
+safety:
+  queue_max_frames: 2               # Bounded queue (drop-oldest) for zero-lag live stream
+  storage_queue_max: 128
+  min_free_disk_mb: 500             # Pause saving evidence if free disk &lt; 500 MB
+  rpi_temp_warn_c: 75.0             # Warn in GUI / logs
+  rpi_temp_throttle_c: 80.0         # Auto-enable frame skip to protect RPi5
+  throttle_frame_skip: 2            # Process 1 of every N frames when thermally throttled
+
+logging:
+  level: &quot;INFO&quot;                     # &quot;DEBUG&quot; | &quot;INFO&quot; | &quot;WARNING&quot; | &quot;ERROR&quot;
+  log_dir: &quot;results/logs&quot;
+  max_bytes: 5242880                # 5 MB per log file
+  backup_count: 5
+</code></pre></div>
+<div class="card sheet-section" id="sheet-rpi5" style="margin:12px 0;"><h3><code>config/settings.rpi5.yaml</code> (RPi5 Headless NCNN Production)</h3><div class="code-toolbar"><span>YAML • SETTINGS.RPI5.YAML</span><button class="copy-btn" type="button" data-copy-target="#yml-rpi5">Copy</button></div><pre><code id="yml-rpi5"># ==============================================================================
+# RTQI_SW - Raspberry Pi 5 Production Configuration (Headless + NCNN)
+# Usage: python main.py --headless --config config/settings.rpi5.yaml
+# Export weights first with: python scripts/export_model.py --format ncnn
+# ==============================================================================
+
+app:
+  name: &quot;RTQI_SW&quot;
+  version: &quot;1.0.0&quot;
+  device_name: &quot;rpi5-unit-01&quot;
+  headless: true
+
+camera:
+  source: 0                         # 0 for USB camera, or &quot;picamera2&quot; for CSI camera
+  width: 640
+  height: 480
+  target_fps: 30
+  reconnect_delay_sec: 3.0
+  loop_video_file: true
+
+detector:
+  model_path: &quot;data/models/yolo11n_pothole_ncnn_model&quot;
+  backend: &quot;ncnn&quot;                   # Explicit NCNN for ARM Cortex-A76 speed
+  device: &quot;cpu&quot;
+  imgsz: 416                        # Must match imgsz used during NCNN export (416 or 320)
+  conf_threshold: 0.35
+  iou_threshold: 0.45
+  target_classes:
+    - &quot;pothole&quot;
+  fallback_to_mock_if_missing: true
+
+tracker:
+  tracker_config: &quot;config/bytetrack.yaml&quot;
+  min_confirm_frames: 3
+  dedup_cache_size: 5000
+  dedup_ttl_sec: 300.0
+
+sensors:
+  poll_rate_hz: 10.0
+  gps:
+    mode: &quot;serial_nmea&quot;
+    static_lat: 13.5556
+    static_lon: 80.0267
+    static_speed_kmh: 35.0
+    serial_port: &quot;/dev/ttyAMA0&quot;
+    baud_rate: 9600
+  imu:
+    mode: &quot;i2c_mpu6050&quot;
+    axes: 6
+    static_accel: [0.02, -0.01, 9.81]
+    static_gyro: [0.0, 0.0, 0.0]
+    static_mag: [25.0, -5.0, 42.0]
+    i2c_bus: 1
+    i2c_address: 0x68
+    bump_threshold_g: 1.35
+
+storage:
+  db_path: &quot;data/rtqi.db&quot;
+  results_dir: &quot;results/images&quot;
+  reports_dir: &quot;results/reports&quot;
+  jpeg_quality: 88
+  save_raw_alongside: false
+  hud_overlay_on_saved_image: true
+
+safety:
+  queue_max_frames: 2
+  storage_queue_max: 128
+  min_free_disk_mb: 500
+  rpi_temp_warn_c: 75.0
+  rpi_temp_throttle_c: 80.0
+  throttle_frame_skip: 2
+
+logging:
+  level: &quot;INFO&quot;
+  log_dir: &quot;results/logs&quot;
+  max_bytes: 5242880
+  backup_count: 5
+</code></pre></div>
+<div class="card sheet-section" id="sheet-bytetrack" style="margin:12px 0;"><h3><code>config/bytetrack.yaml</code> (ByteTrack Tracker Tuning)</h3><div class="code-toolbar"><span>YAML • BYTETRACK.YAML</span><button class="copy-btn" type="button" data-copy-target="#yml-bt">Copy</button></div><pre><code id="yml-bt"># ByteTrack configuration tuned for road-speed pothole tracking
+tracker_type: bytetrack
+track_high_thresh: 0.40
+track_low_thresh: 0.10
+new_track_thresh: 0.45
+track_buffer: 30
+match_thresh: 0.80
+fuse_score: True
+</code></pre></div>
+        </div>
+      </div>
+      <nav class="pcn-pager" aria-label="Sibling document navigation"><a class="pcn-pager-link" href="testing-and-verification.html"><span class="pcn-pager-dir">← Previous SW V3 Doc</span><span class="pcn-pager-title">Testing &amp; Verification</span></a><a class="pcn-pager-link pcn-next" href="sw-docs-index.html"><span class="pcn-pager-dir">Next SW V3 Doc →</span><span class="pcn-pager-title">V3 Docs Hub &amp; Changelog</span></a></nav>
+      <footer>RTQI_IIITS Portal • RTQI_SW V3 (v1.0.0) • YAML Configs (3 Profiles) • <a href="../../../sw-portal/index.html">SW V3 Portal</a></footer>
+    </div>
+  </main>
+</div>
+<script src="../../../assets/js/search-index.js"></script>
+<script src="../../../assets/js/nav-tree.js"></script>
+<script src="../../../assets/js/portal-core.js"></script>
+<script src="../../../assets/js/app.js"></script>
+</body>
+</html>

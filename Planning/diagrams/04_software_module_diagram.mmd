@@ -1,0 +1,68 @@
+flowchart TB
+    subgraph EDGE["Edge Application (edge/main.py & edge/rtqi_edge/* — Python 3.6.9 Compatible)"]
+        MAIN["edge/main.py\nPipeline & Lifecycle Orchestrator"]
+        CFG["rtqi_edge/config_manager.py\nYAML/Env Config"]
+        LOG["rtqi_edge/logging_manager.py\nStructured Rotating Logs"]
+        CAM["rtqi_edge/camera_manager.py\nUVC/CSI/Mock Capture"]
+        FP["rtqi_edge/frame_processor.py\nUndistort, ROI, Letterbox, Blur"]
+        AI["rtqi_edge/ai_inference.py\nONNX/TRT/Ultralytics/Mock"]
+        TRK["rtqi_edge/detection_tracker.py\nIoU/Kalman + Cooldown"]
+        VAL["rtqi_edge/detection_validator.py\nFilter + SeverityEstimator"]
+        GPS["rtqi_edge/gps_manager.py\nNMEA UART /dev/ttyTHS1"]
+        TS["rtqi_edge/time_sync.py\nUTC + Monotonic + Interp"]
+        HAT["rtqi_edge/hat_sensors.py\nU2 IMU / U3 Mag / U4 RTC"]
+        EVM["rtqi_edge/evidence_manager.py\nOrig/Annot/Thumb + SHA-256"]
+        EVT["rtqi_edge/event_manager.py\nUUIDv4 + Fusion"]
+        LDB["rtqi_edge/local_db.py\nSQLite WAL + FIFO Prune"]
+        UPQ["rtqi_edge/upload_queue.py\nRetry + Exp Backoff"]
+        CLI["rtqi_edge/server_client.py\nHTTPS REST Client"]
+        HLT["rtqi_edge/health_monitor.py\nCPU/GPU/RAM/Temp/FPS"]
+        TOOLS["edge/tools/\nprepare_dataset, train_model,\nexport_onnx, evaluate_model"]
+
+        MAIN --> CFG & LOG & CAM & HLT
+        CAM --> FP --> AI --> TRK --> VAL --> EVT
+        GPS --> TS --> EVT
+        HAT --> EVT
+        FP --> EVM --> EVT
+        EVT --> LDB --> UPQ --> CLI
+        HLT --> CLI
+    end
+
+    subgraph SERVER["Central Server (server/app/ — FastAPI + SQLAlchemy 2.0)"]
+        S_MAIN["main.py & bootstrap.py\nFastAPI + CORS + Static"]
+        subgraph ROUTERS["API Routers (app/routers/* -> /api/v1/*)"]
+            R_AUTH["auth.py\nJWT Login, /me, Users CRUD"]
+            R_DEV["devices.py\nRegister/Heartbeat/List"]
+            R_DET["detections.py\nEvents, Batch, Evidence Upload, GPS"]
+            R_PTH["potholes.py\nList, Detail, Status, Merge/Split, File"]
+            R_ANA["analytics.py & exports.py\nKPIs + CSV/XLSX/PDF/ZIP"]
+            R_SYS["system.py\nHealth & Audit Logs"]
+        end
+        subgraph SERVICES["Security & Domain Services (app/security.py & app/services/)"]
+            SV_SEC["security.py\nJWT, PBKDF2-SHA256, 4-Role RBAC, RateLimit"]
+            SV_ASS["association.py\nHaversine 8m + PTH Code + Auto-Model"]
+            SV_EVD["evidence_store.py\nMagic Bytes + SHA-256 + Path Guard"]
+            SV_ANA["analytics.py, exports.py & audit.py\nKPIs, Reports & Audit Logs"]
+        end
+        DB[("PostgreSQL 15+ / SQLite\n11 ORM Models + Alembic")]
+        EFS[("Evidence Filesystem\nEVIDENCE_STORAGE_ROOT")]
+
+        S_MAIN --> ROUTERS --> SERVICES
+        SERVICES --> DB
+        SV_EVD --> EFS
+    end
+
+    subgraph DASH["Web Dashboard (dashboard/ — Vanilla ES6 Modules)"]
+        D_HTML["index.html & css/styles.css"]
+        D_APP["js/app.js\nTab Router, Login, Role UI, Exports"]
+        D_API["js/api.js\nFetch + Bearer Blob URLs"]
+        D_MAP["js/map.js\nLeaflet + Cluster + Heat\n+ Unlocated List"]
+        D_PTH["js/pothole_detail.js\nDetail + Verify/Merge/Split"]
+        D_ANA["js/analytics.js\n10 KPIs + Chart.js"]
+        D_DEV["js/devices.js\nHealth + Admin Users/Devices"]
+        D_HTML --> D_APP --> D_API
+        D_APP --> D_MAP & D_PTH & D_ANA & D_DEV
+    end
+
+    CLI -->|"HTTPS JSON + Multipart"| S_MAIN
+    D_API -->|"HTTPS JSON + Bearer JWT"| S_MAIN

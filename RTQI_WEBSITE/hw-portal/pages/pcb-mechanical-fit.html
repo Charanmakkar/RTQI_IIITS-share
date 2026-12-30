@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCB Dimensions &amp; Jetson Nano Fit · RTQI Docs</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="rtqi-master-bridge" aria-label="RTQI Master Hub navigation">
+  <div class="rtqi-master-bridge-inner">
+    <div class="rtqi-bridge-links">
+      <span class="rtqi-bridge-label">RTQI_IIITS Hub</span>
+      <a class="bridge-home" href="../../index.html">← Master Home</a>
+    </div>
+    <div class="rtqi-bridge-links">
+      <a href="../../sw-portal/index.html">SW Portal</a>
+      <a href="../../pages/evaluation.html">RPi 5 vs Jetson</a>
+      <a href="../../pages/rpi5-4gb-plan.html">RPi 5 (4 GB)</a>
+      <a href="../../pages/hardware.html">RPi5_HAT Gallery</a>
+      <a href="../../pages/budget.html">Budget (INR)</a>
+      <a href="../../pages/reports.html">All Docs</a>
+    </div>
+  </div>
+</nav>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">RTQI HW</span>
+      <span>Hardware Portal</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li class="nav-item"><a class="nav-link" href="../index.html">Overview</a></li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn active" type="button">Hardware ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5 HAT V4 — Low-Cost (6)</div>
+          <a href="../pages/rpi5-hat-v4.html">V4 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v4-hardware-review.html">V4 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v4-bringup-guide.html">V4 14 Test Pads &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v4-verification.html">V4 KiCad Verification (21/21)</a>
+          <a href="../pages/rpi5-hat-v4-bom-budget.html">V4 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v4-config-fab.html">V4 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">RPi5 HAT V3 — Isolated (6)</div>
+          <a href="../pages/rpi5-hat-v3.html">V3 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v3-hardware-review.html">V3 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v3-bringup-guide.html">V3 60 Test Points &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v3-verification.html">V3 KiCad Verification (23/23)</a>
+          <a href="../pages/rpi5-hat-v3-bom-budget.html">V3 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v3-config-fab.html">V3 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">HW Portal Core (6)</div>
+          <a href="../pages/hardware-discovery.html">Phase 0 Hardware Discovery</a>
+          <a href="../pages/hardware-review.html">Rev2_Prod Hardware Review</a>
+          <a href="../pages/schematic-circuit-analysis.html">Schematic &amp; DNP Analysis</a>
+          <a href="../pages/pcb-mechanical-fit.html" class="active" aria-current="page">PCB Dimensions &amp; Jetson Fit</a>
+          <a href="../pages/jetson-bringup.html">Jetson Nano B01 Bring-up</a>
+          <a href="../pages/migration.html">Pi to Jetson Migration</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Architecture ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Portal Architecture (3)</div>
+          <a href="../pages/architecture.html">System Architecture</a>
+          <a href="../pages/srs-hrs.html">SRS &amp; HRS Specification</a>
+          <a href="../pages/diagrams.html">Diagrams &amp; Studio Renders</a>
+          <div class="nav-dropdown-group">Full Web Editions (2)</div>
+          <a href="../../pages/docs/planning/pothole-detection-system-engineering-documentation.html">Full Engineering Spec (Web)</a>
+          <a href="../../pages/docs/planning/pothole-detection-system-technical-workbook.html">29-Sheet Workbook (Formula-Eval)</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Delivery ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Execution &amp; Data (3)</div>
+          <a href="../pages/roadmap.html">14-Stage Roadmap &amp; Status</a>
+          <a href="../pages/execution-guide.html">Project Execution Guide</a>
+          <a href="../pages/workbook.html">Technical Workbook (29 Sheets)</a>
+          <div class="nav-dropdown-group">Costing &amp; Planning</div>
+          <a href="../../pages/budget.html">Budget &amp; Costing (INR)</a>
+          <a href="../../pages/planning.html">Planning &amp; Roadmap Summary</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">RPi5 Docs ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5_HAT Engineering (14)</div>
+          <a href="../../pages/docs/hardware/rpi5-hardware-review.html">RPi 5 Hardware Design Review</a>
+          <a href="../../pages/docs/hardware/rpi5-bringup.html">RPi 5 HAT Bring-Up Guide</a>
+          <a href="../../pages/docs/hardware/jetson-to-rpi5-migration.html">Jetson → RPi 5 Migration Matrix</a>
+          <a href="../../pages/docs/hardware/schematic-circuit-analysis.html">Schematic Circuit Analysis &amp; DNP</a>
+          <a href="../../pages/docs/hardware/test-report-and-poc.html">Hardware Test Report &amp; POC</a>
+          <a href="../../pages/docs/hardware/circuit-test-results.html">Circuit Test Results (23/25 · 2 Warn)</a>
+          <a href="../../pages/docs/hardware/final-integrity-report.html">Final Board Integrity (10/10)</a>
+          <a href="../../pages/docs/hardware/build-2layer-report.html">2-Layer PCB Build Report</a>
+          <a href="../../pages/docs/hardware/upgrade-v2-report.html">HAT Design Upgrade v2 Report</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-bom.html">RPi5_HAT Rev1 BOM (98 Rows)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-cpl.html">RPi5_HAT Pick &amp; Place (CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-poc.html">RPi5_HAT Driver POC (Python)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-dts.html">RPi5_HAT Device Tree Overlay</a>
+          <a href="../../pages/docs/hardware/eeprom-settings.html">CAT24C32 EEPROM Settings</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">3D &amp; Archive ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Interactive 3D Viewers (4)</div>
+          <a href="../3D/RTQI_RPi5_V4_3D_Viewer.html">V4 3D Viewer (Low-Cost)</a>
+          <a href="../3D/RTQI_RPi5_V3_3D_Viewer.html">V3 3D Viewer (Isolated)</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">Rev2 Std 3D Viewer</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Rev2 Zoned 3D Viewer</a>
+          <div class="nav-dropdown-group">Jetson HAT Archive (8)</div>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-bom-xlsx.html">Production BOM (Rev2 XLSX)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-bom.html">KiCad BOM (Rev2_Prod)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-pick-place.html">Pick &amp; Place (Rev2 CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-schematic-pdf.html">A3 Schematic Data</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-drc-report.html">Altium DRC Report</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-drc.html">KiCad DRC Evidence</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-npth-drill.html">NPTH Mounting Holes (Drill)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-fidelity-audit.html">Net Fidelity Audit</a>
+        </div>
+      </li>
+    </ul>
+    <div class="header-actions">
+      <button class="search-trigger" id="search-trigger" type="button">Search <span class="kbd-hint">Ctrl+K</span></button>
+      <button class="theme-toggle" id="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">Dark Mode</button>
+      <button class="menu-toggle" id="menu-toggle" type="button">Menu</button>
+    </div>
+  </div>
+</header>
+  <div class="doc-layout">
+<aside class="doc-sidebar">
+  <div class="sidebar-heading">On This Page</div>
+  <ul class="toc-list">
+    <li class="toc-h2"><a href="#fit-verdict">Fit Verdict</a></li>
+    <li class="toc-h2"><a href="#mechanical-drawing">Mechanical Outline &amp; Dimensions</a></li>
+    <li class="toc-h2"><a href="#board-geometry">Board Envelope &amp; Cutout Geometry</a></li>
+    <li class="toc-h2"><a href="#mounting-and-header">Mounting Holes &amp; 40-Pin Header Alignment</a></li>
+    <li class="toc-h2"><a href="#jetson-comparison">Jetson Nano B01 Fit Comparison</a></li>
+    <li class="toc-h2"><a href="#vertical-clearance">Vertical Clearance &amp; Assembly Notes</a></li>
+  </ul>
+</aside>
+<main class="doc-main" id="main-content" tabindex="-1">
+  <div class="doc-toolbar"><div class="breadcrumbs"><a href="../index.html">Home</a> / Hardware / PCB Dimensions &amp; Jetson Fit</div><button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button></div>
+  <h1 id="pcb-mechanical-fit">RTQI Jetson HAT — PCB Dimensions &amp; Jetson Nano B01 Fit</h1>
+
+  <p>Mechanical verification of <code>RTQI_Jetson_HAT.kicad_pcb</code> (<code>Rev2_Prod</code>) against the <strong>NVIDIA Jetson Nano Developer Kit (B01, P3449 carrier board)</strong>. All board outline, mounting hole, and connector coordinates are extracted directly from the <code>Edge.Cuts</code> layer and footprint placements in the KiCad conversion and verified against the Altium Gerber outline (<code>.GKO</code>) and non-plated drill output.</p>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value">100.0 × 79.0 mm</div>
+      <div class="stat-label">Outer PCB Envelope (Exact: 100.00 × 78.99 mm)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">62.7 × 43.5 mm</div>
+      <div class="stat-label">Top Heatsink Cutout (62.69 × 43.48 mm)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">86.0 × 58.0 mm</div>
+      <div class="stat-label">M2.5 Mounting Pitch (4× 2.74 mm Drill)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">B.Cu: J6 Only</div>
+      <div class="stat-label">Zero Bottom-Side Component Collisions</div>
+    </div>
+  </div>
+
+  <h2 id="fit-verdict">Fit Verdict</h2>
+  <p><strong>Yes — the PCB fits directly on top of the NVIDIA Jetson Nano Developer Kit (B01).</strong> The outer envelope (100.00 mm × 78.99 mm), 4-hole M2.5 mounting pattern (86.00 mm × 58.01 mm), right-edge 40-pin header alignment (10.01 mm from the right edge), and central U-shaped cutout (62.69 mm × 43.48 mm) are purpose-built for the B01 carrier board. The bottom silkscreen also explicitly identifies the board as <code>RTQI Jetson Nano B01 HAT - Rev 2</code>.</p>
+
+  <h2 id="mechanical-drawing">Mechanical Outline &amp; Dimensions</h2>
+  <div class="visual-section">
+    <div class="chart-card">
+      <h3>RTQI Jetson HAT — Top-Down Mechanical Footprint (mm)</h3>
+      <p class="chart-subtitle">Coordinates normalized to top-left origin (0, 0) from KiCad Edge.Cuts (98.5012, 65.5066)</p>
+      <svg viewBox="0 0 760 440" role="img" aria-label="RTQI Jetson HAT Mechanical Dimension Diagram">
+        <defs>
+          <marker id="dim-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+          </marker>
+        </defs>
+        <!-- Scale: 1 mm = 4.2 px. Origin (0,0) -> (170, 55). Width 100mm = 420px, Height 78.99mm = 331.8px -->
+        <!-- Outer Width Dimension (100.00 mm) -->
+        <line x1="170" y1="28" x2="590" y2="28" stroke="#0d9488" stroke-width="1.5" marker-start="url(#dim-arrow)" marker-end="url(#dim-arrow)"/>
+        <line x1="170" y1="22" x2="170" y2="55" stroke="#0d9488" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="590" y1="22" x2="590" y2="55" stroke="#0d9488" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="380" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#0d9488">100.00 mm (Overall Width)</text>
+
+        <!-- Outer Height Dimension (78.99 mm) -->
+        <line x1="125" y1="55" x2="125" y2="386.8" stroke="#0d9488" stroke-width="1.5" marker-start="url(#dim-arrow)" marker-end="url(#dim-arrow)"/>
+        <line x1="119" y1="55" x2="170" y2="55" stroke="#0d9488" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="119" y1="386.8" x2="170" y2="386.8" stroke="#0d9488" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="112" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#0d9488" transform="rotate(-90 112 220)">78.99 mm (Overall Height)</text>
+
+        <!-- U-Shaped PCB Outline:
+             Left wing: 16.51mm = 69.3px -> x=239.3
+             Cutout: 62.69mm = 263.3px -> x=502.6
+             Right wing: 20.80mm = 87.4px -> x=590
+             Cutout depth: 43.48mm = 182.6px -> y=237.6
+        -->
+        <polygon points="170,55 239.3,55 239.3,237.6 502.6,237.6 502.6,55 590,55 590,386.8 170,386.8"
+                 fill="#0d9488" fill-opacity="0.12" stroke="#0d9488" stroke-width="2.5"/>
+
+        <!-- Heatsink Cutout Annotation -->
+        <rect x="242" y="58" width="258" height="177" fill="#f59e0b" fill-opacity="0.06" stroke="#f59e0b" stroke-width="1" stroke-dasharray="5,4"/>
+        <text x="371" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Jetson Nano Heatsink / SOM Cutout</text>
+        <text x="371" y="154" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.8">62.69 mm × 43.48 mm</text>
+
+        <!-- Left Wing & Right Wing Labels -->
+        <text x="204.6" y="155" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor" opacity="0.85">16.51 mm</text>
+        <text x="546.3" y="110" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor" opacity="0.85">20.80 mm</text>
+
+        <!-- Bottom Bridge Height (35.51 mm) -->
+        <line x1="615" y1="237.6" x2="615" y2="386.8" stroke="#6366f1" stroke-width="1.4" marker-start="url(#dim-arrow)" marker-end="url(#dim-arrow)"/>
+        <line x1="502.6" y1="237.6" x2="621" y2="237.6" stroke="#6366f1" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="590" y1="386.8" x2="621" y2="386.8" stroke="#6366f1" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="630" y="315" font-size="11" font-weight="700" fill="#6366f1">35.51 mm</text>
+        <text x="630" y="330" font-size="10" fill="#6366f1" opacity="0.85">I/O Bridge</text>
+
+        <!-- Mounting Holes (2.743 mm drill):
+             Left X = 3.99mm -> 170 + 16.76 = 186.76
+             Right X = 89.99mm -> 170 + 377.96 = 547.96
+             Top Y = 3.99mm -> 55 + 16.76 = 71.76
+             Bottom Y = 62.00mm -> 55 + 260.4 = 315.4
+        -->
+        <circle cx="186.8" cy="71.8" r="6.5" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+        <circle cx="548.0" cy="71.8" r="6.5" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+        <circle cx="186.8" cy="315.4" r="6.5" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+        <circle cx="548.0" cy="315.4" r="6.5" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+
+        <!-- 40-pin Header J6 (centered at X=548.0, Y=193.6) -->
+        <rect x="537.5" y="138" width="21" height="111" rx="2" fill="#0284c7" fill-opacity="0.22" stroke="#0284c7" stroke-width="1.8"/>
+        <text x="548" y="197" text-anchor="middle" font-size="10" font-weight="700" fill="#0284c7" transform="rotate(-90 548 197)">J6 (40-Pin)</text>
+
+        <!-- Hole Pitch Callouts -->
+        <line x1="186.8" y1="342" x2="548.0" y2="342" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="4,3"/>
+        <text x="367.4" y="357" text-anchor="middle" font-size="11" font-weight="700" fill="#ef4444">86.00 mm Mounting Pitch (M2.5)</text>
+
+        <line x1="205" y1="71.8" x2="205" y2="315.4" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="4,3"/>
+        <text x="215" y="290" font-size="11" font-weight="700" fill="#ef4444">58.01 mm Pitch</text>
+
+        <!-- Right-edge offset callout -->
+        <text x="548" y="408" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.8">J6 &amp; Right Holes: 10.01 mm from right edge</text>
+      </svg>
+    </div>
+
+    <div class="chart-grid">
+      <figure class="figure-embed">
+        <img src="../assets/previews/RTQI_Jetson_HAT_Top.png" alt="RTQI HAT Top 3D View">
+        <figcaption class="figure-caption">
+          <span><strong>Top View</strong> — U-shaped cutout clears the Jetson Nano heatsink; components sit on the wings and I/O bridge.</span>
+          <span>Click image to zoom</span>
+        </figcaption>
+      </figure>
+      <figure class="figure-embed">
+        <img src="../assets/previews/RTQI_Jetson_HAT_Bottom.png" alt="RTQI HAT Bottom 3D View">
+        <figcaption class="figure-caption">
+          <span><strong>Bottom View</strong> — Only J6 (40-pin Samtec ESQ-120-44-G-D) is mounted on B.Cu; zero component interference underneath.</span>
+          <span>Click image to zoom</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <h2 id="board-geometry">Board Envelope &amp; Cutout Geometry</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>KiCad Coordinate Range (mm)</th>
+          <th>Measured Dimension</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Overall Width (X)</strong></td>
+          <td><code>98.5012</code> &rarr; <code>198.5010</code></td>
+          <td><strong>100.00 mm</strong></td>
+          <td>Matches Jetson Nano B01 100 mm carrier width</td>
+        </tr>
+        <tr>
+          <td><strong>Overall Height (Y)</strong></td>
+          <td><code>65.5066</code> &rarr; <code>144.5006</code></td>
+          <td><strong>78.99 mm</strong></td>
+          <td>Fits within 79–80 mm Jetson Nano B01 carrier depth</td>
+        </tr>
+        <tr>
+          <td><strong>Top Cutout Width (X)</strong></td>
+          <td><code>115.0112</code> &rarr; <code>177.6984</code></td>
+          <td><strong>62.69 mm</strong></td>
+          <td>Clears Jetson Nano SOM + aluminum heatsink/fan</td>
+        </tr>
+        <tr>
+          <td><strong>Top Cutout Depth (Y)</strong></td>
+          <td><code>65.5066</code> &rarr; <code>108.9914</code></td>
+          <td><strong>43.48 mm</strong></td>
+          <td>Open top edge for unobstructed thermal airflow</td>
+        </tr>
+        <tr>
+          <td><strong>Left Wing Width</strong></td>
+          <td><code>98.5012</code> &rarr; <code>115.0112</code></td>
+          <td><strong>16.51 mm</strong></td>
+          <td>Houses GNSS (U1), U.FL (J1), and SAFEBOOT (J2)</td>
+        </tr>
+        <tr>
+          <td><strong>Right Wing Width</strong></td>
+          <td><code>177.6984</code> &rarr; <code>198.5010</code></td>
+          <td><strong>20.80 mm</strong></td>
+          <td>Houses 40-pin header (J6), IMU (U2), Mag (U3), J5</td>
+        </tr>
+        <tr>
+          <td><strong>Bottom Bridge Height</strong></td>
+          <td><code>108.9914</code> &rarr; <code>144.5006</code></td>
+          <td><strong>35.51 mm</strong></td>
+          <td>Houses USB-C PD (J4), XT30 (J3), Buck (U6), RTC (U4)</td>
+        </tr>
+        <tr>
+          <td><strong>Board Thickness</strong></td>
+          <td>4-layer FR-4 stackup</td>
+          <td><strong>~1.62 mm</strong></td>
+          <td>Excluding solder mask (8/42/8 mil dielectrics, 1.4 mil Cu)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="mounting-and-header">Mounting Holes &amp; 40-Pin Header Alignment</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>KiCad Coordinates (mm)</th>
+          <th>Offset from PCB Edges</th>
+          <th>Specification</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Top-Left Mounting Hole</strong></td>
+          <td><code>(102.4890, 69.4944)</code></td>
+          <td>3.99 mm left, 3.99 mm top</td>
+          <td>2.743 mm non-plated drill (M2.5)</td>
+        </tr>
+        <tr>
+          <td><strong>Top-Right Mounting Hole</strong></td>
+          <td><code>(188.4934, 69.4944)</code></td>
+          <td>10.01 mm right, 3.99 mm top</td>
+          <td>2.743 mm non-plated drill (M2.5)</td>
+        </tr>
+        <tr>
+          <td><strong>Bottom-Left Mounting Hole</strong></td>
+          <td><code>(102.4890, 127.5080)</code></td>
+          <td>3.99 mm left, 16.99 mm bottom</td>
+          <td>2.743 mm non-plated drill (M2.5)</td>
+        </tr>
+        <tr>
+          <td><strong>Bottom-Right Mounting Hole</strong></td>
+          <td><code>(188.4934, 127.5080)</code></td>
+          <td>10.01 mm right, 16.99 mm bottom</td>
+          <td>2.743 mm non-plated drill (M2.5)</td>
+        </tr>
+        <tr>
+          <td><strong>Mounting Hole Pitch</strong></td>
+          <td>ΔX = 86.0044, ΔY = 58.0136</td>
+          <td><strong>86.00 mm × 58.01 mm</strong></td>
+          <td>Matches Jetson Nano B01 4-corner M2.5 pattern</td>
+        </tr>
+        <tr>
+          <td><strong>40-Pin Header (<code>J6</code>)</strong></td>
+          <td><code>(188.4934, 98.5012)</code>, <code>-90°</code></td>
+          <td>10.01 mm right, centered vertically</td>
+          <td>Samtec <code>ESQ-120-44-G-D</code> on <code>B.Cu</code> (mating J41)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="jetson-comparison">Jetson Nano B01 Fit Comparison</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Mechanical Parameter</th>
+          <th>RTQI Jetson HAT (Rev2_Prod)</th>
+          <th>Jetson Nano B01 Carrier (P3449)</th>
+          <th>Compatibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Outer Footprint</strong></td>
+          <td>100.00 mm × 78.99 mm</td>
+          <td>100 mm × 80 mm (nominal)</td>
+          <td><strong>Exact Match</strong> — no carrier overhang</td>
+        </tr>
+        <tr>
+          <td><strong>Mounting Pattern</strong></td>
+          <td>86.00 mm × 58.01 mm (M2.5, 2.74 mm)</td>
+          <td>86 mm × 58 mm (M2.5)</td>
+          <td><strong>Exact Match</strong> — aligns with all 4 standoffs</td>
+        </tr>
+        <tr>
+          <td><strong>40-Pin Header Alignment</strong></td>
+          <td>10.01 mm from right edge, centered</td>
+          <td>J41 at 10 mm from edge, centered</td>
+          <td><strong>Exact Match</strong> — mates cleanly with J41</td>
+        </tr>
+        <tr>
+          <td><strong>Thermal / Heatsink Clearance</strong></td>
+          <td>62.69 mm × 43.48 mm top cutout</td>
+          <td>Central SOM + aluminum heatsink</td>
+          <td><strong>Clear</strong> — heatsink/fan sits inside open notch</td>
+        </tr>
+        <tr>
+          <td><strong>Bottom-Side Components</strong></td>
+          <td>Only <code>J6</code> receptacle on <code>B.Cu</code></td>
+          <td>Stacked USB-A, RJ45, HDMI, Barrel Jack</td>
+          <td><strong>Clear</strong> — requires appropriate standoff height</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="vertical-clearance">Vertical Clearance &amp; Assembly Notes</h2>
+  <ul>
+    <li><strong>I/O Connector Stack Clearance:</strong> The 35.51 mm bottom bridge of the HAT sits directly above the Jetson Nano B01's I/O edge (stacked USB 3.0 Type-A ports, RJ45 Ethernet, HDMI/DisplayPort, and DC barrel jack), which rise roughly 16–18 mm above the carrier PCB. Ensure the M2.5 brass/nylon standoffs match the elevated height of the Samtec <code>ESQ-120-44-G-D</code> female receptacle (typically ~20 mm standoff height) so the bottom of the HAT clears all I/O housings without mechanical stress.</li>
+    <li><strong>No Bottom-Side Obstructions:</strong> All surface-mount components, inductors, the CR2032 coin-cell holder (<code>BT1</code>), USB-C PD (<code>J4</code>), and XT30 (<code>J3</code>) are placed on the top layer (<code>F.Cu</code>). Only <code>J6</code> is mounted on <code>B.Cu</code>.</li>
+    <li><strong>Thermal &amp; Fan Access:</strong> Because the 62.69 mm × 43.48 mm cutout leaves the Jetson Nano SOM and heatsink exposed from above, a 40 mm × 40 mm PWM cooling fan can be mounted directly on the Jetson heatsink without colliding with the HAT.</li>
+  </ul>
+
+  <nav class="page-pager" aria-label="Page navigation">
+    <a class="pager-link" href="hardware-review.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Rev2_Prod Hardware Review</span></a>
+    <a class="pager-link" href="jetson-bringup.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Jetson Nano B01 Bring-up</span></a>
+  </nav>
+</main>
+</div>
+  <footer class="site-footer">
+  <div>RTQI Jetson HAT (Rev2_Prod) &amp; AI Pothole Detection System · Engineering Documentation Portal</div>
+</footer>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
+  <img id="lightbox-img" src="" alt="Preview">
+</div>
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search Documentation">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span>Search:</span>
+      <input id="search-input" type="search" placeholder="Type to search pages and sections (Esc to close)...">
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<script src="../../assets/js/search-index.js"></script>
+  <script src="../../assets/js/nav-tree.js"></script>
+  <script src="../../assets/js/portal-core.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

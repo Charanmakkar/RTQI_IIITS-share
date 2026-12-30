@@ -1,0 +1,25 @@
+{
+  "schematic": {
+    "net_5V_renamed_occurrences": 3,
+    "R14_updated_occurrences": 1,
+    "R9_R10_dnp_marked": 2
+  },
+  "pcb": {
+    "inner_layer_refs_before": {
+      "In1.Cu": 30,
+      "In2.Cu": 159
+    },
+    "segments_remapped_to_BCu": {
+      "from_In1": 0,
+      "from_In2": 0
+    },
+    "net_5V_renamed": 18,
+    "R14_updated": 1,
+    "old_edge_cuts_removed": 8,
+    "rf_cpwg_segments_updated_to_0p71mm": 0,
+    "inner_layer_refs_after": {
+      "In1.Cu": 0,
+      "In2.Cu": 0
+    }
+  }
+}

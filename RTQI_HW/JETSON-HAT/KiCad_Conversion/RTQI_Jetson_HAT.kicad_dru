@@ -1,0 +1,42 @@
+(version 1)
+
+# Altium PCB rule scopes with direct KiCad equivalents.
+# Full source rule definitions are in Verification/altium-board-rules.json.
+
+(rule "Altium copper clearance"
+    (constraint clearance (min 5mil)))
+
+(rule "Altium general track width"
+    (constraint track_width (min 6mil) (opt 10mil) (max 200mil)))
+
+(rule "Altium 3V3 sensor track width"
+    (condition "A.NetName == '3V3_SENS'")
+    (constraint track_width (min 12mil) (opt 25mil) (max 100mil)))
+
+(rule "Altium antenna track width"
+    (condition "A.NetName == 'RF_ANT'")
+    (constraint track_width (min 13mil) (opt 13mil) (max 13mil)))
+
+(rule "Altium power track width"
+    (condition "A.NetName == 'VBATT_IN' || A.NetName == 'V_FUSED' || A.NetName == 'V_BUS' || A.NetName == 'BUCK_SW' || A.NetName == '5V_SYS' || A.NetName == '5V_JETSON_HDR'")
+    (constraint track_width (min 8mil) (opt 110mil) (max 250mil)))
+
+(rule "Altium hole sizes"
+    (constraint hole_size (min 8mil) (max 200mil)))
+
+(rule "Altium through via sizes"
+    (condition "A.Type == 'Via'")
+    (constraint via_diameter (min 23.5mil) (opt 24mil) (max 36mil))
+    (constraint hole_size (min 11.5mil) (opt 12mil) (max 20mil)))
+
+(rule "Altium hole to hole clearance"
+    (constraint hole_to_hole (min 10mil)))
+
+(rule "Altium silk to silk clearance"
+    (condition "A.Layer == B.Layer && (A.Layer == 'F.Silkscreen' || A.Layer == 'B.Silkscreen')")
+    (constraint silk_clearance (min 10mil)))
+
+(rule "Altium polygon thermal relief"
+    (constraint thermal_relief_gap (min 10mil))
+    (constraint thermal_spoke_width (min 10mil))
+    (constraint min_resolved_spokes 4))

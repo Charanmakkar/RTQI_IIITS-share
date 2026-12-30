@@ -1,0 +1,23 @@
+(version 1)
+
+# RTQI RPi5 HAT V4 — Custom DRC Rules (2-Layer 1 oz Cu, Unified GND, Low Cost)
+(rule "High-Voltage Input Clearance (11-24V vs 3.3V Logic)"
+    (condition "(A.NetName == 'VIN_RAW' || A.NetName == 'VIN_FUSED' || A.NetName == 'VIN_PROT') && (B.NetName == '3V3' || B.NetName == 'H_UART_TX' || B.NetName == 'H_UART_RX' || B.NetName == 'GNSS_TX' || B.NetName == 'GNSS_RX')")
+    (constraint clearance (min 0.45mm)))
+
+(rule "5A Power Bus Minimum Width (1 oz Cu -> >= 1.82 mm for dT=20C)"
+    (condition "A.hasNetclass('Power_HighCurrent')")
+    (constraint track_width (min 1.85mm)))
+
+(rule "50-Ohm 1 oz Cu CPWG RF Trace (W=0.95mm, S=0.25mm -> 50.24 Ohm)"
+    (condition "A.NetName == 'RF_ANT'")
+    (constraint track_width (min 0.91mm) (opt 0.95mm) (max 0.99mm))
+    (constraint clearance (min 0.23mm) (opt 0.25mm)))
+
+(rule "Board Edge Clearance"
+    (condition "A.Type == 'Track' || A.Type == 'Pad'")
+    (constraint edge_clearance (min 0.4mm)))
+
+(rule "Standard Signal Clearance"
+    (condition "A.Type == 'Track' && B.Type == 'Track'")
+    (constraint clearance (min 0.15mm)))

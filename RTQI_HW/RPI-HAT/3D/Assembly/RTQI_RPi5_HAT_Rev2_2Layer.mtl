@@ -1,0 +1,190 @@
+# RTQI RPi5 HAT+ Rev2 Realistic PBR Materials
+newmtl pcb_mask
+Kd 0.0600 0.2500 0.1400
+Ks 0.2280 0.2280 0.2280
+Ns 185.6
+d 1.000
+illum 2
+
+newmtl pcb_edge
+Kd 0.6800 0.6200 0.3600
+Ks 0.2140 0.2140 0.2140
+Ns 89.6
+d 1.000
+illum 2
+
+newmtl pcb_dark_in
+Kd 0.0500 0.0600 0.0800
+Ks 0.2350 0.2350 0.2350
+Ns 25.6
+d 1.000
+illum 2
+
+newmtl gold
+Kd 0.9500 0.7700 0.2800
+Ks 0.8720 0.8720 0.8720
+Ns 256.0
+d 1.000
+illum 2
+
+newmtl silver
+Kd 0.8400 0.8600 0.8900
+Ks 0.8580 0.8580 0.8580
+Ns 249.6
+d 1.000
+illum 2
+
+newmtl brushed_metal
+Kd 0.7600 0.7800 0.8200
+Ks 0.8300 0.8300 0.8300
+Ns 224.0
+d 1.000
+illum 2
+
+newmtl alum_can
+Kd 0.8500 0.8700 0.9000
+Ks 0.8440 0.8440 0.8440
+Ns 243.2
+d 1.000
+illum 2
+
+newmtl ic_epoxy
+Kd 0.1100 0.1100 0.1300
+Ks 0.2350 0.2350 0.2350
+Ns 166.4
+d 1.000
+illum 2
+
+newmtl plastic_black
+Kd 0.1200 0.1300 0.1500
+Ks 0.2210 0.2210 0.2210
+Ns 134.4
+d 1.000
+illum 2
+
+newmtl plastic_amber
+Kd 0.7800 0.3800 0.1000
+Ks 0.2280 0.2280 0.2280
+Ns 166.4
+d 1.000
+illum 2
+
+newmtl plastic_blue
+Kd 0.1000 0.3500 0.7800
+Ks 0.2280 0.2280 0.2280
+Ns 172.8
+d 1.000
+illum 2
+
+newmtl xt30_yellow
+Kd 0.9600 0.7700 0.0700
+Ks 0.2210 0.2210 0.2210
+Ns 198.4
+d 1.000
+illum 2
+
+newmtl inductor_core
+Kd 0.2800 0.3000 0.3300
+Ks 0.3540 0.3540 0.3540
+Ns 121.6
+d 1.000
+illum 2
+
+newmtl ceramic_cap
+Kd 0.7200 0.4900 0.2600
+Ks 0.2420 0.2420 0.2420
+Ns 211.2
+d 1.000
+illum 2
+
+newmtl ceramic_white
+Kd 0.9200 0.9100 0.8800
+Ks 0.2280 0.2280 0.2280
+Ns 192.0
+d 1.000
+illum 2
+
+newmtl res_body
+Kd 0.1400 0.1500 0.1800
+Ks 0.2350 0.2350 0.2350
+Ns 179.2
+d 1.000
+illum 2
+
+newmtl gnss_subpcb
+Kd 0.0800 0.3600 0.1900
+Ks 0.2420 0.2420 0.2420
+Ns 185.6
+d 1.000
+illum 2
+
+newmtl copper
+Kd 0.8800 0.5200 0.2600
+Ks 0.8440 0.8440 0.8440
+Ns 236.8
+d 1.000
+illum 2
+
+newmtl led_green
+Kd 0.1400 0.8800 0.3400
+Ks 0.2560 0.2560 0.2560
+Ns 268.8
+d 1.000
+illum 2
+
+newmtl led_orange
+Kd 0.9800 0.5200 0.0800
+Ks 0.2560 0.2560 0.2560
+Ns 268.8
+d 1.000
+illum 2
+
+newmtl usbc_tongue
+Kd 0.1800 0.2200 0.3000
+Ks 0.2560 0.2560 0.2560
+Ns 166.4
+d 1.000
+illum 2
+
+newmtl dnp_ghost
+Kd 0.5500 0.5700 0.6000
+Ks 0.2350 0.2350 0.2350
+Ns 57.6
+d 0.350
+illum 2
+
+newmtl silk_white
+Kd 0.9600 0.9700 0.9800
+Ks 0.2000 0.2000 0.2000
+Ns 144.0
+d 1.000
+illum 2
+
+newmtl copper_5v
+Kd 0.8400 0.3000 0.2000
+Ks 0.7740 0.7740 0.7740
+Ns 217.6
+d 1.000
+illum 2
+
+newmtl standoff_brass
+Kd 0.8600 0.6900 0.2400
+Ks 0.8580 0.8580 0.8580
+Ns 236.8
+d 1.000
+illum 2
+
+newmtl cooler_alu
+Kd 0.5800 0.6100 0.6500
+Ks 0.7740 0.7740 0.7740
+Ns 204.8
+d 1.000
+illum 2
+
+newmtl rpi_pcb
+Kd 0.0800 0.3800 0.2000
+Ks 0.2280 0.2280 0.2280
+Ns 185.6
+d 1.000
+illum 2
+

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>RTQI RPi5 HAT V3 — Studio WebGL2 PBR 3D Viewer</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin:0; width:100%; height:100%; overflow:hidden; font-family:'Segoe UI',system-ui,sans-serif; background:#f5f7fa; }
+  canvas { display:block; width:100%; height:100%; cursor:grab; }
+  canvas:active { cursor:grabbing; }
+  #hud {
+    position:fixed; top:14px; left:14px; z-index:10;
+    background:rgba(255,255,255,0.92); backdrop-filter:blur(10px);
+    border:1px solid rgba(15,23,42,0.12); border-radius:12px;
+    padding:12px 15px; box-shadow:0 10px 30px rgba(15,23,42,0.10);
+    max-width:450px; color:#0f172a;
+  }
+  body.dark #hud { background:rgba(15,23,42,0.88); border-color:rgba(148,163,184,0.22); color:#f1f5f9; }
+  #hud h1 { margin:0 0 3px; font-size:14.5px; font-weight:700; }
+  #hud p { margin:0 0 9px; font-size:11.5px; opacity:0.75; }
+  .btn-row { display:flex; flex-wrap:wrap; gap:5px; margin-top:4px; }
+  button {
+    cursor:pointer; border:1px solid rgba(15,23,42,0.18); background:#fff; color:#0f172a;
+    border-radius:7px; padding:4px 9px; font-size:11.5px; font-weight:600; transition:all .14s ease;
+  }
+  body.dark button { background:#1e293b; color:#e2e8f0; border-color:#475569; }
+  button:hover, button.active { background:#0d9488; border-color:#0d9488; color:#fff; }
+  #info {
+    position:fixed; bottom:12px; left:14px; z-index:10; font-size:11px; padding:5px 10px;
+    border-radius:8px; background:rgba(255,255,255,0.88); color:#334155; border:1px solid rgba(15,23,42,0.10);
+  }
+  body.dark #info { background:rgba(15,23,42,0.82); color:#cbd5e1; border-color:rgba(148,163,184,0.2); }
+  #stack-labels { position:fixed; inset:0; pointer-events:none; display:none; z-index:9; }
+  .slabel {
+    position:absolute; transform:translate(-50%,-50%);
+    font-size:12.5px; font-weight:700; color:#0f172a; background:rgba(255,255,255,0.95);
+    border:1.5px solid rgba(15,23,42,0.22); border-radius:7px; padding:4px 9px;
+    box-shadow:0 4px 12px rgba(15,23,42,0.14); white-space:nowrap;
+  }
+  .slabel.accent { border-color:#0284c7; color:#0369a1; background:rgba(240,249,255,0.96); }
+  .hud-nav { display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-bottom:7px; padding-bottom:6px; border-bottom:1px solid rgba(15,23,42,0.12); }
+  body.dark .hud-nav { border-bottom-color:rgba(148,163,184,0.22); }
+  .hud-nav a { text-decoration:none; font-size:10.8px; font-weight:700; color:#0f766e; background:rgba(15,118,110,0.08); border:1px solid rgba(15,118,110,0.28); border-radius:999px; padding:2px 8px; }
+  .hud-nav a:hover, .hud-nav a.active { background:#0f766e; color:#fff; border-color:#0f766e; }
+  body.dark .hud-nav a { color:#5eead4; background:rgba(20,184,166,0.14); border-color:rgba(94,234,212,0.34); }
+  body.dark .hud-nav a:hover, body.dark .hud-nav a.active { background:#14b8a6; color:#042f2e; border-color:#14b8a6; }
+  body.hide-hud #hud, body.hide-hud #info { display:none !important; }
+</style>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+</head>
+<body>
+<div id="hud">
+  <nav class="hud-nav" aria-label="3D viewer navigation">
+    <a href="../pages/rpi5-hat-v3.html">← V3 Overview</a>
+    <a href="../index.html">HW Portal</a>
+    <a href="../../index.html">Master Home</a>
+    <a href="RTQI_RPi5_V4_3D_Viewer.html">V4 3D</a>
+    <a href="RTQI_RPi5_V3_3D_Viewer.html" class="active" aria-current="page">V3 3D</a>
+    <a href="../3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">Rev2 Std 3D</a>
+    <a href="../3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Rev2 Zoned 3D</a>
+  </nav>
+<h1>RTQI RPi5 HAT V3 — Studio 3D (2-Layer Isolated)</h1>
+  <p>85.0 × 64.0 × 1.60 mm · 174 Parts (60 TPs) · 11–24V In · 5kVrms ISO · Drag to Orbit · Scroll to Zoom</p>
+  <div class="btn-row">
+    <button onclick="setPreset('iso')">Isometric</button>
+    <button onclick="setPreset('top')">Top (F.Cu)</button>
+    <button onclick="setPreset('bottom')">Bottom (B.Cu)</button>
+    <button onclick="setPreset('side')">Side Stack</button>
+    <button onclick="setPreset('power')">Power / J1-J2</button>
+    <button onclick="setPreset('iso_bar')">ISO Barrier</button>
+    <button onclick="setPreset('gnss')">GNSS / RF</button>
+  </div>
+  <div class="btn-row" style="margin-top:6px;">
+    <button id="btn-theme" onclick="toggleTheme()">Dark Studio</button>
+    <button id="btn-stack" onclick="toggleStack()">RPi5 Stack</button>
+  </div>
+</div>
+<div id="info">Offline WebGL2 PBR Engine · Cook-Torrance GGX + Softbox HDR IBL + 2048px PCF Shadows</div>
+<div id="stack-labels"></div>
+<canvas id="gl"></canvas>
+
+<script>
+const SPEC = {"bw":85.0,"bh":64.0,"bt":1.6,"br":3.0,"holes":[[3.5,3.5],[61.5,3.5],[3.5,52.5],[61.5,52.5]],"slot":[45.0,49.0,17.0,3.0],"moat":[[1.0,19.75,56.5,22.25],[56.5,1.0,59.0,22.25]],"zones":[{"rect":[1.0,0.8,55.8,19.0],"title":"ZONE A: RPI5 HOST / ISO SIDE (GND_RPI)"},{"rect":[1.0,23.0,43.0,43.4],"title":"ZONE B1: GNSS + 1PPS (NEO-F10N, 50\u03a9 CPWG)"},{"rect":[1.0,44.0,43.0,62.8],"title":"ZONE B2: IMU + MAG (QUIET KEEPOUT >39mm)"},{"rect":[60.0,6.2,84.2,30.8],"title":"ZONE C1: 11-24V IN & SAFETY"},{"rect":[44.0,31.4,84.2,54.6],"title":"ZONE C2: DUAL BUCK 5.1V/5A + 3.3V/3.5A"},{"rect":[44.0,55.4,84.2,62.8],"title":"PWR TAP HEADER & GND CLIPS"}],"traces":[{"net":"RF_ANT","ly":"F.Cu","w":0.8,"pts":[[5.4,39.0],[11.4,39.0]]},{"net":"VIN_RAW","ly":"F.Cu","w":2.2,"pts":[[78.6,9.86],[72.6,9.86],[70.6,9.2]]},{"net":"VIN_FUSED","ly":"F.Cu","w":2.2,"pts":[[65.8,9.2],[65.0,14.6],[68.0,18.0],[68.0,23.6]]},{"net":"VIN_PROT","ly":"F.Cu","w":1.8,"pts":[[62.4,23.6],[61.5,28.8],[55.0,28.8],[46.2,37.0]]},{"net":"VIN_PROT","ly":"F.Cu","w":1.6,"pts":[[61.5,28.8],[68.7,26.6]]},{"net":"5V1_BUCK","ly":"F.Cu","w":2.0,"pts":[[55.4,45.4],[59.6,43.6],[59.6,37.2]]},{"net":"5V1_BUCK","ly":"B.Cu","w":2.2,"pts":[[55.4,45.4],[60.29,45.4],[60.29,21.12],[78.6,21.12]]},{"net":"5V1_BUCK","ly":"B.Cu","w":1.8,"pts":[[60.29,21.12],[60.29,9.73]]},{"net":"3V3_ISO","ly":"F.Cu","w":1.5,"pts":[[72.4,46.6],[77.0,44.6],[77.0,47.8]]},{"net":"3V3_ISO","ly":"F.Cu","w":1.4,"pts":[[72.4,46.6],[78.6,42.0],[78.6,26.2]]},{"net":"3V3_ISO","ly":"B.Cu","w":1.0,"pts":[[72.4,46.6],[72.4,53.8],[39.4,53.8],[39.4,24.8],[22.4,24.8]]},{"net":"5V_RPI_RAW","ly":"B.Cu","w":1.8,"pts":[[8.37,4.77],[10.91,4.77],[8.6,9.4]]},{"net":"5V_RPI_HDR","ly":"B.Cu","w":1.8,"pts":[[13.4,9.4],[15.9,9.8],[55.21,9.73]]},{"net":"H_UART_TX","ly":"F.Cu","w":0.25,"pts":[[15.99,4.77],[11.0,14.0]]},{"net":"H_UART_RX","ly":"F.Cu","w":0.25,"pts":[[18.53,4.77],[13.6,14.0]]},{"net":"H_SPI_MOSI","ly":"F.Cu","w":0.25,"pts":[[31.23,2.23],[26.0,14.0]]},{"net":"H_SPI_MISO","ly":"F.Cu","w":0.25,"pts":[[33.77,2.23],[28.6,14.0]]},{"net":"H_SPI_SCLK","ly":"F.Cu","w":0.25,"pts":[[36.31,2.23],[31.2,14.0]]},{"net":"GNSS_1PPS_RAW","ly":"F.Cu","w":0.25,"pts":[[11.4,30.2],[27.2,36.2],[32.35,34.85]]},{"net":"MAG_SDA","ly":"B.Cu","w":0.2,"pts":[[16.75,50.9],[14.2,50.9],[14.2,52.9],[10.6,52.9]]},{"net":"MAG_SCL","ly":"F.Cu","w":0.2,"pts":[[16.75,51.4],[10.1,51.5]]}],"vias":[[6.2,37.6],[6.2,40.4],[8.0,37.6],[8.0,40.4],[9.8,37.6],[9.8,40.4],[11.0,37.6],[11.0,40.4],[51.7,38.0],[53.3,38.0],[51.7,39.2],[53.3,39.2],[68.7,38.6],[70.3,38.6],[68.7,39.8],[70.3,39.8]],"comps":[{"ref":"J6","cat":"Connector","x":32.5,"y":3.5,"rot":0.0,"w":50.8,"h":5.08,"z_h":12.0,"mat":"plastic_black","pop":"POPULATE","tp_label":"","pads":[["1",-24.13,-1.27],["2",-24.13,1.27],["3",-21.59,-1.27],["4",-21.59,1.27],["5",-19.05,-1.27],["6",-19.05,1.27],["7",-16.51,-1.27],["8",-16.51,1.27],["9",-13.97,-1.27],["10",-13.97,1.27],["11",-11.43,-1.27],["12",-11.43,1.27],["13",-8.89,-1.27],["14",-8.89,1.27],["15",-6.35,-1.27],["16",-6.35,1.27],["17",-3.81,-1.27],["18",-3.81,1.27],["19",-1.27,-1.27],["20",-1.27,1.27],["21",1.27,-1.27],["22",1.27,1.27],["23",3.81,-1.27],["24",3.81,1.27],["25",6.35,-1.27],["26",6.35,1.27],["27",8.89,-1.27],["28",8.89,1.27],["29",11.43,-1.27],["30",11.43,1.27],["31",13.97,-1.27],["32",13.97,1.27],["33",16.51,-1.27],["34",16.51,1.27],["35",19.05,-1.27],["36",19.05,1.27],["37",21.59,-1.27],["38",21.59,1.27],["39",24.13,-1.27],["40",24.13,1.27]]},{"ref":"F2","cat":"Power","x":11.0,"y":9.4,"rot":0.0,"w":6.1,"h":2.7,"z_h":2.7,"mat":"ceramic_white","pop":"POPULATE","tp_label":"","pads":[["1",-2.4,0.0],["2",2.4,0.0]]},{"ref":"D2","cat":"Power","x":18.0,"y":9.8,"rot":0.0,"w":4.6,"h":3.6,"z_h":2.2,"mat":"ic_epoxy","pop":"POPULATE","tp_label":"","pads":[["1",-2.1,0.0],["2",2.1,0.0]]},{"ref":"C30","cat":"Passive","x":4.0,"y":9.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"C31","cat":"Passive","x":4.0,"y":10.8,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"C32","cat":"Passive","x":4.0,"y":12.6,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"D_H1","cat":"LED","x":4.0,"y":15.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.55,"mat":"led_blue","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_LH1","cat":"Passive","x":4.0,"y":16.8,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"J_TH","cat":"Connector","x":47.0,"y":10.2,"rot":0.0,"w":12.7,"h":5.08,"z_h":6.0,"mat":"plastic_blue","pop":"POPULATE","tp_label":"","pads":[["1",-5.08,-1.27],["2",-5.08,1.27],["3",-2.54,-1.27],["4",-2.54,1.27],["5",0.0,-1.27],["6",0.0,1.27],["7",2.54,-1.27],["8",2.54,1.27],["9",5.08,-1.27],["10",5.08,1.27]]},{"ref":"R_H1","cat":"Passive","x":11.0,"y":14.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_H2","cat":"Passive","x":13.6,"y":14.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_H3","cat":"Passive","x":16.2,"y":14.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_H10","cat":"Passive","x":18.8,"y":14.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_H5","cat":"Passive","x":26.0,"y":14.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_H6","cat":"Passive","x":28.6,"y":14.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_H4","cat":"Passive","x":31.2,"y":14.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_H7","cat":"Passive","x":33.8,"y":14.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_H8","cat":"Passive","x":36.4,"y":14.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_H9","cat":"Passive","x":39.0,"y":14.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"JP1","cat":"Jumper","x":57.75,"y":11.0,"rot":0.0,"w":7.62,"h":5.08,"z_h":6.0,"mat":"plastic_blue","pop":"POPULATE","tp_label":"","pads":[["1",-2.54,-1.27],["2",-2.54,1.27],["3",0.0,-1.27],["4",0.0,1.27],["5",2.54,-1.27],["6",2.54,1.27]]},{"ref":"JP2","cat":"Jumper","x":57.75,"y":18.2,"rot":0.0,"w":5.08,"h":5.08,"z_h":6.0,"mat":"plastic_amber","pop":"POPULATE","tp_label":"","pads":[["1",-1.27,-1.27],["2",-1.27,1.27],["3",1.27,-1.27],["4",1.27,1.27]]},{"ref":"U_ISO1","cat":"Isolation","x":15.5,"y":21.0,"rot":270.0,"w":10.3,"h":7.5,"z_h":2.5,"mat":"ic_epoxy","pop":"POPULATE","tp_label":"","pads":[["1",-4.65,-4.445],["16",4.65,-4.445],["2",-4.65,-3.175],["15",4.65,-3.175],["3",-4.65,-1.905],["14",4.65,-1.905],["4",-4.65,-0.635],["13",4.65,-0.635],["5",-4.65,0.635],["12",4.65,0.635],["6",-4.65,1.905],["11",4.65,1.905],["7",-4.65,3.175],["10",4.65,3.175],["8",-4.65,4.445],["9",4.65,4.445]]},{"ref":"U_ISO2","cat":"Isolation","x":32.5,"y":21.0,"rot":270.0,"w":10.3,"h":7.5,"z_h":2.5,"mat":"ic_epoxy","pop":"POPULATE","tp_label":"","pads":[["1",-4.65,-4.445],["16",4.65,-4.445],["2",-4.65,-3.175],["15",4.65,-3.175],["3",-4.65,-1.905],["14",4.65,-1.905],["4",-4.65,-0.635],["13",4.65,-0.635],["5",-4.65,0.635],["12",4.65,0.635],["6",-4.65,1.905],["11",4.65,1.905],["7",-4.65,3.175],["10",4.65,3.175],["8",-4.65,4.445],["9",4.65,4.445]]},{"ref":"J1","cat":"Connector","x":78.6,"y":12.4,"rot":0.0,"w":9.8,"h":10.16,"z_h":10.0,"mat":"phoenix_green","pop":"POPULATE","tp_label":"","pads":[["1",0.0,-2.54],["2",0.0,2.54]]},{"ref":"J2","cat":"Connector","x":78.6,"y":26.2,"rot":0.0,"w":9.8,"h":15.24,"z_h":10.0,"mat":"phoenix_green","pop":"POPULATE","tp_label":"","pads":[["1",0.0,-5.08],["2",0.0,0.0],["3",0.0,5.08]]},{"ref":"F1","cat":"Power","x":68.2,"y":9.2,"rot":0.0,"w":6.1,"h":2.7,"z_h":2.7,"mat":"ceramic_white","pop":"POPULATE","tp_label":"","pads":[["1",-2.4,0.0],["2",2.4,0.0]]},{"ref":"D1","cat":"Power","x":67.6,"y":14.6,"rot":0.0,"w":7.9,"h":5.9,"z_h":2.3,"mat":"ic_epoxy","pop":"POPULATE","tp_label":"","pads":[["1",-3.4,0.0],["2",3.4,0.0]]},{"ref":"U1","cat":"Power","x":64.4,"y":20.2,"rot":0.0,"w":2.9,"h":1.6,"z_h":1.1,"mat":"ic_epoxy","pop":"POPULATE","tp_label":"","pads":[["1",-0.95,-1.2],["2",0.0,-1.2],["3",0.95,-1.2],["4",0.95,1.2],["5",0.0,1.2],["6",-0.95,1.2]]},{"ref":"C_VCAP","cat":"Passive","x":61.4,"y":20.2,"rot":90.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"Q1","cat":"Power","x":69.6,"y":21.6,"rot":0.0,"w":5.0,"h":5.0,"z_h":1.0,"mat":"ic_epoxy","pop":"POPULATE","tp_label":"","pads":[["1",-1.9,2.0],["2",-0.63,2.0],["3",0.63,2.0],["4",1.9,2.0],["5",0.0,-0.6]]},{"ref":"FB_IN","cat":"Power","x":63.8,"y":23.6,"rot":0.0,"w":3.2,"h":1.6,"z_h":1.1,"mat":"inductor_core","pop":"POPULATE","tp_label":"","pads":[["1",-1.4,0.0],["2",1.4,0.0]]},{"ref":"C_BULK","cat":"Power","x":64.0,"y":28.8,"rot":0.0,"w":6.3,"h":6.3,"z_h":7.7,"mat":"alum_can","pop":"POPULATE","tp_label":"","pads":[["1",-2.5,0.0],["2",2.5,0.0]]},{"ref":"D_OR1","cat":"Power","x":70.6,"y":26.6,"rot":0.0,"w":4.3,"h":2.6,"z_h":2.1,"mat":"ic_epoxy","pop":"POPULATE","tp_label":"","pads":[["1",-1.9,0.0],["2",1.9,0.0]]},{"ref":"D_OR2","cat":"Power","x":70.6,"y":30.0,"rot":0.0,"w":4.3,"h":2.6,"z_h":2.1,"mat":"ic_epoxy","pop":"POPULATE","tp_label":"","pads":[["1",-1.9,0.0],["2",1.9,0.0]]},{"ref":"D_VIN","cat":"LED","x":62.6,"y":8.4,"rot":90.0,"w":1.6,"h":0.8,"z_h":0.55,"mat":"led_green","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_LVIN","cat":"Passive","x":62.6,"y":10.8,"rot":90.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"U2","cat":"Power","x":52.5,"y":38.6,"rot":0.0,"w":6.0,"h":4.0,"z_h":1.0,"mat":"ic_epoxy","pop":"POPULATE","tp_label":"","pads":[["1",-2.25,2.0],["2",-1.75,2.0],["3",-1.25,2.0],["4",-0.75,2.0],["5",-0.25,2.0],["6",0.25,2.0],["7",0.75,2.0],["8",1.25,2.0],["9",1.75,2.0],["10",2.25,2.0],["11",3.0,1.0],["12",3.0,0.5],["13",3.0,0.0],["14",3.0,-0.5],["15",3.0,-1.0],["16",2.25,-2.0],["17",1.75,-2.0],["18",1.25,-2.0],["19",0.75,-2.0],["20",0.25,-2.0],["21",-0.25,-2.0],["22",-0.75,-2.0],["23",-1.25,-2.0],["24",-1.75,-2.0],["25",-2.25,-2.0],["26",-3.0,-1.0],["27",-3.0,-0.5],["28",-3.0,0.0],["29",-3.0,0.5],["30",-3.0,1.0],["31",0.0,0.0]]},{"ref":"L2","cat":"Power","x":52.5,"y":45.4,"rot":0.0,"w":7.3,"h":6.6,"z_h":4.8,"mat":"inductor_core","pop":"POPULATE","tp_label":"","pads":[["1",-2.9,0.0],["2",2.9,0.0]]},{"ref":"C_5IN1","cat":"Passive","x":46.2,"y":37.0,"rot":0.0,"w":3.2,"h":2.5,"z_h":2.5,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-1.4,0.0],["2",1.4,0.0]]},{"ref":"C_5IN2","cat":"Passive","x":46.2,"y":40.4,"rot":0.0,"w":3.2,"h":2.5,"z_h":2.5,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-1.4,0.0],["2",1.4,0.0]]},{"ref":"C_5O1","cat":"Passive","x":59.6,"y":37.2,"rot":0.0,"w":3.2,"h":2.5,"z_h":2.5,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-1.4,0.0],["2",1.4,0.0]]},{"ref":"C_5O2","cat":"Passive","x":59.6,"y":40.4,"rot":0.0,"w":3.2,"h":2.5,"z_h":2.5,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-1.4,0.0],["2",1.4,0.0]]},{"ref":"C_5O3","cat":"Passive","x":59.6,"y":43.6,"rot":0.0,"w":3.2,"h":2.5,"z_h":2.5,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-1.4,0.0],["2",1.4,0.0]]},{"ref":"D_5V","cat":"Power","x":46.6,"y":45.4,"rot":90.0,"w":4.6,"h":3.6,"z_h":2.2,"mat":"ic_epoxy","pop":"POPULATE","tp_label":"","pads":[["1",-2.1,0.0],["2",2.1,0.0]]},{"ref":"R_EN5T","cat":"Passive","x":46.6,"y":33.4,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_EN5B","cat":"Passive","x":49.2,"y":33.4,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_FBT5","cat":"Passive","x":51.8,"y":33.4,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_FBB5","cat":"Passive","x":54.4,"y":33.4,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_RT5","cat":"Passive","x":57.0,"y":33.4,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_L5PG","cat":"Passive","x":49.2,"y":34.8,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_PG5","cat":"Passive","x":57.0,"y":34.8,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"D_5PG","cat":"LED","x":46.6,"y":34.8,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.55,"mat":"led_green","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"C_SS5","cat":"Passive","x":51.8,"y":34.8,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"C_VCC5","cat":"Passive","x":54.4,"y":34.8,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"C_BT5","cat":"Passive","x":56.6,"y":38.6,"rot":90.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"U3","cat":"Power","x":69.5,"y":39.2,"rot":0.0,"w":6.0,"h":4.0,"z_h":1.0,"mat":"ic_epoxy","pop":"POPULATE","tp_label":"","pads":[["1",-2.25,2.0],["2",-1.75,2.0],["3",-1.25,2.0],["4",-0.75,2.0],["5",-0.25,2.0],["6",0.25,2.0],["7",0.75,2.0],["8",1.25,2.0],["9",1.75,2.0],["10",2.25,2.0],["11",3.0,1.0],["12",3.0,0.5],["13",3.0,0.0],["14",3.0,-0.5],["15",3.0,-1.0],["16",2.25,-2.0],["17",1.75,-2.0],["18",1.25,-2.0],["19",0.75,-2.0],["20",0.25,-2.0],["21",-0.25,-2.0],["22",-0.75,-2.0],["23",-1.25,-2.0],["24",-1.75,-2.0],["25",-2.25,-2.0],["26",-3.0,-1.0],["27",-3.0,-0.5],["28",-3.0,0.0],["29",-3.0,0.5],["30",-3.0,1.0],["31",0.0,0.0]]},{"ref":"L3","cat":"Power","x":69.5,"y":46.6,"rot":0.0,"w":7.3,"h":6.6,"z_h":4.8,"mat":"inductor_core","pop":"POPULATE","tp_label":"","pads":[["1",-2.9,0.0],["2",2.9,0.0]]},{"ref":"C_3IN1","cat":"Passive","x":77.0,"y":38.0,"rot":0.0,"w":3.2,"h":2.5,"z_h":2.5,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-1.4,0.0],["2",1.4,0.0]]},{"ref":"C_3IN2","cat":"Passive","x":77.0,"y":41.2,"rot":0.0,"w":3.2,"h":2.5,"z_h":2.5,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-1.4,0.0],["2",1.4,0.0]]},{"ref":"C_3O1","cat":"Passive","x":77.0,"y":44.6,"rot":0.0,"w":3.2,"h":2.5,"z_h":2.5,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-1.4,0.0],["2",1.4,0.0]]},{"ref":"C_3O2","cat":"Passive","x":77.0,"y":47.8,"rot":0.0,"w":3.2,"h":2.5,"z_h":2.5,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-1.4,0.0],["2",1.4,0.0]]},{"ref":"D_3V3","cat":"Power","x":81.6,"y":46.0,"rot":90.0,"w":4.6,"h":3.6,"z_h":2.2,"mat":"ic_epoxy","pop":"POPULATE","tp_label":"","pads":[["1",-2.1,0.0],["2",2.1,0.0]]},{"ref":"R_EN3T","cat":"Passive","x":64.4,"y":34.4,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_EN3B","cat":"Passive","x":67.0,"y":34.4,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_FBT3","cat":"Passive","x":69.6,"y":34.4,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_FBB3","cat":"Passive","x":72.2,"y":34.4,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_RT3","cat":"Passive","x":74.8,"y":34.4,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_L3PG","cat":"Passive","x":67.0,"y":35.8,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_PG3","cat":"Passive","x":74.8,"y":35.8,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"D_3PG","cat":"LED","x":64.4,"y":35.8,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.55,"mat":"led_orange","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"C_SS3","cat":"Passive","x":69.6,"y":35.8,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"C_VCC3","cat":"Passive","x":72.2,"y":35.8,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"C_BT3","cat":"Passive","x":73.8,"y":39.2,"rot":90.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"J_TP","cat":"Connector","x":62.0,"y":59.2,"rot":90.0,"w":2.54,"h":15.24,"z_h":6.0,"mat":"plastic_amber","pop":"POPULATE","tp_label":"","pads":[["1",0.0,-6.35],["2",0.0,-3.81],["3",0.0,-1.27],["4",0.0,1.27],["5",0.0,3.81],["6",0.0,6.35]]},{"ref":"U4","cat":"Sensor","x":17.5,"y":34.6,"rot":0.0,"w":12.2,"h":16.0,"z_h":2.4,"mat":"gnss_subpcb","pop":"POPULATE","tp_label":"","pads":[["1",-6.1,-6.6],["2",-6.1,-5.5],["3",-6.1,-4.4],["4",-6.1,-3.3],["5",-6.1,-2.2],["6",-6.1,-1.1],["7",-6.1,0.0],["8",-6.1,1.1],["9",-6.1,2.2],["10",-6.1,3.3],["11",-6.1,4.4],["12",-6.1,5.5],["13",6.1,5.5],["14",6.1,4.4],["15",6.1,3.3],["16",6.1,2.2],["17",6.1,1.1],["18",6.1,0.0],["19",6.1,-1.1],["20",6.1,-2.2],["21",6.1,-3.3],["22",6.1,-4.4],["23",6.1,-5.5],["24",6.1,-6.6]]},{"ref":"J_RF","cat":"Connector","x":4.2,"y":39.0,"rot":0.0,"w":2.6,"h":2.6,"z_h":1.25,"mat":"gold","pop":"POPULATE","tp_label":"","pads":[["1",1.2,0.0],["2",-0.8,-1.2],["3",-0.8,1.2]]},{"ref":"D_RF","cat":"Passive","x":7.0,"y":40.8,"rot":90.0,"w":1.0,"h":0.5,"z_h":0.5,"mat":"ic_epoxy","pop":"POPULATE","tp_label":"","pads":[["1",-0.45,0.0],["2",0.45,0.0]]},{"ref":"L1","cat":"Passive","x":8.4,"y":37.0,"rot":90.0,"w":1.0,"h":0.5,"z_h":0.5,"mat":"ceramic_white","pop":"POPULATE","tp_label":"","pads":[["1",-0.45,0.0],["2",0.45,0.0]]},{"ref":"R_RF","cat":"Passive","x":6.6,"y":35.0,"rot":0.0,"w":2.0,"h":1.25,"z_h":0.6,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.9,0.0],["2",0.9,0.0]]},{"ref":"C_RF","cat":"Passive","x":6.6,"y":33.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"U_SWG","cat":"Power","x":27.8,"y":30.0,"rot":0.0,"w":2.9,"h":1.6,"z_h":1.1,"mat":"ic_epoxy","pop":"POPULATE","tp_label":"","pads":[["1",-0.95,-1.2],["2",0.0,-1.2],["3",0.95,-1.2],["4",0.95,1.2],["5",0.0,1.2],["6",-0.95,1.2]]},{"ref":"JP_G","cat":"Jumper","x":34.0,"y":30.0,"rot":90.0,"w":2.54,"h":5.08,"z_h":6.0,"mat":"plastic_black","pop":"POPULATE","tp_label":"","pads":[["1",0.0,-1.27],["2",0.0,1.27]]},{"ref":"R_GPEN","cat":"Passive","x":27.8,"y":28.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"C_G1","cat":"Passive","x":26.2,"y":32.4,"rot":0.0,"w":2.0,"h":1.25,"z_h":1.25,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.9,0.0],["2",0.9,0.0]]},{"ref":"C_G2","cat":"Passive","x":26.2,"y":34.4,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"FB_G","cat":"Passive","x":29.0,"y":32.4,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"inductor_core","pop":"DNP (Bypass Option)","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_G1","cat":"Passive","x":28.0,"y":36.2,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_G2","cat":"Passive","x":28.0,"y":37.8,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_G3","cat":"Passive","x":28.0,"y":39.4,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_G4","cat":"Passive","x":28.0,"y":41.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"Q_PPS","cat":"Passive","x":33.0,"y":34.0,"rot":0.0,"w":2.0,"h":1.25,"z_h":0.9,"mat":"ic_epoxy","pop":"POPULATE","tp_label":"","pads":[["1",-0.65,0.85],["2",0.65,0.85],["3",0.0,-0.85]]},{"ref":"D_PPS","cat":"LED","x":36.0,"y":34.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.55,"mat":"led_orange","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_LPPS","cat":"Passive","x":36.0,"y":35.8,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"C_ISO1S","cat":"Passive","x":22.4,"y":24.8,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"C_ISO2S","cat":"Passive","x":39.4,"y":24.8,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"U5","cat":"Sensor","x":18.0,"y":51.4,"rot":0.0,"w":2.5,"h":3.0,"z_h":0.83,"mat":"ic_epoxy","pop":"POPULATE","tp_label":"","pads":[["1",-1.25,-1.0],["2",-1.25,-0.5],["3",-1.25,0.0],["4",-1.25,0.5],["5",-1.25,1.0],["6",0.0,1.3],["7",0.5,1.3],["8",1.25,1.0],["9",1.25,0.5],["10",1.25,0.0],["11",1.25,-0.5],["12",1.25,-1.0],["13",0.25,-1.3],["14",-0.25,-1.3]]},{"ref":"U6","cat":"Sensor","x":11.0,"y":52.0,"rot":0.0,"w":2.0,"h":2.0,"z_h":0.7,"mat":"ic_epoxy","pop":"POPULATE","tp_label":"","pads":[["1",-0.9,-0.5],["2",-0.9,0.0],["3",-0.9,0.5],["4",-0.4,0.9],["5",0.0,0.9],["6",0.4,0.9],["7",0.9,0.5],["8",0.9,0.0],["9",0.9,-0.5],["10",0.4,-0.9],["11",0.0,-0.9],["12",-0.4,-0.9]]},{"ref":"U_SWI","cat":"Power","x":25.5,"y":49.6,"rot":0.0,"w":2.9,"h":1.6,"z_h":1.1,"mat":"ic_epoxy","pop":"POPULATE","tp_label":"","pads":[["1",-0.95,-1.2],["2",0.0,-1.2],["3",0.95,-1.2],["4",0.95,1.2],["5",0.0,1.2],["6",-0.95,1.2]]},{"ref":"JP_I","cat":"Jumper","x":34.0,"y":48.0,"rot":90.0,"w":2.54,"h":5.08,"z_h":6.0,"mat":"plastic_black","pop":"POPULATE","tp_label":"","pads":[["1",0.0,-1.27],["2",0.0,1.27]]},{"ref":"R_IPEN","cat":"Passive","x":25.5,"y":47.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_M1","cat":"Passive","x":14.5,"y":49.4,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_M2","cat":"Passive","x":14.5,"y":51.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_CS","cat":"Passive","x":21.6,"y":49.4,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_I1","cat":"Passive","x":21.6,"y":51.0,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_I2","cat":"Passive","x":21.6,"y":52.6,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_I3","cat":"Passive","x":21.6,"y":54.2,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_I4","cat":"Passive","x":24.4,"y":52.6,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_I5","cat":"Passive","x":24.4,"y":54.2,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"R_I6","cat":"Passive","x":27.2,"y":52.6,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.5,"mat":"res_body","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"C_I1","cat":"Passive","x":18.0,"y":54.6,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"C_I2","cat":"Passive","x":15.2,"y":54.6,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"C_M1","cat":"Passive","x":11.0,"y":55.2,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"C_M2","cat":"Passive","x":11.0,"y":49.4,"rot":0.0,"w":1.6,"h":0.8,"z_h":0.8,"mat":"ceramic_cap","pop":"POPULATE","tp_label":"","pads":[["1",-0.75,0.0],["2",0.75,0.0]]},{"ref":"J_TS","cat":"Connector","x":35.4,"y":54.6,"rot":0.0,"w":12.7,"h":5.08,"z_h":6.0,"mat":"plastic_green","pop":"POPULATE","tp_label":"","pads":[["1",-5.08,-1.27],["2",-5.08,1.27],["3",-2.54,-1.27],["4",-2.54,1.27],["5",0.0,-1.27],["6",0.0,1.27],["7",2.54,-1.27],["8",2.54,1.27],["9",5.08,-1.27],["10",5.08,1.27]]},{"ref":"TP1","cat":"TestPoint","x":66.2,"y":4.0,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"VRAW","pads":[["1",0.0,0.0]]},{"ref":"TP2","cat":"TestPoint","x":69.2,"y":4.0,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"VFUS","pads":[["1",0.0,0.0]]},{"ref":"TP3","cat":"TestPoint","x":72.2,"y":4.0,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"GQ1","pads":[["1",0.0,0.0]]},{"ref":"TP4","cat":"TestPoint","x":75.2,"y":4.0,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"VPRE","pads":[["1",0.0,0.0]]},{"ref":"TP5","cat":"TestPoint","x":78.2,"y":4.0,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"VPRO","pads":[["1",0.0,0.0]]},{"ref":"TP6","cat":"TestPoint","x":61.6,"y":14.6,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"V3IN","pads":[["1",0.0,0.0]]},{"ref":"TP7","cat":"TestPoint","x":61.6,"y":17.2,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"PGND","pads":[["1",0.0,0.0]]},{"ref":"TP8","cat":"TestPoint","x":46.6,"y":31.8,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"EN5","pads":[["1",0.0,0.0]]},{"ref":"TP9","cat":"TestPoint","x":49.2,"y":31.8,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"SS5","pads":[["1",0.0,0.0]]},{"ref":"TP10","cat":"TestPoint","x":51.8,"y":31.8,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"FB5","pads":[["1",0.0,0.0]]},{"ref":"TP11","cat":"TestPoint","x":54.4,"y":31.8,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"PG5","pads":[["1",0.0,0.0]]},{"ref":"TP12","cat":"TestPoint","x":49.8,"y":53.6,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"SW5","pads":[["1",0.0,0.0]]},{"ref":"TP13","cat":"TestPoint","x":56.6,"y":53.6,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"BT5","pads":[["1",0.0,0.0]]},{"ref":"TP14","cat":"TestPoint","x":60.2,"y":46.4,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"5V1","pads":[["1",0.0,0.0]]},{"ref":"TP15","cat":"TestPoint","x":53.2,"y":53.6,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"GN5","pads":[["1",0.0,0.0]]},{"ref":"TP16","cat":"TestPoint","x":63.4,"y":32.9,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"EN3","pads":[["1",0.0,0.0]]},{"ref":"TP17","cat":"TestPoint","x":66.2,"y":32.9,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"SS3","pads":[["1",0.0,0.0]]},{"ref":"TP18","cat":"TestPoint","x":69.6,"y":32.2,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"FB3","pads":[["1",0.0,0.0]]},{"ref":"TP19","cat":"TestPoint","x":72.2,"y":32.2,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"PG3","pads":[["1",0.0,0.0]]},{"ref":"TP20","cat":"TestPoint","x":64.0,"y":44.0,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"SW3","pads":[["1",0.0,0.0]]},{"ref":"TP21","cat":"TestPoint","x":74.0,"y":43.0,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"BT3","pads":[["1",0.0,0.0]]},{"ref":"TP22","cat":"TestPoint","x":75.0,"y":50.8,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"3V3I","pads":[["1",0.0,0.0]]},{"ref":"TP23","cat":"TestPoint","x":64.0,"y":47.0,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"GN3","pads":[["1",0.0,0.0]]},{"ref":"TP24","cat":"TestPoint","x":22.8,"y":9.6,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"5SEL","pads":[["1",0.0,0.0]]},{"ref":"TP25","cat":"TestPoint","x":25.8,"y":9.6,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"5RPI","pads":[["1",0.0,0.0]]},{"ref":"TP26","cat":"TestPoint","x":46.2,"y":59.2,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"GISO","pads":[["1",0.0,0.0]]},{"ref":"TP27","cat":"TestPoint","x":49.0,"y":59.2,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"GISO","pads":[["1",0.0,0.0]]},{"ref":"TP28","cat":"TestPoint","x":72.6,"y":59.2,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"5V1","pads":[["1",0.0,0.0]]},{"ref":"TP29","cat":"TestPoint","x":75.4,"y":59.2,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"3V3I","pads":[["1",0.0,0.0]]},{"ref":"TP30","cat":"TestPoint","x":40.4,"y":27.6,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"3V3G","pads":[["1",0.0,0.0]]},{"ref":"TP31","cat":"TestPoint","x":40.4,"y":30.2,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"GTX","pads":[["1",0.0,0.0]]},{"ref":"TP32","cat":"TestPoint","x":40.4,"y":32.8,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"GRX","pads":[["1",0.0,0.0]]},{"ref":"TP33","cat":"TestPoint","x":40.4,"y":35.4,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"1PPS","pads":[["1",0.0,0.0]]},{"ref":"TP34","cat":"TestPoint","x":40.4,"y":38.0,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"GRST","pads":[["1",0.0,0.0]]},{"ref":"TP35","cat":"TestPoint","x":40.4,"y":40.6,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"GPEN","pads":[["1",0.0,0.0]]},{"ref":"TP36","cat":"TestPoint","x":3.4,"y":27.6,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"GSB","pads":[["1",0.0,0.0]]},{"ref":"TP37","cat":"TestPoint","x":3.4,"y":30.2,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"GEXT","pads":[["1",0.0,0.0]]},{"ref":"TP38","cat":"TestPoint","x":3.4,"y":32.8,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"VRF","pads":[["1",0.0,0.0]]},{"ref":"TP39","cat":"TestPoint","x":3.4,"y":42.0,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"GRF","pads":[["1",0.0,0.0]]},{"ref":"TP40","cat":"TestPoint","x":3.4,"y":46.6,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"3V3M","pads":[["1",0.0,0.0]]},{"ref":"TP41","cat":"TestPoint","x":3.4,"y":49.2,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"MSDA","pads":[["1",0.0,0.0]]},{"ref":"TP42","cat":"TestPoint","x":7.2,"y":49.2,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"MSCL","pads":[["1",0.0,0.0]]},{"ref":"TP43","cat":"TestPoint","x":7.2,"y":52.0,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"MDRD","pads":[["1",0.0,0.0]]},{"ref":"TP44","cat":"TestPoint","x":10.0,"y":59.8,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"SCK","pads":[["1",0.0,0.0]]},{"ref":"TP45","cat":"TestPoint","x":13.0,"y":59.8,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"MOSI","pads":[["1",0.0,0.0]]},{"ref":"TP46","cat":"TestPoint","x":16.0,"y":59.8,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"MISO","pads":[["1",0.0,0.0]]},{"ref":"TP47","cat":"TestPoint","x":19.0,"y":59.8,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"CS","pads":[["1",0.0,0.0]]},{"ref":"TP48","cat":"TestPoint","x":22.0,"y":59.8,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"INT1","pads":[["1",0.0,0.0]]},{"ref":"TP49","cat":"TestPoint","x":25.0,"y":59.8,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"INT2","pads":[["1",0.0,0.0]]},{"ref":"TP50","cat":"TestPoint","x":28.0,"y":59.8,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"IPEN","pads":[["1",0.0,0.0]]},{"ref":"TP51","cat":"TestPoint","x":7.0,"y":59.8,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"GIMU","pads":[["1",0.0,0.0]]},{"ref":"TP52","cat":"TestPoint","x":7.0,"y":14.0,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"3RPI","pads":[["1",0.0,0.0]]},{"ref":"TP53","cat":"TestPoint","x":7.0,"y":16.8,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"GRPI","pads":[["1",0.0,0.0]]},{"ref":"TP54","cat":"TestPoint","x":11.0,"y":11.8,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"HTX","pads":[["1",0.0,0.0]]},{"ref":"TP55","cat":"TestPoint","x":14.0,"y":11.8,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"HRX","pads":[["1",0.0,0.0]]},{"ref":"TP56","cat":"TestPoint","x":29.0,"y":9.6,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"HPPS","pads":[["1",0.0,0.0]]},{"ref":"TP57","cat":"TestPoint","x":32.0,"y":9.6,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"HSCK","pads":[["1",0.0,0.0]]},{"ref":"TP58","cat":"TestPoint","x":35.0,"y":9.6,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"HMOS","pads":[["1",0.0,0.0]]},{"ref":"TP59","cat":"TestPoint","x":38.0,"y":9.6,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"HMIS","pads":[["1",0.0,0.0]]},{"ref":"TP60","cat":"TestPoint","x":42.6,"y":14.0,"rot":0.0,"w":1.5,"h":1.5,"z_h":0.08,"mat":"gold","pop":"POPULATE","tp_label":"HCS","pads":[["1",0.0,0.0]]}]};
+const BW = SPEC.bw, BH = SPEC.bh, BT = SPEC.bt, BR = SPEC.br;
+const CX = BW/2, CZ = BH/2;
+const HOLES = SPEC.holes;
+const SLOT = SPEC.slot;
+
+const params = new URLSearchParams(location.search);
+let darkBg = params.has('bg') ? params.get('bg') === 'dark' : (() => { try { return localStorage.getItem('rtqi-theme') === 'dark'; } catch (e) { return false; } })();
+let showStack = params.get('stack') === '1';
+if (params.get('hud') === '0') document.body.classList.add('hide-hud');
+if (darkBg) document.body.classList.add('dark');
+
+const canvas = document.getElementById('gl');
+const gl = canvas.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true, alpha: false });
+if (!gl) { document.body.innerHTML = '<h2 style="padding:2rem">WebGL2 is required.</h2>'; throw new Error('No WebGL2'); }
+
+const VS = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 aPos;
+layout(location=1) in vec3 aNrm;
+layout(location=2) in vec2 aUv;
+uniform mat4 uMVP, uModel, uLightVP;
+uniform mat3 uNrmMat;
+out vec3 vWPos, vWNrm; out vec2 vUv; out vec4 vLPos;
+void main(){
+  vec4 wp = uModel * vec4(aPos, 1.0);
+  vWPos = wp.xyz; vWNrm = normalize(uNrmMat * aNrm); vUv = aUv; vLPos = uLightVP * wp;
+  gl_Position = uMVP * vec4(aPos, 1.0);
+}`;
+
+const FS = `#version 300 es
+precision highp float;
+in vec3 vWPos, vWNrm; in vec2 vUv; in vec4 vLPos;
+uniform vec3 uCamPos, uBaseCol;
+uniform float uMetal, uRough, uAlpha, uUseTex, uShadowOnly, uEmit, uCutPcb, uBotLight;
+uniform sampler2D uTex, uShadowMap;
+out vec4 fragCol;
+const float PI = 3.14159265359;
+float D_GGX(float NdH, float r){ float a=r*r; float a2=a*a; float d=NdH*NdH*(a2-1.0)+1.0; return a2/max(PI*d*d,1e-5); }
+float G_Schlick(float NdV, float r){ float k=(r+1.0); k=k*k*0.125; return NdV/(NdV*(1.0-k)+k); }
+vec3 F_Schlick(float ct, vec3 F0){ return F0+(1.0-F0)*pow(clamp(1.0-ct,0.0,1.0),5.0); }
+vec3 studioEnv(vec3 R, float rough){
+  float up = clamp(R.y*0.5+0.5, 0.0, 1.0);
+  vec3 sky = mix(vec3(0.10,0.12,0.14), vec3(0.50,0.53,0.58), up);
+  float s1 = smoothstep(0.76-rough*0.42, 0.97, dot(R, normalize(vec3( 0.55,0.78, 0.30))));
+  float s2 = smoothstep(0.74-rough*0.42, 0.97, dot(R, normalize(vec3(-0.72,0.58,-0.38))));
+  float s3 = smoothstep(0.82-rough*0.42, 0.98, dot(R, normalize(vec3( 0.05,0.95,-0.28))));
+  float s4 = smoothstep(0.72-rough*0.38, 0.95, dot(R, normalize(vec3(-0.20,0.30, 0.92))));
+  return sky*0.46 + vec3(2.25,2.20,2.10)*s1 + vec3(0.95,1.03,1.22)*s2 + vec3(1.60,1.60,1.60)*s3 + vec3(0.52,0.56,0.62)*s4;
+}
+float sampleShadow(vec4 lp){
+  vec3 p = lp.xyz/lp.w*0.5+0.5;
+  if(p.x<0.0||p.x>1.0||p.y<0.0||p.y>1.0||p.z>1.0) return 1.0;
+  float sh=0.0; vec2 texel=1.0/vec2(2048.0); float bias=0.0022;
+  for(int x=-2;x<=2;x++) for(int y=-2;y<=2;y++){
+    float d = texture(uShadowMap, p.xy+vec2(x,y)*texel*1.45).r;
+    sh += (p.z-bias<=d)?1.0:0.30;
+  }
+  return sh/25.0;
+}
+vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0); }
+void main(){
+  if(uShadowOnly>0.5){
+    float s = sampleShadow(vLPos);
+    float fade = smoothstep(130.0, 42.0, length(vWPos.xz));
+    fragCol = vec4(0.08,0.10,0.14,(1.0-s)*0.27*fade);
+    return;
+  }
+  if(uCutPcb>0.5){
+    float lx = vWPos.x + 42.50;
+    float lyk = vWPos.z + 32.00;
+    for(int i=0;i<4;i++){
+      vec2 hc = i==0?vec2(3.5,3.5):i==1?vec2(61.5,3.5):i==2?vec2(3.5,52.5):vec2(61.5,52.5);
+      if(length(vec2(lx,lyk)-hc)<1.375) discard;
+    }
+    if(lx>45.0 && lx<62.0 && lyk>49.0 && lyk<52.0) discard;
+  }
+  vec3 N = normalize(vWNrm); if(!gl_FrontFacing) N = -N;
+  vec3 V = normalize(uCamPos - vWPos);
+  vec3 base = uBaseCol;
+  if(uUseTex>0.5){ vec4 tc = texture(uTex, vUv); base = mix(base, tc.rgb, tc.a); }
+  vec3 albedo = pow(max(base, vec3(0.001)), vec3(2.2));
+  vec3 F0 = mix(vec3(0.04), albedo, uMetal);
+  float rough = clamp(uRough, 0.06, 0.98);
+  float yFlip = (uBotLight>0.5)?-1.0:1.0;
+  vec3 lD[3]; vec3 lC[3];
+  lD[0]=normalize(vec3(0.52,0.84*yFlip,0.38));   lC[0]=vec3(2.10,2.04,1.94);
+  lD[1]=normalize(vec3(-0.75,0.50*yFlip,-0.35)); lC[1]=vec3(0.68,0.75,0.90);
+  lD[2]=normalize(vec3(0.08,0.35*yFlip,-0.92));  lC[2]=vec3(0.48,0.52,0.58);
+  float sh = (uBotLight>0.5)?1.0:sampleShadow(vLPos);
+  vec3 Lo = vec3(0.0);
+  for(int i=0;i<3;i++){
+    vec3 L=lD[i]; vec3 H=normalize(V+L);
+    float NdL=max(dot(N,L),0.0), NdV=max(dot(N,V),0.001), NdH=max(dot(N,H),0.0);
+    float D=D_GGX(NdH,rough), G=G_Schlick(NdV,rough)*G_Schlick(NdL,rough);
+    vec3 F=F_Schlick(max(dot(H,V),0.0),F0);
+    vec3 spec=(D*G*F)/max(4.0*NdV*NdL,1e-4);
+    vec3 kD=(vec3(1.0)-F)*(1.0-uMetal);
+    Lo += (kD*albedo/PI+spec)*lC[i]*NdL*((i==0)?sh:1.0);
+  }
+  vec3 R=reflect(-V,N); float NdV=max(dot(N,V),0.001); vec3 F_ibl=F_Schlick(NdV,F0);
+  vec3 env=studioEnv(uBotLight>0.5?vec3(R.x,-R.y,R.z):R, rough);
+  vec3 diffEnv=studioEnv(uBotLight>0.5?vec3(N.x,-N.y,N.z):N, 0.95)*(1.0-uMetal)*albedo*0.30;
+  vec3 specEnv=env*F_ibl*mix(0.92,0.18,rough);
+  float ao = (vWPos.y>0.02&&vWPos.y<0.7)?mix(0.60,1.0,(vWPos.y-0.02)/0.68):1.0;
+  vec3 col = aces(((Lo+diffEnv+specEnv)*ao + albedo*uEmit)*0.94);
+  fragCol = vec4(pow(col, vec3(1.0/2.2)), uAlpha);
+}`;
+const S_VS=`#version 300 es
+precision highp float; layout(location=0) in vec3 aPos; uniform mat4 uLightVP,uModel; void main(){ gl_Position=uLightVP*uModel*vec4(aPos,1.0); }`;
+const S_FS=`#version 300 es
+precision highp float; void main(){}`;
+
+function compile(vs,fs){
+  const p=gl.createProgram();
+  const s1=gl.createShader(gl.VERTEX_SHADER); gl.shaderSource(s1,vs); gl.compileShader(s1);
+  if(!gl.getShaderParameter(s1,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s1));
+  const s2=gl.createShader(gl.FRAGMENT_SHADER); gl.shaderSource(s2,fs); gl.compileShader(s2);
+  if(!gl.getShaderParameter(s2,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s2));
+  gl.attachShader(p,s1); gl.attachShader(p,s2); gl.linkProgram(p); return p;
+}
+const prog=compile(VS,FS), sProg=compile(S_VS,S_FS);
+
+const M4 = {
+  id:()=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]),
+  mul:(a,b)=>{const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)o[j*4+i]=a[i]*b[j*4]+a[4+i]*b[j*4+1]+a[8+i]*b[j*4+2]+a[12+i]*b[j*4+3];return o;},
+  persp:(fov,asp,n,f)=>{const t=1/Math.tan(fov/2),nf=1/(n-f);return new Float32Array([t/asp,0,0,0,0,t,0,0,0,0,(f+n)*nf,-1,0,0,2*f*n*nf,0]);},
+  ortho:(l,r,b,t,n,f)=>new Float32Array([2/(r-l),0,0,0,0,2/(t-b),0,0,0,0,-2/(f-n),0,-(r+l)/(r-l),-(t+b)/(t-b),-(f+n)/(f-n),1]),
+  lookAt:(e,t,u)=>{
+    const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+    const crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+    const nrm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l);};
+    const z=nrm(sub(e,t)), x=nrm(crs(u,z)), y=crs(z,x);
+    return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]);
+  },
+  trs:(tx,ty,tz,ry,sx,sy,sz)=>{const c=Math.cos(ry),s=Math.sin(ry);return new Float32Array([c*sx,0,-s*sx,0,0,sy,0,0,s*sz,0,c*sz,0,tx,ty,tz,1]);}
+};
+function makeMesh(pos,nrm,uv,idx){
+  const vao=gl.createVertexArray(); gl.bindVertexArray(vao);
+  const b=(l,d,s)=>{const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,0,0);};
+  b(0,pos,3); b(1,nrm,3); b(2,uv,2);
+  const ib=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(idx),gl.STATIC_DRAW);
+  gl.bindVertexArray(null); return {vao, count:idx.length};
+}
+function buildBox(){
+  const p=[],n=[],u=[],i=[]; let o=0;
+  const fs=[
+    [[0,1,0],[-0.5,1,-0.5],[0.5,1,-0.5],[0.5,1,0.5],[-0.5,1,0.5]],
+    [[0,-1,0],[-0.5,0,0.5],[0.5,0,0.5],[0.5,0,-0.5],[-0.5,0,-0.5]],
+    [[0,0,1],[-0.5,0,0.5],[0.5,0,0.5],[0.5,1,0.5],[-0.5,1,0.5]],
+    [[0,0,-1],[0.5,0,-0.5],[-0.5,0,-0.5],[-0.5,1,-0.5],[0.5,1,-0.5]],
+    [[1,0,0],[0.5,0,0.5],[0.5,0,-0.5],[0.5,1,-0.5],[0.5,1,0.5]],
+    [[-1,0,0],[-0.5,0,-0.5],[-0.5,0,0.5],[-0.5,1,0.5],[-0.5,1,-0.5]],
+  ];
+  for(const [nm,a,b,c,d] of fs){ for(const v of [a,b,c,d]){p.push(...v);n.push(...nm);} u.push(0,0,1,0,1,1,0,1); i.push(o,o+2,o+1,o,o+3,o+2); o+=4; }
+  return makeMesh(p,n,u,i);
+}
+function buildCyl(segs=36){
+  const p=[],n=[],u=[],idx=[]; let o=0;
+  for(let s=0;s<segs;s++){
+    const a0=s/segs*Math.PI*2,a1=(s+1)/segs*Math.PI*2,c0=Math.cos(a0),s0=Math.sin(a0),c1=Math.cos(a1),s1=Math.sin(a1);
+    p.push(c0*0.5,0,s0*0.5,c1*0.5,0,s1*0.5,c1*0.5,1,s1*0.5,c0*0.5,1,s0*0.5);
+    n.push(c0,0,s0,c1,0,s1,c1,0,s1,c0,0,s0); u.push(s/segs,0,(s+1)/segs,0,(s+1)/segs,1,s/segs,1);
+    idx.push(o,o+1,o+2,o,o+2,o+3); o+=4;
+  }
+  const tc=o; p.push(0,1,0); n.push(0,1,0); u.push(0.5,0.5); o++;
+  for(let s=0;s<=segs;s++){const a=s/segs*Math.PI*2,c=Math.cos(a),si=Math.sin(a);p.push(c*0.5,1,si*0.5);n.push(0,1,0);u.push(0.5+c*0.5,0.5+si*0.5);o++;}
+  for(let s=0;s<segs;s++) idx.push(tc,tc+1+s+1,tc+1+s);
+  const bc=o; p.push(0,0,0); n.push(0,-1,0); u.push(0.5,0.5); o++;
+  for(let s=0;s<=segs;s++){const a=s/segs*Math.PI*2,c=Math.cos(a),si=Math.sin(a);p.push(c*0.5,0,si*0.5);n.push(0,-1,0);u.push(0.5+c*0.5,0.5+si*0.5);o++;}
+  for(let s=0;s<segs;s++) idx.push(bc,bc+1+s,bc+1+s+1);
+  return makeMesh(p,n,u,idx);
+}
+function buildTube(rOut,rIn,segs=28){
+  const p=[],n=[],u=[],idx=[]; let o=0;
+  for(let s=0;s<segs;s++){
+    const a0=s/segs*Math.PI*2,a1=(s+1)/segs*Math.PI*2,c0=Math.cos(a0),s0=Math.sin(a0),c1=Math.cos(a1),s1=Math.sin(a1);
+    p.push(c0*rOut,0,s0*rOut,c1*rOut,0,s1*rOut,c1*rOut,1,s1*rOut,c0*rOut,1,s0*rOut); n.push(c0,0,s0,c1,0,s1,c1,0,s1,c0,0,s0); u.push(0,0,1,0,1,1,0,1); idx.push(o,o+1,o+2,o,o+2,o+3); o+=4;
+    p.push(c1*rIn,0,s1*rIn,c0*rIn,0,s0*rIn,c0*rIn,1,s0*rIn,c1*rIn,1,s1*rIn); n.push(-c1,0,-s1,-c0,0,-s0,-c0,0,-s0,-c1,0,-s1); u.push(0,0,1,0,1,1,0,1); idx.push(o,o+1,o+2,o,o+2,o+3); o+=4;
+    p.push(c0*rOut,1,s0*rOut,c1*rOut,1,s1*rOut,c1*rIn,1,s1*rIn,c0*rIn,1,s0*rIn); n.push(0,1,0,0,1,0,0,1,0,0,1,0); u.push(0,0,1,0,1,1,0,1); idx.push(o,o+1,o+2,o,o+2,o+3); o+=4;
+    p.push(c0*rIn,0,s0*rIn,c1*rIn,0,s1*rIn,c1*rOut,0,s1*rOut,c0*rOut,0,s0*rOut); n.push(0,-1,0,0,-1,0,0,-1,0,0,-1,0); u.push(0,0,1,0,1,1,0,1); idx.push(o,o+1,o+2,o,o+2,o+3); o+=4;
+  }
+  return makeMesh(p,n,u,idx);
+}
+function buildBoardMeshes(w,h,t,r,segs=12){
+  const pts=[];
+  for(const [cx,cy,a0,a1] of [[w/2-r,-h/2+r,-90,0],[w/2-r,h/2-r,0,90],[-w/2+r,h/2-r,90,180],[-w/2+r,-h/2+r,180,270]])
+    for(let i=0;i<=segs;i++){const a=(a0+(a1-a0)*i/segs)*Math.PI/180; pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);}
+  const tp=[0,0,0],tn=[0,1,0],tu=[0.5,0.5],ti=[],bp=[0,-t,0],bn=[0,-1,0],bu=[0.5,0.5],bi=[],ep=[],en=[],eu=[],ei=[];
+  for(const [x,z] of pts){
+    tp.push(x,0,z);tn.push(0,1,0);tu.push((x+w/2)/w,(z+h/2)/h);
+    bp.push(x,-t,z);bn.push(0,-1,0);bu.push((x+w/2)/w,1-(z+h/2)/h);
+  }
+  for(let i=0;i<pts.length;i++){
+    const j=(i+1)%pts.length; ti.push(0,1+j,1+i); bi.push(0,1+i,1+j);
+    const [x0,z0]=pts[i],[x1,z1]=pts[j],dx=x1-x0,dz=z1-z0,l=Math.hypot(dx,dz)||1,o=ep.length/3;
+    ep.push(x0,-t,z0,x1,-t,z1,x1,0,z1,x0,0,z0); en.push(dz/l,0,-dx/l,dz/l,0,-dx/l,dz/l,0,-dx/l,dz/l,0,-dx/l);
+    eu.push(0,0,1,0,1,1,0,1); ei.push(o,o+1,o+2,o,o+2,o+3);
+  }
+  return {top:makeMesh(tp,tn,tu,ti),bot:makeMesh(bp,bn,bu,bi),edge:makeMesh(ep,en,eu,ei)};
+}
+function buildQuad(){ return makeMesh([-0.5,0,-0.5,0.5,0,-0.5,0.5,0,0.5,-0.5,0,0.5],[0,1,0,0,1,0,0,1,0,0,1,0],[0,0,1,0,1,1,0,1],[0,2,1,0,3,2]); }
+
+const BOX=buildBox(), CYL=buildCyl(36), HEX=buildCyl(6), QUAD=buildQuad();
+const HOLE_TUBE=buildTube(1.48,1.375,28), ANNULAR=buildTube(2.70,1.375,28), UFL_RING=buildTube(1.0,0.65,24);
+const BOARD_M=buildBoardMeshes(BW,BH,BT,BR,12);
+const RPI_M=buildBoardMeshes(85,56,1.6,3.0,10);
+
+function makeTex(cnv){
+  const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cnv);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  return t;
+}
+
+// Crisp laser-etched IC / component top texture
+function makeLabelTex(bg, fg, lines, sub='', band=false, circle=false){
+  const c=document.createElement('canvas'); c.width=512; c.height=512;
+  const g=c.getContext('2d');
+  g.fillStyle=bg; g.fillRect(0,0,512,512);
+  if(band){ g.fillStyle='rgba(230,235,240,0.88)'; g.fillRect(0,0,90,512); }
+  if(circle){
+    g.strokeStyle='rgba(255,255,255,0.25)'; g.lineWidth=6;
+    g.beginPath(); g.arc(256,256,238,0,Math.PI*2); g.stroke();
+    g.fillStyle='#1b1e23'; g.beginPath(); g.arc(256,256,248,-0.8,0.8); g.closePath(); g.fill();
+  }
+  g.fillStyle=fg; g.textAlign='center'; g.textBaseline='middle';
+  const y0 = 256 - (lines.length-1)*52 - (sub?20:0);
+  lines.forEach((ln,i)=>{ g.font = (i===0?'bold 76px':'bold 62px')+' Consolas,monospace'; g.fillText(ln, 256+(band?36:0), y0+i*96); });
+  if(sub){ g.font='bold 42px Consolas,monospace'; g.globalAlpha=0.82; g.fillText(sub, 256+(band?36:0), y0+lines.length*96+6); g.globalAlpha=1; }
+  // Pin-1 laser dot
+  if(!circle && !band){ g.fillStyle='rgba(255,255,255,0.55)'; g.beginPath(); g.arc(62,62,18,0,Math.PI*2); g.fill(); }
+  return makeTex(c);
+}
+
+// 2048px woven-fiberglass FR-4 PCB top texture with EVERY silkscreen zone, moat & TP label!
+function buildPcbTopTex(){
+  const W=2048, H=Math.round(2048*BH/BW);
+  const c=document.createElement('canvas'); c.width=W; c.height=H;
+  const g=c.getContext('2d');
+  const sx=x=>x/BW*W, sy=y=>y/BH*H;
+
+  // Deep realistic KiCad emerald-forest solder mask
+  g.fillStyle='#093219'; g.fillRect(0,0,W,H);
+  // Woven fiberglass grain
+  g.strokeStyle='rgba(255,255,255,0.022)'; g.lineWidth=1;
+  for(let i=0;i<W;i+=8){g.beginPath();g.moveTo(i,0);g.lineTo(i,H);g.stroke();}
+  for(let j=0;j<H;j+=8){g.beginPath();g.moveTo(0,j);g.lineTo(W,j);g.stroke();}
+
+  // Split copper ground pours under solder mask (subtle sheen!)
+  g.fillStyle='rgba(20,96,50,0.34)';
+  g.fillRect(sx(1.0),sy(1.0),sx(55.0),sy(18.2));   // GND_RPI
+  g.fillRect(sx(1.0),sy(22.8),sx(42.5),sy(40.2));  // GND_ISO sensors
+  g.fillRect(sx(43.5),sy(22.8),sx(40.5),sy(40.2)); // GND_ISO power
+  g.fillRect(sx(59.6),sy(1.0),sx(24.4),sy(21.8));  // GND_ISO PWR_IN
+
+  // Exposed bare golden-tan FR-4 2.5mm L-shaped Isolation Moat!
+  for(const m of SPEC.moat){
+    const x1=sx(m[0]),y1=sy(m[1]),x2=sx(m[2]),y2=sy(m[3]);
+    g.fillStyle='#c4af66'; g.fillRect(x1,y1,x2-x1,y2-y1);
+    g.save(); g.beginPath(); g.rect(x1,y1,x2-x1,y2-y1); g.clip();
+    g.strokeStyle='rgba(120,88,20,0.28)'; g.lineWidth=sx(0.45);
+    for(let d=-H;d<W+H;d+=sx(1.8)){g.beginPath();g.moveTo(d,y1);g.lineTo(d+(y2-y1),y2);g.stroke();}
+    g.restore();
+    g.strokeStyle='rgba(255,255,255,0.85)'; g.lineWidth=sx(0.14); g.strokeRect(x1,y1,x2-x1,y2-y1);
+  }
+  g.fillStyle='#fff'; g.font=`bold ${Math.round(sx(0.85))}px Segoe UI,sans-serif`; g.textAlign='center';
+  g.fillText('|| 5kVrms ISO BARRIER (2.5mm BARE FR-4) ||', sx(47.2), sy(21.3));
+
+  // Crisp F.Cu high-current copper traces under solder mask
+  const drawTr=(pts,w,col)=>{
+    g.strokeStyle=col; g.lineWidth=sx(w); g.lineCap='round'; g.lineJoin='round';
+    g.beginPath(); pts.forEach((p,i)=>i?g.lineTo(sx(p[0]),sy(p[1])):g.moveTo(sx(p[0]),sy(p[1]))); g.stroke();
+  };
+  for(const tr of SPEC.traces){
+    if(tr.ly!=='F.Cu') continue;
+    const col = tr.net==='RF_ANT' ? '#36d6a2' : (tr.net.includes('VIN')||tr.net.includes('5V') ? '#b57b3b' : '#2e9e63');
+    drawTr(tr.pts, tr.w, col);
+  }
+  // Stitching & thermal vias
+  for(const v of SPEC.vias){
+    g.fillStyle='#d4ae4f'; g.beginPath(); g.arc(sx(v[0]),sy(v[1]),sx(0.32),0,Math.PI*2); g.fill();
+    g.fillStyle='#091f12'; g.beginPath(); g.arc(sx(v[0]),sy(v[1]),sx(0.15),0,Math.PI*2); g.fill();
+  }
+
+  // White silkscreen zone boxes & titles
+  g.strokeStyle='rgba(248,250,252,0.88)'; g.lineWidth=sx(0.16); g.setLineDash([sx(0.8),sx(0.5)]);
+  for(const z of SPEC.zones){
+    const [x1,y1,x2,y2]=z.rect;
+    g.strokeRect(sx(x1),sy(y1),sx(x2-x1),sy(y2-y1));
+    g.fillStyle='rgba(248,250,252,0.95)'; g.textAlign='left'; g.textBaseline='top';
+    g.font=`bold ${Math.round(sx(0.76))}px Segoe UI,sans-serif`;
+    g.fillText(z.title, sx(x1+0.6), sy(y1+0.35));
+  }
+  g.setLineDash([]);
+
+  // Crisp silkscreen callouts for key jumpers & terminals
+  g.fillStyle='rgba(248,250,252,0.96)'; g.textAlign='center'; g.textBaseline='middle';
+  g.font=`bold ${Math.round(sx(0.78))}px Consolas,monospace`;
+  g.fillText('RPI|OPEN|BATT', sx(57.75), sy(7.4));
+  g.fillText('JP2: OPEN=ISO', sx(57.75), sy(14.7));
+  g.fillText('+', sx(73.0), sy(9.86)); g.fillText('-', sx(73.0), sy(14.94));
+  g.fillText('5V1', sx(72.4), sy(21.1)); g.fillText('3V3', sx(72.4), sy(26.2)); g.fillText('GND', sx(72.4), sy(31.3));
+  g.font=`bold ${Math.round(sx(1.05))}px Segoe UI,sans-serif`;
+  g.fillText('RTQI RPi5 HAT V3 · 2-LAYER · 11–24V IN', sx(22.0), sy(61.9));
+
+  // Silkscreen labels for ALL 60 Test Points!
+  g.font=`bold ${Math.round(sx(0.58))}px Consolas,monospace`; g.fillStyle='#fef08a';
+  for(const c of SPEC.comps){
+    if(c.cat==='TestPoint'){
+      g.fillText(c.tp_label, sx(c.x), sy(c.y+1.25));
+    }
+  }
+  // Silkscreen ref designators on main ICs/passives
+  g.fillStyle='rgba(248,250,252,0.88)'; g.font=`bold ${Math.round(sx(0.62))}px Consolas,monospace`;
+  for(const c of SPEC.comps){
+    if(['J1','J2','F1','F2','D1','D2','Q1','U1','U2','U3','U4','U5','U6','L2','L3','C_BULK','U_ISO1','U_ISO2','JP1','JP2','J_TH','J_TS','J_TP','J_RF'].includes(c.ref)){
+      g.fillText(c.ref, sx(c.x), sy(c.y - c.h/2 - 0.65));
+    }
+  }
+  // Silkscreen FPC slot outline
+  g.strokeStyle='#e2e8f0'; g.lineWidth=sx(0.18);
+  g.strokeRect(sx(SLOT[0]),sy(SLOT[1]),sx(SLOT[2]),sy(SLOT[3]));
+  g.fillStyle='#e2e8f0'; g.font=`bold ${Math.round(sx(0.62))}px Segoe UI,sans-serif`;
+  g.fillText('CSI / PCIe FPC SLOT', sx(SLOT[0]+SLOT[2]/2), sy(SLOT[1]+SLOT[3]/2));
+  return makeTex(c);
+}
+
+// 2048px B.Cu bottom texture with clean ground split, bare FR-4 moat, tracks & truth table!
+function buildPcbBotTex(){
+  const W=2048, H=Math.round(2048*BH/BW);
+  const c=document.createElement('canvas'); c.width=W; c.height=H;
+  const g=c.getContext('2d');
+  const sx=x=>x/BW*W, sy=y=>y/BH*H;
+  g.fillStyle='#0a341b'; g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(255,255,255,0.018)'; g.lineWidth=1;
+  for(let i=0;i<W;i+=8){g.beginPath();g.moveTo(i,0);g.lineTo(i,H);g.stroke();}
+  for(let j=0;j<H;j+=8){g.beginPath();g.moveTo(0,j);g.lineTo(W,j);g.stroke();}
+  // Exposed bare FR-4 moat (mirrored horizontally on UV? Check: bottom UV uses 1 - (z+h/2)/h, x matches!)
+  for(const m of SPEC.moat){
+    const x1=sx(m[0]),y1=H-sy(m[3]),x2=sx(m[2]),y2=H-sy(m[1]);
+    g.fillStyle='#c4af66'; g.fillRect(x1,y1,x2-x1,y2-y1);
+  }
+  // Copper B.Cu traces (bright copper sheen under mask)
+  for(const tr of SPEC.traces){
+    if(tr.ly!=='B.Cu') continue;
+    g.strokeStyle = tr.net==='5V1_BUCK'||tr.net==='5V_RPI_HDR' ? '#e09a68' : '#3fb5d8';
+    g.lineWidth=sx(tr.w); g.lineCap='round'; g.lineJoin='round';
+    g.beginPath(); tr.pts.forEach((p,i)=>i?g.lineTo(sx(p[0]),H-sy(p[1])):g.moveTo(sx(p[0]),H-sy(p[1]))); g.stroke();
+  }
+  // Kapton insulation zone under right wing (over RPi5 USB/ETH!)
+  g.fillStyle='rgba(245,158,11,0.22)'; g.fillRect(sx(65),0,sx(20),H);
+  g.strokeStyle='rgba(251,191,36,0.85)'; g.lineWidth=sx(0.2); g.setLineDash([sx(1.0),sx(0.6)]);
+  g.strokeRect(sx(65),sx(0.5),sx(19.5),H-sx(1.0)); g.setLineDash([]);
+  g.save(); g.translate(sx(74.8), H/2); g.rotate(-Math.PI/2);
+  g.fillStyle='#fde68a'; g.font=`bold ${Math.round(sx(1.1))}px Segoe UI,sans-serif`; g.textAlign='center';
+  g.fillText('APPLY KAPTON FILM OVER USB / ETH', 0, 0); g.restore();
+  // Bottom silkscreen truth table (readable when viewing B.Cu directly!)
+  g.fillStyle='#f8fafc'; g.textAlign='center';
+  g.font=`bold ${Math.round(sx(1.55))}px Segoe UI,sans-serif`;
+  g.fillText('RTQI RPi5 HAT V3 · 2-LAYER (B.Cu)', sx(23), H*0.42);
+  g.font=`bold ${Math.round(sx(0.95))}px Consolas,monospace`;
+  g.fillStyle='#cbd5e1';
+  g.fillText('MODE 1 (ISO DUAL): JP1=OPEN · JP2=OPEN · BATT+USB-C', sx(23), H*0.48);
+  g.fillText('MODE 2 (BATT->RPi): JP1=RIGHT · JP2=CLOSE · NO USB-C!', sx(23), H*0.52);
+  g.fillText('MODE 3 (RPi->HAT): JP1=LEFT · JP2=CLOSE · NO BATT!', sx(23), H*0.56);
+  g.fillText('J6 2×20 RPi5 STACKING HEADER (20mm STANDOFFS)', sx(32.5), H*0.85);
+  return makeTex(c);
+}
+
+const TEX_TOP = buildPcbTopTex();
+const TEX_BOT = buildPcbBotTex();
+const LBL = {
+  U4:    makeLabelTex('#b9bec4','#1f2937',['u-blox','NEO-F10N'],'01B · L1/L5'),
+  U2:    makeLabelTex('#1b1d22','#e2e8f0',['TI','LM76005'],'5.1V 5A'),
+  U3:    makeLabelTex('#1b1d22','#e2e8f0',['TI','LM76003'],'3.3V 3.5A'),
+  U_ISO1:makeLabelTex('#1c1e24','#f1f5f9',['TI','ISO7742'],'5kVrms 2/2'),
+  U_ISO2:makeLabelTex('#1c1e24','#f1f5f9',['TI','ISO7763'],'5kVrms 3/3'),
+  U5:    makeLabelTex('#1b1d22','#e2e8f0',['ISM330','DHCX']),
+  U6:    makeLabelTex('#1b1d22','#e2e8f0',['IIS2','MDC']),
+  U1:    makeLabelTex('#1b1d22','#e2e8f0',['LM74700']),
+  Q1:    makeLabelTex('#1b1d22','#e2e8f0',['SQJA60','60V 30A']),
+  L2:    makeLabelTex('#4c5158','#f1f5f9',['6R8','SRP7050']),
+  L3:    makeLabelTex('#4c5158','#f1f5f9',['4R7','SRP7050']),
+  C_BULK:makeLabelTex('#d8dce2','#1f2937',['47','63V'],'FK',false,true),
+  D1:    makeLabelTex('#1b1d22','#f1f5f9',['5.0SMDJ','28CA'],'',true),
+  D2:    makeLabelTex('#1b1d22','#f1f5f9',['SMBJ','5.0A'],'',true),
+  D_5V:  makeLabelTex('#1b1d22','#f1f5f9',['SMBJ','5.0A'],'',true),
+  D_3V3: makeLabelTex('#1b1d22','#f1f5f9',['SMBJ','3.3A'],'',true),
+  D_OR1: makeLabelTex('#1b1d22','#f1f5f9',['B360A'],'',true),
+  D_OR2: makeLabelTex('#1b1d22','#f1f5f9',['SS34'],'',true),
+  F1:    makeLabelTex('#f1f5f9','#475569',['LF','6.3A']),
+  F2:    makeLabelTex('#f1f5f9','#475569',['LF','5A']),
+};
+
+// Shadow FBO 2048x2048
+const SH_SZ=2048;
+const shTex=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,shTex);
+gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,SH_SZ,SH_SZ,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+const shFbo=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,shFbo);
+gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,shTex,0);
+gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+
+// Build draw list
+const items=[];
+function add(mesh, tx,ty,tz, ry, sx,sy,sz, col, metal, rough, tex=null, cutPcb=0, alpha=1, emit=0){
+  items.push({mesh, model:M4.trs(tx,ty,tz,ry,sx,sy,sz), col, metal, rough, tex, cutPcb, alpha, emit});
+}
+function wx(kx){ return kx - CX; }
+function wz(ky){ return ky - CZ; }
+
+// PCB slab
+add(BOARD_M.top, 0,0,0, 0, 1,1,1, [0.06,0.28,0.14], 0.04, 0.42, TEX_TOP, 1);
+add(BOARD_M.bot, 0,0,0, 0, 1,1,1, [0.06,0.28,0.14], 0.04, 0.42, TEX_BOT, 1);
+add(BOARD_M.edge,0,0,0, 0, 1,1,1, [0.68,0.62,0.36], 0.02, 0.72);
+// Exposed golden-tan bare FR-4 moat slightly proud so it catches light crisply
+for(const m of SPEC.moat){
+  const cx=(m[0]+m[2])/2, cy=(m[1]+m[3])/2;
+  add(BOX, wx(cx), 0.004, wz(cy), 0, m[2]-m[0], 0.014, m[3]-m[1], [0.78,0.70,0.40], 0.02, 0.74);
+  add(BOX, wx(cx), -BT-0.014, wz(cy), 0, m[2]-m[0], 0.014, m[3]-m[1], [0.78,0.70,0.40], 0.02, 0.74);
+}
+// Mounting hole plated rings + barrels
+for(const [hx,hy] of HOLES){
+  add(ANNULAR, wx(hx), 0.005, wz(hy), 0, 1,0.04,1, [0.95,0.77,0.28], 0.96, 0.20);
+  add(ANNULAR, wx(hx), -BT-0.03, wz(hy), 0, 1,0.04,1, [0.95,0.77,0.28], 0.96, 0.20);
+  add(HOLE_TUBE, wx(hx), -BT, wz(hy), 0, 1,BT,1, [0.95,0.77,0.28], 0.96, 0.22);
+}
+
+// All 174 components with detailed multi-part macro geometry
+for(const c of SPEC.comps){
+  const x=wx(c.x), z=wz(c.y), ry = c.rot*Math.PI/180, dnp=c.pop.toUpperCase().includes('DNP');
+  if(c.cat==='TestPoint'){
+    add(CYL, x, 0.008, z, 0, 1.50, 0.07, 1.50, [0.95,0.78,0.26], 0.96, 0.18);
+  } else if(c.ref==='U4'){
+    add(BOX, x,0,z, 0, 12.2,0.75,16.0, [0.08,0.38,0.20], 0.05, 0.42);
+    for(let k=-5;k<=6;k++){
+      add(BOX, x-6.05,0,z+(k-0.5)*1.1, 0, 0.65,0.58,0.65, [0.95,0.78,0.28], 0.96, 0.20);
+      add(BOX, x+6.05,0,z+(k-0.5)*1.1, 0, 0.65,0.58,0.65, [0.95,0.78,0.28], 0.96, 0.20);
+    }
+    add(BOX, x,0.75,z, 0, 10.8,1.55,13.8, [0.76,0.79,0.83], 0.90, 0.28);
+    add(QUAD, x,2.31,z, 0, 10.6,1,13.6, [0.80,0.82,0.85], 0.85, 0.28, LBL.U4);
+  } else if(c.ref==='J1'||c.ref==='J2'){
+    const np=c.ref==='J1'?2:3;
+    add(BOX, x,0,z, 0, 9.8,3.2,c.h, [0.06,0.55,0.26], 0.03, 0.36);
+    add(BOX, x-1.5,3.2,z, 0, 6.8,6.8,c.h, [0.06,0.55,0.26], 0.03, 0.36);
+    add(BOX, x+2.4,7.2,z, 0, 5.0,2.8,c.h, [0.06,0.55,0.26], 0.03, 0.36);
+    for(let k=0;k<np;k++){
+      const dz=z+(k-(np-1)/2)*5.08;
+      // Dark recessed wire cavity + brass wire cage
+      add(BOX, x+3.1,2.4,dz, 0, 3.8,4.6,3.8, [0.04,0.05,0.07], 0.05, 0.90);
+      add(BOX, x+2.2,2.7,dz, 0, 2.2,0.9,3.2, [0.84,0.68,0.26], 0.92, 0.26);
+      // Slotted brushed stainless M3 screw head
+      add(CYL, x-1.5,9.9,dz, 0, 3.4,0.55,3.4, [0.85,0.87,0.90], 0.95, 0.20);
+      add(BOX, x-1.5,10.36,dz, 0, 0.45,0.20,3.1, [0.15,0.17,0.20], 0.4, 0.7);
+      // Bottom pins
+      add(CYL, x,-BT-2.8,dz, 0, 1.1,2.8,1.1, [0.95,0.77,0.28], 0.95, 0.22);
+    }
+  } else if(c.ref==='C_BULK'){
+    add(BOX, x,0,z, 0, 6.6,0.75,6.6, [0.11,0.12,0.14], 0.03, 0.56);
+    add(BOX, x-2.6,0,z, 0, 1.9,0.25,1.2, [0.84,0.86,0.89], 0.94, 0.22);
+    add(BOX, x+2.6,0,z, 0, 1.9,0.25,1.2, [0.84,0.86,0.89], 0.94, 0.22);
+    add(CYL, x,0.75,z, 0, 6.24,6.95,6.24, [0.86,0.88,0.91], 0.94, 0.22);
+    add(CYL, x,7.71,z, 0, 6.08,0.04,6.08, [0.88,0.90,0.92], 0.88, 0.26, LBL.C_BULK);
+  } else if(c.ref==='U_ISO1'||c.ref==='U_ISO2'){
+    add(BOX, x,0.14,z, 0, 7.5,2.25,10.3, [0.10,0.10,0.12], 0.05, 0.46);
+    add(QUAD, x,2.40,z, 0, 7.2,1,9.9, [0.11,0.11,0.13], 0.05, 0.46, LBL[c.ref]);
+    for(let k=0;k<8;k++){
+      const px=x-4.445+k*1.27;
+      add(BOX, px,0,z-4.65, 0, 0.46,0.26,2.1, [0.85,0.87,0.90], 0.95, 0.20);
+      add(BOX, px,0,z+4.65, 0, 0.46,0.26,2.1, [0.85,0.87,0.90], 0.95, 0.20);
+    }
+  } else if(c.ref==='U2'||c.ref==='U3'){
+    add(BOX, x,0.05,z, 0, 6.0,0.96,4.0, [0.10,0.10,0.12], 0.05, 0.46);
+    add(QUAD, x,1.02,z, 0, 5.7,1,3.7, [0.11,0.11,0.13], 0.05, 0.46, LBL[c.ref]);
+    for(let k=0;k<10;k++){
+      const px=x-2.25+k*0.5;
+      add(BOX, px,0,z-2.05, 0, 0.24,0.18,0.45, [0.85,0.87,0.90], 0.94, 0.22);
+      add(BOX, px,0,z+2.05, 0, 0.24,0.18,0.45, [0.85,0.87,0.90], 0.94, 0.22);
+    }
+  } else if(c.ref==='L2'||c.ref==='L3'){
+    add(BOX, x,0,z, 0, 7.1,4.7,6.4, [0.30,0.32,0.36], 0.22, 0.58);
+    add(QUAD, x,4.72,z, 0, 6.6,1,5.9, [0.30,0.32,0.36], 0.20, 0.58, LBL[c.ref]);
+    add(BOX, x-3.45,0,z, 0, 0.62,2.0,3.0, [0.84,0.86,0.89], 0.94, 0.22);
+    add(BOX, x+3.45,0,z, 0, 0.62,2.0,3.0, [0.84,0.86,0.89], 0.94, 0.22);
+  } else if(c.ref==='J6'){
+    add(BOX, x,-BT-12.0,z, 0, 50.8,12.0,5.08, [0.11,0.12,0.14], 0.03, 0.56);
+    for(let col=0;col<20;col++){
+      const px=x-24.13+col*2.54;
+      for(const dz of [-1.27,1.27]){
+        add(BOX, px,-BT-12.02,z+dz, 0, 0.86,0.14,0.86, [0.95,0.78,0.28], 0.96, 0.20);
+        add(BOX, px,0,z+dz, 0, 0.64,1.9,0.64, [0.95,0.78,0.28], 0.96, 0.20);
+        add(CYL, px,0,z+dz, 0, 1.35,0.42,1.35, [0.86,0.88,0.90], 0.94, 0.22);
+      }
+    }
+  } else if(['JP1','JP2','JP_G','JP_I','J_TH','J_TS','J_TP'].includes(c.ref)){
+    const hw=Math.abs(c.rot)>45?c.h:c.w, hh=Math.abs(c.rot)>45?c.w:c.h;
+    const pcol = c.ref==='JP1'||c.ref==='J_TH' ? [0.10,0.36,0.80] : (c.ref==='JP2'||c.ref==='J_TP' ? [0.86,0.45,0.09] : (c.ref==='J_TS'?[0.09,0.50,0.24]:[0.12,0.13,0.15]));
+    add(BOX, x,0,z, 0, hw,2.54,hh, pcol, 0.04, 0.46);
+    for(const p of c.pads){
+      const cs=Math.cos(ry), sn=Math.sin(ry);
+      const px=x + p[1]*cs + p[2]*sn, pz=z - p[1]*sn + p[2]*cs;
+      add(BOX, px,2.54,pz, 0, 0.64,5.8,0.64, [0.95,0.78,0.28], 0.96, 0.20);
+    }
+  } else if(c.ref==='J_RF'){
+    add(BOX, x,0,z, 0, 2.6,0.45,2.6, [0.92,0.91,0.88], 0.04, 0.40);
+    add(UFL_RING, x,0.45,z, 0, 1,0.82,1, [0.95,0.78,0.28], 0.96, 0.20);
+    add(CYL, x,0.45,z, 0, 0.48,0.80,0.48, [0.95,0.78,0.28], 0.96, 0.20);
+  } else if(c.ref==='F1'||c.ref==='F2'){
+    add(BOX, x,0,z, 0, 4.3,2.6,2.65, [0.92,0.91,0.88], 0.04, 0.38);
+    add(QUAD, x,2.62,z, 0, 4.1,1,2.5, [0.92,0.91,0.88], 0.04, 0.38, LBL[c.ref]);
+    add(BOX, x-2.55,0,z, 0, 1.15,2.66,2.72, [0.85,0.87,0.90], 0.95, 0.20);
+    add(BOX, x+2.55,0,z, 0, 1.15,2.66,2.72, [0.85,0.87,0.90], 0.95, 0.20);
+  } else if(c.ref==='D1'){
+    add(BOX, x,0.12,z, 0, 6.8,2.2,5.8, [0.10,0.10,0.12], 0.05, 0.46);
+    add(QUAD, x,2.33,z, 0, 6.6,1,5.6, [0.10,0.10,0.12], 0.05, 0.46, LBL.D1);
+    add(BOX, x-3.6,0,z, 0, 1.0,0.9,3.0, [0.85,0.87,0.90], 0.95, 0.20);
+    add(BOX, x+3.6,0,z, 0, 1.0,0.9,3.0, [0.85,0.87,0.90], 0.95, 0.20);
+  } else if(['D2','D_5V','D_3V3','D_OR1','D_OR2'].includes(c.ref)){
+    add(BOX, x,0.08,z, ry, c.w*0.82,c.z_h,c.h*0.94, [0.10,0.10,0.12], 0.05, 0.46);
+    if(LBL[c.ref]) add(QUAD, x,c.z_h+0.09,z, ry, c.w*0.78,1,c.h*0.90, [0.10,0.10,0.12], 0.05, 0.46, LBL[c.ref]);
+    const off=c.w*0.46, cs=Math.cos(ry), sn=Math.sin(ry);
+    for(const sg of [-1,1]) add(BOX, x+sg*off*cs,0,z-sg*off*sn, ry, 0.72,0.52,c.h*0.58, [0.85,0.87,0.90], 0.95, 0.20);
+  } else if(c.ref==='Q1'){
+    add(BOX, x,0.05,z, 0, 5.0,0.95,5.0, [0.10,0.10,0.12], 0.05, 0.46);
+    add(QUAD, x,1.02,z, 0, 4.7,1,4.7, [0.10,0.10,0.12], 0.05, 0.46, LBL.Q1);
+    add(BOX, x,0,z-2.55, 0, 3.8,0.25,0.55, [0.85,0.87,0.90], 0.95, 0.20);
+    for(const dx of [-1.9,-0.64,0.64,1.9]) add(BOX, x+dx,0,z+2.55, 0, 0.45,0.22,0.55, [0.85,0.87,0.90], 0.95, 0.20);
+  } else if(['U1','U_SWG','U_SWI'].includes(c.ref)){
+    add(BOX, x,0.1,z, 0, 2.9,1.05,1.6, [0.10,0.10,0.12], 0.05, 0.46);
+    if(LBL[c.ref]) add(QUAD, x,1.16,z, 0, 2.7,1,1.4, [0.10,0.10,0.12], 0.05, 0.46, LBL[c.ref]);
+    for(const dx of [-0.95,0,0.95]){
+      add(BOX, x+dx,0,z-1.05, 0, 0.38,0.20,0.65, [0.85,0.87,0.90], 0.95, 0.20);
+      add(BOX, x+dx,0,z+1.05, 0, 0.38,0.20,0.65, [0.85,0.87,0.90], 0.95, 0.20);
+    }
+  } else if(c.ref==='U5'||c.ref==='U6'){
+    add(BOX, x,0.04,z, 0, c.w,c.z_h,c.h, [0.11,0.11,0.13], 0.06, 0.44);
+    add(QUAD, x,c.z_h+0.05,z, 0, c.w*0.92,1,c.h*0.92, [0.11,0.11,0.13], 0.06, 0.44, LBL[c.ref]);
+  } else if(c.cat==='LED'){
+    const lc=c.mat==='led_orange'?[0.99,0.52,0.08]:(c.mat==='led_blue'?[0.16,0.62,0.99]:[0.14,0.90,0.34]);
+    add(BOX, x-0.62,0,z, ry, 0.36,0.24,0.80, [0.85,0.87,0.90], 0.94, 0.22);
+    add(BOX, x+0.62,0,z, ry, 0.36,0.24,0.80, [0.85,0.87,0.90], 0.94, 0.22);
+    add(BOX, x,0.12,z, ry, 0.96,0.48,0.78, lc, 0.08, 0.14, null, 0, 1, 0.25);
+  } else if(dnp){
+    add(BOX, x,0,z, ry, c.w,0.16,c.h, [0.55,0.57,0.60], 0.05, 0.80, null, 0, 0.35);
+  } else if(c.ref.startsWith('C_')||c.ref.startsWith('C3')){
+    add(BOX, x,0,z, ry, c.w*0.70,c.z_h,c.h, [0.72,0.49,0.26], 0.06, 0.34);
+    const off=c.w*0.42, cs=Math.cos(ry), sn=Math.sin(ry);
+    for(const sg of [-1,1]) add(BOX, x+sg*off*cs,0,z-sg*off*sn, ry, c.w*0.20,c.z_h*1.02,c.h*1.03, [0.85,0.87,0.90], 0.94, 0.22);
+  } else if(c.ref.startsWith('R_')||c.ref==='L1'||c.ref==='D_RF'||c.ref==='FB_IN'){
+    const bc=c.ref==='L1'?[0.72,0.49,0.26]:(c.ref==='FB_IN'?[0.30,0.32,0.35]:[0.14,0.15,0.18]);
+    add(BOX, x,0,z, ry, c.w*0.70,c.z_h,c.h, bc, 0.06, 0.44);
+    const off=c.w*0.42, cs=Math.cos(ry), sn=Math.sin(ry);
+    for(const sg of [-1,1]) add(BOX, x+sg*off*cs,0,z-sg*off*sn, ry, c.w*0.20,c.z_h*1.02,c.h*1.03, [0.85,0.87,0.90], 0.94, 0.22);
+  } else {
+    add(BOX, x,0.04,z, ry, c.w,c.z_h,c.h, [0.12,0.12,0.14], 0.06, 0.48);
+  }
+}
+
+// Optional 3D Raspberry Pi 5 + Active Cooler + USB/ETH + 20mm Brass Hex Standoffs Stack!
+const stackItems=[];
+function sAdd(mesh, tx,ty,tz, ry, sx,sy,sz, col, metal, rough, alpha=1){
+  stackItems.push({mesh, model:M4.trs(tx,ty,tz,ry,sx,sy,sz), col, metal, rough, tex:null, cutPcb:0, alpha, emit:0});
+}
+const Z_RPI = -BT - 20.0;
+// RPi5 PCB (85 x 56 mm, aligned to top-left x=0, z=0..56!)
+sAdd(RPI_M.top, 0,Z_RPI,-4.0, 0, 1,1,1, [0.09,0.44,0.22], 0.05, 0.40);
+sAdd(RPI_M.bot, 0,Z_RPI,-4.0, 0, 1,1,1, [0.09,0.44,0.22], 0.05, 0.40);
+sAdd(RPI_M.edge,0,Z_RPI,-4.0, 0, 1,1,1, [0.68,0.62,0.36], 0.02, 0.72);
+// RPi5 Active Cooler finned aluminum heatsink (13mm tall)
+sAdd(BOX, -7.0, Z_RPI, -4.0, 0, 39.0, 11.2, 34.0, [0.64,0.67,0.72], 0.88, 0.30);
+for(let k=-6;k<=6;k++) sAdd(BOX, -7.0+k*2.9, Z_RPI+11.2, -4.0, 0, 1.3, 1.8, 33.5, [0.76,0.79,0.84], 0.92, 0.24);
+// RPi5 USB2 / USB3 / Gigabit Ethernet tall stainless jacks (15.6 mm)
+sAdd(BOX, 32.5, Z_RPI, -18.5, 0, 16.0, 15.6, 13.8, [0.74,0.77,0.82], 0.92, 0.26); // USB2
+sAdd(BOX, 32.5, Z_RPI,  -2.0, 0, 16.0, 15.6, 13.8, [0.74,0.77,0.82], 0.92, 0.26); // USB3
+sAdd(BOX, 33.0, Z_RPI,  13.5, 0, 21.0, 13.8, 16.0, [0.78,0.80,0.85], 0.92, 0.24); // Ethernet
+sAdd(BOX, 40.6, Z_RPI+5.0, -2.0, 0, 0.6, 6.2, 11.0, [0.10,0.42,0.88], 0.05, 0.42); // USB3 blue tongue!
+// 4x 20mm M2.5 Brass Hex Standoffs
+for(const [hx,hy] of HOLES) sAdd(HEX, wx(hx), Z_RPI, wz(hy), 0.3, 4.8, 20.0, 4.8, [0.85,0.68,0.24], 0.94, 0.24);
+// Amber Kapton film indicator under right wing
+sAdd(BOX, wx(75.0), -BT-0.25, wz(32.0), 0, 20.0, 0.14, 62.0, [0.95,0.60,0.08], 0.12, 0.28, 0.72);
+
+// Camera / Orbit state
+let yaw=-0.52, pitch=0.72, dist=136, tgt=[0,0.8,0], fov=0.62;
+function setPreset(p){
+  showStack = (p==='side');
+  if(p==='iso')     { yaw=-0.48; pitch=0.72; dist=148; tgt=[0,1.0,1]; }
+  if(p==='top')     { yaw=0.00;  pitch=0.015;dist=132; tgt=[0,0,0]; }
+  if(p==='bottom')  { yaw=0.00;  pitch=3.125;dist=132; tgt=[0,-BT,0]; }
+  if(p==='side')    { yaw=0.14;  pitch=1.40; dist=145; tgt=[4,-8.5,0]; }
+  if(p==='power')   { yaw=0.52;  pitch=0.78; dist=68;  tgt=[26,2.5,-8]; }
+  if(p==='iso_bar') { yaw=-0.38; pitch=0.65; dist=66;  tgt=[-2,1.2,-12]; }
+  if(p==='gnss')    { yaw=-0.62; pitch=0.72; dist=62;  tgt=[-24,1.5,3]; }
+  syncBtns(); render();
+}
+function toggleTheme(){ darkBg=!darkBg; document.body.classList.toggle('dark',darkBg); syncBtns(); render(); }
+function toggleStack(){ showStack=!showStack; syncBtns(); render(); }
+function syncBtns(){
+  document.getElementById('btn-theme').classList.toggle('active',darkBg);
+  document.getElementById('btn-stack').classList.toggle('active',showStack);
+}
+
+function project(pt, MVP){
+  const [x,y,z]=pt;
+  const cx=MVP[0]*x+MVP[4]*y+MVP[8]*z+MVP[12], cy=MVP[1]*x+MVP[5]*y+MVP[9]*z+MVP[13], cw=MVP[3]*x+MVP[7]*y+MVP[11]*z+MVP[15];
+  return [(cx/cw*0.5+0.5)*canvas.clientWidth, (0.5-cy/cw*0.5)*canvas.clientHeight];
+}
+
+function render(){
+  const dpr = window.devicePixelRatio||1;
+  const cw = Math.max(1,canvas.clientWidth), ch = Math.max(1,canvas.clientHeight);
+  if(canvas.width!==Math.round(cw*dpr)||canvas.height!==Math.round(ch*dpr)){
+    canvas.width=Math.round(cw*dpr); canvas.height=Math.round(ch*dpr);
+  }
+  const ex = tgt[0]+dist*Math.sin(pitch)*Math.sin(yaw);
+  const ey = tgt[1]+dist*Math.cos(pitch);
+  const ez = tgt[2]+dist*Math.sin(pitch)*Math.cos(yaw);
+  const up = Math.abs(Math.cos(pitch))>0.995 ? (pitch>1.5?[0,0,1]:[0,0,-1]) : [0,1,0];
+  const botMode = pitch > Math.PI*0.65;
+
+  const lightPos=[55,105,40];
+  const lightVP = M4.mul(M4.ortho(-68,68,-68,68,20,240), M4.lookAt(lightPos,[0,0,0],[0,1,0]));
+  const drawList = showStack ? items.concat(stackItems) : items;
+
+  // Pass 1: Shadow map
+  gl.bindFramebuffer(gl.FRAMEBUFFER, shFbo);
+  gl.viewport(0,0,SH_SZ,SH_SZ); gl.clear(gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.useProgram(sProg);
+  gl.uniformMatrix4fv(gl.getUniformLocation(sProg,'uLightVP'),false,lightVP);
+  for(const it of drawList){
+    gl.uniformMatrix4fv(gl.getUniformLocation(sProg,'uModel'),false,it.model);
+    gl.bindVertexArray(it.mesh.vao);
+    gl.drawElements(gl.TRIANGLES,it.mesh.count,gl.UNSIGNED_INT,0);
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+  // Pass 2: Main studio PBR
+  gl.viewport(0,0,canvas.width,canvas.height);
+  const bg = darkBg ? [0.07,0.09,0.13] : [0.955,0.963,0.975];
+  gl.clearColor(bg[0],bg[1],bg[2],1.0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  gl.useProgram(prog);
+  const VP = M4.mul(M4.persp(fov, canvas.width/canvas.height, 0.5, 600), M4.lookAt([ex,ey,ez], tgt, up));
+  gl.uniform3f(gl.getUniformLocation(prog,'uCamPos'), ex,ey,ez);
+  gl.uniformMatrix4fv(gl.getUniformLocation(prog,'uLightVP'),false,lightVP);
+  gl.uniform1f(gl.getUniformLocation(prog,'uBotLight'), botMode?1.0:0.0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, shTex);
+  gl.uniform1i(gl.getUniformLocation(prog,'uShadowMap'), 1);
+
+  // Studio soft drop-shadow floor plane
+  if(!botMode){
+    const fy = showStack ? Z_RPI-0.06 : -BT-0.12;
+    gl.uniformMatrix4fv(gl.getUniformLocation(prog,'uModel'),false,M4.trs(0,fy,0,0,340,1,340));
+    gl.uniformMatrix4fv(gl.getUniformLocation(prog,'uMVP'),false,M4.mul(VP,M4.trs(0,fy,0,0,340,1,340)));
+    gl.uniformMatrix3fv(gl.getUniformLocation(prog,'uNrmMat'),false,new Float32Array([1,0,0,0,1,0,0,0,1]));
+    gl.uniform1f(gl.getUniformLocation(prog,'uShadowOnly'),1.0);
+    gl.uniform1f(gl.getUniformLocation(prog,'uCutPcb'),0.0);
+    gl.bindVertexArray(QUAD.vao); gl.drawElements(gl.TRIANGLES,QUAD.count,gl.UNSIGNED_INT,0);
+    gl.uniform1f(gl.getUniformLocation(prog,'uShadowOnly'),0.0);
+  }
+
+  for(const it of drawList){
+    const m = it.model;
+    gl.uniformMatrix4fv(gl.getUniformLocation(prog,'uModel'),false,m);
+    gl.uniformMatrix4fv(gl.getUniformLocation(prog,'uMVP'),false,M4.mul(VP,m));
+    gl.uniformMatrix3fv(gl.getUniformLocation(prog,'uNrmMat'),false,new Float32Array([m[0],m[1],m[2],m[4],m[5],m[6],m[8],m[9],m[10]]));
+    gl.uniform3fv(gl.getUniformLocation(prog,'uBaseCol'),it.col);
+    gl.uniform1f(gl.getUniformLocation(prog,'uMetal'),it.metal);
+    gl.uniform1f(gl.getUniformLocation(prog,'uRough'),it.rough);
+    gl.uniform1f(gl.getUniformLocation(prog,'uAlpha'),it.alpha);
+    gl.uniform1f(gl.getUniformLocation(prog,'uEmit'),it.emit);
+    gl.uniform1f(gl.getUniformLocation(prog,'uCutPcb'),it.cutPcb);
+    if(it.tex){
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,it.tex);
+      gl.uniform1i(gl.getUniformLocation(prog,'uTex'),0);
+      gl.uniform1f(gl.getUniformLocation(prog,'uUseTex'),1.0);
+    } else gl.uniform1f(gl.getUniformLocation(prog,'uUseTex'),0.0);
+    gl.bindVertexArray(it.mesh.vao); gl.drawElements(gl.TRIANGLES,it.mesh.count,gl.UNSIGNED_INT,0);
+  }
+
+  // Crisp HTML leader labels in Side Stack view
+  const sl=document.getElementById('stack-labels');
+  if(showStack){
+    sl.style.display='block';
+    const defs=[
+      ['J1 / J2 Green Terminals (10.0 mm)', [36, 13.5, -14], ''],
+      ['C_BULK 63V (7.7 mm)', [21.5, 11.2, -3], ''],
+      ['L2 6.8µH (4.8 mm)', [10.0, 8.2, 13], ''],
+      ['NEO-F10N GNSS', [-25.0, 5.5, 3], ''],
+      ['+7.0 mm Air (Active Cooler)', [-7.0, -5.0, 2], 'accent'],
+      ['RPi5 Active Cooler (13 mm)', [-7.0, -14.0, 14], ''],
+      ['+4.4 mm Air (USB / ETH)', [45.0, -3.5, 0], 'accent'],
+      ['20 mm M2.5 Brass Standoffs', [18.0, -17.5, -28.5], ''],
+      ['Raspberry Pi 5 PCB (85×56 mm)', [-12.0, Z_RPI-2.8, 22], ''],
+      ['Kapton Film Under Right Wing', [36.0, -2.5, 29], 'accent'],
+    ];
+    sl.innerHTML = defs.map(([txt,pt,cls])=>{
+      const [sx,sy]=project(pt,VP);
+      return `<div class="slabel ${cls}" style="left:${sx}px;top:${sy}px">${txt}</div>`;
+    }).join('');
+  } else sl.style.display='none';
+}
+
+let drag=false, lx=0, ly=0;
+canvas.onmousedown=e=>{drag=true;lx=e.clientX;ly=e.clientY;};
+window.onmouseup=()=>{drag=false;};
+window.onmousemove=e=>{if(!drag)return;yaw-=(e.clientX-lx)*0.007;pitch=Math.max(0.015,Math.min(3.125,pitch-(e.clientY-ly)*0.007));lx=e.clientX;ly=e.clientY;render();};
+canvas.onwheel=e=>{dist=Math.max(26,Math.min(320,dist+e.deltaY*0.10));render();};
+window.onresize=render;
+if(params.get('view')) setPreset(params.get('view')); else { syncBtns(); render(); }
+window.__RTQI_READY = true;
+</script>
+<script src="../../assets/js/nav-tree.js"></script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+(footprint "DIOD-SOD123-2_V"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "SOD123, 2-Leads, Body 2.7x1.55mm, Height 1.45mm")
+	(property "Reference" "REF**"
+		(at 0 -1.6 0)
+		(layer "F.SilkS")
+		(uuid "f6f18e5c-b242-4823-8c1b-88e5a55e3cf9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "DIOD-SOD123-2_V"
+		(at 0 1.6 0)
+		(layer "F.Fab")
+		(uuid "cbdcf4f0-9d72-42d6-bde1-27e9ea01cb75")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "14c97ef8-b94e-4b64-b2a2-4564360021c8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a04141be-7659-4858-9c73-b3314a56202f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.635 -0.775)
+		(end 0.635 -0.775)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "96e74f6c-a8cf-4d3f-8e40-ba49b0344bc7")
+	)
+	(fp_line
+		(start -0.635 0.775)
+		(end 0.635 0.775)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c56793ab-62f8-49e1-8378-e1a72fe23e15")
+	)
+	(fp_line
+		(start 0.635 0.775)
+		(end 0.635 -0.775)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "bbf72ca9-4a55-46db-94cc-44c848293078")
+	)
+	(fp_rect
+		(start 0.127 0.825)
+		(end 0.635 -0.762)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "c4a4806f-7d70-460e-8f02-a9a4dc1992bf")
+	)
+	(fp_line
+		(start -2.125 -0.875)
+		(end 2.125 -0.875)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "0f60f3c7-627e-421c-b905-b61e70768398")
+	)
+	(fp_line
+		(start -2.125 0.875)
+		(end -2.125 -0.875)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "588151d2-30f9-4ad3-8bbf-c91673f38c80")
+	)
+	(fp_line
+		(start -2.125 0.875)
+		(end 2.125 0.875)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f550560f-48e7-4f81-a30c-34aae5b32206")
+	)
+	(fp_line
+		(start -0.5 0)
+		(end 0.5 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "82fdcfdf-dfe8-4710-8fd6-e08d82180e6b")
+	)
+	(fp_line
+		(start 0 0.5)
+		(end 0 -0.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ca65e4d5-7f64-40ca-985f-ef257c61416d")
+	)
+	(fp_line
+		(start 2.125 0.875)
+		(end 2.125 -0.875)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "08060816-33e7-4010-af58-1bcb6e41cf6f")
+	)
+	(fp_line
+		(start -1.35 -0.775)
+		(end 1.35 -0.775)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "User.13")
+		(uuid "718306b1-dcf0-4659-9dd5-d6bf884bc895")
+	)
+	(fp_line
+		(start -1.35 0.775)
+		(end -1.35 -0.775)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "User.13")
+		(uuid "f6e17d1f-52c0-40be-85e5-d1fe16505911")
+	)
+	(fp_line
+		(start -1.35 0.775)
+		(end 1.35 0.775)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "User.13")
+		(uuid "f8211b2e-a561-4c9a-b54b-8ad7243227d0")
+	)
+	(fp_line
+		(start 1.35 0.775)
+		(end 1.35 -0.775)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "User.13")
+		(uuid "a44ee273-f51c-419b-9f24-0c800ac7b977")
+	)
+	(pad "1" smd rect
+		(at -1.575 0)
+		(size 0.9 0.95)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f831a5ab-7d58-44b1-9803-07624ff02458")
+	)
+	(pad "2" smd rect
+		(at 1.575 0 180)
+		(size 0.9 0.95)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f19a00b1-62b5-4803-b0fc-a02b2c86d370")
+	)
+	(embedded_fonts no)
+	(embedded_files
+		(file
+			(name "DIOD-SOD123-2_V-Altium-library-extrusions.step")
+			(type model)
+			(data
+				|KLUv/WCuP/VjABqH0BUt4GqqFhtkSXS7i7h7fmIKwtfqRljsBHAzItZsTkR2d2+u2GoxnwFhhhk4
+				QwgBuQElAQIBD3NMjieASRJJlUndjBdP5uKpUyaTyCVagEQtcZgouDgUHM9ZwQ757LeRSMQQWSaR
+				h+oFEpkoSBKoIRMM7RFVJMg1HkdNEmlCuUggyRJNFehxvBvkLg3RA4pQLrdIBVjiLZ5G2uIxo0QV
+				BRdI9JBACyBlEhmJAyooMAu085wbvGA8zuNApMjE4jB2GyoTBe3Fow4jc/E4DmN6OECwbPHggjFJ
+				IktUoUSVS0SBGCznOIh4kMhgGDxEKNA0FBMHNJgKDEQTQTHxwJgKiCbJ5PHGF09V/XEyCEg4iIC4
+				RDAgUTGhwETFA4zTNAiPA0GBgchgKhw0DTCZCYkKTIYioiIj4UgSSSEyeUymSYVykUykCXpIEQoF
+				agZobIGQAJogCEKCR2SBSCKEBI2GE4E1aG+aaqyBoJEsSAukadIwmRwgh8GAGiKGhyXTwEQmgYyD
+				8zjt2IZiwoGDiIcJigUaSjQ1CIyn4VBMMKh4ADmMx9ESwEyA+7SWcEvQV8QCGAaWqAGSNBxLcOdp
+				OA0iICYamggCPSzQo8lELDBxGAzJRJooUuVhiSCXKCIpICSoRBAoYkBIYE+4urKEiUUKaqmpqKfX
+				qzVKTUv7tNMyMzMzLTMtKxtxkXFRcbNSEe3yNo9oU2GjGqL1XRXf6eXl3eHd/fR+dlZnfX5dn7/f
+				6+30ebT7/bf/9jq+3m3Ga2tpaml5NjS7yfFc8s3MzMzKlreszMrKyo73sqyybu5dRUyHpWZjc2Nf
+				X7+tu7uambsXz5t5WVk5eTkZGZmZmXt5l3d1c3d3d3d3a7s5YXlVtVY1NRX1VNVuWmqrpZ0JnJzb
+				i5qamZiXl0/WVsftlpWYlY2Mi8qrmIiNeE3DeZzoAVEsDeRO04AqEAWhafwhVaaoYRItNIwbGhZ2
+				9fHxItDq5aEm3p0Einx/FLunrjKZHs3NEimyZrlQHE/jcCsOFkVFh2V+dx3VeA5LuCsgWnDFf7Gg
+				4hDV2PbmZmbDL7+s6xYP87KycjImIx+fz8bFxsW9x728vLu6ubm4t7i3X92vrW1t91lXVXdrVVNT
+				VQ0V9fRqqvrO0k7OK+fmJqLmM495zF/+efm0zLSsrGw8Iyoej8cnHo8/PDwiHm94wxe+73zn+951
+				9Z73vucd73i/++92t3vd+/ff//31////8P//O/3/219//W3vQ2O2r31S+2nhmj3taUe7MdrPfrvZ
+				zV72Lmu+8da3rvWsI9av/nvdsm71qndzd1tva2drffF0Z2N38vX127q6upm5mXnZelk52ZCPk5GP
+				z2djZWPuZd413V3d3N5cXNzb726tbW1r8W0rr66qsmpSguPgwcSDjETFRGFBIk0MCw5QBWLaMEdZ
+				JpTHSjvRtBVVbx2lYKFy6U6HSYR5F4oq0EVBFSJlOhimiQIHZHEoZTTcUUw0YDREkxQxYMprPC8R
+				6CFJIIZH1GAJwOMYUJksPKBIVKl0GgcPDshMPEQ8aIBh4PLAA4biwcMD5hLxIAGhWAmRRMAlgqKG
+				jiYLSyAJAlUcDwBRZEECXdYROR6HFIlIDQ7J0jQCgDQNBsO0IIkiDUPRaSAymKZhUCHRQAM553Fs
+				0VQ4MPFo8CrCJDWNRkMiC3QxAJoqDgomkYXDQ7zDu6bhIR4eDQsL+7aP76a9m/Tu2vLuZni3p5d3
+				d3d397vb7+zq+n3+/vinv7rTX/7yh7//95/96mf1a7t727Ed262d2qld2qFdot3Z4dfu7G5nZ2dn
+				15ywdVundal1WMd1WHd1V/c6q6u6quvm7ubetrptbe3sd/f7+m39bOvqg9SoQvGolEZERFKQpEY6
+				kjOIwlDOSUfdNlJ5osIwDkIQQogYZIgxhsiIiIyIzEjSVAejQKvL3Tr3D2ETt89As79jswGhv0bG
+				+wfWQOXDbKD4aO4kki04rvVNZzlSFiOS6NdmFVoWWAh6vcUxG2OownBzg8NPHUq10ALwRKWvq10Q
+				Scwo8gn4Lb6WY0ffEo6CNwZjS7sqrJSuQIVxZBYf8VgkleHd14E4NwrUscCpuvadt0u/HAOkw40Y
+				ry6BXc/G/sX84Wy+2mcC64YbIIkbRu1beGV7IUtiX6Mv2CbKFeMwbUcVmSEvxsJyVJO9fGcGuZPO
+				9EjvzYJP8zHozUQiMi5EZSZJAZfFoTbh25ZcxFMuIVPOk4AvPuZaRscWYECsspk9iHzUGw4Bimr7
+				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
+				Ig0gNLwlioCgBYlATCe8FQ==|
+			)
+			(checksum "0a3b2c24c2316ffb98dfa2c1dbb8eb4b6373678c353f0337460b09756b6b6f04")
+		)
+	)
+	(model "kicad-embed://DIOD-SOD123-2_V-Altium-library-extrusions.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

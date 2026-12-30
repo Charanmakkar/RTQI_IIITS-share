@@ -1,0 +1,39 @@
+flowchart TB
+    subgraph OPT_A["Option A: Recommended Multi-Vehicle Central Server Deployment"]
+        subgraph VEH["Vehicle Edge Node(s) (1..N)"]
+            JN["NVIDIA Jetson Nano 4GB B01\n(JetPack 4.6.x / Python 3.6.9)"]
+            HAT["RTQI HAT Rev2_Prod\n(GNSS U1, IMU U2, Mag U3, RTC U4)\n+ Road Camera [UNVERIFIED]"]
+            SVC_E["systemd: rtqi-edge.service\n(Native Python + TensorRT/ONNX)"]
+            SQL_E[("SQLite WAL Outbox\n& Local Cache (/var/lib/rtqi-edge)")]
+            HAT <--> JN
+            JN --> SVC_E --> SQL_E
+        end
+
+        subgraph NET["Network Link (Unreliable Field Connectivity)"]
+            LINK["Wi-Fi / 4G LTE / Yard LAN\nHTTPS (TLS 1.2/1.3)\nX-Device-ID & X-Device-Key"]
+        end
+
+        subgraph SRV["Central Local Server (Dedicated Mini-PC / Ubuntu LTS)"]
+            NGINX["Nginx Reverse Proxy\nPorts 80 -> 443 TLS\nUpload Size & Rate Guard"]
+            UVICORN["systemd: rtqi-server.service\nFastAPI + Uvicorn\nServes /api/v1/* & Static dashboard/"]
+            PG[("PostgreSQL 15+\n11 Tables (Alembic)")]
+            EFS[("Evidence Storage Root\n/opt/rtqi/server/data/evidence")]
+            BKP["Encrypted Backup Cron\nbackup_db.sh (OpenSSL AES-256)"]
+            NGINX --> UVICORN
+            UVICORN --> PG
+            UVICORN --> EFS
+            PG --> BKP
+            EFS --> BKP
+        end
+
+        subgraph CLIENTS["Municipal & Admin Browsers (LAN / VPN)"]
+            BRW["Web Browser\nLeaflet GIS Map + Chart.js\nJWT Bearer Session"]
+        end
+
+        SVC_E <-->|"Store-and-Forward\nIdempotent Sync"| LINK <--> NGINX
+        BRW <-->|"HTTPS + Bearer JWT"| NGINX
+    end
+
+    subgraph OPT_B["Option B: Single-Node Co-Hosted Jetson Comparison (Bench / Demo Only)"]
+        JB["Single Jetson Nano 4GB B01\nCo-hosts rtqi-edge + Uvicorn +\nNginx + SQLite/PG in 4GB RAM\n[Memory Headroom UNVERIFIED]\nNot Recommended for Fleet Scale"]
+    end

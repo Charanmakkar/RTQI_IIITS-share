@@ -1,0 +1,69 @@
+/dts-v1/;
+/plugin/;
+
+/*
+ * RTQI RPi5 HAT+ Device Tree Overlay (Rev2)
+ * Hardware: RTQI_RPi5_HAT Rev2 (STRICT 2-Layer PCB, 65x56 mm, HAT+ ID EEPROM U12 @ 0x50)
+ *
+ * IMPORTANT Raspberry Pi 5 (BCM2712 / RP1 / Bookworm) notes:
+ *   - Header pins 8/10 (GPIO14/GPIO15) are RP1 `uart0` (/dev/ttyAMA0).
+ *     In /boot/firmware/config.txt use `dtparam=uart0=on` (NOT just enable_uart=1,
+ *     which only enables the 3-pin debug UART /dev/ttyAMA10!).
+ *   - When powering RPi5 from the HAT via J5 (5V_RPI_HDR), add
+ *     `usb_max_current_enable=1` to /boot/firmware/config.txt to unlock full 1.6 A USB.
+ *   - Kernel driver `maxim,ds3231` binds I2C1 0x68 and exposes /dev/rtc1 (do NOT
+ *     open 0x68 directly with raw smbus2 while the kernel driver owns it!).
+ *
+ * Compile on Raspberry Pi 5:
+ *   dtc -@ -I dts -O dtb -o rtqi-rpi5-hat.dtbo rtqi-rpi5-hat.dts
+ *   sudo cp rtqi-rpi5-hat.dtbo /boot/firmware/overlays/
+ */
+
+/ {
+    compatible = "brcm,bcm2712";
+
+    /* Fragment 0: Enable I2C1 (RPi5 onboard 1.8k pull-ups; HAT R9/R10 are DNP) -> DS3231 @ 0x68 */
+    fragment@0 {
+        target = <&i2c1>;
+        __overlay__ {
+            status = "okay";
+            #address-cells = <1>;
+            #size-cells = <0>;
+
+            ds3231: ds3231@68 {
+                compatible = "maxim,ds3231";
+                reg = <0x68>;
+                status = "okay";
+            };
+        };
+    };
+
+    /* Fragment 1: Enable SPI0 (/dev/spidev0.0) for ISM330DHCX (+ IIS2MDC via sensor hub) */
+    fragment@1 {
+        target = <&spi0>;
+        __overlay__ {
+            status = "okay";
+        };
+    };
+
+    /* Fragment 2: Enable RP1 UART0 on header pins 8/10 (/dev/ttyAMA0) for NEO-F10N GNSS */
+    fragment@2 {
+        target = <&uart0>;
+        __overlay__ {
+            status = "okay";
+        };
+    };
+
+    /* Fragment 3: Kernel PPS-GPIO on GPIO12 (physical pin 32) -> /dev/pps0 */
+    fragment@3 {
+        target-path = "/";
+        __overlay__ {
+            pps: pps@12 {
+                compatible = "pps-gpio";
+                gpios = <&rp1_gpio 12 0>;
+                assert-rising-edge;
+                status = "okay";
+            };
+        };
+    };
+};

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V3 Benchmarks &amp; Results — RTQI_IIITS</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="mobile-bar">
+  <a class="mobile-bar-title" href="../../../index.html">RTQI_IIITS</a>
+  <div class="mobile-bar-actions">
+    <button type="button" class="mobile-icon-btn" data-search-trigger aria-label="Search documentation"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <button type="button" class="mobile-icon-btn" data-theme-toggle data-icon-only aria-label="Toggle dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    <button type="button" class="menu-btn" aria-controls="sidebar" aria-expanded="false"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg><span>Menu</span></button>
+  </div>
+</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+    <div class="brand">
+      <a class="brand-link" href="../../../index.html">
+        <div class="brand-badge">Dec 2026 • v2.0 Unified</div>
+        <div class="brand-title">RTQI_IIITS</div>
+        <p>Real-Time Quality Inspection<br>Master Engineering Portal</p>
+      </a>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-label">Overview</div>
+      <a href="../../../index.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Project Home</a>
+      <div class="nav-label">Full Portals (Complete)</div>
+      <a href="../../../hw-portal/index.html" class="nav-portal-hw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>HW Engineering Portal</a>
+      <a href="../../../sw-portal/index.html" class="nav-portal-sw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>SW Engineering Portal</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="../../../pages/evaluation.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>RPi 5 vs Jetson Nano</a>
+      <a href="../../../pages/rpi5-4gb-plan.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering Summaries</div>
+      <a href="../../../pages/hardware.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>Hardware (RPi5_HAT)</a>
+      <a href="../../../pages/software.html" class="active" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Software (RTQI_SW)</a>
+      <a href="../../../pages/planning.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><path d="M9 3v15M15 6v15"/></svg></span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Library</div>
+      <a href="../../../pages/budget.html"><span class="nav-icon"><span class="nav-icon-rupee" aria-hidden="true">₹</span></span>Budget &amp; Costing (INR)</a>
+      <a href="../../../pages/reports.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>All Web Docs (38+14)</a>
+    </nav>
+    <div class="sidebar-footer"><strong>SW Release:</strong> RTQI_SW V3 (v1.0.0)<br><strong>Verified:</strong> 33.0 FPS NCNN • 23/23 Pass</div>
+  </aside>
+  <main class="main" id="main-content" tabindex="-1">
+    <div class="topbar" role="region" aria-label="Portal controls">
+      <div class="topbar-left"><span class="topbar-context">V3 Benchmarks &amp; Results</span></div>
+      <div class="topbar-actions">
+        <button type="button" class="tb-btn tb-search" data-search-trigger aria-label="Search all 81 pages">
+          <span class="tb-search-label"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search all docs…</span></span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button type="button" class="tb-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark Mode</span></button>
+        <button type="button" class="tb-btn" onclick="window.print()" aria-label="Print or save as PDF"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+      </div>
+    </div>
+    <div class="content-wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../../index.html">Home</a><span class="sep">/</span>
+        <a href="../../../pages/software.html">Software (V3)</a><span class="sep">/</span>
+        <span>V3 Benchmarks &amp; Results</span>
+      </nav>
+      <header class="hero hero-purple">
+        <span class="hero-tag">RTQI_SW V3 • Measured Results &amp; Charts</span>
+        <h1>V3 Benchmarks, Pytest Results &amp; Analytics</h1>
+        <p>Measured Raspberry Pi 5 NCNN inference benchmark (30.3 ms / 33.0 FPS), 23/23 pytest verification, severity scoring surface, and live SQLite session audit.</p>
+        <div class="meta-bar"><span class="meta-chip">33.0 FPS NCNN</span><span class="meta-chip">23/23 Pytest</span><span class="meta-chip">16 SQLite Sessions</span><span class="meta-chip">Dec 29, 2026</span></div>
+        <div class="hero-actions">
+          <a href="../../../sw-portal/index.html" class="btn btn-primary">← SW V3 Portal</a>
+          <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+          <a href="../../../pages/reports.html" class="btn">All Docs</a>
+        </div>
+      </header>
+      <nav class="portal-context-nav pcn-sw" aria-label="SW V3 cross-navigation"><div class="pcn-links"><span class="pcn-label">SW V3 Portal</span><a class="pcn-pill pcn-primary" href="../../../sw-portal/index.html">← SW V3 Portal</a><a class="pcn-pill" href="../../../pages/docs/software/v3-beginner-setup-guide.html">Setup Guide</a><a class="pcn-pill" href="../../../pages/docs/software/v3-config-and-model-guide.html">Config &amp; Models</a><a class="pcn-pill" href="../../../pages/docs/software/v3-benchmarks-and-results.html">33 FPS Results</a><a class="pcn-pill" href="../../../pages/docs/software/v3-scripts-and-artifacts.html">Scripts &amp; Artifacts</a><a class="pcn-pill" href="../../../pages/software.html">SW Summary</a></div><span style="font-size:11.5px;color:var(--muted);font-weight:600;">RTQI_SW V3 Docs (3/13)</span></nav>
+      <div class="card">
+        <div class="doc-body">
+<div class="grid-4" style="margin-bottom:18px;">
+  <div class="kpi"><div class="val">33.0 FPS</div><div class="lbl">NCNN @ 416 (RPi5)</div><div class="sub">30.3 ms avg (26.9–37.4 ms)</div></div>
+  <div class="kpi kpi-blue"><div class="val">3.95×</div><div class="lbl">Speedup vs .pt @ 416</div><div class="sub">vs 119.7 ms / 8.4 FPS</div></div>
+  <div class="kpi kpi-purple"><div class="val">23 / 23</div><div class="lbl">Pytest Passed (1.78s)</div><div class="sub">6 test modules • 0 failed</div></div>
+  <div class="kpi kpi-amber"><div class="val">16 Runs</div><div class="lbl">SQLite Sessions Logged</div><div class="sub">11 win10-dev • 5 rpi5-unit-01</div></div>
+</div>
+<h2 id="rpi5-benchmark">1. Measured Raspberry Pi 5 Inference Benchmark (<code>aarch64</code> CPU)</h2>
+<p>Measured directly on <strong>2026-12-29</strong> (<code>Raspberry Pi 5 aarch64</code>, <code>Python 3.13.5</code>, <code>torch 2.16.0+cpu</code>, <code>ultralytics 8.4.260</code>, <code>ncnn 1.0.20261020</code>, <code>640×480</code> BGR frame, 8 timed runs after warmup) using <code>data/models/yolo11n_pothole.pt</code> (fused <strong>YOLO26n</strong>, <code>2,375,031</code> params, <code>2.2 GFLOPs</code>) and exported <code>yolo11n_pothole_ncnn_model/</code>.</p>
+<div class="img-card" style="margin:12px 0 16px;"><img src="../../../sw-portal/assets/images/v3_rpi5_benchmark.png" alt="RTQI_SW V3 Measured Raspberry Pi 5 Inference Benchmark"><div class="cap">Measured RPi5 latency (ms) and throughput (FPS) — NCNN 416 beats 30 FPS camera target</div></div>
+<div class="table-wrap"><table><thead><tr><th>Backend &amp; <code>imgsz</code></th><th>Avg Latency</th><th>Min / Max</th><th>Throughput</th><th>Speedup vs <code>.pt @ 416</code></th><th>Status</th></tr></thead><tbody>
+<tr><td><strong><code>NCNN @ 416</code> (V3 default)</strong></td><td class="num"><strong>30.3 ms</strong></td><td>26.9 / 37.4 ms</td><td class="num"><strong>33.0 FPS</strong></td><td class="num"><strong>3.95×</strong></td><td>ACTIVE</td></tr>
+<tr><td><code>PyTorch .pt @ 320</code></td><td class="num">79.4 ms</td><td>78.4 / 82.7 ms</td><td class="num">12.6 FPS</td><td class="num">1.51×</td><td>OPTIONAL</td></tr>
+<tr><td><code>PyTorch .pt @ 416</code></td><td class="num">119.7 ms</td><td>119.0 / 121.9 ms</td><td class="num">8.4 FPS</td><td class="num">1.00×</td><td>INFO</td></tr>
+<tr><td><code>PyTorch .pt @ 640</code></td><td class="num">266.1 ms</td><td>263.5 / 269.3 ms</td><td class="num">3.8 FPS</td><td class="num">0.45×</td><td>INFO</td></tr>
+</tbody></table></div>
+
+<h2 id="pytest-results">2. Automated Pytest Suite Breakdown (23/23 Verified on RPi5)</h2>
+<div class="img-card" style="margin:12px 0 16px;"><img src="../../../sw-portal/assets/images/v3_pytest_breakdown.png" alt="RTQI_SW V3 Automated Pytest Verification Breakdown"><div class="cap">Generated from RTQI_SW/V3/tests/ — all 23 unit &amp; integration tests passing in 1.78s</div></div>
+<input type="search" class="search-box" data-table-search="#v3-pytest-tbl" placeholder="Filter 23 pytest functions (module or test name)…" aria-label="Filter pytest functions">
+<div class="row-count-note" data-count-for="#v3-pytest-tbl"></div>
+<div class="table-wrap"><table id="v3-pytest-tbl"><thead><tr><th>Test Module</th><th>Function</th><th>Result</th></tr></thead><tbody><tr><td><code>test_deduplication.py</code></td><td><code>test_single_pothole_counted_once_across_many_frames</code></td><td>PASS</td></tr><tr><td><code>test_deduplication.py</code></td><td><code>test_multiple_potholes_in_same_frame_counted_accurately</code></td><td>PASS</td></tr><tr><td><code>test_deduplication.py</code></td><td><code>test_single_frame_flicker_not_counted</code></td><td>PASS</td></tr><tr><td><code>test_deduplication.py</code></td><td><code>test_stale_pending_ids_are_evicted</code></td><td>PASS</td></tr><tr><td><code>test_deduplication.py</code></td><td><code>test_refreshed_confirmed_id_stays_ordered_by_timestamp</code></td><td>PASS</td></tr><tr><td><code>test_detector_resolution.py</code></td><td><code>test_auto_prefers_ncnn_on_arm</code></td><td>PASS</td></tr><tr><td><code>test_detector_resolution.py</code></td><td><code>test_auto_prefers_onnx_on_x86_cpu</code></td><td>PASS</td></tr><tr><td><code>test_detector_resolution.py</code></td><td><code>test_auto_prefers_pt_on_cuda</code></td><td>PASS</td></tr><tr><td><code>test_detector_resolution.py</code></td><td><code>test_auto_falls_back_to_pt_when_no_exports</code></td><td>PASS</td></tr><tr><td><code>test_detector_resolution.py</code></td><td><code>test_explicit_backend_is_respected</code></td><td>PASS</td></tr><tr><td><code>test_detector_resolution.py</code></td><td><code>test_detector_dry_run_and_missing_error</code></td><td>PASS</td></tr><tr><td><code>test_pipeline_perf.py</code></td><td><code>test_drop_oldest_queue_keeps_latest_frames</code></td><td>PASS</td></tr><tr><td><code>test_pipeline_perf.py</code></td><td><code>test_report_generator_csv_and_pdf</code></td><td>PASS</td></tr><tr><td><code>test_pipeline_perf.py</code></td><td><code>test_report_generator_pdf_multipage</code></td><td>PASS</td></tr><tr><td><code>test_sensors.py</code></td><td><code>test_static_sensor_providers</code></td><td>PASS</td></tr><tr><td><code>test_sensors.py</code></td><td><code>test_mock_dynamic_sensor_providers</code></td><td>PASS</td></tr><tr><td><code>test_sensors.py</code></td><td><code>test_load_default_settings_yaml</code></td><td>PASS</td></tr><tr><td><code>test_storage.py</code></td><td><code>test_sqlite_insert_and_area_filter</code></td><td>PASS</td></tr><tr><td><code>test_storage.py</code></td><td><code>test_sqlite_batch_insert</code></td><td>PASS</td></tr><tr><td><code>test_storage.py</code></td><td><code>test_image_evidence_writer</code></td><td>PASS</td></tr><tr><td><code>test_version.py</code></td><td><code>test_version_file_matches_core_version</code></td><td>PASS</td></tr><tr><td><code>test_version.py</code></td><td><code>test_all_packages_expose_version</code></td><td>PASS</td></tr><tr><td><code>test_version.py</code></td><td><code>test_session_records_app_version</code></td><td>PASS</td></tr></tbody></table></div>
+
+<h2 id="severity-analysis">3. Severity Scoring Surface (Real Formula Plot)</h2>
+<p>Exact formula from <code>core/pipeline.py</code> (<code>_storage_loop</code>): <code>severity = min(1.0, det.confidence × 0.7 + max(0.0, imu.impact_g − 1.0) × 0.5)</code>.</p>
+<div class="img-card" style="margin:12px 0 16px;"><img src="../../../sw-portal/assets/images/v3_severity_heatmap.png" alt="RTQI_SW V3 Exact Severity Scoring Model Heatmap and Curves"><div class="cap">2D severity contour surface and impact boost curves (capped at 1.00)</div></div>
+
+<h2 id="sqlite-sessions">4. Recorded SQLite Runtime Sessions (<code>data/rtqi.db</code> — 16 Sessions)</h2>
+<div class="img-card" style="margin:12px 0 16px;"><img src="../../../sw-portal/assets/images/v3_sessions_timeline.png" alt="RTQI_SW V3 Recorded SQLite Session History"><div class="cap">Real session distribution queried directly from RTQI_SW/V3/data/rtqi.db (smoke tests w/ 0 camera potholes saved)</div></div>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Device</th><th>Version</th><th>GPS Mode</th><th>IMU Mode</th><th>Started (UTC)</th><th>State</th><th>Unique Potholes</th></tr></thead><tbody><tr><td><code>#1</code></td><td><code>win10-dev</code></td><td><code>1.0.0</code></td><td>static</td><td>static</td><td><code>2026-12-25 10:48:10</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#2</code></td><td><code>win10-dev</code></td><td><code>1.0.0</code></td><td>static</td><td>static</td><td><code>2026-12-25 10:52:19</code></td><td>Open</td><td class="num">0</td></tr><tr><td><code>#3</code></td><td><code>win10-dev</code></td><td><code>1.0.0</code></td><td>static</td><td>static</td><td><code>2026-12-25 10:52:42</code></td><td>Open</td><td class="num">0</td></tr><tr><td><code>#4</code></td><td><code>win10-dev</code></td><td><code>1.0.0</code></td><td>static</td><td>static</td><td><code>2026-12-25 10:52:51</code></td><td>Open</td><td class="num">0</td></tr><tr><td><code>#5</code></td><td><code>rpi5-unit-01</code></td><td><code>1.0.0</code></td><td>serial_nmea</td><td>i2c_mpu6050</td><td><code>2026-12-26 19:01:32</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#6</code></td><td><code>rpi5-unit-01</code></td><td><code>1.0.0</code></td><td>serial_nmea</td><td>i2c_mpu6050</td><td><code>2026-12-26 19:16:02</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#7</code></td><td><code>win10-dev</code></td><td><code>1.0.0</code></td><td>static</td><td>static</td><td><code>2026-12-27 06:04:27</code></td><td>Open</td><td class="num">0</td></tr><tr><td><code>#8</code></td><td><code>win10-dev</code></td><td><code>1.0.0</code></td><td>static</td><td>static</td><td><code>2026-12-27 09:44:41</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#9</code></td><td><code>win10-dev</code></td><td><code>1.0.0</code></td><td>static</td><td>static</td><td><code>2026-12-28 04:02:30</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#10</code></td><td><code>win10-dev</code></td><td><code>1.0.0</code></td><td>static</td><td>static</td><td><code>2026-12-28 06:11:46</code></td><td>Open</td><td class="num">0</td></tr><tr><td><code>#11</code></td><td><code>rpi5-unit-01</code></td><td><code>1.0.0</code></td><td>serial_nmea</td><td>i2c_mpu6050</td><td><code>2026-12-29 00:10:40</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#12</code></td><td><code>win10-dev</code></td><td><code>1.0.0</code></td><td>static</td><td>static</td><td><code>2026-12-29 00:15:59</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#13</code></td><td><code>win10-dev</code></td><td><code>1.0.0</code></td><td>static</td><td>static</td><td><code>2026-12-29 00:19:57</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#14</code></td><td><code>win10-dev</code></td><td><code>1.0.0</code></td><td>static</td><td>static</td><td><code>2026-12-29 00:20:32</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#15</code></td><td><code>rpi5-unit-01</code></td><td><code>1.0.0</code></td><td>serial_nmea</td><td>i2c_mpu6050</td><td><code>2026-12-29 00:34:36</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#16</code></td><td><code>rpi5-unit-01</code></td><td><code>1.0.0</code></td><td>serial_nmea</td><td>i2c_mpu6050</td><td><code>2026-12-29 00:34:43</code></td><td>Closed</td><td class="num">0</td></tr></tbody></table></div>
+
+<h2 id="hud-gui-visuals">5. Real PySide6 GUI &amp; <code>FrameAnnotator</code> Output Previews</h2>
+<div class="grid-3">
+  <div class="img-card"><img src="../../../sw-portal/assets/images/v3_gui_live_screenshot.png" alt="RTQI_SW V3 Live Detection GUI"><div class="cap">Live Detection Tab (PySide6 offscreen)</div></div>
+  <div class="img-card"><img src="../../../sw-portal/assets/images/v3_gui_dashboard_screenshot.png" alt="RTQI_SW V3 Analytics Dashboard"><div class="cap">Analytics &amp; Reports Dashboard Tab</div></div>
+  <div class="img-card"><img src="../../../sw-portal/assets/images/v3_hud_preview.png" alt="RTQI_SW V3 FrameAnnotator HUD Output"><div class="cap">Real FrameAnnotator HUD Preview (1280×720)</div></div>
+</div>
+<div class="rtqi-alert rtqi-alert-note" role="note"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-content"><span class="callout-label">Illustrative Preview Data</span>The GUI screenshots and road HUD frame above were captured from V3's real PySide6 <code>MainWindow</code> and <code>FrameAnnotator</code> using illustrative sample frames. All benchmark latencies, pytest counts, and SQLite sessions are real measured outputs from <code>RTQI_SW/V3/</code>.</div></div>
+        </div>
+      </div>
+      <nav class="pcn-pager" aria-label="Sibling document navigation"><a class="pcn-pager-link" href="v3-config-and-model-guide.html"><span class="pcn-pager-dir">← Previous SW V3 Doc</span><span class="pcn-pager-title">V3 Config &amp; Model Guide</span></a><a class="pcn-pager-link pcn-next" href="v3-scripts-and-artifacts.html"><span class="pcn-pager-dir">Next SW V3 Doc →</span><span class="pcn-pager-title">V3 Scripts, Models &amp; Logs</span></a></nav>
+      <footer>RTQI_IIITS Portal • RTQI_SW V3 (v1.0.0) • V3 Benchmarks &amp; Results • <a href="../../../sw-portal/index.html">SW V3 Portal</a></footer>
+    </div>
+  </main>
+</div>
+<script src="../../../assets/js/search-index.js"></script>
+<script src="../../../assets/js/nav-tree.js"></script>
+<script src="../../../assets/js/portal-core.js"></script>
+<script src="../../../assets/js/app.js"></script>
+</body>
+</html>

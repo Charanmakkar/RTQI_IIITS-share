@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPi5 HAT V4 — Hardware Design Review · RTQI Docs</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="rtqi-master-bridge" aria-label="RTQI Master Hub navigation">
+  <div class="rtqi-master-bridge-inner">
+    <div class="rtqi-bridge-links">
+      <span class="rtqi-bridge-label">RTQI_IIITS Hub</span>
+      <a class="bridge-home" href="../../index.html">← Master Home</a>
+    </div>
+    <div class="rtqi-bridge-links">
+      <a href="../../sw-portal/index.html">SW Portal</a>
+      <a href="../../pages/evaluation.html">RPi 5 vs Jetson</a>
+      <a href="../../pages/rpi5-4gb-plan.html">RPi 5 (4 GB)</a>
+      <a href="../../pages/hardware.html">RPi5_HAT Gallery</a>
+      <a href="../../pages/budget.html">Budget (INR)</a>
+      <a href="../../pages/reports.html">All Docs</a>
+    </div>
+  </div>
+</nav>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">RTQI HW</span>
+      <span>Hardware Portal</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li class="nav-item"><a class="nav-link" href="../index.html">Overview</a></li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn active" type="button">Hardware ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5 HAT V4 — Low-Cost (6)</div>
+          <a href="../pages/rpi5-hat-v4.html">V4 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v4-hardware-review.html">V4 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v4-bringup-guide.html">V4 14 Test Pads &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v4-verification.html">V4 KiCad Verification (21/21)</a>
+          <a href="../pages/rpi5-hat-v4-bom-budget.html">V4 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v4-config-fab.html">V4 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">RPi5 HAT V3 — Isolated (6)</div>
+          <a href="../pages/rpi5-hat-v3.html">V3 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v3-hardware-review.html">V3 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v3-bringup-guide.html">V3 60 Test Points &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v3-verification.html">V3 KiCad Verification (23/23)</a>
+          <a href="../pages/rpi5-hat-v3-bom-budget.html">V3 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v3-config-fab.html">V3 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">HW Portal Core (6)</div>
+          <a href="../pages/hardware-discovery.html">Phase 0 Hardware Discovery</a>
+          <a href="../pages/hardware-review.html">Rev2_Prod Hardware Review</a>
+          <a href="../pages/schematic-circuit-analysis.html">Schematic &amp; DNP Analysis</a>
+          <a href="../pages/pcb-mechanical-fit.html">PCB Dimensions &amp; Jetson Fit</a>
+          <a href="../pages/jetson-bringup.html">Jetson Nano B01 Bring-up</a>
+          <a href="../pages/migration.html">Pi to Jetson Migration</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Architecture ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Portal Architecture (3)</div>
+          <a href="../pages/architecture.html">System Architecture</a>
+          <a href="../pages/srs-hrs.html">SRS &amp; HRS Specification</a>
+          <a href="../pages/diagrams.html">Diagrams &amp; Studio Renders</a>
+          <div class="nav-dropdown-group">Full Web Editions (2)</div>
+          <a href="../../pages/docs/planning/pothole-detection-system-engineering-documentation.html">Full Engineering Spec (Web)</a>
+          <a href="../../pages/docs/planning/pothole-detection-system-technical-workbook.html">29-Sheet Workbook (Formula-Eval)</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Delivery ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Execution &amp; Data (3)</div>
+          <a href="../pages/roadmap.html">14-Stage Roadmap &amp; Status</a>
+          <a href="../pages/execution-guide.html">Project Execution Guide</a>
+          <a href="../pages/workbook.html">Technical Workbook (29 Sheets)</a>
+          <div class="nav-dropdown-group">Costing &amp; Planning</div>
+          <a href="../../pages/budget.html">Budget &amp; Costing (INR)</a>
+          <a href="../../pages/planning.html">Planning &amp; Roadmap Summary</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">RPi5 Docs ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5_HAT Engineering (14)</div>
+          <a href="../../pages/docs/hardware/rpi5-hardware-review.html">RPi 5 Hardware Design Review</a>
+          <a href="../../pages/docs/hardware/rpi5-bringup.html">RPi 5 HAT Bring-Up Guide</a>
+          <a href="../../pages/docs/hardware/jetson-to-rpi5-migration.html">Jetson → RPi 5 Migration Matrix</a>
+          <a href="../../pages/docs/hardware/schematic-circuit-analysis.html">Schematic Circuit Analysis &amp; DNP</a>
+          <a href="../../pages/docs/hardware/test-report-and-poc.html">Hardware Test Report &amp; POC</a>
+          <a href="../../pages/docs/hardware/circuit-test-results.html">Circuit Test Results (23/25 · 2 Warn)</a>
+          <a href="../../pages/docs/hardware/final-integrity-report.html">Final Board Integrity (10/10)</a>
+          <a href="../../pages/docs/hardware/build-2layer-report.html">2-Layer PCB Build Report</a>
+          <a href="../../pages/docs/hardware/upgrade-v2-report.html">HAT Design Upgrade v2 Report</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-bom.html">RPi5_HAT Rev1 BOM (98 Rows)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-cpl.html">RPi5_HAT Pick &amp; Place (CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-poc.html">RPi5_HAT Driver POC (Python)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-dts.html">RPi5_HAT Device Tree Overlay</a>
+          <a href="../../pages/docs/hardware/eeprom-settings.html">CAT24C32 EEPROM Settings</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">3D &amp; Archive ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Interactive 3D Viewers (4)</div>
+          <a href="../3D/RTQI_RPi5_V4_3D_Viewer.html">V4 3D Viewer (Low-Cost)</a>
+          <a href="../3D/RTQI_RPi5_V3_3D_Viewer.html">V3 3D Viewer (Isolated)</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">Rev2 Std 3D Viewer</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Rev2 Zoned 3D Viewer</a>
+          <div class="nav-dropdown-group">Jetson HAT Archive (8)</div>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-bom-xlsx.html">Production BOM (Rev2 XLSX)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-bom.html">KiCad BOM (Rev2_Prod)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-pick-place.html">Pick &amp; Place (Rev2 CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-schematic-pdf.html">A3 Schematic Data</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-drc-report.html">Altium DRC Report</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-drc.html">KiCad DRC Evidence</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-npth-drill.html">NPTH Mounting Holes (Drill)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-fidelity-audit.html">Net Fidelity Audit</a>
+        </div>
+      </li>
+    </ul>
+    <div class="header-actions">
+      <button class="search-trigger" id="search-trigger" type="button">Search <span class="kbd-hint">Ctrl+K</span></button>
+      <button class="theme-toggle" id="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">Dark Mode</button>
+      <button class="menu-toggle" id="menu-toggle" type="button">Menu</button>
+    </div>
+  </div>
+</header>
+<div class="doc-layout">
+  <aside class="doc-sidebar" aria-label="On this page">
+    <div class="sidebar-heading">On This Page</div>
+    <ul class="toc-list">
+<li class="toc-h2"><a href="#1-architecture-summary-v4-vs-v3">1. Architecture Summary (V4 vs V3)</a></li>
+<li class="toc-h2"><a href="#2-key-engineering-verification-fixes-in-v4">2. Key Engineering Verification Fixes in V4</a></li>
+<li class="toc-h2"><a href="#3-fabrication-finish-note-lf-hasl-vs-enig">3. Fabrication Finish Note (LF-HASL vs ENIG)</a></li>
+<li class="toc-h2"><a href="#4-visual-evidence-2k-studio-pbr-220-dpi-diagrams">4. Visual Evidence (2K+ Studio PBR &amp; 220 DPI Diagrams)</a></li>
+    </ul>
+  </aside>
+  <main class="doc-main" id="main-content" tabindex="-1">
+    <div class="doc-toolbar">
+      <div class="breadcrumbs"><a href="../index.html">HW Portal</a> / <a href="rpi5-hat-v4.html">RPi5 HAT V4</a> / Hardware Design Review</div>
+      <button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
+    <h1>Hardware Design Review — RTQI RPi5 HAT V4 (Rev V4.0)</h1>
+    <nav class="portal-context-nav" aria-label="RPi5 HAT V4 navigation"><div class="pcn-links"><span class="pcn-label">RPi5 HAT V4</span><a class="pcn-pill" href="rpi5-hat-v4.html">Overview &amp; 3D</a><a class="pcn-pill pcn-primary" href="rpi5-hat-v4-hardware-review.html" aria-current="page">HW Review</a><a class="pcn-pill" href="rpi5-hat-v4-bringup-guide.html">14 TPs &amp; Bring-Up</a><a class="pcn-pill" href="rpi5-hat-v4-verification.html">Verification (21/21)</a><a class="pcn-pill" href="rpi5-hat-v4-bom-budget.html">BOM &amp; Budget</a><a class="pcn-pill" href="rpi5-hat-v4-config-fab.html">Config &amp; DTS</a><a class="pcn-pill" href="../3D/RTQI_RPi5_V4_3D_Viewer.html">Interactive 3D ↗</a><a class="pcn-pill" href="rpi5-hat-v3.html">← Compare V3</a></div></nav>
+<p>A streamlined, cost-optimized <strong>2-layer FR-4 (<code>65.0 × 56.0 mm</code>, <code>1 oz Cu</code>, Lead-Free HASL, single unified <code>GND</code> plane)</strong> Raspberry Pi 5 carrier board built specifically for <strong>minimum BOM cost</strong> and <strong>maximum PCB simplicity</strong> — zero galvanic isolation, no 2nd buck regulator, no magnetometer, and <strong>56% fewer footprints (<code>76</code> vs <code>174</code> in V3)</strong>.</p>
+<h2 id="1-architecture-summary-v4-vs-v3">1. Architecture Summary (V4 vs V3)</h2>
+<div class="table-wrap"><table><thead><tr><th>Subsystem</th><th>V3 (<code>RPI5-HAT-V3</code>)</th><th><strong>V4 (<code>RPI5-HAT-V4</code>)</strong></th><th>Benefit</th></tr></thead><tbody><tr><td><strong>PCB Size &amp; Stackup</strong></td><td><code>85 × 64 mm</code>, 2 oz Cu, ENIG</td><td><strong><code>65 × 56 mm</code>, 1 oz Cu, LF-HASL</strong> <em>(ENIG opt.)</em></td><td><code>-33%</code> area, no right overhang wing, ~80% cheaper bare PCB</td></tr><tr><td><strong>Ground &amp; Isolation</strong></td><td><code>ISO7742</code> + <code>ISO7763</code> + <code>2.5 mm</code> moat + <code>JP2</code></td><td><strong>Single unified <code>GND</code> plane</strong>, <code>10× 100 Ω</code> series R</td><td>Saves <code>₹538</code>, eliminates split grounds &amp; moat routing</td></tr><tr><td><strong>11–24 V Terminal</strong></td><td>Phoenix <code>1729128</code> + <code>1729131</code> (<code>₹214</code>)</td><td><strong>Kangnex <code>WJ500V-5.08-2P</code> (<code>₹11</code>)</strong></td><td>Saves <code>₹203</code> (15 A / 300 V rated)</td></tr><tr><td><strong>Reverse Polarity</strong></td><td><code>LM74700</code> + <code>SQJA60EP</code> (<code>₹356</code>)</td><td><strong><code>AOD409</code> (<code>-60 V</code> P-MOS) + <code>BZX84-C12</code> (<code>₹33</code>)</strong></td><td>Saves <code>₹323</code>; <code>266 mW</code> @ 11 V/5 A, <code>73 mW</code> @ 12 V/3 A</td></tr><tr><td><strong>TVS Surge Clamp</strong></td><td><code>5.0SMDJ28CA</code> (<code>Vc = 45.4 V</code>)</td><td><strong><code>SMCJ26CA</code> (<code>Vrwm = 26 V</code>, <code>Vc = 42.1 V</code>)</strong></td><td>Coordinated safely below <code>AP64501</code> 45 V (400 ms) rating</td></tr><tr><td><strong>5.10 V / 5 A Buck</strong></td><td><code>LM76005RNPR</code> + Bourns <code>SRP7050</code> (<code>₹688</code>)</td><td><strong><code>AP64501SP-13</code> SO-8EP + <code>FXL0630-4R7-M</code> (<code>₹148</code>)</strong></td><td>Saves <code>₹540</code>, much easier SO-8EP package vs WQFN-30!</td></tr><tr><td><strong>3.30 V Sensor Rail</strong></td><td><code>LM76003</code> + <code>L3</code> 3.5 A Buck + <code>SMBJ3.3A</code> (<code>₹529</code>)</td><td><strong><code>AP2112K-3.3</code> 600 mA LDO (<code>₹10</code>)</strong></td><td>Saves <code>₹519</code>, zero inductor/switching noise, <code>4×</code> headroom</td></tr><tr><td><strong>Power Selection</strong></td><td><code>JP1</code> (2×3) + <code>JP2</code> (2×2) + <code>D_OR1/D_OR2</code></td><td><strong><code>JP1</code> (2×2 parallel) ONLY</strong></td><td>1 jumper controls USB-C vs Battery cleanly</td></tr><tr><td><strong>GNSS + 1PPS</strong></td><td><code>NEO-F10N-01B</code> + <code>TPS22917</code> + <code>JP_G</code></td><td><strong><code>NEO-F10N-01B</code> direct 3.3 V + <code>Q_PPS</code> LED buf</strong></td><td>Keeps L1/L5 accuracy; drops unused load switch</td></tr><tr><td><strong>IMU / MAG</strong></td><td><code>ISM330DHCX</code> + <code>IIS2MDC</code> + <code>TPS22917</code> + <code>JP_I</code></td><td><strong><code>ISM330DHCXTR</code> direct SPI0 ONLY</strong></td><td>Drops unused mag (<code>enable_magnetometer=False</code> default)</td></tr><tr><td><strong>Test Points / Taps</strong></td><td>60 SMD TPs + 3 DuPont headers</td><td><strong>14 essential labeled <code>1.5 mm</code> SMD pads</strong></td><td>Zero extra headers, clean uncluttered silkscreen</td></tr></tbody></table></div>
+<h2 id="2-key-engineering-verification-fixes-in-v4">2. Key Engineering Verification Fixes in V4</h2>
+<ol><li><strong>Standard <code>1 oz Cu</code> 50 Ω CPWG Re-Synthesized:</strong> Exact elliptic-integral synthesis for <code>H = 1.53 mm, t = 0.035 mm, εr = 4.4</code> sets <strong><code>W = 0.95 mm, S = 0.25 mm</code> → <code>50.24 Ω</code> (<code>VSWR = 1.005:1</code>)</strong> — eliminating any need for expensive <code>2 oz Cu</code>!</li><li><strong>Fixed Legacy FPC Slot Collision (<code>H4</code>):</strong> Legacy <code>RPI-HAT</code> / <code>V3</code> placed the FPC slot at <code>x = 45..62, y = 49..52</code>, coming within <code>0.5 mm</code> of <code>H4</code> <code>(61.5, 52.5, 2.75 mm drill)</code>. V4 moves it to <strong><code>x = 41.0..57.0, y = 49.0..52.0</code> (<code>4.5 mm</code> clear of <code>H4</code>!)</strong>.</li><li><strong>Coordinated <code>AP64501</code> Surge &amp; UVLO:</strong> Chose <strong><code>SMCJ26CA</code></strong> (<code>Vrwm = 26 V &gt; 25.2 V</code> 6S LiPo, <code>Vc = 42.1 V &lt; 45 V</code> 400 ms abs max of <code>AP64501</code> and <code>&lt; 60 V</code> of <code>AOD409</code>), and sized <code>EN</code> divider (<code>100 kΩ / 13.0 kΩ</code>) so startup is <strong><code>10.26 V</code> typ / <code>10.87 V</code> max (&lt; <code>11.0 V</code> guaranteed!)</strong>.</li><li><strong>Why <code>AP64501SP-13</code> (Sync) beats <code>TPS54560DDAR</code> (Non-Sync):</strong> Even though <code>TPS54560</code> is cheaper on LCSC (<code>~$0.69</code>), its external catch diode conducts <code>79%</code> of the period at <code>24 V → 5.1 V / 5 A</code>, burning <strong><code>~2.17 W</code></strong> on the PCB! <code>AP64501</code>'s integrated <code>20 mΩ</code> low-side MOSFET burns only <strong><code>0.39 W</code></strong>, achieves <strong><code>92.9%</code> eff (<code>Tj = 82.7 °C</code> @ 24 V/5 A)</strong>, and saves an entire SMC catch diode!</li><li><strong>Textbook P-MOSFET Reverse-Polarity (<code>AOD409</code> + <code>BZX84-C12</code>):</strong> Drain faces <code>VIN_FUSED</code> (body diode anode → cathode toward Source = <code>VIN_PROT</code>), Gate pulled to <code>GND</code> via <code>100 kΩ</code>, and <code>12 V</code> Zener clamps <code>Vgs = -12 V</code> safely inside <code>±20 V</code> at <code>24 V</code> input.</li><li><strong>100% Routed 2-Layer Layout (<code>0</code> Unrouted, <code>0</code> Violations):</strong> All <code>44/44</code> non-NC nets (<code>513</code> unique segments, <code>139</code> vias, <code>43/43</code> <code>F.Cu</code> SMD <code>GND</code> pads stitched) pass continuous clearance checks (<code>min ss=0.190 mm, sp=0.175 mm, vp=0.232 mm, vs=0.150 mm, vv=0.200 mm, HV-LV=1.275 mm, edge≥0.900 mm</code>). Main 5 A trunks are routed <strong><code>1.85–2.50 mm</code></strong> on <code>1 oz Cu</code> (<code>3V3</code> is a pure <code>F.Cu</code> <code>0</code>-via bus); see <a href="rpi5-hat-v4-verification.html">kicad-verification-report.md</a>.</li></ol>
+<h2 id="3-fabrication-finish-note-lf-hasl-vs-enig">3. Fabrication Finish Note (<code>LF-HASL</code> vs <code>ENIG</code>)</h2>
+<ul><li><strong>Baseline:</strong> <code>1 oz Cu</code> + <strong>Lead-Free HASL</strong> yields the lowest bare PCB price (<code>~₹550</code> for 5 boards at JLCPCB!).</li><li><strong>Recommended for Automated PCBA Reflow:</strong> <code>ISM330DHCXTR</code> uses a fine-pitch <strong>LGA-14L (<code>0.5 mm</code> pitch)</strong> footprint. If ordering factory SMT assembly (or if you want flatter solder pads), consider the <strong>+ENIG upgrade (<code>+₹1,500–₹2,400 / batch</code>)</strong> captured in <a href="rpi5-hat-v4-bom-budget.html#cost-workbook">RTQI_RPi5_V4_Cost_Estimate.xlsx</a>.</li></ul>
+<h2 id="4-visual-evidence-2k-studio-pbr-220-dpi-diagrams">4. Visual Evidence (2K+ Studio PBR &amp; 220 DPI Diagrams)</h2>
+<figure class="figure-embed"><img src="../3D/RTQI_RPi5_V4_3D_Isometric.png" alt="3D Isometric"><figcaption class="figure-caption"><strong>3D Isometric</strong><span>Click image to zoom</span></figcaption></figure>
+<figure class="figure-embed"><img src="../3D/RTQI_RPi5_V4_3D_Top.png" alt="3D Top"><figcaption class="figure-caption"><strong>3D Top</strong><span>Click image to zoom</span></figcaption></figure>
+<figure class="figure-embed"><img src="../3D/RTQI_RPi5_V4_3D_CloseUp.png" alt="3D Close-Up Macro"><figcaption class="figure-caption"><strong>3D Close-Up Macro</strong><span>Click image to zoom</span></figcaption></figure>
+<figure class="figure-embed"><img src="../3D/RTQI_RPi5_V4_3D_Bottom.png" alt="3D Bottom"><figcaption class="figure-caption"><strong>3D Bottom</strong><span>Click image to zoom</span></figcaption></figure>
+<figure class="figure-embed"><img src="../3D/RTQI_RPi5_V4_3D_Side_Clearance.png" alt="Side Clearance"><figcaption class="figure-caption"><strong>Side Clearance</strong><span>Click image to zoom</span></figcaption></figure>
+<figure class="figure-embed"><img src="../assets/previews/v4/RTQI_RPi5_V4_2D_Layout_Map.png" alt="2D Layout Map"><figcaption class="figure-caption"><strong>2D Layout Map</strong><span>Click image to zoom</span></figcaption></figure>
+<figure class="figure-embed"><img src="../assets/previews/v4/RTQI_RPi5_V4_System_Block_Diagram.png" alt="System Block Diagram"><figcaption class="figure-caption"><strong>System Block Diagram</strong><span>Click image to zoom</span></figcaption></figure>
+<figure class="figure-embed"><img src="../assets/previews/v4/RTQI_RPi5_V4_Simulation_Plots.png" alt="Simulation Plots"><figcaption class="figure-caption"><strong>Simulation Plots</strong><span>Click image to zoom</span></figcaption></figure>
+<p><em>Interactive viewer:</em> <a href="../3D/RTQI_RPi5_V4_3D_Viewer.html">RTQI_RPi5_V4_3D_Viewer.html</a> · <em>3D CAD exports:</em> <a href="../3D/Assembly/RTQI_RPi5_V4.glb">GLB</a> · <a href="../3D/Assembly/RTQI_RPi5_V4.obj">OBJ</a> · <a href="../3D/Assembly/RTQI_RPi5_V4_Bare.stl">Bare STL</a> <em>(real punched FPC slot walls + all 513 routed segments + 139 vias).</em></p>
+    <nav class="page-pager" aria-label="RPi5 HAT V4 page navigation"><a class="pager-link" href="rpi5-hat-v4.html"><span class="pager-dir">← Previous V4 Page</span><span class="pager-title">RPi5 HAT V4 Overview &amp; 3D</span></a><a class="pager-link" style="text-align:right;margin-left:auto;" href="rpi5-hat-v4-bringup-guide.html"><span class="pager-dir">Next V4 Page →</span><span class="pager-title">V4 14 Test Pads &amp; Bring-Up</span></a></nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div>RTQI RPi5 HAT V4 (Rev V4.0 · 2-Layer Low-Cost Non-Isolated · 100% Routed) · HW Engineering Documentation Portal · <a href="../index.html">HW Portal Home</a> · <a href="../../index.html">Master Hub</a></div>
+</footer>
+<script src="../../assets/js/search-index.js"></script>
+<script src="../../assets/js/nav-tree.js"></script>
+<script src="../../assets/js/portal-core.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

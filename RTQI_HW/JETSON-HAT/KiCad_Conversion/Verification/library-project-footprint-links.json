@@ -1,0 +1,73 @@
+[
+  {
+    "footprint": "61300211121",
+    "origin": "Jetson_HAT/RTQI_Jetson_HAT.PcbDoc",
+    "placed_reference": "J2",
+    "native_file": "Libraries/Jetson_HAT/Vault.pretty/61300211121.kicad_mod",
+    "embedded_models": [
+      "61300211121.stp"
+    ]
+  },
+  {
+    "footprint": "FP-AT0603-MFG",
+    "origin": "Jetson_HAT/RTQI_Jetson_HAT.PcbDoc",
+    "placed_reference": "R14",
+    "native_file": "Libraries/Jetson_HAT/Vault.pretty/FP-AT0603-MFG.kicad_mod",
+    "embedded_models": [
+      "Res_Yageo_AT0603BRD07200RL_eec.STEP"
+    ]
+  },
+  {
+    "footprint": "FP-BLM18-0_15-t0_5-d1_2-MFG",
+    "origin": "Jetson_HAT/RTQI_Jetson_HAT.PcbDoc",
+    "placed_reference": "FB1",
+    "native_file": "Libraries/Jetson_HAT/Vault.pretty/FP-BLM18-0_15-t0_5-d1_2-MFG.kicad_mod",
+    "embedded_models": [
+      "FBead_Murata_BLM18SG121TZ1D_eec.STEP"
+    ]
+  },
+  {
+    "footprint": "FP-CL10-IPC_C",
+    "origin": "Jetson_HAT/RTQI_Jetson_HAT.PcbDoc",
+    "placed_reference": "C32",
+    "native_file": "Libraries/Jetson_HAT/Vault.pretty/FP-CL10-IPC_C.kicad_mod",
+    "embedded_models": [
+      "Cap_Samsung_CL10B473KO8NNWC_eec.STEP"
+    ]
+  },
+  {
+    "footprint": "FP-DBV0006A-IPC_A",
+    "origin": "Jetson_HAT/RTQI_Jetson_HAT.PcbDoc",
+    "placed_reference": "U10",
+    "native_file": "Libraries/Jetson_HAT/Vault.pretty/FP-DBV0006A-IPC_A.kicad_mod",
+    "embedded_models": [
+      "IC_Texas_Instruments_LM74700QDBVRQ1_eec.STEP"
+    ]
+  },
+  {
+    "footprint": "FP-U_FL-R-SMT-1_10-MFG",
+    "origin": "Jetson_HAT/RTQI_Jetson_HAT.PcbDoc",
+    "placed_reference": "J1",
+    "native_file": "Libraries/Jetson_HAT/Vault.pretty/FP-U_FL-R-SMT-1_10-MFG.kicad_mod",
+    "embedded_models": [
+      "Conn_HIROSE_U_FL-R-SMT-1_10_eec.STEP"
+    ]
+  },
+  {
+    "footprint": "RESC1608X55X25LL10T15",
+    "origin": "Jetson_HAT/RTQI_Jetson_HAT.PcbDoc",
+    "placed_reference": "R24",
+    "native_file": "Libraries/Jetson_HAT/Vault.pretty/RESC1608X55X25LL10T15.kicad_mod",
+    "embedded_models": []
+  },
+  {
+    "footprint": "RESC1608X55X25ML10T15",
+    "origin": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "native_file": "Libraries/Jetson_HAT/Vault.pretty/RESC1608X55X25ML10T15.kicad_mod"
+  },
+  {
+    "footprint": "RESC3116X70X50ML13T20",
+    "origin": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "native_file": "Libraries/Jetson_HAT/Vault.pretty/RESC3116X70X50ML13T20.kicad_mod"
+  }
+]

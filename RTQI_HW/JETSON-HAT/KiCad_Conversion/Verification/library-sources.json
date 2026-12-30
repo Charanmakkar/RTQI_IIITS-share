@@ -1,0 +1,920 @@
+[
+  {
+    "source": "Component_Lib/0452005.MRL/0452005.MRL.SchLib",
+    "sha256": "9c26de9467da1c9e2ebd86ee7ebf63bef8f04017fdc43e97421920a109241b70",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/0452005.MRL/0452005.MRL.kicad_sym",
+        "source_symbols": 1,
+        "native_symbols": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/0452005.MRL/FUSC6127X294N.PcbLib",
+    "sha256": "c9b784097bf969062a8e39413900baeb079574627aa28b2a48213e1d80a98e96",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/0452005.MRL/FUSC6127X294N.pretty",
+        "native_footprints": 1,
+        "native_models": 1,
+        "extracted_models": 1,
+        "name_map": {
+          "FUSC6127X294N": "FUSC6127X294N"
+        },
+        "source_footprints": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/1729131/1729131.IntLib",
+    "sha256": "56e8bf0461bf5edc2fce0ef1f58f4eb892ee8f6dcc3299813c866a078e7ddd62",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/1729131/1729131.IntLib/1729131.kicad_sym",
+        "source_member": "SchLib/0.schlib",
+        "source_member_sha256": "b0aa1e7e421cada442665cca27b5c8f404ebdded15463b2410f0a8fba8e0c80e",
+        "source_symbols": 1,
+        "native_symbols": 1
+      },
+      {
+        "output": "Libraries/Component_Lib/1729131/1729131.IntLib/1729131.pretty",
+        "source_member": "PCBLib/0.pcblib",
+        "source_member_sha256": "04682a20ebc1f7fb33e3fd3a3f2ae111c0bc7e2715412223e6a94816ae5b9b84",
+        "native_footprints": 1,
+        "native_models": 1,
+        "extracted_models": 1,
+        "name_map": {
+          "PHOENIX_1729131": "PHOENIX_1729131"
+        },
+        "source_footprints": 1
+      }
+    ],
+    "package_metadata": {
+      "LibCrossRef.Txt": {
+        "binary_base64": "AAEAAAAIAAAABzE3MjkxMzESAAAAETpcU2NoTGliXDAuc2NobGliAQAAAGYAAABlUENCIFRlcm1pbmFsIFNjcmV3IDUuMDhtbSAxNkFXRyA0MDBWIDEzLjVBIDMgUG9zaXRpb24gQ09NQklDT04gTUtEU04gU2VyaWVzIHwgUGhvZW5peCBDb250YWN0IDE3MjkxMzE9AAAAPEM6XGFsdGl1bS1jb252ZXJ0ZXJcY29udmVyc2lvbl9kaXJcVGVtcF8xOTk2OFwxNzI5MTMxLlNjaExpYgEAAAAQAAAAD1BIT0VOSVhfMTcyOTEzMQcAAAAGUENCTElCAQAAABIAAAAROlxQQ0JMaWJcMC5wY2JsaWJFAAAAREM6XGFsdGl1bS1jb252ZXJ0ZXJcY29udmVyc2lvbl9kaXJcVGVtcF8xOTk2OFxQSE9FTklYXzE3MjkxMzEuUGNiTGli",
+        "text_fragments": [
+          "1729131",
+          ":\\SchLib\\0.schlib",
+          "ePCB Terminal Screw 5.08mm 16AWG 400V 13.5A 3 Position COMBICON MKDSN Series | Phoenix Contact 1729131=",
+          "<C:\\altium-converter\\conversion_dir\\Temp_19968\\1729131.SchLib",
+          "PHOENIX_1729131",
+          "PCBLIB",
+          ":\\PCBLib\\0.pcblibE",
+          "DC:\\altium-converter\\conversion_dir\\Temp_19968\\PHOENIX_1729131.PcbLib"
+        ]
+      },
+      "Parameters   .bin": {
+        "binary_base64": "AN8BAABDaGVja19wcmljZXM9aHR0cHM6Ly93d3cuc25hcGVkYS5jb20vcGFydHMvMTcyOTEzMS9QaG9lbml4K0NvbnRhY3Qvdmlldy1wYXJ0Lz9yZWY9ZWRhfENvbW1lbnQ9KnxDb21wb25lbnQgS2luZD1TdGFuZGFyZHxEZXNjcmlwdGlvbj1QQ0IgVGVybWluYWwgU2NyZXcgNS4wOG1tIDE2QVdHIDQwMFYgMTMuNUEgMyBQb3NpdGlvbiBDT01CSUNPTiBNS0RTTiBTZXJpZXMgfCBQaG9lbml4IENvbnRhY3QgMTcyOTEzMXxGb290cHJpbnQ9UEhPRU5JWF8xNzI5MTMxfExpYnJhcnkgUmVmZXJlbmNlPTE3MjkxMzF8TUY9UGhvZW5peCBDb250YWN0fE1QPTE3MjkxMzF8UGFja2FnZT1Ob25lfFNuYXBFREFfTGluaz1odHRwczovL3d3dy5zbmFwZWRhLmNvbS9wYXJ0cy8xNzI5MTMxL1Bob2VuaXgrQ29udGFjdC92aWV3LXBhcnQvP3JlZj1zbmFwfFZhbHVlPSp8RGVzaWduYXRvcj0xNzI5MTMxfENvbXBvbmVudCBUeXBlPVN0YW5kYXJkfFBpbiBDb3VudD0zABUAAABIZWlnaHQ9MHxQYWQgQ291bnQ9MwAVAAAASGVpZ2h0PTB8UGFkIENvdW50PTMA",
+        "text_fragments": [
+          "Check_prices=https://www.snapeda.com/parts/1729131/Phoenix+Contact/view-part/?ref=eda|Comment=*|Component Kind=Standard|Description=PCB Terminal Screw 5.08mm 16AWG 400V 13.5A 3 Position COMBICON MKDSN Series | Phoenix Contact 1729131|Footprint=PHOENIX_1729131|Library Reference=1729131|MF=Phoenix Contact|MP=1729131|Package=None|SnapEDA_Link=https://www.snapeda.com/parts/1729131/Phoenix+Contact/view-part/?ref=snap|Value=*|Designator=1729131|Component Type=Standard|Pin Count=3",
+          "Height=0|Pad Count=3",
+          "Height=0|Pad Count=3"
+        ]
+      },
+      "Version.Txt": {
+        "binary_base64": "AAIAAAA=",
+        "text_fragments": []
+      }
+    }
+  },
+  {
+    "source": "Component_Lib/1729131/1729131.SchLib",
+    "sha256": "3069b54a891d74e8b287c7501c58ce514b155e01d4af8f91c6da0dc45230c119",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/1729131/1729131.kicad_sym",
+        "source_symbols": 1,
+        "native_symbols": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/1729131/PHOENIX_1729131.PcbLib",
+    "sha256": "1cc53abf48d1bd17eb0ee670594e98175ed5a517357670260cf5daf6a37cc217",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/1729131/PHOENIX_1729131.pretty",
+        "native_footprints": 1,
+        "native_models": 1,
+        "extracted_models": 1,
+        "name_map": {
+          "PHOENIX_1729131": "PHOENIX_1729131"
+        },
+        "source_footprints": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/2309413-1.IntLib",
+    "sha256": "141eb898f4955a972e4d342836257abc00cd3b29279f45518e456a3a85628e98",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/2309413-1.IntLib/2309413-1.kicad_sym",
+        "source_member": "SchLib/0.schlib",
+        "source_member_sha256": "660f107f79accd1a1fbdde413ded2071448c83b0df45381c4e968f7a9fa1a0d4",
+        "source_symbols": 1,
+        "native_symbols": 1
+      },
+      {
+        "output": "Libraries/Component_Lib/2309413-1.IntLib/2309413-1.pretty",
+        "source_member": "PCBLib/0.pcblib",
+        "source_member_sha256": "15cb67e2f148a7dec5422a5079b95a4639ab23dd4a9d74820b1d7526dbeb2c50",
+        "native_footprints": 1,
+        "native_models": 1,
+        "extracted_models": 1,
+        "name_map": {
+          "TE_2309413-1": "TE_2309413-1"
+        },
+        "source_footprints": 1
+      }
+    ],
+    "package_metadata": {
+      "LibCrossRef.Txt": {
+        "binary_base64": "AAEAAAAKAAAACTIzMDk0MTMtMRIAAAAROlxTY2hMaWJcMC5zY2hsaWIEAAAARAAAAENNZW1vcnkgU29ja2V0IEREUjQgU09ESU1NIDI2MFAgOS4ySCBTVEQgfCBURSBDb25uZWN0aXZpdHkgMjMwOTQxMy0xPgAAAD1DOlxhbHRpdW0tY29udmVydGVyXGNvbnZlcnNpb25fZGlyXFRlbXBfOTUwMFwyMzA5NDEzLTEuU2NoTGliAQAAAA0AAAAMVEVfMjMwOTQxMy0xBwAAAAZQQ0JMSUIBAAAAEgAAABE6XFBDQkxpYlwwLnBjYmxpYkEAAABAQzpcYWx0aXVtLWNvbnZlcnRlclxjb252ZXJzaW9uX2RpclxUZW1wXzk1MDBcVEVfMjMwOTQxMy0xLlBjYkxpYg==",
+        "text_fragments": [
+          "2309413-1",
+          ":\\SchLib\\0.schlib",
+          "CMemory Socket DDR4 SODIMM 260P 9.2H STD | TE Connectivity 2309413-1>",
+          "=C:\\altium-converter\\conversion_dir\\Temp_9500\\2309413-1.SchLib",
+          "TE_2309413-1",
+          "PCBLIB",
+          ":\\PCBLib\\0.pcblibA",
+          "@C:\\altium-converter\\conversion_dir\\Temp_9500\\TE_2309413-1.PcbLib"
+        ]
+      },
+      "Parameters   .bin": {
+        "binary_base64": "AE4CAABDZW50ZXJsaW5lX1BpdGNoPS41IG1tWy4wMTk3IGluXXxDaGVja19wcmljZXM9aHR0cHM6Ly93d3cuc25hcGVkYS5jb20vcGFydHMvMjMwOTQxMy0xL1RFK0Nvbm5lY3Rpdml0eStBTVArQ29ubmVjdG9ycy92aWV3LXBhcnQvP3JlZj1lZGF8Q29tbWVudD0qfENvbXBvbmVudCBLaW5kPVN0YW5kYXJkfERlc2NyaXB0aW9uPU1lbW9yeSBTb2NrZXQgRERSNCBTT0RJTU0gMjYwUCA5LjJIIFNURCB8IFRFIENvbm5lY3Rpdml0eSAyMzA5NDEzLTF8RVVfUm9IU19Db21wbGlhbmNlPUNvbXBsaWFudHxGb290cHJpbnQ9VEVfMjMwOTQxMy0xfExpYnJhcnkgUmVmZXJlbmNlPTIzMDk0MTMtMXxNRj1URSBDb25uZWN0aXZpdHl8TVA9MjMwOTQxMy0xfE51bWJlcl9vZl9Qb3NpdGlvbnM9MjYwfFBhY2thZ2U9Tm9uZXxQcm9kdWN0X1R5cGU9U29ja2V0fFNuYXBFREFfTGluaz1odHRwczovL3d3dy5zbmFwZWRhLmNvbS9wYXJ0cy8yMzA5NDEzLTEvVEUrQ29ubmVjdGl2aXR5K0FNUCtDb25uZWN0b3JzL3ZpZXctcGFydC8/cmVmPXNuYXB8VmFsdWU9KnxEZXNpZ25hdG9yPTIzMDk0MTMtMXxDb21wb25lbnQgVHlwZT1TdGFuZGFyZHxQaW4gQ291bnQ9MjYyAB4AAABIZWlnaHQ9MzcyLjA0NzJ8UGFkIENvdW50PTI2NAAeAAAASGVpZ2h0PTM3Mi4wNDcyfFBhZCBDb3VudD0yNjQA",
+        "text_fragments": [
+          "Centerline_Pitch=.5 mm[.0197 in]|Check_prices=https://www.snapeda.com/parts/2309413-1/TE+Connectivity+AMP+Connectors/view-part/?ref=eda|Comment=*|Component Kind=Standard|Description=Memory Socket DDR4 SODIMM 260P 9.2H STD | TE Connectivity 2309413-1|EU_RoHS_Compliance=Compliant|Footprint=TE_2309413-1|Library Reference=2309413-1|MF=TE Connectivity|MP=2309413-1|Number_of_Positions=260|Package=None|Product_Type=Socket|SnapEDA_Link=https://www.snapeda.com/parts/2309413-1/TE+Connectivity+AMP+Connectors/view-part/?ref=snap|Value=*|Designator=2309413-1|Component Type=Standard|Pin Count=262",
+          "Height=372.0472|Pad Count=264",
+          "Height=372.0472|Pad Count=264"
+        ]
+      },
+      "Version.Txt": {
+        "binary_base64": "AAIAAAA=",
+        "text_fragments": []
+      }
+    }
+  },
+  {
+    "source": "Component_Lib/EEEFK1J470P/CAP_EEEFK1J470P.PcbLib",
+    "sha256": "c0ac0d9edb63fb14728d5ea2692343aa1bb361619ed7b4616a2973a30201e289",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/EEEFK1J470P/CAP_EEEFK1J470P.pretty",
+        "native_footprints": 1,
+        "native_models": 1,
+        "extracted_models": 1,
+        "name_map": {
+          "CAP_EEEFK1J470P": "CAP_EEEFK1J470P"
+        },
+        "source_footprints": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/EEEFK1J470P/EEEFK1J470P.IntLib",
+    "sha256": "654eb20ee4472ee43f6f55ecfc03876469da292aa29f6402b9a8a8db11d32960",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/EEEFK1J470P/EEEFK1J470P.IntLib/EEEFK1J470P.kicad_sym",
+        "source_member": "SchLib/0.schlib",
+        "source_member_sha256": "5cd8945cb4485a3a291d80a32452a2784ef256a38664329370e3922a4ae91dd9",
+        "source_symbols": 1,
+        "native_symbols": 1
+      },
+      {
+        "output": "Libraries/Component_Lib/EEEFK1J470P/EEEFK1J470P.IntLib/EEEFK1J470P.pretty",
+        "source_member": "PCBLib/0.pcblib",
+        "source_member_sha256": "a80e9610d689403556cef308091e1396ef143de3d9d714834da635bc5881fd61",
+        "native_footprints": 1,
+        "native_models": 1,
+        "extracted_models": 1,
+        "name_map": {
+          "CAP_EEEFK1J470P": "CAP_EEEFK1J470P"
+        },
+        "source_footprints": 1
+      }
+    ],
+    "package_metadata": {
+      "LibCrossRef.Txt": {
+        "binary_base64": "AAEAAAAMAAAAC0VFRUZLMUo0NzBQEgAAABE6XFNjaExpYlwwLnNjaGxpYgEAAABPAAAATjQ3wrVGIDYzViBBbHVtaW51bSBFbGVjdHJvbHl0aWMgQ2FwYWNpdG9ycyBSYWRpYWwsIENhbiAtIFNNRCAyMDAwIEhycyBAIDEwNcKwQz8AAAA+QzpcYWx0aXVtLWNvbnZlcnRlclxjb252ZXJzaW9uX2RpclxUZW1wXzU2OFxFRUVGSzFKNDcwUC5TY2hMaWIBAAAAEAAAAA9DQVBfRUVFRksxSjQ3MFAHAAAABlBDQkxJQgEAAAASAAAAETpcUENCTGliXDAucGNibGliQwAAAEJDOlxhbHRpdW0tY29udmVydGVyXGNvbnZlcnNpb25fZGlyXFRlbXBfNTY4XENBUF9FRUVGSzFKNDcwUC5QY2JMaWI=",
+        "text_fragments": [
+          "EEEFK1J470P",
+          ":\\SchLib\\0.schlib",
+          "N47ÂµF 63V Aluminum Electrolytic Capacitors Radial, Can - SMD 2000 Hrs @ 105Â°C?",
+          ">C:\\altium-converter\\conversion_dir\\Temp_568\\EEEFK1J470P.SchLib",
+          "CAP_EEEFK1J470P",
+          "PCBLIB",
+          ":\\PCBLib\\0.pcblibC",
+          "BC:\\altium-converter\\conversion_dir\\Temp_568\\CAP_EEEFK1J470P.PcbLib"
+        ]
+      },
+      "Parameters   .bin": {
+        "binary_base64": "AHoCAABBdmFpbGFiaWxpdHk9SW4gU3RvY2t8Q2hlY2tfcHJpY2VzPWh0dHBzOi8vd3d3LnNuYXBlZGEuY29tL3BhcnRzL0VFRS1GSzFKNDcwUC9QYW5hc29uaWMrRWxlY3Ryb25pYytDb21wb25lbnRzL3ZpZXctcGFydC8/cmVmPWVkYXxDb21tZW50PSp8Q29tcG9uZW50IEtpbmQ9U3RhbmRhcmR8RGVzY3JpcHRpb249NDfCtUYgNjNWIEFsdW1pbnVtIEVsZWN0cm9seXRpYyBDYXBhY2l0b3JzIFJhZGlhbCwgQ2FuIC0gU01EIDIwMDAgSHJzIEAgMTA1wrBDfEZvb3RwcmludD1DQVBfRUVFRksxSjQ3MFB8TGlicmFyeSBSZWZlcmVuY2U9RUVFRksxSjQ3MFB8TUY9UGFuYXNvbmljIEVsZWN0cm9uaWN8TVA9RUVFLUZLMUo0NzBQfFBhY2thZ2U9UkFESUFMLTIgUGFuYXNvbmljfFByaWNlPU5vbmV8UHVyY2hhc2UtVVJMPWh0dHBzOi8vcHJpY2luZy5zbmFwZWRhLmNvbS9zZWFyY2g/cT1FRUUtRksxSjQ3MFAmcmVmPWVkYXxTbmFwRURBX0xpbms9aHR0cHM6Ly93d3cuc25hcGVkYS5jb20vcGFydHMvRUVFLUZLMUo0NzBQL1BhbmFzb25pYytFbGVjdHJvbmljK0NvbXBvbmVudHMvdmlldy1wYXJ0Lz9yZWY9c25hcHxWYWx1ZT0qfERlc2lnbmF0b3I9RUVFRksxSjQ3MFB8Q29tcG9uZW50IFR5cGU9U3RhbmRhcmR8UGluIENvdW50PTIAHAAAAEhlaWdodD00MDEuNTc0OHxQYWQgQ291bnQ9MgAcAAAASGVpZ2h0PTQwMS41NzQ4fFBhZCBDb3VudD0yAA==",
+        "text_fragments": [
+          "Availability=In Stock|Check_prices=https://www.snapeda.com/parts/EEE-FK1J470P/Panasonic+Electronic+Components/view-part/?ref=eda|Comment=*|Component Kind=Standard|Description=47ÂµF 63V Aluminum Electrolytic Capacitors Radial, Can - SMD 2000 Hrs @ 105Â°C|Footprint=CAP_EEEFK1J470P|Library Reference=EEEFK1J470P|MF=Panasonic Electronic|MP=EEE-FK1J470P|Package=RADIAL-2 Panasonic|Price=None|Purchase-URL=https://pricing.snapeda.com/search?q=EEE-FK1J470P&ref=eda|SnapEDA_Link=https://www.snapeda.com/parts/EEE-FK1J470P/Panasonic+Electronic+Components/view-part/?ref=snap|Value=*|Designator=EEEFK1J470P|Component Type=Standard|Pin Count=2",
+          "Height=401.5748|Pad Count=2",
+          "Height=401.5748|Pad Count=2"
+        ]
+      },
+      "Version.Txt": {
+        "binary_base64": "AAIAAAA=",
+        "text_fragments": []
+      }
+    }
+  },
+  {
+    "source": "Component_Lib/EEEFK1J470P/EEEFK1J470P.SchLib",
+    "sha256": "d7d7900d84eed63eec9ee72f26ee9edec6db2b93b1cc5437471fd0f91c64d8b4",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/EEEFK1J470P/EEEFK1J470P.kicad_sym",
+        "source_symbols": 1,
+        "native_symbols": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/ESQ-120-XX-X-D-XX/ESQ-120-XX-X-D-XX.SchLib",
+    "sha256": "e7722f718df8fd6372e43553b8f3a2a73a53068e6c2e067af145a011ee32e3f1",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/ESQ-120-XX-X-D-XX/ESQ-120-XX-X-D-XX.kicad_sym",
+        "source_symbols": 1,
+        "native_symbols": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/ESQ-120-XX-X-D-XX/SAMTEC_ESQ-120-XX-X-D-XX.PcbLib",
+    "sha256": "2920b6eecb0a5c51bc188e0b35652bbb8775e686421f1f47236be0752faea70c",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/ESQ-120-XX-X-D-XX/SAMTEC_ESQ-120-XX-X-D-XX.pretty",
+        "native_footprints": 1,
+        "native_models": 1,
+        "extracted_models": 1,
+        "name_map": {
+          "SAMTEC_ESQ-120-XX-X-D-XX": "SAMTEC_ESQ-120-XX-X-D-XX"
+        },
+        "source_footprints": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/ESQ-120-XX-X-D-XX.IntLib",
+    "sha256": "5018d811467a7aa7f1c346fb94b80f57fb58ab98494e37ca3c9982a32242d82d",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/ESQ-120-XX-X-D-XX.IntLib/ESQ-120-XX-X-D-XX.kicad_sym",
+        "source_member": "SchLib/0.schlib",
+        "source_member_sha256": "cd2fea3a552439743a03527bad301498ca63b66785793c8be1b4ed354b625231",
+        "source_symbols": 1,
+        "native_symbols": 1
+      },
+      {
+        "output": "Libraries/Component_Lib/ESQ-120-XX-X-D-XX.IntLib/ESQ-120-XX-X-D-XX.pretty",
+        "source_member": "PCBLib/0.pcblib",
+        "source_member_sha256": "8a6b455c61a7e4e0bd644a441a8cce402410481b908b34695e063da7265e4d68",
+        "native_footprints": 1,
+        "native_models": 0,
+        "extracted_models": 0,
+        "name_map": {
+          "SAMTEC_ESQ-120-XX-X-D-XX": "SAMTEC_ESQ-120-XX-X-D-XX"
+        },
+        "source_footprints": 1
+      }
+    ],
+    "package_metadata": {
+      "LibCrossRef.Txt": {
+        "binary_base64": "AAEAAAASAAAAEUVTUS0xMjAtWFgtWC1ELVhYEgAAABE6XFNjaExpYlwwLnNjaGxpYgEAAAABAAAAAEYAAABFQzpcYWx0aXVtLWNvbnZlcnRlclxjb252ZXJzaW9uX2RpclxUZW1wXzY3MDhcRVNRLTEyMC1YWC1YLUQtWFguU2NoTGliAQAAABkAAAAYU0FNVEVDX0VTUS0xMjAtWFgtWC1ELVhYBwAAAAZQQ0JMSUIBAAAAEgAAABE6XFBDQkxpYlwwLnBjYmxpYk0AAABMQzpcYWx0aXVtLWNvbnZlcnRlclxjb252ZXJzaW9uX2RpclxUZW1wXzY3MDhcU0FNVEVDX0VTUS0xMjAtWFgtWC1ELVhYLlBjYkxpYg==",
+        "text_fragments": [
+          "ESQ-120-XX-X-D-XX",
+          ":\\SchLib\\0.schlib",
+          "EC:\\altium-converter\\conversion_dir\\Temp_6708\\ESQ-120-XX-X-D-XX.SchLib",
+          "SAMTEC_ESQ-120-XX-X-D-XX",
+          "PCBLIB",
+          ":\\PCBLib\\0.pcblibM",
+          "LC:\\altium-converter\\conversion_dir\\Temp_6708\\SAMTEC_ESQ-120-XX-X-D-XX.PcbLib"
+        ]
+      },
+      "Parameters   .bin": {
+        "binary_base64": "AAMBAABBdmFpbGFiaWxpdHk9VW5hdmFpbGFibGV8Q29tbWVudD0qfENvbXBvbmVudCBLaW5kPVN0YW5kYXJkfEZvb3RwcmludD1TQU1URUNfRVNRLTEyMC1YWC1YLUQtWFh8TGlicmFyeSBSZWZlcmVuY2U9RVNRLTEyMC1YWC1YLUQtWFh8TUY9U2FtdGVjfE1QPUVTUS0xMjAtWFgtWC1ELVhYfFBhY2thZ2U9Tm9uZXxQcmljZT1Ob25lfFZhbHVlPSp8RGVzaWduYXRvcj1FU1EtMTIwLVhYLVgtRC1YWHxDb21wb25lbnQgVHlwZT1TdGFuZGFyZHxQaW4gQ291bnQ9NDAAFgAAAEhlaWdodD0wfFBhZCBDb3VudD00MAAWAAAASGVpZ2h0PTB8UGFkIENvdW50PTQwAA==",
+        "text_fragments": [
+          "Availability=Unavailable|Comment=*|Component Kind=Standard|Footprint=SAMTEC_ESQ-120-XX-X-D-XX|Library Reference=ESQ-120-XX-X-D-XX|MF=Samtec|MP=ESQ-120-XX-X-D-XX|Package=None|Price=None|Value=*|Designator=ESQ-120-XX-X-D-XX|Component Type=Standard|Pin Count=40",
+          "Height=0|Pad Count=40",
+          "Height=0|Pad Count=40"
+        ]
+      },
+      "Version.Txt": {
+        "binary_base64": "AAIAAAA=",
+        "text_fragments": []
+      }
+    }
+  },
+  {
+    "source": "Component_Lib/GRM188R71A225KE15D/CAPC1608X90N.PcbLib",
+    "sha256": "83b228898ffe17c12bb2eaeb02332f3d280b0cf40acc74c54b8be7271e027c39",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/GRM188R71A225KE15D/CAPC1608X90N.pretty",
+        "native_footprints": 1,
+        "native_models": 1,
+        "extracted_models": 1,
+        "name_map": {
+          "CAPC1608X90N": "CAPC1608X90N"
+        },
+        "source_footprints": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/GRM188R71A225KE15D/GRM188R71A225KE15D.IntLib",
+    "sha256": "1048ccfb16548336abc1e76c72ee4bdf19a6512fda3295474cc96201c038d33e",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/GRM188R71A225KE15D/GRM188R71A225KE15D.IntLib/GRM188R71A225KE15D.kicad_sym",
+        "source_member": "SchLib/0.schlib",
+        "source_member_sha256": "9e7ac7691d0201756a56211a739e5dfe54918eaf33d851a7a4fce00c006debf1",
+        "source_symbols": 1,
+        "native_symbols": 1
+      },
+      {
+        "output": "Libraries/Component_Lib/GRM188R71A225KE15D/GRM188R71A225KE15D.IntLib/GRM188R71A225KE15D.pretty",
+        "source_member": "PCBLib/0.pcblib",
+        "source_member_sha256": "0843728be2711f4d3fdf9a7d3a4cf3e330aa3d0589a2dea19f20fe7e5eba8a81",
+        "native_footprints": 1,
+        "native_models": 1,
+        "extracted_models": 1,
+        "name_map": {
+          "CAPC1608X90N": "CAPC1608X90N"
+        },
+        "source_footprints": 1
+      }
+    ],
+    "package_metadata": {
+      "LibCrossRef.Txt": {
+        "binary_base64": "AAEAAAATAAAAEkdSTTE4OFI3MUEyMjVLRTE1RBIAAAAROlxTY2hMaWJcMC5zY2hsaWIBAAAAOwAAADoyLjIgwrVGIMKxMTAlIDEwViBDZXJhbWljIENhcGFjaXRvciBYN1IgMDYwMyAoMTYwOCBNZXRyaWMpRwAAAEZDOlxhbHRpdW0tY29udmVydGVyXGNvbnZlcnNpb25fZGlyXFRlbXBfMzc3NlxHUk0xODhSNzFBMjI1S0UxNUQuU2NoTGliAQAAAA0AAAAMQ0FQQzE2MDhYOTBOBwAAAAZQQ0JMSUIBAAAAEgAAABE6XFBDQkxpYlwwLnBjYmxpYkEAAABAQzpcYWx0aXVtLWNvbnZlcnRlclxjb252ZXJzaW9uX2RpclxUZW1wXzM3NzZcQ0FQQzE2MDhYOTBOLlBjYkxpYg==",
+        "text_fragments": [
+          "GRM188R71A225KE15D",
+          ":\\SchLib\\0.schlib",
+          ":2.2 ÂµF Â±10% 10V Ceramic Capacitor X7R 0603 (1608 Metric)G",
+          "FC:\\altium-converter\\conversion_dir\\Temp_3776\\GRM188R71A225KE15D.SchLib",
+          "CAPC1608X90N",
+          "PCBLIB",
+          ":\\PCBLib\\0.pcblibA",
+          "@C:\\altium-converter\\conversion_dir\\Temp_3776\\CAPC1608X90N.PcbLib"
+        ]
+      },
+      "Parameters   .bin": {
+        "binary_base64": "ANMBAABDb21tZW50PSp8Q29tcG9uZW50IEtpbmQ9U3RhbmRhcmR8REFUQVNIRUVUX1VSTD1odHRwczovL3MzLmFtYXpvbmF3cy5jb20vc25hcGVkYS9kYXRhc2hlZXQvR1JNMTg4UjcxQTIyNUtFMTVEX011cmF0YS5wZGZ8RGVzY3JpcHRpb249Mi4yIMK1RiDCsTEwJSAxMFYgQ2VyYW1pYyBDYXBhY2l0b3IgWDdSIDA2MDMgKDE2MDggTWV0cmljKXxGb290cHJpbnQ9Q0FQQzE2MDhYOTBOfExpYnJhcnkgUmVmZXJlbmNlPUdSTTE4OFI3MUEyMjVLRTE1RHxNQU5VRkFDVFVSRVI9TXVyYXRhfE1QTj1HUk0xODhSNzFBMjI1S0UxNUR8UGFja2FnZT0xNjA4IE11cmF0YXxTT1VSQ0VfVVJMPWh0dHBzOi8vd3d3LnNuYXBlZGEuY29tL3BhcnRzL0dSTTE4OFI3MUEyMjVLRTE1RC9NdXJhdGEvdmlldy1wYXJ0L3xWYWx1ZT0qfERlc2lnbmF0b3I9R1JNMTg4UjcxQTIyNUtFMTVEfENvbXBvbmVudCBUeXBlPVN0YW5kYXJkfFBpbiBDb3VudD0yABUAAABIZWlnaHQ9MHxQYWQgQ291bnQ9MgAVAAAASGVpZ2h0PTB8UGFkIENvdW50PTIA",
+        "text_fragments": [
+          "Comment=*|Component Kind=Standard|DATASHEET_URL=https://s3.amazonaws.com/snapeda/datasheet/GRM188R71A225KE15D_Murata.pdf|Description=2.2 ÂµF Â±10% 10V Ceramic Capacitor X7R 0603 (1608 Metric)|Footprint=CAPC1608X90N|Library Reference=GRM188R71A225KE15D|MANUFACTURER=Murata|MPN=GRM188R71A225KE15D|Package=1608 Murata|SOURCE_URL=https://www.snapeda.com/parts/GRM188R71A225KE15D/Murata/view-part/|Value=*|Designator=GRM188R71A225KE15D|Component Type=Standard|Pin Count=2",
+          "Height=0|Pad Count=2",
+          "Height=0|Pad Count=2"
+        ]
+      },
+      "Version.Txt": {
+        "binary_base64": "AAIAAAA=",
+        "text_fragments": []
+      }
+    }
+  },
+  {
+    "source": "Component_Lib/GRM188R71A225KE15D/GRM188R71A225KE15D.SchLib",
+    "sha256": "4b7c299da838ed5abcb16bb168ec1620dca20dd851e5e07f5f79093efe01941f",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/GRM188R71A225KE15D/GRM188R71A225KE15D.kicad_sym",
+        "source_symbols": 1,
+        "native_symbols": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/LTST-C191KFKT/LEDC1608X55N.PcbLib",
+    "sha256": "ff928c81b9d64f9e782665558be7e813202098e6e5f3ec5c006fa922208c5986",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/LTST-C191KFKT/LEDC1608X55N.pretty",
+        "native_footprints": 1,
+        "native_models": 1,
+        "extracted_models": 1,
+        "name_map": {
+          "LEDC1608X55N": "LEDC1608X55N"
+        },
+        "source_footprints": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/LTST-C191KFKT/LTST-C191KFKT.IntLib",
+    "sha256": "df76b2e1849b261251fcd5cb8274c884ac64ae2ced9f84718468187acad1bb95",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/LTST-C191KFKT/LTST-C191KFKT.IntLib/LTST-C191KFKT.kicad_sym",
+        "source_member": "SchLib/0.schlib",
+        "source_member_sha256": "a9e0367238552e5934861a14ea8cdb28522497d26a52264db8b894c2e68daba1",
+        "source_symbols": 1,
+        "native_symbols": 1
+      },
+      {
+        "output": "Libraries/Component_Lib/LTST-C191KFKT/LTST-C191KFKT.IntLib/LTST-C191KFKT.pretty",
+        "source_member": "PCBLib/0.pcblib",
+        "source_member_sha256": "49cfd58bdd1046b2431ec8050221525186a1cd5481821b07220ef010990fc9e0",
+        "native_footprints": 1,
+        "native_models": 1,
+        "extracted_models": 1,
+        "name_map": {
+          "LEDC1608X55N": "LEDC1608X55N"
+        },
+        "source_footprints": 1
+      }
+    ],
+    "package_metadata": {
+      "LibCrossRef.Txt": {
+        "binary_base64": "AAEAAAAOAAAADUxUU1QtQzE5MUtGS1QSAAAAETpcU2NoTGliXDAuc2NobGliAQAAAD0AAAA8T3JhbmdlIDYwNW5tIExFRCBJbmRpY2F0aW9uIC0gRGlzY3JldGUgMlYgMDYwMyAoMTYwOCBNZXRyaWMpQwAAAEJDOlxhbHRpdW0tY29udmVydGVyXGNvbnZlcnNpb25fZGlyXFRlbXBfNDg3NDBcTFRTVC1DMTkxS0ZLVC5TY2hMaWIBAAAADQAAAAxMRURDMTYwOFg1NU4HAAAABlBDQkxJQgEAAAASAAAAETpcUENCTGliXDAucGNibGliQgAAAEFDOlxhbHRpdW0tY29udmVydGVyXGNvbnZlcnNpb25fZGlyXFRlbXBfNDg3NDBcTEVEQzE2MDhYNTVOLlBjYkxpYg==",
+        "text_fragments": [
+          "LTST-C191KFKT",
+          ":\\SchLib\\0.schlib",
+          "<Orange 605nm LED Indication - Discrete 2V 0603 (1608 Metric)C",
+          "BC:\\altium-converter\\conversion_dir\\Temp_48740\\LTST-C191KFKT.SchLib",
+          "LEDC1608X55N",
+          "PCBLIB",
+          ":\\PCBLib\\0.pcblibB",
+          "AC:\\altium-converter\\conversion_dir\\Temp_48740\\LEDC1608X55N.PcbLib"
+        ]
+      },
+      "Parameters   .bin": {
+        "binary_base64": "AD0CAABBdmFpbGFiaWxpdHk9SW4gU3RvY2t8Q2hlY2tfcHJpY2VzPWh0dHBzOi8vd3d3LnNuYXBlZGEuY29tL3BhcnRzL0xUU1QtQzE5MUtGS1QvTGl0ZS1PbitJbmMuL3ZpZXctcGFydC8/cmVmPWVkYXxDb21tZW50PSp8Q29tcG9uZW50IEtpbmQ9U3RhbmRhcmR8RGVzY3JpcHRpb249T3JhbmdlIDYwNW5tIExFRCBJbmRpY2F0aW9uIC0gRGlzY3JldGUgMlYgMDYwMyAoMTYwOCBNZXRyaWMpfEZvb3RwcmludD1MRURDMTYwOFg1NU58TGlicmFyeSBSZWZlcmVuY2U9TFRTVC1DMTkxS0ZLVHxNRj1MaXRlLU9uIEluYy58TVA9TFRTVC1DMTkxS0ZLVHxQYWNrYWdlPTA2MDMgTGl0ZS1PbnxQcmljZT1Ob25lfFB1cmNoYXNlLVVSTD1odHRwczovL3ByaWNpbmcuc25hcGVkYS5jb20vc2VhcmNoL3BhcnQvTFRTVC1DMTkxS0ZLVC8/cmVmPWVkYXxTbmFwRURBX0xpbms9aHR0cHM6Ly93d3cuc25hcGVkYS5jb20vcGFydHMvTFRTVC1DMTkxS0ZLVC9MaXRlLU9uK0luYy4vdmlldy1wYXJ0Lz9yZWY9c25hcHxWYWx1ZT0qfERlc2lnbmF0b3I9TFRTVC1DMTkxS0ZLVHxDb21wb25lbnQgVHlwZT1TdGFuZGFyZHxQaW4gQ291bnQ9MgAVAAAASGVpZ2h0PTB8UGFkIENvdW50PTIAFQAAAEhlaWdodD0wfFBhZCBDb3VudD0yAA==",
+        "text_fragments": [
+          "Availability=In Stock|Check_prices=https://www.snapeda.com/parts/LTST-C191KFKT/Lite-On+Inc./view-part/?ref=eda|Comment=*|Component Kind=Standard|Description=Orange 605nm LED Indication - Discrete 2V 0603 (1608 Metric)|Footprint=LEDC1608X55N|Library Reference=LTST-C191KFKT|MF=Lite-On Inc.|MP=LTST-C191KFKT|Package=0603 Lite-On|Price=None|Purchase-URL=https://pricing.snapeda.com/search/part/LTST-C191KFKT/?ref=eda|SnapEDA_Link=https://www.snapeda.com/parts/LTST-C191KFKT/Lite-On+Inc./view-part/?ref=snap|Value=*|Designator=LTST-C191KFKT|Component Type=Standard|Pin Count=2",
+          "Height=0|Pad Count=2",
+          "Height=0|Pad Count=2"
+        ]
+      },
+      "Version.Txt": {
+        "binary_base64": "AAIAAAA=",
+        "text_fragments": []
+      }
+    }
+  },
+  {
+    "source": "Component_Lib/LTST-C191KFKT/LTST-C191KFKT.SchLib",
+    "sha256": "d298ec069b2b5f74374d3ce0dde3cb0ffdb581747734960300b69131f191625b",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/LTST-C191KFKT/LTST-C191KFKT.kicad_sym",
+        "source_symbols": 1,
+        "native_symbols": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/NEO-F10N-00B/NEO-F10N-00B.SchLib",
+    "sha256": "ae9e83b6a4e93da7a98050afc6c14a6bcbcd192170486756b46311a3456063f6",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/NEO-F10N-00B/NEO-F10N-00B.kicad_sym",
+        "source_symbols": 1,
+        "native_symbols": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/NEO-F10N-00B/NEOF10N00B.PcbLib",
+    "sha256": "30a928f0ca3b3e00345b155bdb7614ed60bdd5b338480e66059f864f0b2547ec",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/NEO-F10N-00B/NEOF10N00B.pretty",
+        "native_footprints": 1,
+        "native_models": 1,
+        "extracted_models": 1,
+        "name_map": {
+          "NEOF10N00B": "NEOF10N00B"
+        },
+        "source_footprints": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/RC0603FR-07560KL/RC0603FR-07560KL.IntLib",
+    "sha256": "b979ca84980231e6d312d4e44e07d9100e3c718180314e3667989cd6cf4fa107",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/RC0603FR-07560KL/RC0603FR-07560KL.IntLib/RC0603FR-07560KL.kicad_sym",
+        "source_member": "SchLib/0.schlib",
+        "source_member_sha256": "8e14b265de5d409f1c0fe3f1616862b048f1c3d46e547faa97a4df2063850ba8",
+        "source_symbols": 1,
+        "native_symbols": 1
+      },
+      {
+        "output": "Libraries/Component_Lib/RC0603FR-07560KL/RC0603FR-07560KL.IntLib/RC0603FR-07560KL.pretty",
+        "source_member": "PCBLib/0.pcblib",
+        "source_member_sha256": "1288f82474014bc808405e6a2372a347d986abffd2f45d37160720cb078b4e26",
+        "native_footprints": 1,
+        "native_models": 1,
+        "extracted_models": 1,
+        "name_map": {
+          "RESC1608X55N": "RESC1608X55N"
+        },
+        "source_footprints": 1
+      }
+    ],
+    "package_metadata": {
+      "LibCrossRef.Txt": {
+        "binary_base64": "AAEAAAARAAAAEFJDMDYwM0ZSLTA3NTYwS0wSAAAAETpcU2NoTGliXDAuc2NobGliAQAAAF8AAABeU3VyZmFjZSBNb3VudCBUaGljayBGaWxtIFJlc2lzdG9yLCBSQyBTZXJpZXMsIDU2MCBrb2htLCAxMDAgbVcsIC0gMSUsIDUwIFYsIDA2MDMgWzE2MDggTWV0cmljXUUAAABEQzpcYWx0aXVtLWNvbnZlcnRlclxjb252ZXJzaW9uX2RpclxUZW1wXzkzNzJcUkMwNjAzRlItMDc1NjBLTC5TY2hMaWIBAAAADQAAAAxSRVNDMTYwOFg1NU4HAAAABlBDQkxJQgEAAAASAAAAETpcUENCTGliXDAucGNibGliQQAAAEBDOlxhbHRpdW0tY29udmVydGVyXGNvbnZlcnNpb25fZGlyXFRlbXBfOTM3MlxSRVNDMTYwOFg1NU4uUGNiTGli",
+        "text_fragments": [
+          "RC0603FR-07560KL",
+          ":\\SchLib\\0.schlib",
+          "^Surface Mount Thick Film Resistor, RC Series, 560 kohm, 100 mW, - 1%, 50 V, 0603 [1608 Metric]E",
+          "DC:\\altium-converter\\conversion_dir\\Temp_9372\\RC0603FR-07560KL.SchLib",
+          "RESC1608X55N",
+          "PCBLIB",
+          ":\\PCBLib\\0.pcblibA",
+          "@C:\\altium-converter\\conversion_dir\\Temp_9372\\RESC1608X55N.PcbLib"
+        ]
+      },
+      "Parameters   .bin": {
+        "binary_base64": "AOoBAABDaGVja19wcmljZXM9aHR0cHM6Ly93d3cuc25hcGVkYS5jb20vcGFydHMvUkMwNjAzRlItMDc1NjBLTC9ZYWdlby92aWV3LXBhcnQvP3JlZj1lZGF8Q29tbWVudD0qfENvbXBvbmVudCBLaW5kPVN0YW5kYXJkfERlc2NyaXB0aW9uPVN1cmZhY2UgTW91bnQgVGhpY2sgRmlsbSBSZXNpc3RvciwgUkMgU2VyaWVzLCA1NjAga29obSwgMTAwIG1XLCAtIDElLCA1MCBWLCAwNjAzIFsxNjA4IE1ldHJpY118Rm9vdHByaW50PVJFU0MxNjA4WDU1TnxMaWJyYXJ5IFJlZmVyZW5jZT1SQzA2MDNGUi0wNzU2MEtMfE1GPVlhZ2VvfE1QPVJDMDYwM0ZSLTA3NTYwS0x8UGFja2FnZT0xNjA4IFlhZ2VvfFNuYXBFREFfTGluaz1odHRwczovL3d3dy5zbmFwZWRhLmNvbS9wYXJ0cy9SQzA2MDNGUi0wNzU2MEtML1lhZ2VvL3ZpZXctcGFydC8/cmVmPXNuYXB8VmFsdWU9KnxEZXNpZ25hdG9yPVJDMDYwM0ZSLTA3NTYwS0x8Q29tcG9uZW50IFR5cGU9U3RhbmRhcmR8UGluIENvdW50PTIAFQAAAEhlaWdodD0wfFBhZCBDb3VudD0yABUAAABIZWlnaHQ9MHxQYWQgQ291bnQ9MgA=",
+        "text_fragments": [
+          "Check_prices=https://www.snapeda.com/parts/RC0603FR-07560KL/Yageo/view-part/?ref=eda|Comment=*|Component Kind=Standard|Description=Surface Mount Thick Film Resistor, RC Series, 560 kohm, 100 mW, - 1%, 50 V, 0603 [1608 Metric]|Footprint=RESC1608X55N|Library Reference=RC0603FR-07560KL|MF=Yageo|MP=RC0603FR-07560KL|Package=1608 Yageo|SnapEDA_Link=https://www.snapeda.com/parts/RC0603FR-07560KL/Yageo/view-part/?ref=snap|Value=*|Designator=RC0603FR-07560KL|Component Type=Standard|Pin Count=2",
+          "Height=0|Pad Count=2",
+          "Height=0|Pad Count=2"
+        ]
+      },
+      "Version.Txt": {
+        "binary_base64": "AAIAAAA=",
+        "text_fragments": []
+      }
+    }
+  },
+  {
+    "source": "Component_Lib/RC0603FR-07560KL/RC0603FR-07560KL.SchLib",
+    "sha256": "166989817564a813d5a23cd99dc9a8075f26bdd9aeedada0004e6fdbabce3f6e",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/RC0603FR-07560KL/RC0603FR-07560KL.kicad_sym",
+        "source_symbols": 1,
+        "native_symbols": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/RC0603FR-07560KL/RESC1608X55N.PcbLib",
+    "sha256": "c9bae6c3cd1dfb4b4e685a0b7ab95ede217d897d7be61f3cb89a2fe67fdae5f6",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/RC0603FR-07560KL/RESC1608X55N.pretty",
+        "native_footprints": 1,
+        "native_models": 1,
+        "extracted_models": 1,
+        "name_map": {
+          "RESC1608X55N": "RESC1608X55N"
+        },
+        "source_footprints": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/SRP7050TA-6R8M/INDPM7366X500N.PcbLib",
+    "sha256": "e1863ed93f9bc9107526d78949e487ac7a3bfc49b90b32afe76e227d7e8b6195",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/SRP7050TA-6R8M/INDPM7366X500N.pretty",
+        "native_footprints": 1,
+        "native_models": 1,
+        "extracted_models": 1,
+        "name_map": {
+          "INDPM7366X500N": "INDPM7366X500N"
+        },
+        "source_footprints": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/SRP7050TA-6R8M/SRP7050TA-6R8M.SchLib",
+    "sha256": "960e7e83065d7fe4538f0183f16372e1cf8add0929e0c43ef01b82d52daf4c13",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/SRP7050TA-6R8M/SRP7050TA-6R8M.kicad_sym",
+        "source_symbols": 1,
+        "native_symbols": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/SSQ-120-02-G-D/SAMTEC_SSQ-120-02-G-D.PcbLib",
+    "sha256": "bdfb94a99ba09791aa70f9c9ad9f1cdc51e8f0f5a4bcc004a17e1fd99273da91",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/SSQ-120-02-G-D/SAMTEC_SSQ-120-02-G-D.pretty",
+        "native_footprints": 1,
+        "native_models": 1,
+        "extracted_models": 1,
+        "name_map": {
+          "SAMTEC_SSQ-120-02-G-D": "SAMTEC_SSQ-120-02-G-D"
+        },
+        "source_footprints": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/SSQ-120-02-G-D/SSQ-120-02-G-D.IntLib",
+    "sha256": "e2855a1cb55802ca334bbba553d084f550212fdf4f1403fa90f5f49905b44e8f",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/SSQ-120-02-G-D/SSQ-120-02-G-D.IntLib/SSQ-120-02-G-D.kicad_sym",
+        "source_member": "SchLib/0.schlib",
+        "source_member_sha256": "3553639633e2b848685c828b094ec4fc39d8c097484d469d0a3f792bb0d34389",
+        "source_symbols": 1,
+        "native_symbols": 1
+      },
+      {
+        "output": "Libraries/Component_Lib/SSQ-120-02-G-D/SSQ-120-02-G-D.IntLib/SSQ-120-02-G-D.pretty",
+        "source_member": "PCBLib/0.pcblib",
+        "source_member_sha256": "b87ba624c2c1d76470c7da861bc408be1ce62fda72d50bcdea4351e7bd94754e",
+        "native_footprints": 1,
+        "native_models": 0,
+        "extracted_models": 0,
+        "name_map": {
+          "SAMTEC_SSQ-120-02-G-D": "SAMTEC_SSQ-120-02-G-D"
+        },
+        "source_footprints": 1
+      }
+    ],
+    "package_metadata": {
+      "LibCrossRef.Txt": {
+        "binary_base64": "AAEAAAAPAAAADlNTUS0xMjAtMDItRy1EEgAAABE6XFNjaExpYlwwLnNjaGxpYgEAAAAdAAAAHENPTk4gUkNQVCA0MFBPUyAwLjEgR09MRCBQQ0JDAAAAQkM6XGFsdGl1bS1jb252ZXJ0ZXJcY29udmVyc2lvbl9kaXJcVGVtcF84NjU2XFNTUS0xMjAtMDItRy1ELlNjaExpYgEAAAAWAAAAFVNBTVRFQ19TU1EtMTIwLTAyLUctRAcAAAAGUENCTElCAQAAABIAAAAROlxQQ0JMaWJcMC5wY2JsaWJKAAAASUM6XGFsdGl1bS1jb252ZXJ0ZXJcY29udmVyc2lvbl9kaXJcVGVtcF84NjU2XFNBTVRFQ19TU1EtMTIwLTAyLUctRC5QY2JMaWI=",
+        "text_fragments": [
+          "SSQ-120-02-G-D",
+          ":\\SchLib\\0.schlib",
+          "CONN RCPT 40POS 0.1 GOLD PCBC",
+          "BC:\\altium-converter\\conversion_dir\\Temp_8656\\SSQ-120-02-G-D.SchLib",
+          "SAMTEC_SSQ-120-02-G-D",
+          "PCBLIB",
+          ":\\PCBLib\\0.pcblibJ",
+          "IC:\\altium-converter\\conversion_dir\\Temp_8656\\SAMTEC_SSQ-120-02-G-D.PcbLib"
+        ]
+      },
+      "Parameters   .bin": {
+        "binary_base64": "AC8CAABBdmFpbGFiaWxpdHk9SW4gU3RvY2t8Q2hlY2tfcHJpY2VzPWh0dHBzOi8vd3d3LnNuYXBlZGEuY29tL3BhcnRzL1NTUS0xMjAtMDItRy1ELUxML1NhbXRlYy92aWV3LXBhcnQvMzQwMTc1My8/cmVmPWVkYXxDb21tZW50PSp8Q29tcG9uZW50IEtpbmQ9U3RhbmRhcmR8RGVzY3JpcHRpb249Q09OTiBSQ1BUIDQwUE9TIDAuMSBHT0xEIFBDQnxGb290cHJpbnQ9U0FNVEVDX1NTUS0xMjAtMDItRy1EfExpYnJhcnkgUmVmZXJlbmNlPVNTUS0xMjAtMDItRy1EfE1GPVNhbXRlY3xNUD1TU1EtMTIwLTAyLUctRC1MTHxQYWNrYWdlPU5vbmV8UHJpY2U9Tm9uZXxQdXJjaGFzZS1VUkw9aHR0cHM6Ly9wcmljaW5nLnNuYXBlZGEuY29tL3NlYXJjaC9wYXJ0L1NTUS0xMjAtMDItRy1ELUxMLz9yZWY9ZWRhfFNuYXBFREFfTGluaz1odHRwczovL3d3dy5zbmFwZWRhLmNvbS9wYXJ0cy9TU1EtMTIwLTAyLUctRC1MTC9TYW10ZWMvdmlldy1wYXJ0LzM0MDE3NTMvP3JlZj1zbmFwfFZhbHVlPSp8RGVzaWduYXRvcj1TU1EtMTIwLTAyLUctRHxDb21wb25lbnQgVHlwZT1TdGFuZGFyZHxQaW4gQ291bnQ9NDAAFgAAAEhlaWdodD0wfFBhZCBDb3VudD00MAAWAAAASGVpZ2h0PTB8UGFkIENvdW50PTQwAA==",
+        "text_fragments": [
+          "Availability=In Stock|Check_prices=https://www.snapeda.com/parts/SSQ-120-02-G-D-LL/Samtec/view-part/3401753/?ref=eda|Comment=*|Component Kind=Standard|Description=CONN RCPT 40POS 0.1 GOLD PCB|Footprint=SAMTEC_SSQ-120-02-G-D|Library Reference=SSQ-120-02-G-D|MF=Samtec|MP=SSQ-120-02-G-D-LL|Package=None|Price=None|Purchase-URL=https://pricing.snapeda.com/search/part/SSQ-120-02-G-D-LL/?ref=eda|SnapEDA_Link=https://www.snapeda.com/parts/SSQ-120-02-G-D-LL/Samtec/view-part/3401753/?ref=snap|Value=*|Designator=SSQ-120-02-G-D|Component Type=Standard|Pin Count=40",
+          "Height=0|Pad Count=40",
+          "Height=0|Pad Count=40"
+        ]
+      },
+      "Version.Txt": {
+        "binary_base64": "AAIAAAA=",
+        "text_fragments": []
+      }
+    }
+  },
+  {
+    "source": "Component_Lib/SSQ-120-02-G-D/SSQ-120-02-G-D.SchLib",
+    "sha256": "ef46f31716bfaadcb75638ce85ae7cd9ea0480470a21facd683bff2a8116d669",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/SSQ-120-02-G-D/SSQ-120-02-G-D.kicad_sym",
+        "source_symbols": 1,
+        "native_symbols": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/USB4105-GF-A/GCT_USB4105-GF-A.PcbLib",
+    "sha256": "b1df68deeb463cea19971636d678883b4d1d8081dfbeb2e2845b2509c380e855",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/USB4105-GF-A/GCT_USB4105-GF-A.pretty",
+        "native_footprints": 1,
+        "native_models": 0,
+        "extracted_models": 0,
+        "name_map": {
+          "GCT_USB4105-GF-A": "GCT_USB4105-GF-A"
+        },
+        "source_footprints": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/USB4105-GF-A/USB4105-GF-A.SchLib",
+    "sha256": "d35a10c9ed647c3439a8a85d5460cd8aae1b9694d7b0c791c72b7c557dd961fc",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/USB4105-GF-A/USB4105-GF-A.kicad_sym",
+        "source_symbols": 1,
+        "native_symbols": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/USB4105-GF-A.IntLib",
+    "sha256": "18da68cd5f45e0d0415bc5160d42295e214cb1415687eb6ba98a5c4c51c156a5",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/USB4105-GF-A.IntLib/USB4105-GF-A.kicad_sym",
+        "source_member": "SchLib/0.schlib",
+        "source_member_sha256": "84f2e6dd424858037a099fdcc0bdb8c9914c0f70b3b3cf9c5fe5d957559f98d5",
+        "source_symbols": 1,
+        "native_symbols": 1
+      },
+      {
+        "output": "Libraries/Component_Lib/USB4105-GF-A.IntLib/USB4105-GF-A.pretty",
+        "source_member": "PCBLib/0.pcblib",
+        "source_member_sha256": "ac41948fd42531b39827d8b423ea7bada30da83cd496b7dc7eeac4371af8b50f",
+        "native_footprints": 1,
+        "native_models": 0,
+        "extracted_models": 0,
+        "name_map": {
+          "GCT_USB4105-GF-A": "GCT_USB4105-GF-A"
+        },
+        "source_footprints": 1
+      }
+    ],
+    "package_metadata": {
+      "LibCrossRef.Txt": {
+        "binary_base64": "AAEAAAANAAAADFVTQjQxMDUtR0YtQRIAAAAROlxTY2hMaWJcMC5zY2hsaWIBAAAAAQAAAABCAAAAQUM6XGFsdGl1bS1jb252ZXJ0ZXJcY29udmVyc2lvbl9kaXJcVGVtcF8xNjU0OFxVU0I0MTA1LUdGLUEuU2NoTGliAQAAABEAAAAQR0NUX1VTQjQxMDUtR0YtQQcAAAAGUENCTElCAQAAABIAAAAROlxQQ0JMaWJcMC5wY2JsaWJGAAAARUM6XGFsdGl1bS1jb252ZXJ0ZXJcY29udmVyc2lvbl9kaXJcVGVtcF8xNjU0OFxHQ1RfVVNCNDEwNS1HRi1BLlBjYkxpYg==",
+        "text_fragments": [
+          "USB4105-GF-A",
+          ":\\SchLib\\0.schlib",
+          "AC:\\altium-converter\\conversion_dir\\Temp_16548\\USB4105-GF-A.SchLib",
+          "GCT_USB4105-GF-A",
+          "PCBLIB",
+          ":\\PCBLib\\0.pcblibF",
+          "EC:\\altium-converter\\conversion_dir\\Temp_16548\\GCT_USB4105-GF-A.PcbLib"
+        ]
+      },
+      "Parameters   .bin": {
+        "binary_base64": "AP4AAABBdmFpbGFiaWxpdHk9VW5hdmFpbGFibGV8Q29tbWVudD0qfENvbXBvbmVudCBLaW5kPVN0YW5kYXJkfEZvb3RwcmludD1HQ1RfVVNCNDEwNS1HRi1BfExpYnJhcnkgUmVmZXJlbmNlPVVTQjQxMDUtR0YtQXxNRj17J21hbnVmYWN0dXJlcic6IHUnR0NUJ318TVA9VVNCNDEwNS1HRi1BfFBhY2thZ2U9Tm9uZXxQcmljZT1Ob25lfFZhbHVlPSp8RGVzaWduYXRvcj1VU0I0MTA1LUdGLUF8Q29tcG9uZW50IFR5cGU9U3RhbmRhcmR8UGluIENvdW50PTE2ABwAAABIZWlnaHQ9MTMwLjMxNXxQYWQgQ291bnQ9MTgAHAAAAEhlaWdodD0xMzAuMzE1fFBhZCBDb3VudD0xOAA=",
+        "text_fragments": [
+          "Availability=Unavailable|Comment=*|Component Kind=Standard|Footprint=GCT_USB4105-GF-A|Library Reference=USB4105-GF-A|MF={'manufacturer': u'GCT'}|MP=USB4105-GF-A|Package=None|Price=None|Value=*|Designator=USB4105-GF-A|Component Type=Standard|Pin Count=16",
+          "Height=130.315|Pad Count=18",
+          "Height=130.315|Pad Count=18"
+        ]
+      },
+      "Version.Txt": {
+        "binary_base64": "AAIAAAA=",
+        "text_fragments": []
+      }
+    }
+  },
+  {
+    "source": "Component_Lib/XT30PW-M/AMASS_XT30PW-M.PcbLib",
+    "sha256": "706210755c8f70bf57811b4d5cdeb051d18797bb78487fc82a71760c6b5d98f7",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/XT30PW-M/AMASS_XT30PW-M.pretty",
+        "native_footprints": 1,
+        "native_models": 1,
+        "extracted_models": 1,
+        "name_map": {
+          "AMASS_XT30PW-M": "AMASS_XT30PW-M"
+        },
+        "source_footprints": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/XT30PW-M/XT30PW-M.SchLib",
+    "sha256": "1ed3f136c75368be3b5cdbcbbfd9ca3701b67b8862668142095afbc7403cb320",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/XT30PW-M/XT30PW-M.kicad_sym",
+        "source_symbols": 1,
+        "native_symbols": 1
+      }
+    ]
+  },
+  {
+    "source": "Component_Lib/XT30PW-M.IntLib",
+    "sha256": "8b54f0f2bb7d0850d2bf0e9011a27711b1656fcd6538811ecd8b601923d32dff",
+    "native_outputs": [
+      {
+        "output": "Libraries/Component_Lib/XT30PW-M.IntLib/XT30PW-M.kicad_sym",
+        "source_member": "SchLib/0.schlib",
+        "source_member_sha256": "20481d7910e533b23e760920d4e83f29deccc3925a7994efcdbbf22b0f92fccf",
+        "source_symbols": 1,
+        "native_symbols": 1
+      },
+      {
+        "output": "Libraries/Component_Lib/XT30PW-M.IntLib/XT30PW-M.pretty",
+        "source_member": "PCBLib/0.pcblib",
+        "source_member_sha256": "21c809233998d55632b376b749e9d95715971405da5d29f974ccb5a2d0b7577d",
+        "native_footprints": 1,
+        "native_models": 1,
+        "extracted_models": 1,
+        "name_map": {
+          "AMASS_XT30PW-M": "AMASS_XT30PW-M"
+        },
+        "source_footprints": 1
+      }
+    ],
+    "package_metadata": {
+      "LibCrossRef.Txt": {
+        "binary_base64": "AAEAAAAJAAAACFhUMzBQVy1NEgAAABE6XFNjaExpYlwwLnNjaGxpYgEAAABEAAAAQ1NvY2tldDsgREMgc3VwcGx5OyBYVDMwOyBtYWxlOyBQSU46IDI7IG9uIFBDQnM7IFRIVDsgQ29sb3VyOiB5ZWxsb3c+AAAAPUM6XGFsdGl1bS1jb252ZXJ0ZXJcY29udmVyc2lvbl9kaXJcVGVtcF8zODA0OFxYVDMwUFctTS5TY2hMaWIBAAAADwAAAA5BTUFTU19YVDMwUFctTQcAAAAGUENCTElCAQAAABIAAAAROlxQQ0JMaWJcMC5wY2JsaWJEAAAAQ0M6XGFsdGl1bS1jb252ZXJ0ZXJcY29udmVyc2lvbl9kaXJcVGVtcF8zODA0OFxBTUFTU19YVDMwUFctTS5QY2JMaWI=",
+        "text_fragments": [
+          "XT30PW-M",
+          ":\\SchLib\\0.schlib",
+          "CSocket; DC supply; XT30; male; PIN: 2; on PCBs; THT; Colour: yellow>",
+          "=C:\\altium-converter\\conversion_dir\\Temp_38048\\XT30PW-M.SchLib",
+          "AMASS_XT30PW-M",
+          "PCBLIB",
+          ":\\PCBLib\\0.pcblibD",
+          "CC:\\altium-converter\\conversion_dir\\Temp_38048\\AMASS_XT30PW-M.PcbLib"
+        ]
+      },
+      "Parameters   .bin": {
+        "binary_base64": "AKMBAABDaGVja19wcmljZXM9aHR0cHM6Ly93d3cuc25hcGVkYS5jb20vcGFydHMvWFQzMFBXLU0vQU1BU1Mvdmlldy1wYXJ0Lz9yZWY9ZWRhfENvbW1lbnQ9KnxDb21wb25lbnQgS2luZD1TdGFuZGFyZHxEZXNjcmlwdGlvbj1Tb2NrZXQ7IERDIHN1cHBseTsgWFQzMDsgbWFsZTsgUElOOiAyOyBvbiBQQ0JzOyBUSFQ7IENvbG91cjogeWVsbG93fEZvb3RwcmludD1BTUFTU19YVDMwUFctTXxMaWJyYXJ5IFJlZmVyZW5jZT1YVDMwUFctTXxNRj1BTUFTU3xNUD1YVDMwUFctTXxQYWNrYWdlPU5vbmV8U25hcEVEQV9MaW5rPWh0dHBzOi8vd3d3LnNuYXBlZGEuY29tL3BhcnRzL1hUMzBQVy1NL0FNQVNTL3ZpZXctcGFydC8/cmVmPXNuYXB8VmFsdWU9KnxEZXNpZ25hdG9yPVhUMzBQVy1NfENvbXBvbmVudCBUeXBlPVN0YW5kYXJkfFBpbiBDb3VudD0yABwAAABIZWlnaHQ9MTk2Ljg1MDR8UGFkIENvdW50PTQAHAAAAEhlaWdodD0xOTYuODUwNHxQYWQgQ291bnQ9NAA=",
+        "text_fragments": [
+          "Check_prices=https://www.snapeda.com/parts/XT30PW-M/AMASS/view-part/?ref=eda|Comment=*|Component Kind=Standard|Description=Socket; DC supply; XT30; male; PIN: 2; on PCBs; THT; Colour: yellow|Footprint=AMASS_XT30PW-M|Library Reference=XT30PW-M|MF=AMASS|MP=XT30PW-M|Package=None|SnapEDA_Link=https://www.snapeda.com/parts/XT30PW-M/AMASS/view-part/?ref=snap|Value=*|Designator=XT30PW-M|Component Type=Standard|Pin Count=2",
+          "Height=196.8504|Pad Count=4",
+          "Height=196.8504|Pad Count=4"
+        ]
+      },
+      "Version.Txt": {
+        "binary_base64": "AAIAAAA=",
+        "text_fragments": []
+      }
+    }
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT1.PcbLib",
+    "sha256": "eb2fc7ed2ce6e8ef876adbef5a37c6bde1681051cc9d416ac0bd1b910c544bd2",
+    "native_outputs": [
+      {
+        "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT1.pretty",
+        "native_footprints": 50,
+        "native_models": 45,
+        "extracted_models": 43,
+        "name_map": {
+          "61300211121": "61300211121",
+          "61300421121": "61300421121",
+          "AMASS_XT30PW-M": "AMASS_XT30PW-M",
+          "CAP_EEEFK1J470P": "CAP_EEEFK1J470P",
+          "CAPC0402(1005)60_L": "CAPC0402(1005)60_L",
+          "CAPC0805(2012)145_L": "CAPC0805(2012)145_L",
+          "CAPC1005X55X25LL05T10": "CAPC1005X55X25LL05T10",
+          "CAPC1005X56X25LL10T15": "CAPC1005X56X25LL10T15",
+          "CAPC1608X90N": "CAPC1608X90N",
+          "CAPC1608X90X35ML10T15": "CAPC1608X90X35ML10T15",
+          "CAPC1608X90X40NL10T20": "CAPC1608X90X40NL10T20",
+          "CAPC2013X135X45NL10T25": "CAPC2013X135X45NL10T25",
+          "DIOD-SOD123-2_V": "DIOD-SOD123-2_V",
+          "ESSOP-10_CH224K": "ESSOP-10_CH224K",
+          "FP-3034TR-MFG": "FP-3034TR-MFG",
+          "FP-5_0SMDJ-CA-MFG": "FP-5_0SMDJ-CA-MFG",
+          "FP-BLM18-0_15-t0_8-MFG": "FP-BLM18-0_15-t0_8-MFG",
+          "FP-CL10-IPC_C": "FP-CL10-IPC_C",
+          "FP-CRCW0805-HPe3-MFG": "FP-CRCW0805-HPe3-MFG",
+          "FP-DBV0005A-MFG": "FP-DBV0005A-MFG",
+          "FP-DBV0006A-IPC_A": "FP-DBV0006A-IPC_A",
+          "FP-DBV0006A-MFG": "FP-DBV0006A-MFG",
+          "FP-GRM155-0_05-IPC_C": "FP-GRM155-0_05-IPC_C",
+          "FP-GRM188-0_1-e0_2_0_5-IPC_B": "FP-GRM188-0_1-e0_2_0_5-IPC_B",
+          "FP-GRM188-0_1-e0_2_0_5-MFG": "FP-GRM188-0_1-e0_2_0_5-MFG",
+          "FP-GRM32-MFG": "FP-GRM32-MFG",
+          "FP-LGA-12-DM00170568-MFG": "FP-LGA-12-DM00170568-MFG",
+          "FP-LGA-14L-DM00249496-MFG": "FP-LGA-14L-DM00249496-MFG",
+          "FP-LQG15HH_02-IPC_B": "FP-LQG15HH_02-IPC_B",
+          "FP-LTST-C191KGKT-MFG": "FP-LTST-C191KGKT-MFG",
+          "FP-PESD0402-MFG": "FP-PESD0402-MFG",
+          "FP-RC_L0603-MFG": "FP-RC_L0603-MFG",
+          "FP-RNP0030A-MFG": "FP-RNP0030A-MFG",
+          "FP-T16-0221-SINGLE-MFG": "FP-T16-0221-SINGLE-MFG",
+          "FP-U_FL-R-SMT-1_10-MFG": "FP-U_FL-R-SMT-1_10-MFG",
+          "FUSC6127X294N": "FUSC6127X294N",
+          "GCT_USB4105-GF-A": "GCT_USB4105-GF-A",
+          "INDPM7366X500N": "INDPM7366X500N",
+          "LEDC1608X55N": "LEDC1608X55N",
+          "MURA-1210_H_2.7_M": "MURA-1210_H_2.7_M",
+          "NEOF10N00B": "NEOF10N00B",
+          "RESC0402(1005)_L": "RESC0402(1005)_L",
+          "RESC1608X55N": "RESC1608X55N",
+          "RESC1608X55X25LL10T15": "RESC1608X55X25LL10T15",
+          "RESC1608X55X25ML10T15": "RESC1608X55X25ML10T15",
+          "RESC3116X70X50ML13T20": "RESC3116X70X50ML13T20",
+          "SAMTEC_ESQ-120-XX-X-D-XX": "SAMTEC_ESQ-120-XX-X-D-XX",
+          "SMTC-TSW-106-07-X-S": "SMTC-TSW-106-07-X-S",
+          "TP06R": "TP06R",
+          "W16#H2_L": "W16#H2_L"
+        },
+        "source_footprints": 50
+      }
+    ]
+  },
+  {
+    "source": "Jetson_HAT/RTQI_Jetson_HAT_1.SCHLIB",
+    "sha256": "0998c0ef4a2647f3cce686a7f676796fada78394dd1b1ed79e2ac5201b3300e7",
+    "native_outputs": [
+      {
+        "output": "Libraries/Jetson_HAT/RTQI_Jetson_HAT_1.kicad_sym",
+        "source_symbols": 48,
+        "native_symbols": 54
+      }
+    ]
+  }
+]

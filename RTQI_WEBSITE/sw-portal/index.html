@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RTQI_SW V3 — Software Engineering Portal</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../assets/js/theme-init.js"></script>
+  <style>
+    .v3-gallery-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin:14px 0; }
+    .v3-gallery-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:13px; margin:14px 0; }
+    .v3-fig { margin:0; border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; background:var(--surface-alt); }
+    .v3-fig img { width:100%; display:block; cursor:zoom-in; }
+    .v3-fig figcaption { padding:8px 12px; font-size:0.8rem; color:var(--muted); border-top:1px solid var(--border); }
+    .v3-tab-row { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 12px; }
+    .v3-tab-btn { border:1px solid var(--border); background:var(--surface-alt); color:var(--text); border-radius:999px; padding:5px 12px; font-size:0.82rem; font-weight:700; cursor:pointer; font-family:inherit; }
+    .v3-tab-btn.active, .v3-tab-btn:hover { background:var(--teal); color:#fff; border-color:var(--teal); }
+    .v3-resolver-box { padding:14px 16px; border:1px solid var(--border); border-radius:var(--radius-md); background:var(--surface-alt); font-size:0.9rem; }
+    .v3-calc-grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:16px; align-items:center; padding:16px; border:1px solid var(--border); border-radius:var(--radius-md); background:var(--surface-alt); margin:12px 0; }
+    .v3-calc-out { text-align:center; padding:16px; border-radius:var(--radius-md); background:var(--surface); border:1px solid var(--border); }
+    .v3-calc-out .big { font-size:2.1rem; font-weight:800; color:var(--teal); font-variant-numeric:tabular-nums; line-height:1.1; }
+    @media (max-width:780px) { .v3-calc-grid { grid-template-columns:1fr; } }
+    .v3-btn-link { display:inline-block; padding:7px 13px; border-radius:8px; font-size:0.84rem; font-weight:700; text-decoration:none; border:1px solid rgba(255,255,255,0.28); color:#fff; background:rgba(255,255,255,0.1); }
+    .v3-btn-link.primary { background:#14b8a6; color:#042f2e; border-color:#14b8a6; }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="sw-mobile-bar">
+  <span style="font-weight:800;">RTQI_SW V3</span>
+  <div style="display:flex;gap:6px;">
+    <button type="button" class="sw-mobile-btn" data-search-trigger aria-label="Search docs">Search</button>
+    <button type="button" class="sw-mobile-btn" data-theme-toggle data-icon-only aria-label="Toggle dark mode">Theme</button>
+    <button type="button" class="sw-mobile-btn" id="swMenuToggle" aria-controls="swSidebar" aria-expanded="false">☰ Menu</button>
+  </div>
+</div>
+
+<aside class="sidebar" id="swSidebar" aria-label="SW V3 Portal navigation"></aside>
+
+<main class="main" id="main-content" tabindex="-1">
+  <div class="main-inner">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+      <input type="search" id="docSearch" class="search-box" style="max-width:380px;margin:0;background:var(--surface);color:var(--text);border-color:var(--border);" placeholder="Filter V3 sections (benchmark, NCNN, DB, pytest)…" aria-label="Filter SW V3 portal sections">
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="theme-btn" style="width:auto;background:var(--surface);color:var(--text);border-color:var(--border);" data-search-trigger>Global Search (Ctrl+K)</button>
+        <button type="button" class="theme-btn" style="width:auto;background:var(--surface);color:var(--text);border-color:var(--border);" data-theme-toggle>Dark Mode</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="badge">RTQI_SW V3 • v1.0.0 • Dec 29, 2026</span>
+          <h1>Real-Time Pothole Detection &amp; Road Quality Index</h1>
+          <p>Latest production software inside <strong><code>RTQI_SW/V3/</code></strong>: zero-delay multi-threaded pipeline, <strong>NCNN @ 416</strong> running at <strong>33.0 FPS (30.3 ms)</strong> on Raspberry Pi 5 (<strong>3.95× faster</strong> than PyTorch <code>.pt</code>), ByteTrack deduplication, SQLite WAL, PySide6 GUI, one-command <code>./setup.sh</code>, and <strong>23/23 pytest passing</strong>.</p>
+          <div class="kpi-row">
+            <div class="kpi-pill"><strong>33.0 FPS</strong>NCNN @ 416 (30.3 ms)</div>
+            <div class="kpi-pill"><strong>3.95×</strong>Faster vs .pt @ 416</div>
+            <div class="kpi-pill"><strong>23 / 23</strong>Pytest Pass (1.78s)</div>
+            <div class="kpi-pill"><strong>16 Runs</strong>SQLite WAL Sessions</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;">
+            <a class="v3-btn-link primary" href="../pages/docs/software/v3-beginner-setup-guide.html">Start: V3 Setup Guide →</a>
+            <a class="v3-btn-link" href="../pages/docs/software/v3-benchmarks-and-results.html">33 FPS Results</a>
+            <a class="v3-btn-link" href="../pages/docs/software/v3-config-and-model-guide.html">Config &amp; Models</a>
+            <a class="v3-btn-link" href="../index.html">← Master Hub</a>
+          </div>
+        </div>
+        <div>
+          <img src="assets/images/v3_architecture_flowchart.png" alt="RTQI_SW V3 Multi-Threaded Pipeline Architecture">
+        </div>
+      </div>
+    </header>
+
+    <section class="doc-section" id="overview">
+      <h2>1. V3 Overview &amp; Verified Architecture</h2>
+      <p><strong>RTQI_SW V3</strong> replaces earlier software snapshots with an end-to-end verified Raspberry Pi 5 production release (<code>aarch64</code>, Python <code>3.13.5</code>, <code>torch 2.16.0+cpu</code>, <code>ultralytics 8.4.260</code>, <code>ncnn 1.0.20261020</code>).</p>
+      <div class="rtqi-alert rtqi-alert-note" role="note"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div class="callout-content"><span class="callout-label">Model Architecture Transparency</span>The included weights file <code>data/models/yolo11n_pothole.pt</code> (<code>5.2 MB</code>, single class <code>{0: 'pothole'}</code>) contains a fused <strong>YOLO26n</strong> architecture (<code>120 layers, 2,375,031 params, 2.2 GFLOPs</code>), exported to <code>data/models/yolo11n_pothole_ncnn_model/</code> (<code>9.2 MB</code>, <code>imgsz=416</code>).</div></div>
+      <div class="rtqi-alert rtqi-alert-warning" role="note"><svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg><div class="callout-content"><span class="callout-label">Custom HAT Driver Gap</span><code>sensors/imu_i2c.py</code> currently targets MPU6050/MPU9250 over I²C (<code>/dev/i2c-1</code>). Port SPI <code>ISM330DHCX</code> and <code>NEO-F10N</code> PPS drivers from <a href="../pages/docs/hardware/rtqi-rpi5-hat-poc.html">RPi5_HAT Driver POC</a> before live V3/V4 HAT road trials.</div></div>
+    </section>
+
+    <section class="doc-section" id="benchmark">
+      <h2>2. Measured Raspberry Pi 5 Inference Benchmark (<code>aarch64</code> CPU)</h2>
+      <p>Measured <strong>2026-12-29</strong> on Raspberry Pi 5 (640×480 BGR input, 8 timed runs after warmup):</p>
+      <figure class="v3-fig">
+        <img src="assets/images/v3_rpi5_benchmark.png" alt="RTQI_SW V3 Measured Raspberry Pi 5 Inference Benchmark">
+        <figcaption>NCNN @ 416 reaches 33.0 FPS (30.3 ms) — beating the 30 FPS camera target with zero extra AI accelerator.</figcaption>
+      </figure>
+      <div class="table-wrap" style="margin-top:12px;"><table>
+        <thead><tr><th>Backend &amp; <code>imgsz</code></th><th>Avg Latency</th><th>Min / Max</th><th>Throughput</th><th>Speedup vs <code>.pt @ 416</code></th></tr></thead>
+        <tbody>
+          <tr><td><strong><code>NCNN @ 416</code> (V3 Default)</strong></td><td class="num"><strong>30.3 ms</strong></td><td>26.9 / 37.4 ms</td><td class="num"><strong>33.0 FPS</strong></td><td class="num"><strong>3.95× faster</strong></td></tr>
+          <tr><td><code>PyTorch .pt @ 320</code></td><td class="num">79.4 ms</td><td>78.4 / 82.7 ms</td><td class="num">12.6 FPS</td><td class="num">1.51× faster</td></tr>
+          <tr><td><code>PyTorch .pt @ 416</code></td><td class="num">119.7 ms</td><td>119.0 / 121.9 ms</td><td class="num">8.4 FPS</td><td class="num">1.00× (baseline)</td></tr>
+          <tr><td><code>PyTorch .pt @ 640</code></td><td class="num">266.1 ms</td><td>263.5 / 269.3 ms</td><td class="num">3.8 FPS</td><td class="num">0.45×</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:10px;"><a href="../pages/docs/software/v3-benchmarks-and-results.html"><strong>Open Full Benchmarks, Charts &amp; Results →</strong></a></p>
+    </section>
+
+    <section class="doc-section" id="severity">
+      <h2>3. Interactive Severity Score Calculator &amp; Surface</h2>
+      <p>Live formula from <code>core/pipeline.py</code>: <code>severity = min(1.0, conf × 0.7 + max(0.0, impact_g − 1.0) × 0.5)</code>.</p>
+      <div class="v3-calc-grid">
+        <div>
+          <label for="calcConf" style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem;margin-bottom:4px;"><span>Detection Confidence</span><span id="calcConfVal">0.75</span></label>
+          <input type="range" id="calcConf" min="0.35" max="1.00" step="0.01" value="0.75" style="width:100%;margin-bottom:14px;">
+          <label for="calcG" style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem;margin-bottom:4px;"><span>IMU Impact Force (G)</span><span id="calcGVal">1.35 G</span></label>
+          <input type="range" id="calcG" min="1.00" max="2.50" step="0.01" value="1.35" style="width:100%;">
+        </div>
+        <div class="v3-calc-out">
+          <div style="font-size:0.78rem;text-transform:uppercase;color:var(--muted);font-weight:700;letter-spacing:0.06em;">Computed severity_score</div>
+          <div class="big" id="calcSevOut">0.700</div>
+          <span class="status-pill pill-red calc-tier" id="calcSevTier" style="margin-top:8px;">High Severity</span>
+        </div>
+      </div>
+      <figure class="v3-fig">
+        <img src="assets/images/v3_severity_heatmap.png" alt="RTQI_SW V3 Exact Severity Scoring Surface and Curves">
+        <figcaption>2D contour map with <code>bump_threshold_g = 1.35 G</code> reference line and risk tiers.</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc-section" id="models">
+      <h2>4. Model Switching &amp; <code>backend: "auto"</code> Resolver</h2>
+      <p>Select a deployment target to preview the exact resolution priority inside <code>detection/detector.py</code> (<code>resolve_model_path()</code>):</p>
+      <div class="v3-tab-row" role="group" aria-label="Target platform selector">
+        <button type="button" class="v3-tab-btn active" data-plat="arm">ARM / Raspberry Pi 5</button>
+        <button type="button" class="v3-tab-btn" data-plat="x86">x86 / Windows CPU</button>
+        <button type="button" class="v3-tab-btn" data-plat="cuda">CUDA GPU</button>
+      </div>
+      <div class="v3-resolver-box" id="v3ResolverOut"><strong>Priority Order (ARM64):</strong> <code>_ncnn_model/</code> (33.0 FPS!) → <code>.onnx</code> → <code>.pt</code> (8.4 FPS fallback)</div>
+      <figure class="v3-fig" style="margin-top:14px;">
+        <img src="assets/images/v3_model_switch_workflow.png" alt="RTQI_SW V3 Model Replacement and Auto-Resolution Flow">
+        <figcaption>Drop-in <code>.pt</code> replacement, <code>export_model.py</code>, and side-by-side A/B model switching.</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc-section" id="scripts">
+      <h2>5. One-Command Setup &amp; Independent Control Scripts</h2>
+      <figure class="v3-fig">
+        <img src="assets/images/v3_lifecycle_scripts.png" alt="RTQI_SW V3 Lifecycle Control Scripts">
+        <figcaption>All 5 Linux/RPi5 shell scripts plus combined <code>rtqi.sh</code> and Windows <code>rtqi.bat</code>.</figcaption>
+      </figure>
+      <div class="v3-tab-row" role="group" aria-label="Control script quick preview">
+        <button type="button" class="v3-tab-btn active" data-scr="setup">setup.sh</button>
+        <button type="button" class="v3-tab-btn" data-scr="headless">start_headless.sh</button>
+        <button type="button" class="v3-tab-btn" data-scr="gui">start_gui.sh</button>
+        <button type="button" class="v3-tab-btn" data-scr="restart">restart.sh</button>
+        <button type="button" class="v3-tab-btn" data-scr="stop">stop.sh</button>
+        <button type="button" class="v3-tab-btn" data-scr="win">rtqi.bat (Win)</button>
+      </div>
+      <pre><code id="v3ScriptPreview"># One-command install: apt + .venv + requirements-rpi5.txt + NCNN export + pytest
+chmod +x *.sh
+./setup.sh
+
+# Useful flags:
+./setup.sh --skip-apt --imgsz 320</code></pre>
+      <p><a href="../pages/docs/software/v3-scripts-and-artifacts.html"><strong>View Full Unmodified Scripts, Requirements &amp; Log Snapshots →</strong></a></p>
+    </section>
+
+    <section class="doc-section" id="config">
+      <h2>6. Configuration Map &amp; Key Profile Defaults</h2>
+      <figure class="v3-fig">
+        <img src="assets/images/v3_config_map.png" alt="RTQI_SW V3 Complete Configuration Map">
+        <figcaption>All 8 YAML sections plus <code>config/bytetrack.yaml</code>.</figcaption>
+      </figure>
+      <div class="table-wrap" style="margin-top:12px;"><table>
+        <thead><tr><th>Key</th><th><code>settings.yaml</code> (Dev / GUI)</th><th><code>settings.rpi5.yaml</code> (Prod Headless)</th></tr></thead>
+        <tbody>
+          <tr><td><code>app.device_name</code> / <code>headless</code></td><td><code>win10-dev</code> / <code>false</code></td><td><code>rpi5-unit-01</code> / <code>true</code></td></tr>
+          <tr><td><code>camera.width × height</code></td><td><code>1280 × 720</code> @ 30 FPS</td><td><code>640 × 480</code> @ 30 FPS</td></tr>
+          <tr><td><code>detector.backend</code> / <code>imgsz</code></td><td><code>auto</code> / <code>416</code></td><td><code>ncnn</code> / <code>416</code></td></tr>
+          <tr><td><code>sensors.gps.mode</code> / <code>port</code></td><td><code>static</code> / <code>COM3</code></td><td><code>serial_nmea</code> / <code>/dev/ttyAMA0</code></td></tr>
+          <tr><td><code>sensors.imu.mode</code> / <code>addr</code></td><td><code>static</code> / <code>0x68</code></td><td><code>i2c_mpu6050</code> / <code>0x68</code></td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:10px;"><a href="../pages/docs/software/settings-yaml.html"><strong>Open All 3 YAML Profiles →</strong></a> · <a href="../pages/docs/software/v3-config-and-model-guide.html"><strong>Complete Key-by-Key Guide →</strong></a></p>
+    </section>
+
+    <section class="doc-section" id="gui">
+      <h2>7. PySide6 GUI &amp; Real <code>FrameAnnotator</code> HUD Previews</h2>
+      <div class="v3-gallery-3">
+        <figure class="v3-fig"><img src="assets/images/v3_gui_live_screenshot.png" alt="PySide6 Live Detection Tab"><figcaption>Live Detection Tab (Format_BGR888 zero-copy)</figcaption></figure>
+        <figure class="v3-fig"><img src="assets/images/v3_gui_dashboard_screenshot.png" alt="PySide6 Analytics and Reports Dashboard"><figcaption>Analytics Dashboard (Lat/Lon filter, CSV/PDF export)</figcaption></figure>
+        <figure class="v3-fig"><img src="assets/images/v3_hud_preview.png" alt="Real FrameAnnotator HUD Output"><figcaption>FrameAnnotator top 84px ROI-blended HUD banner</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="doc-section" id="database">
+      <h2>8. SQLite WAL Sessions &amp; V3 Runtime Artifact Footprint</h2>
+      <div class="v3-gallery-2">
+        <figure class="v3-fig"><img src="assets/images/v3_sessions_timeline.png" alt="SQLite 16-Session Distribution"><figcaption>Real session audit from <code>data/rtqi.db</code> (16 runs, Dec 25–29)</figcaption></figure>
+        <figure class="v3-fig"><img src="assets/images/v3_artifact_sizes.png" alt="V3 Model and Runtime Artifact Sizes"><figcaption>Exact byte footprint: 9.10 MB NCNN + 5.13 MB master .pt + logs/DB</figcaption></figure>
+      </div>
+      <div class="table-wrap" style="margin-top:12px;"><table>
+        <thead><tr><th>Session</th><th>Device</th><th>GPS / IMU Mode</th><th>Started (UTC)</th><th>State</th><th>Unique Potholes</th></tr></thead>
+        <tbody><tr><td><code>#1</code></td><td><code>win10-dev</code></td><td>static / static</td><td><code>2026-12-25 10:48:10</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#2</code></td><td><code>win10-dev</code></td><td>static / static</td><td><code>2026-12-25 10:52:19</code></td><td>Open</td><td class="num">0</td></tr><tr><td><code>#3</code></td><td><code>win10-dev</code></td><td>static / static</td><td><code>2026-12-25 10:52:42</code></td><td>Open</td><td class="num">0</td></tr><tr><td><code>#4</code></td><td><code>win10-dev</code></td><td>static / static</td><td><code>2026-12-25 10:52:51</code></td><td>Open</td><td class="num">0</td></tr><tr><td><code>#5</code></td><td><code>rpi5-unit-01</code></td><td>serial_nmea / i2c_mpu6050</td><td><code>2026-12-26 19:01:32</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#6</code></td><td><code>rpi5-unit-01</code></td><td>serial_nmea / i2c_mpu6050</td><td><code>2026-12-26 19:16:02</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#7</code></td><td><code>win10-dev</code></td><td>static / static</td><td><code>2026-12-27 06:04:27</code></td><td>Open</td><td class="num">0</td></tr><tr><td><code>#8</code></td><td><code>win10-dev</code></td><td>static / static</td><td><code>2026-12-27 09:44:41</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#9</code></td><td><code>win10-dev</code></td><td>static / static</td><td><code>2026-12-28 04:02:30</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#10</code></td><td><code>win10-dev</code></td><td>static / static</td><td><code>2026-12-28 06:11:46</code></td><td>Open</td><td class="num">0</td></tr><tr><td><code>#11</code></td><td><code>rpi5-unit-01</code></td><td>serial_nmea / i2c_mpu6050</td><td><code>2026-12-29 00:10:40</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#12</code></td><td><code>win10-dev</code></td><td>static / static</td><td><code>2026-12-29 00:15:59</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#13</code></td><td><code>win10-dev</code></td><td>static / static</td><td><code>2026-12-29 00:19:57</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#14</code></td><td><code>win10-dev</code></td><td>static / static</td><td><code>2026-12-29 00:20:32</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#15</code></td><td><code>rpi5-unit-01</code></td><td>serial_nmea / i2c_mpu6050</td><td><code>2026-12-29 00:34:36</code></td><td>Closed</td><td class="num">0</td></tr><tr><td><code>#16</code></td><td><code>rpi5-unit-01</code></td><td>serial_nmea / i2c_mpu6050</td><td><code>2026-12-29 00:34:43</code></td><td>Closed</td><td class="num">0</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="doc-section" id="testing">
+      <h2>9. Automated Pytest Verification (<code>23/23 PASS</code> on RPi5)</h2>
+      <figure class="v3-fig">
+        <img src="assets/images/v3_pytest_breakdown.png" alt="RTQI_SW V3 Pytest 23/23 Breakdown">
+        <figcaption>Verified Dec 29, 2026 on Raspberry Pi 5 (aarch64, Python 3.13.5): <strong>23 passed in 1.78s</strong>.</figcaption>
+      </figure>
+      <p style="margin-top:10px;">Headless smoke test verified <code>/dev/ttyAMA0</code> serial GPS, non-mock <code>yolo11n_pothole_ncnn_model (backend=ncnn, imgsz=416)</code> load, clean session tracking (<code>session_id=11, 15, 16</code>), and graceful shutdown.</p>
+    </section>
+
+    <section class="doc-section" id="companion-docs">
+      <h2>10. Complete V3 Software Documentation Library (13 Native Pages)</h2>
+      <p>Every guide, configuration, script, benchmark, and runtime log inside <code>RTQI_SW/V3/</code> converted to clean, searchable, printable HTML:</p>
+      <div class="sw-docs-grid"><a class="sw-doc-card" href="../pages/docs/software/v3-beginner-setup-guide.html"><span class="status-pill pill-teal">Start Here</span><strong>V3 Beginner Setup Guide →</strong><span>One-command ./setup.sh, independent .sh scripts, verification &amp; FAQ</span></a><a class="sw-doc-card" href="../pages/docs/software/v3-config-and-model-guide.html"><span class="status-pill pill-teal">Config</span><strong>V3 Config &amp; Model Guide →</strong><span>Every YAML key, bytetrack.yaml, CLI flags, mode recipes &amp; .pt swapping</span></a><a class="sw-doc-card" href="../pages/docs/software/v3-benchmarks-and-results.html"><span class="status-pill pill-teal">Results</span><strong>V3 Benchmarks &amp; Results →</strong><span>Measured RPi5 33.0 FPS NCNN benchmark, 23/23 pytest, SQLite 16 sessions</span></a><a class="sw-doc-card" href="../pages/docs/software/v3-scripts-and-artifacts.html"><span class="status-pill pill-teal">Artifacts</span><strong>V3 Scripts, Models &amp; Logs →</strong><span>setup.sh, control scripts, requirements, metadata.yaml, rtqi.log &amp; sizes</span></a><a class="sw-doc-card" href="../pages/docs/software/pipeline-and-db.html"><span class="status-pill pill-blue">Arch</span><strong>Pipeline &amp; SQLite WAL Spec →</strong><span>Zero-delay parallel threads, ByteTrack dedup &amp; SQLite WAL schema</span></a><a class="sw-doc-card" href="../pages/docs/software/module-reference.html"><span class="status-pill pill-blue">API</span><strong>Software Module Reference →</strong><span>core/, detection/, sensors/, storage/, gui/ extension guide</span></a><a class="sw-doc-card" href="../pages/docs/software/rpi5-setup-and-tuning.html"><span class="status-pill pill-blue">RPi 5</span><strong>RPi 5 Setup &amp; Tuning →</strong><span>Picamera2, NCNN/ONNX export, thermal watchdog &amp; systemd service</span></a><a class="sw-doc-card" href="../pages/docs/software/gps-imu-wiring.html"><span class="status-pill pill-blue">Sensors</span><strong>GPS &amp; IMU Wiring Guide →</strong><span>Static/mock modes, UART/I2C pinouts &amp; auto-reconnect drivers</span></a><a class="sw-doc-card" href="../pages/docs/software/usage-and-config.html"><span class="status-pill pill-blue">User Guide</span><strong>Usage &amp; Config Guide →</strong><span>Control scripts, GUI tabs, verified defaults &amp; troubleshooting</span></a><a class="sw-doc-card" href="../pages/docs/software/deployment-and-testing.html"><span class="status-pill pill-blue">Deploy</span><strong>Deployment &amp; Testing Guide →</strong><span>Master .pt → NCNN/ONNX strategy, RPi5 smoke test &amp; checklist</span></a><a class="sw-doc-card" href="../pages/docs/software/testing-and-verification.html"><span class="status-pill pill-blue">QA</span><strong>Testing &amp; Verification →</strong><span>Full 23/23 pytest breakdown across 6 test modules + offline video QA</span></a><a class="sw-doc-card" href="../pages/docs/software/settings-yaml.html"><span class="status-pill pill-blue">YAML</span><strong>YAML Configs (3 Profiles) →</strong><span>settings.yaml, settings.rpi5.yaml &amp; bytetrack.yaml tabbed viewer</span></a><a class="sw-doc-card" href="../pages/docs/software/sw-docs-index.html"><span class="status-pill pill-blue">Index</span><strong>V3 Docs Hub &amp; Changelog →</strong><span>Official RTQI_SW/V3 documentation index &amp; SemVer CHANGELOG</span></a></div>
+    </section>
+
+    <div id="swEmptySearch" style="display:none;padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:12px;">No matching V3 sections found. Clear the filter box or use <strong>Ctrl+K</strong> global search.</div>
+    <footer style="margin-top:26px;font-size:0.82rem;color:var(--muted);text-align:center;">RTQI_SW V3 (v1.0.0) Engineering Portal • Verified on Raspberry Pi 5 • <a href="../index.html">Master Home</a> • <a href="../hw-portal/index.html">HW Portal</a></footer>
+  </div>
+</main>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/nav-tree.js"></script>
+<script src="../assets/js/portal-core.js"></script>
+<script src="app.js"></script>
+<script>
+(function() {
+  const plats = {
+    arm: '<strong>Priority Order (ARM64 / RPi5):</strong> <code>_ncnn_model/</code> (33.0 FPS!) → <code>.onnx</code> → <code>.pt</code> (8.4 FPS fallback)',
+    x86: '<strong>Priority Order (x86 / Windows CPU):</strong> <code>.onnx</code> → <code>.pt</code> → <code>_ncnn_model/</code>',
+    cuda: '<strong>Priority Order (CUDA GPU):</strong> <code>.pt</code> → <code>.onnx</code> → <code>_ncnn_model/</code>'
+  };
+  document.querySelectorAll('[data-plat]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-plat]').forEach(b => b.classList.toggle('active', b === btn));
+    document.getElementById('v3ResolverOut').innerHTML = plats[btn.dataset.plat];
+  }));
+  const scripts = {"setup": "# One-command install: apt + .venv + requirements-rpi5.txt + NCNN export + pytest\nchmod +x *.sh\n./setup.sh\n\n# Useful flags:\n./setup.sh --skip-apt --imgsz 320", "headless": "# Start background headless production mode (config/settings.rpi5.yaml)\n./start_headless.sh\n\n# Or custom YAML:\n./start_headless.sh config/settings.yaml", "gui": "# Start PySide6 desktop GUI (Live Monitor + Analytics Dashboard)\n./start_gui.sh\n\n# Over SSH with display:\nDISPLAY=:0 ./start_gui.sh", "restart": "# Stop & restart cleanly using the last launched mode & config\n./restart.sh\n\n# Switch modes:\n./restart.sh gui\n./restart.sh headless", "stop": "# Graceful SIGTERM shutdown (5s DB/image drain + SIGKILL fallback)\n./stop.sh\n\n# Check status:\n./rtqi.sh status", "win": ":: Windows 10/11 launcher\nrtqi.bat start\nrtqi.bat start headless\nrtqi.bat status\nrtqi.bat restart\nrtqi.bat stop"};
+  document.querySelectorAll('[data-scr]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-scr]').forEach(b => b.classList.toggle('active', b === btn));
+    document.getElementById('v3ScriptPreview').textContent = scripts[btn.dataset.scr];
+  }));
+})();
+</script>
+</body>
+</html>

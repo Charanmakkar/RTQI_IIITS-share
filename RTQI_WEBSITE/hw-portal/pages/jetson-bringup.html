@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jetson Nano B01 Bring-up Guide · RTQI Docs</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="rtqi-master-bridge" aria-label="RTQI Master Hub navigation">
+  <div class="rtqi-master-bridge-inner">
+    <div class="rtqi-bridge-links">
+      <span class="rtqi-bridge-label">RTQI_IIITS Hub</span>
+      <a class="bridge-home" href="../../index.html">← Master Home</a>
+    </div>
+    <div class="rtqi-bridge-links">
+      <a href="../../sw-portal/index.html">SW Portal</a>
+      <a href="../../pages/evaluation.html">RPi 5 vs Jetson</a>
+      <a href="../../pages/rpi5-4gb-plan.html">RPi 5 (4 GB)</a>
+      <a href="../../pages/hardware.html">RPi5_HAT Gallery</a>
+      <a href="../../pages/budget.html">Budget (INR)</a>
+      <a href="../../pages/reports.html">All Docs</a>
+    </div>
+  </div>
+</nav>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">RTQI HW</span>
+      <span>Hardware Portal</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li class="nav-item"><a class="nav-link" href="../index.html">Overview</a></li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn active" type="button">Hardware ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5 HAT V4 — Low-Cost (6)</div>
+          <a href="../pages/rpi5-hat-v4.html">V4 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v4-hardware-review.html">V4 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v4-bringup-guide.html">V4 14 Test Pads &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v4-verification.html">V4 KiCad Verification (21/21)</a>
+          <a href="../pages/rpi5-hat-v4-bom-budget.html">V4 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v4-config-fab.html">V4 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">RPi5 HAT V3 — Isolated (6)</div>
+          <a href="../pages/rpi5-hat-v3.html">V3 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v3-hardware-review.html">V3 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v3-bringup-guide.html">V3 60 Test Points &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v3-verification.html">V3 KiCad Verification (23/23)</a>
+          <a href="../pages/rpi5-hat-v3-bom-budget.html">V3 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v3-config-fab.html">V3 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">HW Portal Core (6)</div>
+          <a href="../pages/hardware-discovery.html">Phase 0 Hardware Discovery</a>
+          <a href="../pages/hardware-review.html">Rev2_Prod Hardware Review</a>
+          <a href="../pages/schematic-circuit-analysis.html">Schematic &amp; DNP Analysis</a>
+          <a href="../pages/pcb-mechanical-fit.html">PCB Dimensions &amp; Jetson Fit</a>
+          <a href="../pages/jetson-bringup.html" class="active" aria-current="page">Jetson Nano B01 Bring-up</a>
+          <a href="../pages/migration.html">Pi to Jetson Migration</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Architecture ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Portal Architecture (3)</div>
+          <a href="../pages/architecture.html">System Architecture</a>
+          <a href="../pages/srs-hrs.html">SRS &amp; HRS Specification</a>
+          <a href="../pages/diagrams.html">Diagrams &amp; Studio Renders</a>
+          <div class="nav-dropdown-group">Full Web Editions (2)</div>
+          <a href="../../pages/docs/planning/pothole-detection-system-engineering-documentation.html">Full Engineering Spec (Web)</a>
+          <a href="../../pages/docs/planning/pothole-detection-system-technical-workbook.html">29-Sheet Workbook (Formula-Eval)</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Delivery ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Execution &amp; Data (3)</div>
+          <a href="../pages/roadmap.html">14-Stage Roadmap &amp; Status</a>
+          <a href="../pages/execution-guide.html">Project Execution Guide</a>
+          <a href="../pages/workbook.html">Technical Workbook (29 Sheets)</a>
+          <div class="nav-dropdown-group">Costing &amp; Planning</div>
+          <a href="../../pages/budget.html">Budget &amp; Costing (INR)</a>
+          <a href="../../pages/planning.html">Planning &amp; Roadmap Summary</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">RPi5 Docs ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5_HAT Engineering (14)</div>
+          <a href="../../pages/docs/hardware/rpi5-hardware-review.html">RPi 5 Hardware Design Review</a>
+          <a href="../../pages/docs/hardware/rpi5-bringup.html">RPi 5 HAT Bring-Up Guide</a>
+          <a href="../../pages/docs/hardware/jetson-to-rpi5-migration.html">Jetson → RPi 5 Migration Matrix</a>
+          <a href="../../pages/docs/hardware/schematic-circuit-analysis.html">Schematic Circuit Analysis &amp; DNP</a>
+          <a href="../../pages/docs/hardware/test-report-and-poc.html">Hardware Test Report &amp; POC</a>
+          <a href="../../pages/docs/hardware/circuit-test-results.html">Circuit Test Results (23/25 · 2 Warn)</a>
+          <a href="../../pages/docs/hardware/final-integrity-report.html">Final Board Integrity (10/10)</a>
+          <a href="../../pages/docs/hardware/build-2layer-report.html">2-Layer PCB Build Report</a>
+          <a href="../../pages/docs/hardware/upgrade-v2-report.html">HAT Design Upgrade v2 Report</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-bom.html">RPi5_HAT Rev1 BOM (98 Rows)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-cpl.html">RPi5_HAT Pick &amp; Place (CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-poc.html">RPi5_HAT Driver POC (Python)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-dts.html">RPi5_HAT Device Tree Overlay</a>
+          <a href="../../pages/docs/hardware/eeprom-settings.html">CAT24C32 EEPROM Settings</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">3D &amp; Archive ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Interactive 3D Viewers (4)</div>
+          <a href="../3D/RTQI_RPi5_V4_3D_Viewer.html">V4 3D Viewer (Low-Cost)</a>
+          <a href="../3D/RTQI_RPi5_V3_3D_Viewer.html">V3 3D Viewer (Isolated)</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">Rev2 Std 3D Viewer</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Rev2 Zoned 3D Viewer</a>
+          <div class="nav-dropdown-group">Jetson HAT Archive (8)</div>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-bom-xlsx.html">Production BOM (Rev2 XLSX)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-bom.html">KiCad BOM (Rev2_Prod)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-pick-place.html">Pick &amp; Place (Rev2 CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-schematic-pdf.html">A3 Schematic Data</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-drc-report.html">Altium DRC Report</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-drc.html">KiCad DRC Evidence</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-npth-drill.html">NPTH Mounting Holes (Drill)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-fidelity-audit.html">Net Fidelity Audit</a>
+        </div>
+      </li>
+    </ul>
+    <div class="header-actions">
+      <button class="search-trigger" id="search-trigger" type="button">Search <span class="kbd-hint">Ctrl+K</span></button>
+      <button class="theme-toggle" id="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">Dark Mode</button>
+      <button class="menu-toggle" id="menu-toggle" type="button">Menu</button>
+    </div>
+  </div>
+</header>
+  <div class="doc-layout">
+<aside class="doc-sidebar">
+  <div class="sidebar-heading">On This Page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#first-power-and-connection">First power and connection</a></li>
+<li class="toc-h2"><a href="#install-the-python-dependencies">Install the Python dependencies</a></li>
+<li class="toc-h2"><a href="#imu-and-magnetometer">IMU and magnetometer</a></li>
+<li class="toc-h2"><a href="#rtc">RTC</a></li>
+<li class="toc-h2"><a href="#gnss-uart-and-time-pulse">GNSS UART and time pulse</a></li>
+<li class="toc-h2"><a href="#power-enable-and-reset-signals">Power-enable and reset signals</a></li></ul>
+</aside>
+<main class="doc-main" id="main-content" tabindex="-1">
+  <div class="doc-toolbar"><div class="breadcrumbs"><a href="../index.html">Home</a> / Hardware / Jetson Nano B01 Bring-up Guide</div><button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button></div>
+  <h1 id="rtqi-hat-bring-up-on-jetson-nano-b01">RTQI HAT bring-up on Jetson Nano B01</h1>
+<!-- RTQI_VISUAL_ENHANCEMENT_START -->
+<div class="visual-section">
+  <h2>Safe Bring-up Sequence</h2>
+  <div class="flow-pipeline">
+    <div class="flow-step"><div class="flow-step-num">1</div><h4>Inspect J5 Shunts</h4><p>Keep both J5 shunts OPEN when powering Jetson and HAT separately.</p></div>
+    <div class="flow-step"><div class="flow-step-num">2</div><h4>Verify HAT Rails</h4><p>Apply 15 V USB-C PD or 12.5 V bench supply (&gt;11.38 V UVLO) and check 5 V / 3.3 V.</p></div>
+    <div class="flow-step"><div class="flow-step-num">3</div><h4>Configure Jetson-IO</h4><p>Enable SPI1, I2C1, UART1 (disable nvgetty), and GPIO PBB.00 (1PPS).</p></div>
+    <div class="flow-step"><div class="flow-step-num">4</div><h4>Run Sensor Script</h4><p>Execute <code>examples/rtqi_hat.py</code> to verify IMU, Mag, RTC, and GNSS 1PPS.</p></div>
+  </div>
+  <figure class="figure-embed">
+  <img src="../assets/diagrams/03_pin_connection_diagram.png" alt="J6 <-> J41 Header Reference">
+  <figcaption class="figure-caption">
+    <span><strong>J6 <-> J41 Header Reference</strong> — Verify physical pin 1 alignment before mating the HAT to the Jetson Nano B01.</span>
+    <span>Click image to zoom</span>
+  </figcaption>
+</figure>
+</div>
+<!-- RTQI_VISUAL_ENHANCEMENT_END -->
+
+<p>This guide uses the original Jetson Nano 4 GB Developer Kit with the P3449 B01 carrier and its J41 40-pin header. The RTQI HAT connector is J6. The <code>Python examples (examples/rtqi_hat.py)</code> target JetPack 4.6.x and its Python 3 environment. NVIDIA lists JetPack 4.6.6 as the final release for the original Nano. For another Jetson or carrier, verify the physical header, mounting, power path, pinmux and Linux device names before mating the boards. Hardware operation remains to be verified on the bench. <a href="https://forums.developer.nvidia.com/t/announcing-end-of-life-for-nvidia-jetpack-4-with-the-release-of-jetpack-4-6-6/314409">NVIDIA JetPack 4.6.6 announcement</a></p>
+<h2 id="first-power-and-connection">First power and connection</h2>
+<ol>
+<li>With both boards unpowered, remove any shunts from HAT J5. It links the HAT&#x27;s <code>5V_SYS</code> to the Jetson&#x27;s 5 V header rail when bridged. Identify J6 and J41 pin 1 from their board markings, then check connector alignment and clearance. Compare to the <a href="hardware-review.html">full J6 pinout and power circuit</a>.</li>
+<li>Keep the HAT off the Jetson for first power. Use a current-limited bench supply set to about <strong>12.5 V</strong> on J3 with positive to <strong>P</strong> and ground to <strong>N</strong>, or a USB-C PD source on J4 with a 15 V profile. Use one HAT input at a time during bring-up. The buck turn-on threshold is about 11.4 V at <code>V_BUS</code>, so a partly discharged 3S pack or a 5 V USB source can leave the HAT off. Use J6 physical pin 6 or J3 N as the meter ground. Confirm approximately 5.0 V at TP7, 3.3 V at TP8 and 3.3 V on each enabled sensor rail. With J5 open, confirm the HAT does not source 5 V at its J6 pins 2 and 4. <a href="https://www.ti.com/lit/ds/symlink/lm76005.pdf">TI LM76005 datasheet</a></li>
+<li>Power down both boards before mating J6 with J41. Keep J5 open and give the Jetson its ordinary regulated 5 V supply through its own power input. Verify a common ground and power both boards for testing. Avoid leaving the stacked assembly with just one board powered because shared signals can feed an unpowered device. Check the RTQI power rails again after connection. Any later HAT-powered setup needs validated 5 V regulation under the intended Jetson load and only one source on the joined 5 V rail. <a href="https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit">NVIDIA Nano B01 setup</a></li>
+</ol>
+<p>The header signals use 3.3 V logic. The HAT USB-C connector is for its power input. Use the Jetson UART pins for GNSS data. <a href="https://developer.download.nvidia.com/embedded/L4T/r32-2_Release_v1.0/Jetson_Nano_Developer_Kit_User_Guide.pdf#page=8">NVIDIA Jetson Nano Developer Kit guide, J41 header</a></p>
+<h2 id="install-the-python-dependencies">Install the Python dependencies</h2>
+<p>Run these commands from the repository root on the Jetson.</p>
+<pre><code class="language-bash">python3 --version
+cat /etc/nv_tegra_release
+sudo apt-get update
+sudo apt-get install python3-pip python3-dev build-essential i2c-tools lsof
+python3 -m pip install --user -r examples/requirements.txt
+python3 examples/rtqi_hat.py --help</code></pre>
+<p>The requirements pin <code>smbus2</code>, <code>spidev</code> and <code>pyserial</code> to releases usable on Python 3.6. SPI may build a native extension during installation. For the PPS example, verify that the JetPack-provided <code>Jetson.GPIO</code> can be imported. If GPIO access is denied or the package is missing, follow NVIDIA&#x27;s Jetson.GPIO installation and <code>gpio</code> group/udev instructions. For I²C, SPI or UART, check the actual device-node owner and group. For example, a UART owned by <code>dialout</code> requires that group or equivalent access. Log out and back in after any group changes. <a href="https://github.com/NVIDIA/jetson-gpio">NVIDIA Jetson.GPIO</a></p>
+<pre><code class="language-bash">python3 -c &#x27;import Jetson.GPIO as GPIO; print(GPIO.VERSION)&#x27;
+ls -l /dev/i2c-* /dev/spidev* /dev/ttyTHS*
+id</code></pre>
+<h2 id="imu-and-magnetometer">IMU and magnetometer</h2>
+<p>Enable SPI with Jetson-IO. Select the 40-pin header, choose <strong>Configure header pins manually</strong>, and enable the SPI function using physical pins <strong>19 MOSI</strong>, <strong>21 MISO</strong>, <strong>23 SCLK</strong> and <strong>24 CS0</strong>. Names vary between the menu, SoC schematic and Linux. Save, reboot and verify the device node. The usual Nano B01 mapping for pin 24 is <code>/dev/spidev0.0</code>. If the node is missing, check that the saved Jetson-IO configuration booted and that the selected SPI bus is exposed through <code>spidev</code>. Keep pins 29 and 31 in GPIO mode if you plan to use the IMU interrupt outputs. <a href="https://docs.nvidia.com/jetson/archives/l4t-archived/l4t-3275/Tegra%20Linux%20Driver%20Package%20Development%20Guide/hw_setup_jetson_io.html">NVIDIA Jetson-IO guide for L4T R32.7.5</a> · <a href="https://forums.developer.nvidia.com/t/jetson-nano-l4t-r32-3-1-spi-not-working-even-after-enabling-via-jetson-io-py/111279">NVIDIA forum SPI pin and device mappings</a></p>
+<pre><code class="language-bash">sudo /opt/nvidia/jetson-io/jetson-io.py
+# After saving and rebooting:
+ls -l /dev/spidev*
+python3 examples/rtqi_hat.py imu --spi-bus 0 --chip-select 0 --count 10 --no-mag
+python3 examples/rtqi_hat.py imu --spi-bus 0 --chip-select 0 --count 10</code></pre>
+<p>The first run checks the ISM330DHCX identity (<code>0x6B</code>) over four-wire SPI and prints acceleration in <code>g</code> and angular rate in <code>°/s</code>. A stationary board should show a gravity vector with magnitude near <code>1 g</code> and a gyro near <code>0 °/s</code>, within bias and noise. The second run also checks the IIS2MDC identity (<code>0x40</code>) and prints magnetic field in <code>µT</code>. That sensor is at <code>0x1E</code> on the IMU&#x27;s auxiliary I²C bus. The Python example reaches it through the IMU sensor hub over SPI. If the IMU works and the magnetometer fails, check the switched rail, U2-to-U3 SCL/SDA and pull-ups, and U3&#x27;s orientation and solder joints. <a href="https://www.st.com/resource/en/datasheet/ism330dhcx.pdf">ST ISM330DHCX datasheet</a> · <a href="https://www.st.com/resource/en/application_note/an5398-ism330dhcx-alwayson-3d-accelerometer-and-3d-gyroscope-with-digital-output-for-industrial-applications-stmicroelectronics.pdf">ST sensor hub application note</a> · <a href="https://www.st.com/resource/en/datasheet/iis2mdc.pdf">ST IIS2MDC datasheet</a></p>
+<p>Treat each chip&#x27;s result as its local X/Y/Z axes. Determine a common frame with controlled board rotations before fusing results. Calibrate the magnetometer in its mounted configuration, away from stray steel and with intended supply paths and loads in place. The examples poll for data. For interrupt-based operation, configure the desired U2 interrupt source and edge, then read J41 pin <strong>29</strong> (<code>IMU_INT1</code>) or <strong>31</strong> (<code>IMU_INT2</code>) as inputs. The magnetometer&#x27;s own <code>DRDY</code> is not carried to J41. <a href="https://www.st.com/resource/en/datasheet/ism330dhcx.pdf">ST ISM330DHCX datasheet</a></p>
+<h2 id="rtc">RTC</h2>
+<p>The DS3231 uses J41 pin <strong>3 SDA</strong> and pin <strong>5 SCL</strong> at 7-bit address <code>0x68</code>. On a stock Nano B01 this is normally <code>/dev/i2c-1</code>. List the adapters and probe only the target address. If the probe reports <code>UU</code>, a kernel driver owns that address. Check <code>/sys/class/rtc/rtc*/name</code> for the corresponding RTC and use its <code>/dev/rtcN</code> through <code>hwclock -f /dev/rtcN</code>; do not force raw I²C access to a device already claimed by the kernel. <a href="https://forums.developer.nvidia.com/t/gpio-pin-help/191788">NVIDIA Nano I²C bus guidance</a> · <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf">Analog Devices DS3231 datasheet</a></p>
+<pre><code class="language-bash">i2cdetect -l
+sudo i2cdetect -y 1 0x68 0x68
+python3 examples/rtqi_hat.py rtc --i2c-bus 1</code></pre>
+<p>Expect a UTC calendar timestamp and the RTC&#x27;s internal temperature in <code>°C</code>. If the oscillator-stop flag is set, the example reports that the clock is untrusted and exits. Verify the Jetson&#x27;s UTC time and then explicitly write it to the RTC. Repeat the read and verify the timestamp advances. To verify backup, record the time, remove primary power safely, wait, restore power and check that the clock kept running with the backup cell installed. For an RTC alarm or square wave, configure the DS3231 first and monitor its open-drain <code>RTC_INT_N</code> on J41 pin <strong>7</strong> as an input. <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf">Analog Devices DS3231 datasheet</a></p>
+<pre><code class="language-bash">date -u
+python3 examples/rtqi_hat.py rtc-set --i2c-bus 1
+python3 examples/rtqi_hat.py rtc --i2c-bus 1</code></pre>
+<h2 id="gnss-uart-and-time-pulse">GNSS UART and time pulse</h2>
+<p>Connect an appropriate 50 Ω L1/L5 GNSS antenna to <strong>HAT J1</strong> with power off. The RF connector carries DC antenna bias. Place the antenna where it has a clear sky view. The Nano transmits at J41 pin <strong>8</strong> into the module RX and receives at pin <strong>10</strong> from module TX. The default NEO-F10N UART format is <strong>38,400 baud, 8 data bits, no parity, one stop bit</strong>, with no flow control. <a href="https://content.u-blox.com/sites/default/files/documents/NEO-F10N_DataSheet_UBX-23002117.pdf#page=14">u-blox NEO-F10N datasheet</a></p>
+<p>On Nano B01, start with <code>/dev/ttyTHS1</code>. Close serial terminals or other consumers of the port. If <code>nvgetty</code> is running on this UART and you can use another login path, stop it for the test. Disable it persistently only if the UART will be dedicated to GNSS. If output remains garbled, check the live device name, pinmux, baud rate and whether the kernel command line assigns this port as a console. <a href="https://forums.developer.nvidia.com/t/disable-serial-login-on-ttyths1/82293">NVIDIA developer forum serial login guidance</a></p>
+<pre><code class="language-bash">sudo lsof /dev/ttyTHS1
+systemctl status nvgetty.service
+# Only if nvgetty owns this UART and you have another login path:
+sudo systemctl stop nvgetty.service
+
+python3 examples/rtqi_hat.py gnss --port /dev/ttyTHS1 --baud 38400 --count 5 --raw --timeout 30
+python3 examples/rtqi_hat.py gnss --port /dev/ttyTHS1 --baud 38400 --count 5 --timeout 30</code></pre>
+<p>The raw command displays checksum-verified NMEA sentences. The plain command decodes GGA and reports UTC, latitude and longitude in decimal degrees, altitude, fix quality and satellites used when available. GGA fix quality <code>0</code> produces <code>no fix</code>. Valid sentences can arrive before position is available. If sentences arrive with no fix, give the antenna more time with open sky and check its connection. If no sentences arrive, verify <code>3V3_GNSS</code>, the UART device and ownership, and that J2 is open and reset is released. <a href="https://content.u-blox.com/sites/default/files/documents/NEO-F10N_DataSheet_UBX-23002117.pdf">u-blox NEO-F10N datasheet</a></p>
+<p><code>GNSS_1PPS</code> is wired to J41 pin <strong>32</strong> and HAT TP1. Keep pin 32 in GPIO mode as an input. When the module generates its default 1 Hz pulse, successive rising edges should be about one second apart. Verify GNSS time validity separately. Python timestamps show that edges reached userspace and include Linux scheduling latency. For time synchronization, use a carrier-specific <code>pps-gpio</code> configuration with kernel PPS support so the pulse is timestamped in the kernel and exposed as <code>/dev/ppsN</code>. <a href="https://docs.kernel.org/driver-api/pps.html">Linux PPS documentation</a></p>
+<pre><code class="language-bash">python3 examples/rtqi_hat.py pps --count 5 --timeout 10</code></pre>
+<h2 id="power-enable-and-reset-signals">Power-enable and reset signals</h2>
+<p>The HAT pulls <code>GNSS_PWR_EN</code> (physical <strong>11</strong>) and <code>IMU_PWR_EN</code> (physical <strong>12</strong>) high, so the examples leave these pins undriven. A high level enables the respective load switch. <code>Rev2_Prod</code> leaves R26 and R28 unpopulated. Verify the fitted parts on your board before changing either enable. If a 0 Ω bypass is fitted, it ties the switched rail to <code>3V3_SENS</code>, and toggling that enable will not remove sensor power. Before intentional rail control, verify the pinmux and the state of all attached host outputs to avoid feeding an unpowered sensor through UART or SPI. <a href="https://www.ti.com/lit/ds/symlink/tps22917.pdf">TI TPS22917 datasheet</a></p>
+<p>Physical pin <strong>15</strong> is <code>GNSS_RST_N</code>. Leave it released with the module&#x27;s internal pull-up for ordinary readings. The module data sheet calls for a low pulse of at least 1 ms to reset. Only drive it after the GNSS rail is up. J2 is the GNSS safe-boot strap. Leave it open for ordinary startup. The HAT&#x27;s 5 V, 3.3 V and PD status LEDs and the <code>PG_5V</code> test pad are hardware status points with no separate Jetson GPIO connection. <a href="https://content.u-blox.com/sites/default/files/documents/NEO-F10N_IntegrationManual_UBXDOC-963802114-12193.pdf#page=22">u-blox NEO-F10N integration manual</a></p>
+
+  <nav class="page-pager" aria-label="Page navigation"><a class="pager-link" href="hardware-review.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Rev2_Prod Hardware Review</span></a><a class="pager-link" href="migration.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">Pi to Jetson Migration</span></a></nav>
+</main>
+</div>
+  <footer class="site-footer">
+  <div>RTQI Jetson HAT (Rev2_Prod) &amp; AI Pothole Detection System · Engineering Documentation Portal</div>
+</footer>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
+  <img id="lightbox-img" src="" alt="Preview">
+</div>
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search Documentation">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span>Search:</span>
+      <input id="search-input" type="search" placeholder="Type to search pages and sections (Esc to close)...">
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<script src="../../assets/js/search-index.js"></script>
+  <script src="../../assets/js/nav-tree.js"></script>
+  <script src="../../assets/js/portal-core.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

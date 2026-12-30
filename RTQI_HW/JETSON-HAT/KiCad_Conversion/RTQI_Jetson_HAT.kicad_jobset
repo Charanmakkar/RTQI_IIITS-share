@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "version": 1
+  },
+  "jobs": [
+    {
+      "id": "448ea769-e163-51f0-932a-c86d11130e04",
+      "type": "sch_export_plot_pdf",
+      "description": "Schematic prints",
+      "settings": {
+        "output_filename": "RTQI_Jetson_HAT.pdf",
+        "format": "pdf",
+        "variant_names": [
+          "Rev2_Prod"
+        ],
+        "pdf_property_popups": true,
+        "pdf_hierarchical_links": true
+      }
+    },
+    {
+      "id": "4aa1ea95-5742-53f3-8221-d367ce07b382",
+      "type": "pcb_export_gerbers",
+      "description": "Gerber files",
+      "settings": {
+        "variant": "Rev2_Prod",
+        "use_drill_origin": true,
+        "precision": 5,
+        "use_protel_file_extension": true,
+        "use_x2_format": true,
+        "create_gerber_job_file": true,
+        "check_zones": false,
+        "layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu",
+          "F.Paste",
+          "B.Paste",
+          "F.SilkS",
+          "B.SilkS",
+          "F.Mask",
+          "B.Mask",
+          "Edge.Cuts",
+          "User.1"
+        ],
+        "output_filename": "Gerber/",
+        "plot_drawing_sheet": false
+      }
+    },
+    {
+      "id": "a6ef637e-daf2-56e8-9569-7a9078523e99",
+      "type": "pcb_export_drill",
+      "description": "NC drill files",
+      "settings": {
+        "output_dir": "Drill",
+        "format": "excellon",
+        "drill_origin": "plot",
+        "units": "in",
+        "zero_format": "surpress_leading",
+        "excellon.combine_pth_npth": false,
+        "excellon.oval_drill_route": true,
+        "generate_report": true,
+        "report_filename": "Drill/RTQI_Jetson_HAT-drl.rpt"
+      }
+    },
+    {
+      "id": "52c803b2-1ae3-5e64-b78c-5e7461ef5d74",
+      "type": "pcb_export_pos",
+      "description": "Pick and place CSV",
+      "settings": {
+        "output_filename": "RTQI_Jetson_HAT_Rev2_Prod_Assembly.csv",
+        "variant": "Rev2_Prod",
+        "use_drill_place_file_origin": true,
+        "exclude_dnp": true,
+        "exclude_bom": true,
+        "side": "both",
+        "units": "mm",
+        "format": "csv",
+        "single_file": true
+      }
+    },
+    {
+      "id": "88ea6e79-d73d-5490-bb0d-dbd35a6dc0ea",
+      "type": "sch_export_bom",
+      "description": "Simple BOM CSV",
+      "settings": {
+        "output_filename": "RTQI_Jetson_HAT_Rev2_Prod_BOM.csv",
+        "variant_names": [
+          "Rev2_Prod"
+        ],
+        "exclude_dnp": true,
+        "fields_ordered": [
+          "Reference",
+          "Value",
+          "Footprint",
+          "MANUFACTURER",
+          "MPN",
+          "MANUFACTURER PART NUMBER",
+          "MANUFACTURER_NAME",
+          "MANUFACTURER_PART_NUMBER",
+          "MF",
+          "MP",
+          "PART NUMBER",
+          "Description",
+          "${QUANTITY}"
+        ],
+        "fields_labels": [
+          "Designator",
+          "Value",
+          "Footprint",
+          "Manufacturer",
+          "MPN",
+          "Manufacturer Part Number",
+          "Manufacturer Name",
+          "Manufacturer Part Number (library)",
+          "MF",
+          "MP",
+          "Part Number",
+          "Description",
+          "Quantity"
+        ],
+        "field_delimiter": ",",
+        "string_delimiter": "\"",
+        "ref_delimiter": ", ",
+        "ref_range_delimiter": "-"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "6537f457-3eb3-53e0-bed4-a390bf18fefa",
+      "type": "folder",
+      "description": "Schematic PDF",
+      "only": [
+        "448ea769-e163-51f0-932a-c86d11130e04"
+      ],
+      "settings": {
+        "output_path": "${KIPRJMOD}/Outputs/Schematic"
+      }
+    },
+    {
+      "id": "1cc6937f-4d8a-5c15-9948-a61291482080",
+      "type": "folder",
+      "description": "Rev2_Prod review exports",
+      "only": [
+        "448ea769-e163-51f0-932a-c86d11130e04",
+        "4aa1ea95-5742-53f3-8221-d367ce07b382",
+        "a6ef637e-daf2-56e8-9569-7a9078523e99",
+        "52c803b2-1ae3-5e64-b78c-5e7461ef5d74",
+        "88ea6e79-d73d-5490-bb0d-dbd35a6dc0ea"
+      ],
+      "settings": {
+        "output_path": "${KIPRJMOD}/Outputs"
+      }
+    }
+  ]
+}

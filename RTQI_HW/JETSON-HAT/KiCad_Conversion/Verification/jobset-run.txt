@@ -1,0 +1,64 @@
+﻿|--------------------------------
+| Running jobs for destination 1cc6937f-4d8a-5c15-9948-a61291482080
+|--------------------------------
+|No.   | Description                                       
+|1     | Schematic prints                                  
+|2     | Gerber files                                      
+|3     | NC drill files                                    
+|4     | Pick and place CSV                                
+|5     | Simple BOM CSV                                    
+|--------------------------------
+
+
+|--------------------------------
+| Running job 1: Schematic prints
+|--------------------------------
+Plotted to 'C:\Users\CHARAN~1\AppData\Local\Temp\aa422d0e-6c2f-427d-890e-ff2f57b07359\RTQI_Jetson_HAT.pdf'.
+Done.
+[32;1mJob successful[0m
+
+
+|--------------------------------
+| Running job 2: Gerber files
+|--------------------------------
+Plotted to 'C:\Users\CHARAN~1\AppData\Local\Temp\aa422d0e-6c2f-427d-890e-ff2f57b07359\Gerber\RTQI_Jetson_HAT-Top Layer.gtl'.
+Plotted to 'C:\Users\CHARAN~1\AppData\Local\Temp\aa422d0e-6c2f-427d-890e-ff2f57b07359\Gerber\RTQI_Jetson_HAT-Mid-Layer 1.g1'.
+Plotted to 'C:\Users\CHARAN~1\AppData\Local\Temp\aa422d0e-6c2f-427d-890e-ff2f57b07359\Gerber\RTQI_Jetson_HAT-Mid-Layer 2.g2'.
+Plotted to 'C:\Users\CHARAN~1\AppData\Local\Temp\aa422d0e-6c2f-427d-890e-ff2f57b07359\Gerber\RTQI_Jetson_HAT-Bottom Layer.gbl'.
+Plotted to 'C:\Users\CHARAN~1\AppData\Local\Temp\aa422d0e-6c2f-427d-890e-ff2f57b07359\Gerber\RTQI_Jetson_HAT-Top Paste.gtp'.
+Plotted to 'C:\Users\CHARAN~1\AppData\Local\Temp\aa422d0e-6c2f-427d-890e-ff2f57b07359\Gerber\RTQI_Jetson_HAT-Bottom Paste.gbp'.
+Plotted to 'C:\Users\CHARAN~1\AppData\Local\Temp\aa422d0e-6c2f-427d-890e-ff2f57b07359\Gerber\RTQI_Jetson_HAT-Top Overlay.gto'.
+Plotted to 'C:\Users\CHARAN~1\AppData\Local\Temp\aa422d0e-6c2f-427d-890e-ff2f57b07359\Gerber\RTQI_Jetson_HAT-Bottom Overlay.gbo'.
+Plotted to 'C:\Users\CHARAN~1\AppData\Local\Temp\aa422d0e-6c2f-427d-890e-ff2f57b07359\Gerber\RTQI_Jetson_HAT-Top Solder.gts'.
+Plotted to 'C:\Users\CHARAN~1\AppData\Local\Temp\aa422d0e-6c2f-427d-890e-ff2f57b07359\Gerber\RTQI_Jetson_HAT-Bottom Solder.gbs'.
+Plotted to 'C:\Users\CHARAN~1\AppData\Local\Temp\aa422d0e-6c2f-427d-890e-ff2f57b07359\Gerber\RTQI_Jetson_HAT-Edge_Cuts.gm1'.
+Plotted to 'C:\Users\CHARAN~1\AppData\Local\Temp\aa422d0e-6c2f-427d-890e-ff2f57b07359\Gerber\RTQI_Jetson_HAT-Mechanical 1.gbr'.
+[32;1mJob successful[0m
+
+
+|--------------------------------
+| Running job 3: NC drill files
+|--------------------------------
+Created file 'C:\Users\CHARAN~1\AppData\Local\Temp\aa422d0e-6c2f-427d-890e-ff2f57b07359\Drill\RTQI_Jetson_HAT-PTH.drl'
+Created file 'C:\Users\CHARAN~1\AppData\Local\Temp\aa422d0e-6c2f-427d-890e-ff2f57b07359\Drill\RTQI_Jetson_HAT-NPTH.drl'
+Done.
+[32;1mJob successful[0m
+
+
+|--------------------------------
+| Running job 4: Pick and place CSV
+|--------------------------------
+Wrote position data to 'C:\Users\CHARAN~1\AppData\Local\Temp\aa422d0e-6c2f-427d-890e-ff2f57b07359\RTQI_Jetson_HAT_Rev2_Prod_Assembly-all-pos.csv'.
+[32;1mJob successful[0m
+
+
+|--------------------------------
+| Running job 5: Simple BOM CSV
+|--------------------------------
+Wrote bill of materials to 'C:\Users\CHARAN~1\AppData\Local\Temp\aa422d0e-6c2f-427d-890e-ff2f57b07359\RTQI_Jetson_HAT_Rev2_Prod_BOM.csv'.
+[32;1mJob successful[0m
+
+
+
+
+[33;1m5 jobs succeeded, 0 job failed[0m

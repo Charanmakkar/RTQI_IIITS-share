@@ -1,0 +1,35 @@
+Drill report for RTQI_Jetson_HAT.kicad_pcb
+Created on 2026-12-17T23:11:51
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  Top Layer                 front
+    L2 :  Mid-Layer 1               in1
+    L3 :  Mid-Layer 2               in2
+    L4 :  Bottom Layer              back
+
+
+Drill file 'RTQI_Jetson_HAT-PTH.drl' contains
+    plated through holes:
+    =============================================================
+    T1  0.300mm  0.0118"  (6 holes))
+    T2  0.305mm  0.0120"  (151 holes))
+    T3  0.356mm  0.0140"  (5 holes))
+    T4  0.406mm  0.0160"  (7 holes))
+    T5  0.457mm  0.0180"  (17 holes))
+    T6  0.600mm  0.0236"  (4 holes)  (with 4 slots)
+    T7  1.000mm  0.0394"  (2 holes))
+    T8  1.020mm  0.0402"  (40 holes))
+    T9  1.100mm  0.0433"  (6 holes))
+    T10  1.700mm  0.0669"  (2 holes))
+
+    Total plated holes count 240
+
+
+Drill file 'RTQI_Jetson_HAT-NPTH.drl' contains
+    unplated through holes:
+    =============================================================
+    T1  0.650mm  0.0256"  (2 holes))
+    T2  2.743mm  0.1080"  (4 holes))
+
+    Total unplated holes count 6

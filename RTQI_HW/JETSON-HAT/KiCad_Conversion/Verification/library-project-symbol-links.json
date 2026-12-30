@@ -1,0 +1,1282 @@
+{
+  "cache_keys": {
+    "1029c3af85768c4190bb7ad29bc67b5_1": "RTQI_Design_Symbols:1029c3af85768c4190bb7ad29bc67b5_1",
+    "Altium Content Vault:1029c3af85768c4190bb7ad29bc67b5": "RTQI_Design_Symbols:1029c3af85768c4190bb7ad29bc67b5",
+    "Altium Content Vault:5f30dd21d616792df468990f7003faa": "RTQI_Design_Symbols:5f30dd21d616792df468990f7003faa",
+    "Altium Content Vault:7158abf7d987fa84906f6fb0d115710": "RTQI_Design_Symbols:7158abf7d987fa84906f6fb0d115710",
+    "Altium Content Vault:79ac4b3a8af48598f911740ea3eee0a": "RTQI_Design_Symbols:79ac4b3a8af48598f911740ea3eee0a",
+    "Altium Content Vault:Header_Male_1R_02P": "RTQI_Design_Symbols:Header_Male_1R_02P",
+    "Altium Content Vault:RES": "RTQI_Design_Symbols:RES",
+    "Altium Content Vault:RES-2": "RTQI_Design_Symbols:Altium_Content_Vault__RES-2",
+    "Altium Content Vault:b4654b650e69147ec39a6b967a45e02": "RTQI_Design_Symbols:b4654b650e69147ec39a6b967a45e02",
+    "CMP-2006-02845-1_1": "RTQI_Design_Symbols:CMP-2006-02845-1_1",
+    "CMP-2006-02845-1_2": "RTQI_Design_Symbols:CMP-2006-02845-1_2",
+    "CMP-2006-02845-1_3": "RTQI_Design_Symbols:CMP-2006-02845-1_3",
+    "Githabjith D24:RES-2": "RTQI_Design_Symbols:Githabjith_D24__RES-2",
+    "RES-2_1": "RTQI_Design_Symbols:RES-2_1",
+    "RES-2_2": "RTQI_Design_Symbols:RES-2_2",
+    "RES-2_3": "RTQI_Design_Symbols:RES-2_3",
+    "RTQI_Jetson_HAT-altium-import:3V3_SENS_BAR": "RTQI_Design_Symbols:3V3_SENS_BAR",
+    "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND": "RTQI_Design_Symbols:GND_POWER_GROUND",
+    "RTQI_Jetson_HAT_1:0452005.MRL": "RTQI_Design_Symbols:0452005.MRL",
+    "RTQI_Jetson_HAT_1:CH224K": "RTQI_Design_Symbols:CH224K",
+    "RTQI_Jetson_HAT_1:CMP-00028-00002-2": "RTQI_Design_Symbols:CMP-00028-00002-2",
+    "RTQI_Jetson_HAT_1:CMP-001-00001-6": "RTQI_Design_Symbols:CMP-001-00001-6",
+    "RTQI_Jetson_HAT_1:CMP-001-00015-6": "RTQI_Design_Symbols:CMP-001-00015-6",
+    "RTQI_Jetson_HAT_1:CMP-001-00017-6": "RTQI_Design_Symbols:CMP-001-00017-6",
+    "RTQI_Jetson_HAT_1:CMP-001-00069-3": "RTQI_Design_Symbols:CMP-001-00069-3",
+    "RTQI_Jetson_HAT_1:CMP-001-00079-4": "RTQI_Design_Symbols:CMP-001-00079-4",
+    "RTQI_Jetson_HAT_1:CMP-009-00014-5": "RTQI_Design_Symbols:CMP-009-00014-5",
+    "RTQI_Jetson_HAT_1:CMP-009-00023-5": "RTQI_Design_Symbols:CMP-009-00023-5",
+    "RTQI_Jetson_HAT_1:CMP-009-00031-5": "RTQI_Design_Symbols:CMP-009-00031-5",
+    "RTQI_Jetson_HAT_1:CMP-009-00167-3": "RTQI_Design_Symbols:CMP-009-00167-3",
+    "RTQI_Jetson_HAT_1:CMP-02407-004277-1": "RTQI_Design_Symbols:CMP-02407-004277-1",
+    "RTQI_Jetson_HAT_1:CMP-0254-00293-2": "RTQI_Design_Symbols:CMP-0254-00293-2",
+    "RTQI_Jetson_HAT_1:CMP-02550-000062-1": "RTQI_Design_Symbols:CMP-02550-000062-1",
+    "RTQI_Jetson_HAT_1:CMP-04910-000003-1": "RTQI_Design_Symbols:CMP-04910-000003-1",
+    "RTQI_Jetson_HAT_1:CMP-04917-000300-1": "RTQI_Design_Symbols:CMP-04917-000300-1",
+    "RTQI_Jetson_HAT_1:CMP-04918-000213-1": "RTQI_Design_Symbols:CMP-04918-000213-1",
+    "RTQI_Jetson_HAT_1:CMP-06042-003943-1": "RTQI_Design_Symbols:CMP-06042-003943-1",
+    "RTQI_Jetson_HAT_1:CMP-08607-000011-1": "RTQI_Design_Symbols:CMP-08607-000011-1",
+    "RTQI_Jetson_HAT_1:CMP-08607-000055-1": "RTQI_Design_Symbols:CMP-08607-000055-1",
+    "RTQI_Jetson_HAT_1:CMP-1034-02089-3": "RTQI_Design_Symbols:CMP-1034-02089-3",
+    "RTQI_Jetson_HAT_1:CMP-12173-000003-1": "RTQI_Design_Symbols:CMP-12173-000003-1",
+    "RTQI_Jetson_HAT_1:CMP-12177-000014-1": "RTQI_Design_Symbols:CMP-12177-000014-1",
+    "RTQI_Jetson_HAT_1:CMP-1502-01066-5": "RTQI_Design_Symbols:CMP-1502-01066-5",
+    "RTQI_Jetson_HAT_1:CMP-19636-000007-1": "RTQI_Design_Symbols:CMP-19636-000007-1",
+    "RTQI_Jetson_HAT_1:CMP-2000-04932-2": "RTQI_Design_Symbols:CMP-2000-04932-2",
+    "RTQI_Jetson_HAT_1:CMP-2000-05198-4": "RTQI_Design_Symbols:CMP-2000-05198-4",
+    "RTQI_Jetson_HAT_1:CMP-2000-05260-1": "RTQI_Design_Symbols:CMP-2000-05260-1",
+    "RTQI_Jetson_HAT_1:CMP-2000-05261-2": "RTQI_Design_Symbols:CMP-2000-05261-2",
+    "RTQI_Jetson_HAT_1:CMP-2006-02836-2": "RTQI_Design_Symbols:CMP-2006-02836-2",
+    "RTQI_Jetson_HAT_1:CMP-2006-02845-1": "RTQI_Design_Symbols:CMP-2006-02845-1",
+    "RTQI_Jetson_HAT_1:CMP-2006-02860-2": "RTQI_Design_Symbols:CMP-2006-02860-2",
+    "RTQI_Jetson_HAT_1:CMP-2008-04368-1": "RTQI_Design_Symbols:CMP-2008-04368-1",
+    "RTQI_Jetson_HAT_1:EEEFK1J470P": "RTQI_Design_Symbols:EEEFK1J470P",
+    "RTQI_Jetson_HAT_1:ESQ-120-XX-X-D-XX": "RTQI_Design_Symbols:ESQ-120-XX-X-D-XX",
+    "RTQI_Jetson_HAT_1:GRM188R71A225KE15D": "RTQI_Design_Symbols:GRM188R71A225KE15D",
+    "RTQI_Jetson_HAT_1:LTST-C191KFKT": "RTQI_Design_Symbols:LTST-C191KFKT",
+    "RTQI_Jetson_HAT_1:NEO-F10N-00B": "RTQI_Design_Symbols:NEO-F10N-00B",
+    "RTQI_Jetson_HAT_1:SRP7050TA-6R8M": "RTQI_Design_Symbols:SRP7050TA-6R8M",
+    "RTQI_Jetson_HAT_1:USB4105-GF-A": "RTQI_Design_Symbols:USB4105-GF-A",
+    "RTQI_Jetson_HAT_1:XT30PW-M": "RTQI_Design_Symbols:XT30PW-M"
+  },
+  "instances": [
+    {
+      "uuid": "015b707c-c322-498f-a328-8b81d736523c",
+      "reference": "R3",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-009-00167-3",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-009-00167-3",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-009-00167-3"
+    },
+    {
+      "uuid": "04df0a7a-1313-454a-8bda-8c0a4ab61e6d",
+      "reference": "R16",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-009-00023-5",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-009-00023-5",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-009-00023-5"
+    },
+    {
+      "uuid": "06d6bfde-71c8-4c19-b91e-bf917a7bde7e",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "07ea92b4-be70-4023-96a2-9384f99dcfce",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "085b190b-6c2b-4049-b2b5-f9e3dc63653b",
+      "reference": "C16",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-2000-05261-2",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-2000-05261-2",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-2000-05261-2"
+    },
+    {
+      "uuid": "089cf3d7-1bb6-45a8-aa31-156a2dd8d27c",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "0b057627-1e06-477a-8925-32d24e2428eb",
+      "reference": "C27",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-2006-02845-1",
+      "original_lib_name": "CMP-2006-02845-1_1",
+      "cache_key": "CMP-2006-02845-1_1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-2006-02845-1_1"
+    },
+    {
+      "uuid": "0b07144c-162d-4b1c-9b9a-6b3d47b9b8df",
+      "reference": "L1",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-06042-003943-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-06042-003943-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-06042-003943-1"
+    },
+    {
+      "uuid": "0b5a457e-bc82-45c9-8f29-785d54f77a8b",
+      "reference": "R1",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-009-00167-3",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-009-00167-3",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-009-00167-3"
+    },
+    {
+      "uuid": "0cb3b6a3-c586-4b43-bf04-12bb80c4ee36",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "0e246fb1-5199-4475-8b00-f6b283e1b0a6",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "0fe33083-dbbd-4dfd-935f-727533fe24d3",
+      "reference": "C5",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-001-00001-6",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-001-00001-6",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-001-00001-6"
+    },
+    {
+      "uuid": "11d7bec9-13e3-4100-93c2-bbaf70317b90",
+      "reference": "J1",
+      "original_lib_id": "Altium Content Vault:7158abf7d987fa84906f6fb0d115710",
+      "original_lib_name": "",
+      "cache_key": "Altium Content Vault:7158abf7d987fa84906f6fb0d115710",
+      "native_lib_id": "RTQI_Design_Symbols:7158abf7d987fa84906f6fb0d115710"
+    },
+    {
+      "uuid": "1392ac24-afda-4076-9b3e-c3b1d28403c4",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "15106c77-3e50-4bf2-a862-5ead516bedc4",
+      "reference": "C10",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-001-00015-6",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-001-00015-6",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-001-00015-6"
+    },
+    {
+      "uuid": "15a3c6b4-62ea-432f-9e35-57b10529cb4c",
+      "reference": "D4",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-08607-000055-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-08607-000055-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-08607-000055-1"
+    },
+    {
+      "uuid": "164f6c9e-7860-438f-b8d5-bfc6c40adae9",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "17172a94-0da3-429c-8aa5-b3ebf27bfdc7",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "179ab7bb-024f-4986-8246-361fcae61733",
+      "reference": "C7",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-001-00015-6",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-001-00015-6",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-001-00015-6"
+    },
+    {
+      "uuid": "184d8a54-58d9-48cf-9ef7-062b4da22fbc",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "1940276f-d4c2-4e27-b909-072e0e1dfd22",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "1a185438-55b0-4b3a-bf86-9c1ab1aa170c",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "1b396a86-8d13-412d-8224-db67c08eeee3",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "1d4fbd9b-5473-42c9-9c27-8a897bd7749b",
+      "reference": "U6",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-04918-000213-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-04918-000213-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-04918-000213-1"
+    },
+    {
+      "uuid": "1f60274d-68a7-4cf1-a6aa-d0c17839ef46",
+      "reference": "R22",
+      "original_lib_id": "Githabjith D24:RES-2",
+      "original_lib_name": "RES-2_1",
+      "cache_key": "RES-2_1",
+      "native_lib_id": "RTQI_Design_Symbols:RES-2_1"
+    },
+    {
+      "uuid": "27704230-58b9-4c99-abbc-026b464494c8",
+      "reference": "U10",
+      "original_lib_id": "Altium Content Vault:79ac4b3a8af48598f911740ea3eee0a",
+      "original_lib_name": "",
+      "cache_key": "Altium Content Vault:79ac4b3a8af48598f911740ea3eee0a",
+      "native_lib_id": "RTQI_Design_Symbols:79ac4b3a8af48598f911740ea3eee0a"
+    },
+    {
+      "uuid": "2878008f-b93c-4b85-a0d8-a648d54ff28c",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "291223b1-3c01-4876-b621-f6473ed60b7c",
+      "reference": "C26",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-2006-02836-2",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-2006-02836-2",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-2006-02836-2"
+    },
+    {
+      "uuid": "2974be30-20a8-4688-a424-f945f9d40e68",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "2a6e70d1-af5b-4a3d-93ef-3ace9af8038b",
+      "reference": "U2",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-12177-000014-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-12177-000014-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-12177-000014-1"
+    },
+    {
+      "uuid": "2c4846ff-abc7-4c63-8d7a-df85b4d3c4eb",
+      "reference": "C9",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-001-00001-6",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-001-00001-6",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-001-00001-6"
+    },
+    {
+      "uuid": "2d4ba66d-5b1c-4cdf-bb78-e888a53469d6",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "2deee448-ea4b-4e45-a6d7-1c73e12cc471",
+      "reference": "R25",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-009-00023-5",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-009-00023-5",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-009-00023-5"
+    },
+    {
+      "uuid": "2e421623-61fe-4a30-8778-67bee237abca",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "33af974c-3b65-42d0-8ca4-3ad2e5b4b438",
+      "reference": "D9",
+      "original_lib_id": "RTQI_Jetson_HAT_1:LTST-C191KFKT",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:LTST-C191KFKT",
+      "native_lib_id": "RTQI_Design_Symbols:LTST-C191KFKT"
+    },
+    {
+      "uuid": "35ce576b-8c6e-4860-97e6-4cdd85de49dc",
+      "reference": "J2",
+      "original_lib_id": "Altium Content Vault:Header_Male_1R_02P",
+      "original_lib_name": "",
+      "cache_key": "Altium Content Vault:Header_Male_1R_02P",
+      "native_lib_id": "RTQI_Design_Symbols:Header_Male_1R_02P"
+    },
+    {
+      "uuid": "373f4a7a-50e9-47ba-99dd-d9a36a04a9ac",
+      "reference": "C19",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-2006-02860-2",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-2006-02860-2",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-2006-02860-2"
+    },
+    {
+      "uuid": "3b1d5044-e871-443f-8616-84f6dca26c2a",
+      "reference": "D1",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-08607-000011-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-08607-000011-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-08607-000011-1"
+    },
+    {
+      "uuid": "3b2ae5ac-18bf-4e2b-ab63-e0eb068401fa",
+      "reference": "R8",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-009-00023-5",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-009-00023-5",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-009-00023-5"
+    },
+    {
+      "uuid": "3d514c7c-8bc7-4059-8eca-c6ec20219f05",
+      "reference": "C22",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-2000-05260-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-2000-05260-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-2000-05260-1"
+    },
+    {
+      "uuid": "3f254e2e-5471-4f6f-a67a-c2f1cb0b3c00",
+      "reference": "J4",
+      "original_lib_id": "RTQI_Jetson_HAT_1:USB4105-GF-A",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:USB4105-GF-A",
+      "native_lib_id": "RTQI_Design_Symbols:USB4105-GF-A"
+    },
+    {
+      "uuid": "44d82461-9f88-402d-96d2-16af3f152b3e",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "45f88592-74b7-4077-83f3-35cb0a738a76",
+      "reference": "R12",
+      "original_lib_id": "Altium Content Vault:RES",
+      "original_lib_name": "",
+      "cache_key": "Altium Content Vault:RES",
+      "native_lib_id": "RTQI_Design_Symbols:RES"
+    },
+    {
+      "uuid": "4797fb50-c537-4a1f-aeb0-b352317a153c",
+      "reference": "F2",
+      "original_lib_id": "RTQI_Jetson_HAT_1:0452005.MRL",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:0452005.MRL",
+      "native_lib_id": "RTQI_Design_Symbols:0452005.MRL"
+    },
+    {
+      "uuid": "49c1c690-6455-41c1-8a00-dda17b6e12d0",
+      "reference": "R20",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-009-00014-5",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-009-00014-5",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-009-00014-5"
+    },
+    {
+      "uuid": "4b7850d2-2677-4fd0-95f4-0cc2c3674b5c",
+      "reference": "J5",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-1502-01066-5",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-1502-01066-5",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-1502-01066-5"
+    },
+    {
+      "uuid": "4b94603c-deb3-40fc-83cb-d665f85927ee",
+      "reference": "C6",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-001-00001-6",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-001-00001-6",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-001-00001-6"
+    },
+    {
+      "uuid": "4bc0f620-d093-46e1-9d4f-17d62986526e",
+      "reference": "C32",
+      "original_lib_id": "Altium Content Vault:b4654b650e69147ec39a6b967a45e02",
+      "original_lib_name": "",
+      "cache_key": "Altium Content Vault:b4654b650e69147ec39a6b967a45e02",
+      "native_lib_id": "RTQI_Design_Symbols:b4654b650e69147ec39a6b967a45e02"
+    },
+    {
+      "uuid": "4d261084-0c68-494d-8cb0-c248a764fc15",
+      "reference": "C21",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-2000-05260-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-2000-05260-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-2000-05260-1"
+    },
+    {
+      "uuid": "508314cb-c9b8-4016-969c-463fc9f4c9dc",
+      "reference": "R13",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-009-00023-5",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-009-00023-5",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-009-00023-5"
+    },
+    {
+      "uuid": "523d6315-8a54-4245-9693-cc0c2f94dad6",
+      "reference": "R15",
+      "original_lib_id": "Altium Content Vault:1029c3af85768c4190bb7ad29bc67b5",
+      "original_lib_name": "1029c3af85768c4190bb7ad29bc67b5_1",
+      "cache_key": "1029c3af85768c4190bb7ad29bc67b5_1",
+      "native_lib_id": "RTQI_Design_Symbols:1029c3af85768c4190bb7ad29bc67b5_1"
+    },
+    {
+      "uuid": "551d3988-df59-4750-b775-cfb533e88b71",
+      "reference": "C18",
+      "original_lib_id": "RTQI_Jetson_HAT_1:GRM188R71A225KE15D",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:GRM188R71A225KE15D",
+      "native_lib_id": "RTQI_Design_Symbols:GRM188R71A225KE15D"
+    },
+    {
+      "uuid": "557494a6-0dd5-4fa2-8ddb-f1c1b6a4c164",
+      "reference": "R9",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-009-00031-5",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-009-00031-5",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-009-00031-5"
+    },
+    {
+      "uuid": "5a603723-76c0-4c35-854b-61c58873bc16",
+      "reference": "C1",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-001-00069-3",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-001-00069-3",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-001-00069-3"
+    },
+    {
+      "uuid": "5a7f90d9-ce74-4aed-b564-eba59cffc576",
+      "reference": "BT1",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-19636-000007-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-19636-000007-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-19636-000007-1"
+    },
+    {
+      "uuid": "5a911291-5c4c-4b61-807d-16c628d0dcdc",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:3V3_SENS_BAR",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:3V3_SENS_BAR",
+      "native_lib_id": "RTQI_Design_Symbols:3V3_SENS_BAR"
+    },
+    {
+      "uuid": "5ad25dc0-d44d-4412-b4c5-be215e2217af",
+      "reference": "R28",
+      "original_lib_id": "Altium Content Vault:RES-2",
+      "original_lib_name": "RES-2_3",
+      "cache_key": "RES-2_3",
+      "native_lib_id": "RTQI_Design_Symbols:RES-2_3"
+    },
+    {
+      "uuid": "5ce38dd7-a09b-41f6-b886-7c9fca5758cd",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "60484f74-d15e-4965-b88a-41e03caa3021",
+      "reference": "C34",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-001-00017-6",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-001-00017-6",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-001-00017-6"
+    },
+    {
+      "uuid": "61f76c65-3c04-4299-ba7d-bb3a241f93d0",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "62583bde-1337-4d86-93c9-3d69a35f7228",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "665c385e-d9a6-4741-86f2-0d5f34c64920",
+      "reference": "C28",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-001-00017-6",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-001-00017-6",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-001-00017-6"
+    },
+    {
+      "uuid": "672c507b-45ab-41bd-89bd-281bd8630723",
+      "reference": "U3",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-12173-000003-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-12173-000003-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-12173-000003-1"
+    },
+    {
+      "uuid": "675f03cd-b0b7-4457-bbf6-bf8dc854f213",
+      "reference": "C23",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-2000-05260-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-2000-05260-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-2000-05260-1"
+    },
+    {
+      "uuid": "68207c0f-30d9-4ff1-a843-7005fe0573a2",
+      "reference": "R23",
+      "original_lib_id": "Githabjith D24:RES-2",
+      "original_lib_name": "",
+      "cache_key": "Githabjith D24:RES-2",
+      "native_lib_id": "RTQI_Design_Symbols:Githabjith_D24__RES-2"
+    },
+    {
+      "uuid": "68565c71-2de6-414a-9b43-7ae59074faf5",
+      "reference": "R2",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-02407-004277-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-02407-004277-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-02407-004277-1"
+    },
+    {
+      "uuid": "6d2c6a1d-5306-485a-9fc4-b98f5733f54e",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "6d7347dd-5f72-4103-a1b6-1e836196bb88",
+      "reference": "R27",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-009-00023-5",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-009-00023-5",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-009-00023-5"
+    },
+    {
+      "uuid": "7110604c-918c-471e-bcca-3bcc77bc670a",
+      "reference": "TP8",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-00028-00002-2",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-00028-00002-2",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-00028-00002-2"
+    },
+    {
+      "uuid": "71fb1042-a868-4082-8fae-abaf2af02839",
+      "reference": "U5",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-04910-000003-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-04910-000003-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-04910-000003-1"
+    },
+    {
+      "uuid": "72aa8757-9352-4bc3-b939-dc4ca75e2490",
+      "reference": "TP3",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-00028-00002-2",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-00028-00002-2",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-00028-00002-2"
+    },
+    {
+      "uuid": "7475e0da-ffb3-4966-bd38-5b100fe28519",
+      "reference": "C30",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-2006-02845-1",
+      "original_lib_name": "CMP-2006-02845-1_3",
+      "cache_key": "CMP-2006-02845-1_3",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-2006-02845-1_3"
+    },
+    {
+      "uuid": "7a26cda4-7123-4363-86c1-90611cd66eef",
+      "reference": "C14",
+      "original_lib_id": "RTQI_Jetson_HAT_1:EEEFK1J470P",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:EEEFK1J470P",
+      "native_lib_id": "RTQI_Design_Symbols:EEEFK1J470P"
+    },
+    {
+      "uuid": "7a3ef740-6d72-4606-a87b-ee9e47ed27dc",
+      "reference": "D3",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-2000-04932-2",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-2000-04932-2",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-2000-04932-2"
+    },
+    {
+      "uuid": "7b68ae91-efd2-4ef1-adb2-5f56e0f80525",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "7c5d8eae-f7a5-47f6-9a20-fff8b576685c",
+      "reference": "R7",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-009-00023-5",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-009-00023-5",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-009-00023-5"
+    },
+    {
+      "uuid": "7ef6ee7c-f2a0-4217-9921-d281a8be1826",
+      "reference": "Q2",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-02550-000062-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-02550-000062-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-02550-000062-1"
+    },
+    {
+      "uuid": "7ffb7c78-2730-4308-8310-e488bbecdeb6",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "8365817b-3b37-4134-a5fe-b8f033c1af4c",
+      "reference": "C17",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-001-00017-6",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-001-00017-6",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-001-00017-6"
+    },
+    {
+      "uuid": "84de4f6a-f27b-4a74-bc71-f4d0eae84cbf",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "86263a06-b136-4d5f-9ea6-f235b58c3065",
+      "reference": "C15",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-2000-05261-2",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-2000-05261-2",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-2000-05261-2"
+    },
+    {
+      "uuid": "87bac3cc-52cb-4bc2-a7bc-a9e21df309a7",
+      "reference": "C3",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-001-00079-4",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-001-00079-4",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-001-00079-4"
+    },
+    {
+      "uuid": "8cb15cab-78da-4f6f-add9-14fc24a1e8ff",
+      "reference": "R11",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-009-00014-5",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-009-00014-5",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-009-00014-5"
+    },
+    {
+      "uuid": "8e57e36b-f992-48f1-9266-ba15d2990242",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "907336ec-8d9d-4a2c-9452-2f4ec2f2c646",
+      "reference": "U11",
+      "original_lib_id": "Altium Content Vault:79ac4b3a8af48598f911740ea3eee0a",
+      "original_lib_name": "",
+      "cache_key": "Altium Content Vault:79ac4b3a8af48598f911740ea3eee0a",
+      "native_lib_id": "RTQI_Design_Symbols:79ac4b3a8af48598f911740ea3eee0a"
+    },
+    {
+      "uuid": "9265914a-548d-4a8e-912d-b34dbd2e87f8",
+      "reference": "R26",
+      "original_lib_id": "Altium Content Vault:RES-2",
+      "original_lib_name": "RES-2_2",
+      "cache_key": "RES-2_2",
+      "native_lib_id": "RTQI_Design_Symbols:RES-2_2"
+    },
+    {
+      "uuid": "9428b499-b61e-401d-9013-c51350088c4f",
+      "reference": "TP4",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-00028-00002-2",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-00028-00002-2",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-00028-00002-2"
+    },
+    {
+      "uuid": "943a1338-764b-4c4d-a401-247e20b12709",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "94c2900b-77c0-4000-8661-c36acc9bf562",
+      "reference": "C35",
+      "original_lib_id": "Altium Content Vault:b4654b650e69147ec39a6b967a45e02",
+      "original_lib_name": "",
+      "cache_key": "Altium Content Vault:b4654b650e69147ec39a6b967a45e02",
+      "native_lib_id": "RTQI_Design_Symbols:b4654b650e69147ec39a6b967a45e02"
+    },
+    {
+      "uuid": "9768f5fe-1a50-4275-b87d-6a19a640a24c",
+      "reference": "C31",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-001-00017-6",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-001-00017-6",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-001-00017-6"
+    },
+    {
+      "uuid": "9779ded2-d9ab-47fe-8c38-aaa08baeed58",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "979f294c-b4d8-45d3-9001-7ebea5eaf367",
+      "reference": "C4",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-001-00001-6",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-001-00001-6",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-001-00001-6"
+    },
+    {
+      "uuid": "97c7f166-c221-47ba-978a-fe48c36bdc63",
+      "reference": "TP9",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-00028-00002-2",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-00028-00002-2",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-00028-00002-2"
+    },
+    {
+      "uuid": "a2436cc5-cee1-4a89-b31a-e2e73ba93020",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "a2569495-e479-41c4-bf1d-0a73c1e56cea",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "a31d93e0-7852-40b5-8826-226976b0e7c8",
+      "reference": "R4",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-009-00167-3",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-009-00167-3",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-009-00167-3"
+    },
+    {
+      "uuid": "a36ce4f0-f4e6-4023-ba06-36fde26f187b",
+      "reference": "TP5",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-00028-00002-2",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-00028-00002-2",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-00028-00002-2"
+    },
+    {
+      "uuid": "a411b10b-541e-41bf-ab58-49ffca8e49b1",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "a7a0efad-35cf-4507-aa31-1ec94eaaa4fb",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "a8899d9a-bcc9-44c2-aa1a-b620f09ab84a",
+      "reference": "R5",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-009-00031-5",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-009-00031-5",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-009-00031-5"
+    },
+    {
+      "uuid": "ad199875-f8fc-4ffe-a8a1-6c55b2369191",
+      "reference": "U8",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CH224K",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CH224K",
+      "native_lib_id": "RTQI_Design_Symbols:CH224K"
+    },
+    {
+      "uuid": "b0db2214-5e6d-4a9e-a8f1-44a34f89f3f5",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "b17ecce5-3678-4feb-b25c-e95a2f429f0e",
+      "reference": "R10",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-009-00031-5",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-009-00031-5",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-009-00031-5"
+    },
+    {
+      "uuid": "b2cc0398-dade-449b-a2d4-164928abea57",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "b3197943-ebd0-4ae1-856a-782acdc5fb03",
+      "reference": "D10",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-08607-000055-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-08607-000055-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-08607-000055-1"
+    },
+    {
+      "uuid": "b346786e-e992-4e9d-8378-e25d83af05fd",
+      "reference": "F1",
+      "original_lib_id": "RTQI_Jetson_HAT_1:0452005.MRL",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:0452005.MRL",
+      "native_lib_id": "RTQI_Design_Symbols:0452005.MRL"
+    },
+    {
+      "uuid": "b530966c-3d38-4748-88dd-08029ab2be8c",
+      "reference": "C24",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-2008-04368-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-2008-04368-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-2008-04368-1"
+    },
+    {
+      "uuid": "b5b08940-9b57-4941-a3e7-dd56c86981f1",
+      "reference": "U1",
+      "original_lib_id": "RTQI_Jetson_HAT_1:NEO-F10N-00B",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:NEO-F10N-00B",
+      "native_lib_id": "RTQI_Design_Symbols:NEO-F10N-00B"
+    },
+    {
+      "uuid": "bd0881ba-cc73-44a4-98da-45835ba6eb53",
+      "reference": "D2",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-2000-04932-2",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-2000-04932-2",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-2000-04932-2"
+    },
+    {
+      "uuid": "bdd06e4e-a1cb-49b5-933e-124a93366ce4",
+      "reference": "C29",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-001-00017-6",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-001-00017-6",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-001-00017-6"
+    },
+    {
+      "uuid": "bed2b768-8ae8-4d47-a8a5-c3679be719ba",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "bedf6710-d2fc-4e06-bd40-a79630512a9e",
+      "reference": "D7",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-2000-05198-4",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-2000-05198-4",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-2000-05198-4"
+    },
+    {
+      "uuid": "bf2ea7e2-8c46-4bac-8039-465e6bde9d97",
+      "reference": "C25",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-2006-02845-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-2006-02845-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-2006-02845-1"
+    },
+    {
+      "uuid": "c0990f27-db02-40b6-94db-232d5ffc1086",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "c137bac4-8d9c-4e83-a573-70d8e610eec8",
+      "reference": "C13",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-001-00017-6",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-001-00017-6",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-001-00017-6"
+    },
+    {
+      "uuid": "c2f40096-578d-4801-b4df-ec72f5d3d73b",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "c50f9fce-e7df-47c7-80c9-02148ae30c31",
+      "reference": "U4",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-0254-00293-2",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-0254-00293-2",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-0254-00293-2"
+    },
+    {
+      "uuid": "c72ab0e3-e22f-4d13-ad2c-cd5801b87431",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "c8b901bb-343e-44f3-9d49-b9b09314ce55",
+      "reference": "R19",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-009-00014-5",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-009-00014-5",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-009-00014-5"
+    },
+    {
+      "uuid": "ca3eae04-991c-4fb9-86a5-1d456daff273",
+      "reference": "Q1",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-02550-000062-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-02550-000062-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-02550-000062-1"
+    },
+    {
+      "uuid": "cadc27c8-3832-4b59-8a62-ec5eddf668e0",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "cdf8ad5a-8cbc-42f7-89a4-7bac3d88b9fa",
+      "reference": "L2",
+      "original_lib_id": "RTQI_Jetson_HAT_1:SRP7050TA-6R8M",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:SRP7050TA-6R8M",
+      "native_lib_id": "RTQI_Design_Symbols:SRP7050TA-6R8M"
+    },
+    {
+      "uuid": "d07e51d7-80b1-4944-bde4-24870e318d8f",
+      "reference": "TP7",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-00028-00002-2",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-00028-00002-2",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-00028-00002-2"
+    },
+    {
+      "uuid": "d3e61842-a7cf-432e-831f-031f9d97ebf7",
+      "reference": "R21",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-009-00014-5",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-009-00014-5",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-009-00014-5"
+    },
+    {
+      "uuid": "d6da32bf-99d1-4501-9205-98791161ad4a",
+      "reference": "J6",
+      "original_lib_id": "RTQI_Jetson_HAT_1:ESQ-120-XX-X-D-XX",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:ESQ-120-XX-X-D-XX",
+      "native_lib_id": "RTQI_Design_Symbols:ESQ-120-XX-X-D-XX"
+    },
+    {
+      "uuid": "d81db3b5-8dee-4d76-abdb-600b3aec9c5e",
+      "reference": "R6",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-009-00031-5",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-009-00031-5",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-009-00031-5"
+    },
+    {
+      "uuid": "d8311e17-d069-4fa7-833e-d63f38d9c185",
+      "reference": "U4",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-0254-00293-2",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-0254-00293-2",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-0254-00293-2"
+    },
+    {
+      "uuid": "d9f53569-d724-42a4-b455-00c0f812d5b6",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "dd000397-1496-484f-86c0-763468db1af9",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "ddb11b16-8bea-4a13-b16b-bfad72981dbf",
+      "reference": "C11",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-001-00001-6",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-001-00001-6",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-001-00001-6"
+    },
+    {
+      "uuid": "df445510-25ed-4c25-aec2-25311ac37e2d",
+      "reference": "J3",
+      "original_lib_id": "RTQI_Jetson_HAT_1:XT30PW-M",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:XT30PW-M",
+      "native_lib_id": "RTQI_Design_Symbols:XT30PW-M"
+    },
+    {
+      "uuid": "e2e42361-5172-4303-a2f0-36266b16798e",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "e35981c7-e2f2-4ff3-ad3d-3541c2159be8",
+      "reference": "C2",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-001-00017-6",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-001-00017-6",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-001-00017-6"
+    },
+    {
+      "uuid": "e3801605-7e8a-4998-9c70-00bcd869e688",
+      "reference": "C8",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-1034-02089-3",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-1034-02089-3",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-1034-02089-3"
+    },
+    {
+      "uuid": "e3fdfade-3cd7-4be4-8088-df72328c49f6",
+      "reference": "C12",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-001-00017-6",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-001-00017-6",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-001-00017-6"
+    },
+    {
+      "uuid": "e692b513-3489-43a0-bb27-9637ee120e70",
+      "reference": "FB1",
+      "original_lib_id": "Altium Content Vault:5f30dd21d616792df468990f7003faa",
+      "original_lib_name": "",
+      "cache_key": "Altium Content Vault:5f30dd21d616792df468990f7003faa",
+      "native_lib_id": "RTQI_Design_Symbols:5f30dd21d616792df468990f7003faa"
+    },
+    {
+      "uuid": "e939b2ed-6e3e-4f68-beaa-4bf77ebb83ca",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "eacaed3f-265c-44b3-b345-6d130a37029d",
+      "reference": "R14",
+      "original_lib_id": "Altium Content Vault:1029c3af85768c4190bb7ad29bc67b5",
+      "original_lib_name": "",
+      "cache_key": "Altium Content Vault:1029c3af85768c4190bb7ad29bc67b5",
+      "native_lib_id": "RTQI_Design_Symbols:1029c3af85768c4190bb7ad29bc67b5"
+    },
+    {
+      "uuid": "edf011a1-2a6f-4a70-a001-c3ce86e87b69",
+      "reference": "TP6",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-00028-00002-2",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-00028-00002-2",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-00028-00002-2"
+    },
+    {
+      "uuid": "efd2e527-38f6-4fb2-81d8-b838825297f9",
+      "reference": "U9",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-04910-000003-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-04910-000003-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-04910-000003-1"
+    },
+    {
+      "uuid": "f040d243-31c8-4bf3-ac60-2dde843b5459",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "f07d1ce7-0348-47ec-bb82-d54aba5c53e8",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "f17653c9-dc4a-4781-83ab-779b0048d9c6",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "f3594767-774a-4b4a-bd88-18066a3a6dc6",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "f470e9b9-3a79-4f72-ba45-6fe99d50e4ba",
+      "reference": "C20",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-2006-02845-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-2006-02845-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-2006-02845-1"
+    },
+    {
+      "uuid": "f75a483a-4093-4354-af57-50b5e9dbc453",
+      "reference": "D8",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-2000-05198-4",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-2000-05198-4",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-2000-05198-4"
+    },
+    {
+      "uuid": "f807604d-c9be-45dc-8359-b8bdac14995f",
+      "reference": "#PWR?",
+      "original_lib_id": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT-altium-import:GND_POWER_GROUND",
+      "native_lib_id": "RTQI_Design_Symbols:GND_POWER_GROUND"
+    },
+    {
+      "uuid": "f87e7461-71f7-4f14-8baf-ce07522b2589",
+      "reference": "TP1",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-00028-00002-2",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-00028-00002-2",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-00028-00002-2"
+    },
+    {
+      "uuid": "f94bb7f2-177f-47bc-8591-d3b9ccb21cac",
+      "reference": "R24",
+      "original_lib_id": "Altium Content Vault:RES-2",
+      "original_lib_name": "",
+      "cache_key": "Altium Content Vault:RES-2",
+      "native_lib_id": "RTQI_Design_Symbols:Altium_Content_Vault__RES-2"
+    },
+    {
+      "uuid": "fa1a2202-391c-4ba7-b322-324ceb1c952a",
+      "reference": "TP2",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-00028-00002-2",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-00028-00002-2",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-00028-00002-2"
+    },
+    {
+      "uuid": "fb117d65-d98f-41fc-bfab-820536c56253",
+      "reference": "U7",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-04917-000300-1",
+      "original_lib_name": "",
+      "cache_key": "RTQI_Jetson_HAT_1:CMP-04917-000300-1",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-04917-000300-1"
+    },
+    {
+      "uuid": "ff7c5dfc-abb0-4c70-8fca-95025d82f2a1",
+      "reference": "C33",
+      "original_lib_id": "RTQI_Jetson_HAT_1:CMP-2006-02845-1",
+      "original_lib_name": "CMP-2006-02845-1_2",
+      "cache_key": "CMP-2006-02845-1_2",
+      "native_lib_id": "RTQI_Design_Symbols:CMP-2006-02845-1_2"
+    }
+  ]
+}

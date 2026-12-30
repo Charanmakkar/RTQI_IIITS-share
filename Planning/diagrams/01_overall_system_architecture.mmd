@@ -1,0 +1,58 @@
+flowchart TB
+    subgraph LA["Layer A: Hardware & Edge Computing (Vehicle)"]
+        CAM["Road Camera\n(UNVERIFIED model/IF;\nUSB UVC probable)"]
+        ANT["GNSS Antenna L1/L5\n(UNVERIFIED model)\n-> J1 U.FL w/ VCC_RF"]
+        PWR["Power Input\nJ3 XT30 (>11.4V) or\nJ4 USB-C PD (15V CH224K U8)"]
+        HAT["RTQI_Jetson_HAT Rev2_Prod\nU1 NEO-F10N | U2 ISM330DHCX\nU3 IIS2MDCTR | U4 DS3231 RTC\nU6 5V Buck | U7 3.3V LDO\nJ5 5V SEL (OPEN by default)"]
+        JETSON["NVIDIA Jetson Nano 4GB B01\n(J41 40-pin, JetPack 4.6.x,\nPython 3.6.9, Local Storage)"]
+        CAM --> JETSON
+        ANT --> HAT
+        PWR --> HAT
+        HAT <-->|"J6 <-> J41\nUART / SPI0 / I2C1 / GPIO"| JETSON
+    end
+
+    subgraph LB["Layer B: Edge Application (systemd: rtqi-edge)"]
+        ACQ["CameraManager & FrameProcessor\n(ROI, Letterbox 640x640, CLAHE, Blur)"]
+        INF["AIInferenceEngine\n(ONNX / TensorRT / Ultralytics / Mock)"]
+        TRK["DetectionTracker & Validator\n(IoU/Kalman, >=3 frames, Cooldown,\nSeverityEstimator)"]
+        SENS["GPSManager, TimeSync &\nhat_sensors.py (IMU/Mag/RTC)"]
+        EVID["EvidenceManager & EventManager\n(Original/Annotated/Thumb + SHA-256)"]
+        OUTBOX["LocalDBManager (SQLite WAL)\n4 Tables + FIFO Completed Pruning"]
+        SYNC["UploadQueueManager, ServerClient\n& HealthMonitor (Backoff + Idempotency)"]
+        ACQ --> INF --> TRK --> EVID
+        SENS --> EVID
+        EVID --> OUTBOX --> SYNC
+    end
+
+    subgraph LC["Layer C: Central Local Server (Mini-PC / Option B Jetson)"]
+        NGX["Nginx Reverse Proxy\n(HTTPS TLS 1.2/1.3, Rate/Size Guard)"]
+        API["FastAPI Backend (/api/v1/*)\nAuth/JWT, 4-Role RBAC, Rate Limiter"]
+        ASSOC["Validation & Pothole Association\n(Haversine 8m + Track/Heading,\nPTH-YYYYMMDD-NNNN, Auto Model Reg)"]
+        PG[("PostgreSQL 15+\n(11 Tables, Alembic)")]
+        FS[("Evidence Filesystem\nEVIDENCE_STORAGE_ROOT\nImmutable Originals")]
+        EXP["Analytics (10 KPIs) &\nExport Engine (CSV/XLSX/PDF/ZIP)"]
+        NGX --> API --> ASSOC
+        ASSOC --> PG
+        API --> FS
+        API --> EXP
+        EXP --> PG
+    end
+
+    subgraph LD["Layer D: Web Dashboard (Vanilla HTML5/CSS3/ES6)"]
+        MAP["Interactive GIS Map (Leaflet 1.9.4)\nMarkerCluster, Heatmap, Filters,\nUnlocated Potholes List (lat IS NULL)"]
+        VIEW["Evidence Viewer & Detail Modal\n(fetch + Bearer -> Blob URL)"]
+        MGMT["Verification & Workflow\n(Verify, Reject, Merge, Split, Resolve)"]
+        CHARTS["KPI Cards, Chart.js Analytics\n& Export Downloads"]
+    end
+
+    subgraph LE["Layer E: Administration & Maintenance"]
+        HEALTH["Device Health & Offline Detection\n(Heartbeat >120s Threshold)"]
+        VERS["Model & Software Registry\n(model_versions, Edge Tools)"]
+        AUDIT["Audit & Sync Logs\n(System_Audit_Logs, Upload_Sync_Logs)"]
+        ADMIN["User RBAC (viewer/operator/\nreviewer/admin) & Encrypted Backups"]
+    end
+
+    JETSON -->|"Raw Frames + Sensor Bus"| LB
+    SYNC -->|"HTTPS REST + X-Device-ID/Key\n(Store-and-Forward)"| NGX
+    API <-->|"HTTPS JSON + Bearer JWT"| LD
+    LE <-->|"Config / Monitoring / Governance"| LC

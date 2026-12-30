@@ -1,0 +1,214 @@
+{
+  "board": "RTQI_RPi5_HAT_Rev1_2Layer",
+  "layers": 2,
+  "stackup": "FR-4 1.60 mm total (H_dielectric=1.53 mm, er=4.4, 1 oz/35 um outer copper, F.Cu + B.Cu)",
+  "tests": [
+    {
+      "id": "PIN-01",
+      "name": "RPi5 40-Pin Header & RP1 Function Mapping",
+      "status": "PASS",
+      "measured": "17 signal pins, 8 GND, 2x 5V, 1x 3V3_REF, 0 conflicts",
+      "spec": "Exact match to RPi5 HAT+ / RP1 pinout",
+      "notes": "All 3.3V logic only; no 5V-level signal connects to any RP1 GPIO pin. Added HAT+ ID EEPROM on pins 27/28."
+    },
+    {
+      "id": "PWR-01",
+      "name": "CH224K VDD Series Resistor R22 Dissipation (15V PD)",
+      "status": "PASS",
+      "measured": "136.9 mW (11.7 mA)",
+      "spec": "<= 250 mW (1206 resistor rating)",
+      "notes": "55% of rated power at 15V PD. Warning: do NOT change R24 to 20V PD (would dissipate 278.9 mW > 250 mW)."
+    },
+    {
+      "id": "PWR-02",
+      "name": "LM76005 EN/UVLO Startup Threshold (R12=845k, R13=100k)",
+      "status": "PASS",
+      "measured": "Start=11.38 V (range 10.67-11.93 V), Fall=9.96 V",
+      "spec": "Start > 10.5 V (blocks 5V/9V USB-C), < 14.5 V (allows 15V PD & charged 3S)",
+      "notes": "3S LiPo starts cleanly at >= 11.4 V (3.80 V/cell) and runs down to ~9.96 V (3.32 V/cell). Requires 15V PD on J4."
+    },
+    {
+      "id": "BUCK-01",
+      "name": "Buck Output Setpoint Tuned for RPi5 (R14=97.6k 0.1%, R15=24k 0.1%)",
+      "status": "PASS",
+      "measured": "Vout=5.097 V (worst-case 5.038-5.156 V) vs Jetson 5.001 V",
+      "spec": "5.00 V - 5.20 V nominal (RPi5 spec: 4.85 V - 5.25 V at header)",
+      "notes": "Compensates ~100 mV drop across J5 shunts, J6 header pins, and 2-layer copper under 3-4 A RPi5 load."
+    },
+    {
+      "id": "BUCK-02",
+      "name": "Inductor Ripple & Peak Current (L2=6.8uH, fsw=400kHz, Vin=15V)",
+      "status": "PASS",
+      "measured": "dI_L=1.24 A (24.7% of 5A), I_pk@5A=5.62 A",
+      "spec": "dI_L <= 40% of Iout, I_pk < L2 Isat (5.5 A nom / 6.5 A sat)",
+      "notes": "Note: At sustained >4.5 A, monitor L2 temperature (SRP7050TA-6R8M thermal rating 5.5 A Idc)."
+    },
+    {
+      "id": "BUCK-03",
+      "name": "Output Voltage Ripple (3x 47uF 1210 MLCC, DC-bias derated)",
+      "status": "PASS",
+      "measured": "9.8 mVpp (cap=6.1 mV, ESR=3.7 mV)",
+      "spec": "<= 50 mVpp (RPi5 clean rail guideline)",
+      "notes": "Effective capacitance ~63.4 uF at 5.1V DC bias."
+    },
+    {
+      "id": "THERM-01",
+      "name": "LM76005 Buck Efficiency & Junction Temp (2-Layer PCB, Ta=40C)",
+      "status": "PASS",
+      "measured": "3A: eff=93.8%, P_ic=0.59W, Tj=64.7C | 5A: eff=91.0%, P_ic=1.37W, Tj=97.5C",
+      "spec": "Tj < 125C continuous (150C abs max)",
+      "notes": "2-layer thermal copper pouring on BOTH F.Cu and B.Cu with 9+ thermal vias under U6 EPAD keeps 3A-4A RPi5 load well within limits; add heatsink/airflow for continuous 5A."
+    },
+    {
+      "id": "PWR-03",
+      "name": "3.3 V LDO (TPS7A2033) Load Budget & Thermal Rise",
+      "status": "PASS",
+      "measured": "I_total=105.3 mA peak (35.1% of 300 mA), P_diss=189.3 mW, Tj=77.9C",
+      "spec": "I_total <= 300 mA, Tj < 125C",
+      "notes": "Ample headroom (65% margin) even during simultaneous GNSS cold-start peak."
+    },
+    {
+      "id": "PWR-04",
+      "name": "TPS22917 Load Switch Soft-Start (C32=C35=1nF)",
+      "status": "PASS",
+      "measured": "t_rise ~ 0.59 ms (inrush < 65 mA into 10 uF C3/C7)",
+      "spec": "Smooth monotonic ramp, no 3V3_SENS droop",
+      "notes": "R25/R27=100k pull-ups keep both GNSS and IMU rails ON by default at boot."
+    },
+    {
+      "id": "I2C-01",
+      "name": "RPi5 I2C1 Pull-Ups (R9/R10 set DNP to avoid parallel 1.8k||4.7k)",
+      "status": "PASS",
+      "measured": "RPi5-only: Rp=1.8k, I_OL=1.61 mA, t_r=91.5 ns | If populated: Rp=1302 ohm, I_OL=2.23 mA",
+      "spec": "I_OL <= 3.0 mA (DS3231 spec), t_r <= 300 ns (400 kHz Fast Mode)",
+      "notes": "Marking R9/R10 DNP saves BOM, preserves 3.0 mA sink margin, AND eliminates 3V3_SENS back-powering into an unpowered Pi 5!"
+    },
+    {
+      "id": "I2C-02",
+      "name": "HAT+ ID EEPROM Bus (U12 CAT24C32, R29/R30=3.9k to Pin 1 3V3)",
+      "status": "PASS",
+      "measured": "Rp=3.9k, I_OL=0.74 mA, t_r=132.2 ns",
+      "spec": "RPi HAT+ spec: 3.9k pull-ups to RPi 3.3V, 100 kHz t_r <= 1000 ns",
+      "notes": "Powered directly from RPi5 pin 1 (3V3) so EEPROM is readable even if HAT buck is unpowered."
+    },
+    {
+      "id": "I2C-03",
+      "name": "IMU Sensor-Hub I2C Bus (R5/R6=4.7k to 3V3_IMU)",
+      "status": "PASS",
+      "measured": "Rp=4.7k, I_OL=0.62 mA, t_r=99.6 ns",
+      "spec": "t_r <= 300 ns (400 kHz Fast Mode)",
+      "notes": "Local short trace between U2 (ISM330DHCX) and U3 (IIS2MDC) on F.Cu."
+    },
+    {
+      "id": "RF-01",
+      "name": "2-Layer FR-4 50-Ohm RF Feed (CPWG W=0.71mm, S=0.20mm)",
+      "status": "PASS",
+      "measured": "Z0=50.09 ohm (er=4.2..4.6 -> 51.0..49.2 ohm) | Old 13mil trace on 2-layer would be 126.8 ohm!",
+      "spec": "50.0 ohm +/- 5% (47.5 - 52.5 ohm)",
+      "notes": "Plain microstrip on 2-layer H=1.53mm needs W=2.91 mm (Z0=50.4 ohm, too wide for U.FL). CPWG solves this cleanly with solid B.Cu GND plane + stitching vias <= 3.0 mm."
+    },
+    {
+      "id": "RF-02",
+      "name": "GNSS Active Antenna DC Bias (VCC_RF -> R2=10R + L1=47nH)",
+      "status": "PASS",
+      "measured": "V_bias=3.03 V at 25 mA (drop=268 mV), P_R2=6.3 mW",
+      "spec": "V_bias 2.7-3.3 V for active L1/L5 antenna, R2 <= 500 mW",
+      "notes": "Verify antenna supports 3.0 V DC bias; use inline DC block if attaching a passive DC-short antenna."
+    },
+    {
+      "id": "RTC-01",
+      "name": "CR2032 Backup Voltage & Retention Life (U4 DS3231 + U1 V_BCKP)",
+      "status": "PASS",
+      "measured": "U1 V_BCKP=2.44 V, Est. life=1.56 years (225 mAh cell)",
+      "spec": "U1 V_BCKP >= 1.65 V, life >= 1.0 year",
+      "notes": "D2/D3 Schottky-equivalent isolation blocks charging current from 3V3_SENS into the primary CR2032."
+    },
+    {
+      "id": "PCB-01",
+      "name": "IPC-2221 Power Trace Widths (5V_SYS & 5V_RPI_HDR)",
+      "status": "PASS",
+      "measured": "5A/20C rise: 1.82 mm (1 oz) / 0.91 mm (2 oz) | 2.5A/pin: 1.06 mm (1 oz)",
+      "spec": "Trace/pour width >= IPC-2221 minimum for target current",
+      "notes": "Recommended fabrication: 2-layer 1.6 mm FR-4, 2 oz copper optional for continuous 5A RPi5 power."
+    },
+    {
+      "id": "MECH-01",
+      "name": "RPi5 HAT+ Outline, Mounting Holes & 2-Layer Rule",
+      "status": "PASS",
+      "measured": "65.0 x 56.0 mm, R3.0 corners, 4x M2.5 (2.75 mm) @ 58.0 x 49.0 mm, 2 layers (F.Cu + B.Cu only)",
+      "spec": "Standard RPi HAT+ footprint, ZERO inner copper layers",
+      "notes": "Includes 17.0 x 3.0 mm FPC clearance slot for RPi5 CSI/DSI/PCIe ribbons. Use 15-16 mm standoffs with Active Cooler."
+    },
+    {
+      "id": "SAFE-01",
+      "name": "Partial Power-Down & RP1 3.3V Safety Audit",
+      "status": "PASS",
+      "measured": "Max leakage through 100k pull-ups < 33 uA; R9/R10 DNP; no 5V path to any GPIO",
+      "spec": "No damaging back-powering current (< 1 mA per pin)",
+      "notes": "Keep J5 open when RPi5 uses its own USB-C PD supply. UART TX/RX protected by 100R series R3/R4."
+    },
+    {
+      "id": "PWR-05",
+      "name": "USB-C PD Source Capability (RPi5 27W PSU vs 45W+ PD)",
+      "status": "WARN",
+      "measured": "27W PSU (15V/1.8A) -> 4.74 A @ 5.1V | 45W PD (15V/3A) -> 7.97 A @ 5.1V (bucket limited to 5A)",
+      "spec": ">= 5.0 A continuous for full RPi5 + 1.6A USB peripherals",
+      "notes": "Official 27W RPi5 PSU delivers 4.74 A max through buck (marginal at full 5A peak). Recommend 45W+ PD charger (15V/3A) when powering RPi5 via J4+J5!"
+    },
+    {
+      "id": "PWR-06",
+      "name": "USB-C Hot-Plug Body-Diode Inrush (67.1 uF V_BUS Bulk)",
+      "status": "WARN",
+      "measured": "Worst-case I_pk ~ 60.9 A (est. damped ~8-15 A w/ cable L), E=6.9 mJ",
+      "spec": "F2 5A fuse I2t safe; verify PD source doesn't trip OCP",
+      "notes": "Pre-charged 5V->15V PD step causes smaller inrush; validate cold-plug with intended USB-C PD charger and short cable."
+    },
+    {
+      "id": "BUCK-04",
+      "name": "LM76005 Feed-Forward & LC Stability (R14=97.6k, C24=47pF)",
+      "status": "PASS",
+      "measured": "f_LC=7.7 kHz, f_z(C24)=34.7 kHz, f_p(C24)=175.8 kHz (fsw=400 kHz)",
+      "spec": "f_LC < f_z_ff < fsw/4 for phase boost near crossover",
+      "notes": "47 pF C24 remains well placed for the 97.6k/24k (5.10 V) divider; crossover sits near 25-40 kHz with healthy phase margin."
+    },
+    {
+      "id": "I2C-04",
+      "name": "CAT24C32 WP Pull-Up R31 Upgraded (1k -> 10k, High=Protected, J7->GND to Flash)",
+      "status": "PASS",
+      "measured": "I_jumper=0.33 mA (was 3.30 mA w/ 1k); R31 P=1.09 mW",
+      "spec": "<= 0.5 mA when J7 shorted to GND for EEPROM flashing",
+      "notes": "Matches official RPi HAT+ spec: WP pulled HIGH to 3V3_RPI_HDR = write-protected; fit J7 jumper to GND ONLY while flashing."
+    },
+    {
+      "id": "RF-03",
+      "name": "RF Feed VSWR & Return Loss (Old 13 mil vs 2-Layer CPWG)",
+      "status": "PASS",
+      "measured": "New CPWG: VSWR=1.002:1, RL=61.4 dB, Refl=0.000% | Old 13mil: VSWR=2.54:1, RL=7.2 dB, Refl=18.9%",
+      "spec": "VSWR <= 1.25:1, Return Loss >= 19 dB",
+      "notes": "CPWG eliminates nearly 19% GNSS L1/L5 RF power reflection loss that a naive 4->2 layer shrink would suffer!"
+    },
+    {
+      "id": "SAFE-02",
+      "name": "RPi5 5V Header Voltage Drop Budget (J5 + J6 Pins 2&4 + Copper)",
+      "status": "PASS",
+      "measured": "At 3A: 4.992 V (drop 105 mV) | At 5A: 4.922 V (drop 175 mV)",
+      "spec": "4.85 V - 5.25 V at RPi5 PMIC input",
+      "notes": "5.10 V setpoint keeps RPi5 well above the 4.65 V undervoltage warning even at full 5A load! Set usb_max_current_enable=1 in config.txt."
+    },
+    {
+      "id": "MECH-02",
+      "name": "Vertical Clearance Check (Tallest SMD C14 vs Active Cooler Stack)",
+      "status": "PASS",
+      "measured": "C14=7.7 mm, J3/J5 top-side; requires >= 15.0 mm stacking header w/ RPi5 Active Cooler (height ~13.7 mm)",
+      "spec": "Zero mechanical interference under HAT+",
+      "notes": "Keep B.Cu free of tall parts above RPi5 Active Cooler fan exhaust; mount all SMDs on F.Cu."
+    }
+  ],
+  "summary": {
+    "total": 25,
+    "passed": 23,
+    "warnings": 2,
+    "failed": 0,
+    "overall": "PASS"
+  }
+}

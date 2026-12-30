@@ -1,0 +1,43 @@
+sequenceDiagram
+    autonumber
+    participant HW as Camera & HAT (GNSS/IMU/RTC)
+    participant PIPE as Edge Pipeline (FP/AI/Tracker/Validator)
+    participant EVM as Evidence & Event Manager
+    participant DB as SQLite WAL Outbox
+    participant UP as UploadQueue & ServerClient
+    participant SRV as FastAPI Server + PG + FS
+    participant UI as Web Dashboard (Reviewer)
+
+    HW->>PIPE: Raw Frame + monotonic_ns + NMEA/IMU
+    PIPE->>PIPE: Preprocess -> AI Inference -> Tracker (>=3 frames, Cooldown)
+    PIPE->>PIPE: Validator + SeverityEstimator + TimeSync (GPS/Fallback)
+    PIPE->>EVM: Confirmed Detection + GPS/IMU Context
+    EVM->>EVM: Save original, annotated, thumbnail + SHA-256
+    EVM->>DB: Atomic Tx: INSERT edge_detection_events (pending) + edge_evidence_files (pending)
+
+    Note over UP,SRV: Network Outage (Offline-First Protection)
+    UP--xSRV: POST /api/v1/detection-events (Connection Timeout)
+    UP->>DB: Update sync_status='retry_scheduled', retry_count++, next_retry_at_utc
+    Note right of DB: Local records & evidence NEVER deleted
+
+    Note over UP,SRV: Connectivity Restored (Exponential Backoff Retry)
+    UP->>SRV: POST /api/v1/detection-events (idempotency_key, X-Device-ID/Key)
+    SRV->>SRV: Validate, Auto-Reg Model, Haversine/Track Assoc -> PTH-YYYYMMDD-NNNN
+    SRV-->>UP: 201 Created (or 200 duplicate_ignored) {pothole_id, pothole_code}
+    UP->>DB: UPDATE sync_status='event_synced', server_pothole_id
+
+    loop For each evidence variant (original, annotated, thumbnail)
+        UP->>SRV: POST /api/v1/detection-events/{event_id}/evidence (multipart + sha256)
+        SRV->>SRV: Check magic bytes, size, path guard, SHA-256
+        SRV-->>UP: 201 Created (or 200 matching retry / 409 mismatch)
+        UP->>DB: UPDATE edge_evidence_files upload_status='completed'
+    end
+
+    UP->>DB: All linked evidence completed -> UPDATE event sync_status='completed'
+    Note right of DB: Eligible for FIFO cleanup ONLY if disk > 80% watermark
+
+    UI->>SRV: GET /api/v1/potholes + fetch(/evidence/{id}/file, Bearer JWT)
+    SRV-->>UI: Pothole GeoJSON + Image Blob -> URL.createObjectURL()
+    UI->>SRV: PATCH /api/v1/potholes/{id}/status (verify -> resolved)
+    SRV->>SRV: Update entity + Log Pothole_Status_History & System_Audit_Logs
+    SRV-->>UI: 200 OK Updated Pothole Entity

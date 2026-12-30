@@ -1,0 +1,23 @@
+# RTQI RPi5 HAT V4 — Raspberry Pi 5 /boot/firmware/config.txt snippet
+# (No HAT+ ID EEPROM & no isolation — paste under [all] in /boot/firmware/config.txt)
+
+[all]
+# 1. Enable RP1 UART0 on header pins 8/10 (GPIO14/GPIO15 -> /dev/ttyAMA0) for NEO-F10N GNSS
+#    NOTE: Do NOT rely on enable_uart=1 alone on RPi5 — that only enables the 3-pin debug UART!
+dtparam=uart0=on
+
+# 2. Enable SPI0 (/dev/spidev0.0, mode 3) for ISM330DHCX 6-axis IMU (no magnetometer in V4!)
+#    Direct 3.3V RP1 wiring supports up to 10 MHz cleanly.
+dtparam=spi=on
+
+# 3. Enable kernel PPS-GPIO on GPIO12 (physical pin 32 -> /dev/pps0) for GNSS 1PPS
+dtoverlay=pps-gpio,gpiopin=12
+
+# 4. ONLY for Mode B (11-24V battery powering RPi5 via JP1=CLOSED & USB-C UNPLUGGED!):
+#    Uncomment to unlock full 1.6 A USB port budget (only when powered from 5.10V/5A AP64501 buck!)
+# usb_max_current_enable=1
+
+# Quick verification after reboot:
+#   ls -l /dev/ttyAMA0 /dev/spidev0.0 /dev/pps0
+#   sudo ppstest /dev/pps0
+#   vcgencmd get_throttled   # expect 0x0

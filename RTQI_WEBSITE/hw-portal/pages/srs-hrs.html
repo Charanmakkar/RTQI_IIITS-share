@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRS &amp; HRS Specification · RTQI Docs</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="rtqi-master-bridge" aria-label="RTQI Master Hub navigation">
+  <div class="rtqi-master-bridge-inner">
+    <div class="rtqi-bridge-links">
+      <span class="rtqi-bridge-label">RTQI_IIITS Hub</span>
+      <a class="bridge-home" href="../../index.html">← Master Home</a>
+    </div>
+    <div class="rtqi-bridge-links">
+      <a href="../../sw-portal/index.html">SW Portal</a>
+      <a href="../../pages/evaluation.html">RPi 5 vs Jetson</a>
+      <a href="../../pages/rpi5-4gb-plan.html">RPi 5 (4 GB)</a>
+      <a href="../../pages/hardware.html">RPi5_HAT Gallery</a>
+      <a href="../../pages/budget.html">Budget (INR)</a>
+      <a href="../../pages/reports.html">All Docs</a>
+    </div>
+  </div>
+</nav>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-badge">RTQI HW</span>
+      <span>Hardware Portal</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li class="nav-item"><a class="nav-link" href="../index.html">Overview</a></li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Hardware ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5 HAT V4 — Low-Cost (6)</div>
+          <a href="../pages/rpi5-hat-v4.html">V4 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v4-hardware-review.html">V4 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v4-bringup-guide.html">V4 14 Test Pads &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v4-verification.html">V4 KiCad Verification (21/21)</a>
+          <a href="../pages/rpi5-hat-v4-bom-budget.html">V4 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v4-config-fab.html">V4 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">RPi5 HAT V3 — Isolated (6)</div>
+          <a href="../pages/rpi5-hat-v3.html">V3 Overview &amp; 3D Gallery</a>
+          <a href="../pages/rpi5-hat-v3-hardware-review.html">V3 Hardware Design Review</a>
+          <a href="../pages/rpi5-hat-v3-bringup-guide.html">V3 60 Test Points &amp; Bring-Up</a>
+          <a href="../pages/rpi5-hat-v3-verification.html">V3 KiCad Verification (23/23)</a>
+          <a href="../pages/rpi5-hat-v3-bom-budget.html">V3 BOM, CPL &amp; INR Budget</a>
+          <a href="../pages/rpi5-hat-v3-config-fab.html">V3 Config, DTS &amp; Fab Info</a>
+          <div class="nav-dropdown-group">HW Portal Core (6)</div>
+          <a href="../pages/hardware-discovery.html">Phase 0 Hardware Discovery</a>
+          <a href="../pages/hardware-review.html">Rev2_Prod Hardware Review</a>
+          <a href="../pages/schematic-circuit-analysis.html">Schematic &amp; DNP Analysis</a>
+          <a href="../pages/pcb-mechanical-fit.html">PCB Dimensions &amp; Jetson Fit</a>
+          <a href="../pages/jetson-bringup.html">Jetson Nano B01 Bring-up</a>
+          <a href="../pages/migration.html">Pi to Jetson Migration</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn active" type="button">Architecture ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Portal Architecture (3)</div>
+          <a href="../pages/architecture.html">System Architecture</a>
+          <a href="../pages/srs-hrs.html" class="active" aria-current="page">SRS &amp; HRS Specification</a>
+          <a href="../pages/diagrams.html">Diagrams &amp; Studio Renders</a>
+          <div class="nav-dropdown-group">Full Web Editions (2)</div>
+          <a href="../../pages/docs/planning/pothole-detection-system-engineering-documentation.html">Full Engineering Spec (Web)</a>
+          <a href="../../pages/docs/planning/pothole-detection-system-technical-workbook.html">29-Sheet Workbook (Formula-Eval)</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-dropdown-btn " type="button">Delivery ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Execution &amp; Data (3)</div>
+          <a href="../pages/roadmap.html">14-Stage Roadmap &amp; Status</a>
+          <a href="../pages/execution-guide.html">Project Execution Guide</a>
+          <a href="../pages/workbook.html">Technical Workbook (29 Sheets)</a>
+          <div class="nav-dropdown-group">Costing &amp; Planning</div>
+          <a href="../../pages/budget.html">Budget &amp; Costing (INR)</a>
+          <a href="../../pages/planning.html">Planning &amp; Roadmap Summary</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">RPi5 Docs ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">RPi5_HAT Engineering (14)</div>
+          <a href="../../pages/docs/hardware/rpi5-hardware-review.html">RPi 5 Hardware Design Review</a>
+          <a href="../../pages/docs/hardware/rpi5-bringup.html">RPi 5 HAT Bring-Up Guide</a>
+          <a href="../../pages/docs/hardware/jetson-to-rpi5-migration.html">Jetson → RPi 5 Migration Matrix</a>
+          <a href="../../pages/docs/hardware/schematic-circuit-analysis.html">Schematic Circuit Analysis &amp; DNP</a>
+          <a href="../../pages/docs/hardware/test-report-and-poc.html">Hardware Test Report &amp; POC</a>
+          <a href="../../pages/docs/hardware/circuit-test-results.html">Circuit Test Results (23/25 · 2 Warn)</a>
+          <a href="../../pages/docs/hardware/final-integrity-report.html">Final Board Integrity (10/10)</a>
+          <a href="../../pages/docs/hardware/build-2layer-report.html">2-Layer PCB Build Report</a>
+          <a href="../../pages/docs/hardware/upgrade-v2-report.html">HAT Design Upgrade v2 Report</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-bom.html">RPi5_HAT Rev1 BOM (98 Rows)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-rev1-2layer-cpl.html">RPi5_HAT Pick &amp; Place (CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-poc.html">RPi5_HAT Driver POC (Python)</a>
+          <a href="../../pages/docs/hardware/rtqi-rpi5-hat-dts.html">RPi5_HAT Device Tree Overlay</a>
+          <a href="../../pages/docs/hardware/eeprom-settings.html">CAT24C32 EEPROM Settings</a>
+        </div>
+      </li>
+      <li class="nav-item nav-align-right">
+        <button class="nav-dropdown-btn" type="button">3D &amp; Archive ▾</button>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-group">Interactive 3D Viewers (4)</div>
+          <a href="../3D/RTQI_RPi5_V4_3D_Viewer.html">V4 3D Viewer (Low-Cost)</a>
+          <a href="../3D/RTQI_RPi5_V3_3D_Viewer.html">V3 3D Viewer (Isolated)</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_3D_Viewer.html">Rev2 Std 3D Viewer</a>
+          <a href="../3d-viewers/RTQI_RPi5_HAT_Zoned_3D_Viewer.html">Rev2 Zoned 3D Viewer</a>
+          <div class="nav-dropdown-group">Jetson HAT Archive (8)</div>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-bom-xlsx.html">Production BOM (Rev2 XLSX)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-bom.html">KiCad BOM (Rev2_Prod)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-pick-place.html">Pick &amp; Place (Rev2 CPL)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-schematic-pdf.html">A3 Schematic Data</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-drc-report.html">Altium DRC Report</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-kicad-drc.html">KiCad DRC Evidence</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-npth-drill.html">NPTH Mounting Holes (Drill)</a>
+          <a href="../../pages/docs/hardware/rtqi-jetson-hat-fidelity-audit.html">Net Fidelity Audit</a>
+        </div>
+      </li>
+    </ul>
+    <div class="header-actions">
+      <button class="search-trigger" id="search-trigger" type="button">Search <span class="kbd-hint">Ctrl+K</span></button>
+      <button class="theme-toggle" id="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">Dark Mode</button>
+      <button class="menu-toggle" id="menu-toggle" type="button">Menu</button>
+    </div>
+  </div>
+</header>
+  <div class="doc-layout">
+<aside class="doc-sidebar">
+  <div class="sidebar-heading">On This Page</div>
+  <ul class="toc-list"><li class="toc-h2"><a href="#1-system-scope-product-overview">1. System Scope &amp; Product Overview</a></li>
+<li class="toc-h2"><a href="#2-functional-requirements-fr-001-fr-038">2. Functional Requirements (FR-001 – FR-038)</a></li>
+<li class="toc-h3"><a href="#21-live-camera-acquisition">2.1 Live Camera Acquisition</a></li>
+<li class="toc-h3"><a href="#22-real-time-pothole-detection">2.2 Real-Time Pothole Detection</a></li>
+<li class="toc-h3"><a href="#23-detection-tracking-deduplication">2.3 Detection Tracking &amp; Deduplication</a></li>
+<li class="toc-h3"><a href="#24-gps-acquisition-time-synchronization">2.4 GPS Acquisition &amp; Time Synchronization</a></li>
+<li class="toc-h3"><a href="#25-evidence-capture">2.5 Evidence Capture</a></li>
+<li class="toc-h3"><a href="#26-local-data-persistence-offline-first-synchronization">2.6 Local Data Persistence &amp; Offline-First Synchronization</a></li>
+<li class="toc-h3"><a href="#27-server-ingestion-validation-entity-association-image-storage">2.7 Server Ingestion, Validation, Entity Association &amp; Image Storage</a></li>
+<li class="toc-h3"><a href="#28-device-monitoring-userdevice-management">2.8 Device Monitoring &amp; User/Device Management</a></li>
+<li class="toc-h3"><a href="#29-dashboard-visualization-verification-workflow-exports">2.9 Dashboard Visualization, Verification, Workflow &amp; Exports</a></li>
+<li class="toc-h3"><a href="#210-optional-edge-hat-motion-context">2.10 Optional Edge HAT Motion Context</a></li>
+<li class="toc-h2"><a href="#3-non-functional-requirements-nfr-001-nfr-025">3. Non-Functional Requirements (NFR-001 – NFR-025)</a></li>
+<li class="toc-h2"><a href="#4-hardware-requirements-specification-hr-001-hr-013">4. Hardware Requirements Specification (HR-001 – HR-013)</a></li>
+<li class="toc-h2"><a href="#5-primary-use-cases-acceptance-criteria">5. Primary Use Cases &amp; Acceptance Criteria</a></li>
+<li class="toc-h2"><a href="#6-requirement-traceability-matrix-rtm">6. Requirement Traceability Matrix (RTM)</a></li></ul>
+</aside>
+<main class="doc-main" id="main-content" tabindex="-1">
+  <div class="doc-toolbar"><div class="breadcrumbs"><a href="../index.html">Home</a> / Architecture / SRS &amp; HRS Specification</div><button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button></div>
+  <h1 id="software-hardware-requirements-specification-srs-hrsmd">Software &amp; Hardware Requirements Specification (<code>SRS_HRS.md</code>)</h1>
+<!-- RTQI_VISUAL_ENHANCEMENT_START -->
+<div class="visual-section">
+  <h2>Requirements &amp; Verification Overview</h2>
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h3>Requirements by Category (76 Total)</h3>
+      <p class="chart-subtitle">Functional (FR-001..038), Non-Functional (NFR-001..025), Hardware (HR-001..013)</p>
+      <svg viewBox="0 0 380 190" role="img" aria-label="Requirements Breakdown Chart">
+  <line x1="40" y1="150" x2="355" y2="150" stroke="currentColor" stroke-opacity="0.25"/>
+  <!-- FR: 38 -> h=110 -->
+  <rect x="65" y="40" width="52" height="110" rx="5" fill="#0d9488"/>
+  <text x="91" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="#0d9488">38</text>
+  <text x="91" y="168" text-anchor="middle" font-size="11" fill="currentColor">Functional</text>
+
+  <!-- NFR: 25 -> h=72 -->
+  <rect x="164" y="78" width="52" height="72" rx="5" fill="#0284c7"/>
+  <text x="190" y="71" text-anchor="middle" font-size="12" font-weight="800" fill="#0284c7">25</text>
+  <text x="190" y="168" text-anchor="middle" font-size="11" fill="currentColor">Non-Func</text>
+
+  <!-- HR: 13 -> h=38 -->
+  <rect x="263" y="112" width="52" height="38" rx="5" fill="#6366f1"/>
+  <text x="289" y="105" text-anchor="middle" font-size="12" font-weight="800" fill="#6366f1">13</text>
+  <text x="289" y="168" text-anchor="middle" font-size="11" fill="currentColor">Hardware</text>
+</svg>
+    </div>
+    <div class="chart-card">
+      <h3>Automated Verification Coverage</h3>
+      <p class="chart-subtitle">Software test suite status (hardware tests isolated &amp; marked)</p>
+      <svg viewBox="0 0 360 190" role="img" aria-label="Test Verification Donut Chart">
+  <!-- Ring centered at (95, 95), r=62, circumference=389.56 -->
+  <circle cx="95" cy="95" r="62" fill="none" stroke="#e2e8f0" stroke-width="22"/>
+  <circle cx="95" cy="95" r="62" fill="none" stroke="#0d9488" stroke-width="22"
+          stroke-dasharray="361.7 27.9" stroke-dashoffset="97.4" transform="rotate(-90 95 95)"/>
+  <circle cx="95" cy="95" r="62" fill="none" stroke="#f59e0b" stroke-width="22"
+          stroke-dasharray="27.9 361.7" stroke-dashoffset="-264.3" transform="rotate(-90 95 95)"/>
+  <text x="95" y="91" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">92.9%</text>
+  <text x="95" y="110" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.75">78 / 84 Tests</text>
+
+  <!-- Legend -->
+  <rect x="190" y="45" width="14" height="14" rx="3" fill="#0d9488"/>
+  <text x="212" y="56" font-size="12" font-weight="700" fill="currentColor">78 Passed (Software)</text>
+  <text x="212" y="72" font-size="10.5" fill="currentColor" opacity="0.75">Edge, Server, UI, Docs, DB</text>
+
+  <rect x="190" y="98" width="14" height="14" rx="3" fill="#f59e0b"/>
+  <text x="212" y="109" font-size="12" font-weight="700" fill="currentColor">6 Skipped (Hardware)</text>
+  <text x="212" y="125" font-size="10.5" fill="currentColor" opacity="0.75">Requires physical B01 + HAT</text>
+
+  <rect x="190" y="148" width="14" height="14" rx="3" fill="#ef4444"/>
+  <text x="212" y="159" font-size="12" font-weight="700" fill="currentColor">0 Failed</text>
+</svg>
+    </div>
+  </div>
+</div>
+<!-- RTQI_VISUAL_ENHANCEMENT_END -->
+
+<p><strong>Project:</strong> AI-Powered Pothole Detection, Geo-Tagging &amp; Monitoring System (<code>RTQI_pcb</code>) <strong>Standard Alignment:</strong> <code>Planning/plan-prompt.md</code> Section 5 &amp; <code>SPEC.md</code> Section 2 <strong>Requirement Status Legend:</strong> <code>Not Started</code> | <code>In Progress</code> | <code>Blocked</code> | <code>Implemented</code> | <code>Tested</code> | <code>Verified</code> *(Note: Software-only tests reach <code>Tested</code> in dev mode; physical hardware/field validation is required before marking hardware-dependent requirements <code>Verified</code>.)*</p>
+<hr>
+<h2 id="1-system-scope-product-overview">1. System Scope &amp; Product Overview</h2>
+<p>The RTQI system automates road-surface pothole detection from a moving vehicle using an NVIDIA Jetson Nano 4 GB (B01) edge unit paired with the <code>RTQI_Jetson_HAT</code> (<code>Rev2_Prod</code>), a road-facing camera, and dual-band L1/L5 GNSS (<code>NEO-F10N-01B</code>). Confirmed pothole detections are geo-tagged using synchronized UTC/monotonic/GNSS timestamps, persisted offline-first in local SQLite (<code>WAL</code> mode) alongside immutable original and derivative evidence images, and reliably synchronized over an idempotent REST API to a Central Local Server (FastAPI + PostgreSQL/SQLite + filesystem evidence store) and interactive GIS Web Dashboard (Leaflet + OpenStreetMap + Chart.js).</p>
+<hr>
+<h2 id="2-functional-requirements-fr-001-fr-038">2. Functional Requirements (<code>FR-001</code> – <code>FR-038</code>)</h2>
+<h3 id="21-live-camera-acquisition">2.1 Live Camera Acquisition</h3>
+<ul>
+<li><strong>FR-001:</strong> The Jetson edge application shall capture continuous video frames from the configured camera source (USB UVC <code>/dev/video*</code>, GStreamer CSI pipeline, video file replay, or synthetic test source) with monotonic and UTC capture timestamps.</li>
+<li><strong>FR-002:</strong> The camera manager shall detect camera disconnection or frame timeouts, log a structured error, update <code>camera_status</code> to <code>disconnected</code>/<code>error</code>, and attempt bounded exponential-backoff reconnection without crashing the pipeline.</li>
+<li><strong>FR-003:</strong> The frame processor shall support optional camera distortion correction (<code>camera_matrix_k</code>, <code>dist_coeffs</code>), configurable road-surface ROI cropping (<code>roi_normalized</code>), letterboxing to model input dimensions (default <code>640×640</code>), optional low-light CLAHE enhancement, and Laplacian-variance blur scoring while preserving the unmodified raw frame for evidence capture.</li>
+</ul>
+<h3 id="22-real-time-pothole-detection">2.2 Real-Time Pothole Detection</h3>
+<ul>
+<li><strong>FR-004:</strong> The AI inference engine shall execute object detection on preprocessed frames using a configurable backend (<code>tensorrt</code>, <code>onnx</code>, <code>ultralytics</code>, or deterministic <code>mock</code> for software testing) and emit candidate detections (<code>detection_class</code>, <code>confidence</code>, <code>bbox_x1..y2</code>, <code>frame_id</code>, <code>model_version</code>).</li>
+<li><strong>FR-005:</strong> Every accepted detection event shall be assigned a globally unique UUIDv4 <code>event_id</code> and a separate UUIDv4 <code>idempotency_key</code>.</li>
+<li><strong>FR-006:</strong> The detection validator shall filter candidates by configurable minimum <code>confidence</code>, class whitelist, minimum/maximum bounding-box area, and non-maximum suppression (NMS), marking rejected candidates appropriately.</li>
+<li><strong>FR-007:</strong> A dedicated <code>SeverityEstimator</code> module shall compute <code>estimated_visual_severity</code> (<code>unknown</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>critical</code>), numeric <code>severity_score</code>, and <code>severity_basis</code> (<code>uncalibrated_visual</code>, <code>calibrated_area</code>, <code>sensor_fused</code>) strictly decoupled from raw model <code>confidence</code>.</li>
+</ul>
+<h3 id="23-detection-tracking-deduplication">2.3 Detection Tracking &amp; Deduplication</h3>
+<ul>
+<li><strong>FR-008:</strong> The detection tracker shall associate detections across consecutive frames using IoU and centroid/Kalman motion matching to assign a persistent <code>track_id</code> per physical pothole pass.</li>
+<li><strong>FR-009:</strong> The tracker/validator shall enforce temporal confirmation (<code>min_consecutive_frames</code>, default <code>3</code>) and spatial/temporal cooldown (<code>cooldown_seconds</code>, default <code>5.0</code>) so a single pothole visible across consecutive frames emits at most one confirmed <code>Detection_Event</code> per pass (<code>duplicate_suppressed</code> for suppressed frames).</li>
+</ul>
+<h3 id="24-gps-acquisition-time-synchronization">2.4 GPS Acquisition &amp; Time Synchronization</h3>
+<ul>
+<li><strong>FR-010:</strong> The GPS manager shall parse checksum-verified NMEA sentences (<code>GGA</code>, <code>RMC</code>, <code>GSA</code> across <code>GP</code>/<code>GN</code>/<code>GL</code>/<code>GA</code> talkers) from <code>/dev/ttyTHS1</code> (38,400 baud 8N1 default) and extract <code>latitude</code>, <code>longitude</code>, <code>altitude_m</code>, <code>gps_fix_status</code>, <code>satellites_used</code>, <code>hdop</code>, <code>speed_mps</code>, <code>heading_deg</code>, and <code>gps_timestamp_utc</code>.</li>
+<li><strong>FR-011:</strong> The time synchronization manager shall maintain monotonic elapsed time (<code>int(time.monotonic() * 1_000_000_000)</code>), read/update the <code>DS3231</code> RTC (<code>0x68</code>) when its Oscillator-Stop Flag (<code>OSF</code>) is clear, optionally monitor <code>GNSS_1PPS</code> (physical pin 32), and convert all internal timestamps to UTC ISO-8601.</li>
+<li><strong>FR-012:</strong> Every detection event shall receive coordinates and GPS quality metadata via timestamp-aligned matching (<code>exact_sync</code>, <code>interpolated</code>, or <code>nearest_within_window</code>), never silently attaching stale GPS fixes outside the configured validity window.</li>
+<li><strong>FR-013:</strong> When GNSS fix is unavailable or stale, the edge system shall continue pothole detection, record <code>gps_fix_status = &#x27;unavailable&#x27;</code> and <code>location_assignment_method = &#x27;unavailable&#x27;</code> with <code>latitude = NULL, longitude = NULL</code> (never fabricating coordinates), and log observations for potential post-hoc timestamp alignment.</li>
+</ul>
+<h3 id="25-evidence-capture">2.5 Evidence Capture</h3>
+<ul>
+<li><strong>FR-014:</strong> For every confirmed detection event, the evidence manager shall select the best frame in the track, generate a UUIDv4 <code>evidence_id</code>, and save an unaltered <code>original</code> JPEG image alongside derivative <code>annotated</code> (bounding box + HUD overlay + optional privacy blur) and <code>thumbnail</code> JPEG images.</li>
+<li><strong>FR-015:</strong> The evidence manager shall compute and store the <code>sha256_checksum</code>, <code>file_size_bytes</code>, image dimensions (<code>width_px</code>, <code>height_px</code>), and EXIF/JSON <code>metadata_json</code> for every evidence file.</li>
+<li><strong>FR-016:</strong> Evidence processing shall never overwrite or mutate the <code>original</code> image file; optional privacy blurring (<code>privacy_blur_enabled</code>) shall apply only to derivative <code>annotated</code>/<code>thumbnail</code> copies unless explicitly configured otherwise.</li>
+</ul>
+<h3 id="26-local-data-persistence-offline-first-synchronization">2.6 Local Data Persistence &amp; Offline-First Synchronization</h3>
+<ul>
+<li><strong>FR-017:</strong> The edge application shall persist <code>edge_detection_events</code>, <code>edge_evidence_files</code>, <code>edge_gps_observations</code>, and <code>edge_sync_logs</code> atomically in a local SQLite database configured with <code>journal_mode=WAL</code>, <code>synchronous=NORMAL</code>, and <code>foreign_keys=ON</code>.</li>
+<li><strong>FR-018:</strong> The upload queue manager shall transmit pending detection events (<code>POST /api/v1/detection-events</code> or <code>/batch</code>), linked evidence files (<code>POST /api/v1/detection-events/{event_id}/evidence</code>), GPS batches (<code>POST /api/v1/gps-observations</code>), and heartbeats (<code>POST /api/v1/devices/heartbeat</code>) with exponential backoff + jitter on transient network/server errors.</li>
+<li><strong>FR-019:</strong> An <code>edge_detection_events</code> row shall transition <code>pending</code> → <code>uploading</code> → <code>event_synced</code> on event ACK, and to <code>completed</code> <strong>only</strong> after all linked <code>edge_evidence_files</code> rows reach <code>upload_status = &#x27;completed&#x27;</code>.</li>
+<li><strong>FR-020:</strong> When local evidence disk usage exceeds the configured high-watermark (<code>80%</code> or <code>evidence_max_storage_mb</code>), storage cleanup shall prune <strong>only</strong> local image files belonging to <code>completed</code> events/evidence in FIFO order, never deleting <code>pending</code>, <code>uploading</code>, <code>event_synced</code>, <code>retry_scheduled</code>, or <code>failed</code> items.</li>
+</ul>
+<h3 id="27-server-ingestion-validation-entity-association-image-storage">2.7 Server Ingestion, Validation, Entity Association &amp; Image Storage</h3>
+<ul>
+<li><strong>FR-021:</strong> The central server shall authenticate edge devices via <code>X-Device-ID</code> and <code>X-Device-Key</code> (validated against <code>devices.api_key_hash</code>), rejecting unknown/inactive devices with <code>401</code>/<code>403</code>.</li>
+<li><strong>FR-022:</strong> Event and GPS batch ingestion endpoints shall enforce idempotency via <code>idempotency_key</code>, returning <code>201 Created</code> on first receipt and <code>200 OK</code> (<code>duplicate_ignored</code>) on retries without duplicating rows.</li>
+<li><strong>FR-023:</strong> The server association service shall link incoming geo-located <code>Detection_Events</code> to an existing non-merged <code>Pothole_Entity</code> within <code>ASSOCIATION_RADIUS_M</code> (default <code>8.0</code> m Haversine) only when class, GPS quality, and pass/track separation criteria agree—never merging distinct side-by-side <code>track_id</code>s from the same pass—and shall create unlocated <code>Pothole_Entities</code> (<code>latitude=NULL, longitude=NULL</code>) when GPS is unavailable.</li>
+<li><strong>FR-024:</strong> When creating a new <code>Pothole_Entity</code>, the server shall atomically generate a unique <code>pothole_code</code> (<code>PTH-YYYYMMDD-NNNN</code>) safe under concurrent inserts, and shall auto-register unknown <code>model_version_tag</code> strings into <code>model_versions</code> so field events are never rejected for unseeded metadata.</li>
+<li><strong>FR-025:</strong> The evidence upload endpoint shall validate file size (<code>MAX_EVIDENCE_UPLOAD_BYTES</code>, default 10 MiB), magic bytes + Pillow image decode, path traversal containment under <code>EVIDENCE_STORAGE_ROOT</code>, and <code>sha256_checksum</code>; duplicate <code>(event_id, variant)</code> uploads with matching <code>evidence_id</code> and <code>sha256_checksum</code> shall return <code>200 OK</code>, whereas conflicting checksums/IDs return <code>409 Conflict</code>.</li>
+</ul>
+<h3 id="28-device-monitoring-userdevice-management">2.8 Device Monitoring &amp; User/Device Management</h3>
+<ul>
+<li><strong>FR-026:</strong> The edge device health monitor shall collect CPU, GPU (via <code>tegrastats</code>/sysfs when available), RAM, temperature, storage free/total, camera status, GPS status/fix/satellites/HDOP, inference FPS/latency, total detections, upload queue size, software version, and model version, sending heartbeats every <code>30 s</code> (configurable).</li>
+<li><strong>FR-027:</strong> The central server shall compute device <code>offline</code> status when <code>now - last_heartbeat_at &gt; HEARTBEAT_OFFLINE_THRESHOLD_SEC</code> (default <code>120 s</code>) and expose fleet health via <code>GET /api/v1/devices</code> and <code>GET /api/v1/system/health</code>.</li>
+<li><strong>FR-028:</strong> Administrators shall be able to register devices (<code>POST /api/v1/devices/register</code>), create/update users (<code>GET/POST/PATCH /api/v1/users</code>) across 4 RBAC roles (<code>viewer</code>, <code>operator</code>, <code>reviewer</code>, <code>admin</code>), and inspect <code>System_Audit_Logs</code> (<code>GET /api/v1/audit-logs</code>).</li>
+</ul>
+<h3 id="29-dashboard-visualization-verification-workflow-exports">2.9 Dashboard Visualization, Verification, Workflow &amp; Exports</h3>
+<ul>
+<li><strong>FR-029:</strong> The web dashboard shall authenticate users via <code>POST /api/v1/auth/login</code> (JWT Bearer token) and display 10 summary KPIs (<code>total_unique_potholes</code>, <code>total_detection_events</code>, <code>verified_potholes</code>, <code>unverified_potholes</code>, <code>resolved_potholes</code>, <code>new_detections</code>, <code>active_devices</code>, <code>offline_devices</code>, <code>pending_uploads</code>, <code>evidence_count</code>).</li>
+<li><strong>FR-030:</strong> The interactive Leaflet + OpenStreetMap GIS view shall plot located potholes with status-styled markers, marker clustering, heatmap toggle, popup metadata, map-bounds filtering, search by <code>pothole_code</code>/UUID/coordinates, and filters for date range, device, status, verification status, confidence, and severity, while excluding <code>latitude IS NULL</code> entities from map plotting and listing them in a dedicated Unlocated Potholes panel.</li>
+<li><strong>FR-031:</strong> The pothole detail view shall display all linked evidence images (fetched via <code>fetch()</code> with <code>Authorization: Bearer</code> header → <code>URL.createObjectURL(blob)</code>), detection event history, GPS accuracy, device/model info, status history, and audit trail.</li>
+<li><strong>FR-032:</strong> Authorized users shall manage pothole lifecycle (<code>PATCH /api/v1/potholes/{id}/status</code>): <code>operator</code> may update maintenance status (<code>open</code>, <code>in_progress</code>, <code>resolved</code>, <code>reopened</code>), <code>remarks</code>, and <code>maintenance_notes</code>; <code>reviewer</code>/<code>admin</code> may additionally update <code>verification_status</code> (<code>verified</code>, <code>rejected</code>, <code>disputed</code>), <code>verified_physical_severity</code>, and execute <code>POST /api/v1/potholes/merge</code> or <code>POST /api/v1/potholes/{id}/split</code>. Every change shall append to <code>Pothole_Status_History</code> and <code>System_Audit_Logs</code>.</li>
+<li><strong>FR-033:</strong> Ordinary users (<code>viewer</code>, <code>operator</code>, and even <code>reviewer</code>/<code>admin</code> via normal APIs) shall never overwrite <code>original</code> evidence files (<code>is_immutable=True</code>), and <code>GET /api/v1/evidence/{id}/file</code> shall restrict <code>original</code> downloads to <code>reviewer</code>/<code>admin</code> by default.</li>
+<li><strong>FR-034:</strong> The analytics view shall render daily/monthly detection trends, device performance, verified vs unverified, resolved vs unresolved, repeat observations, area-wise statistics, confidence histogram, and geographic density heatmaps.</li>
+<li><strong>FR-035:</strong> The reporting module shall export filtered datasets to CSV (<code>GET /api/v1/exports/csv</code>), Excel (<code>GET /api/v1/exports/xlsx</code>), PDF summary (<code>GET /api/v1/exports/pdf</code>), and ZIP evidence archives with <code>manifest.csv</code> (<code>GET /api/v1/exports/images</code>), preserving linked GPS coordinates and evidence IDs/paths.</li>
+</ul>
+<h3 id="210-optional-edge-hat-motion-context">2.10 Optional Edge HAT Motion Context</h3>
+<ul>
+<li><strong>FR-036:</strong> The <code>hat_sensors</code> driver shall optionally read <code>ISM330DHCX</code> (<code>0x6B</code>) accelerometer/gyroscope over SPI0 (<code>/dev/spidev0.0</code>) and <code>IIS2MDC</code> (<code>0x1E</code>) magnetometer via the sensor hub, attaching peak Z-axis acceleration (<code>imu_accel_z_peak_g</code>) to detection events when enabled.</li>
+<li><strong>FR-037:</strong> If HAT SPI/I²C hardware is absent or disabled in configuration, the edge application shall degrade gracefully (<code>imu_accel_z_peak_g = NULL</code>) without blocking camera, AI, or GNSS operation.</li>
+<li><strong>FR-038:</strong> All edge hardware drivers (<code>spidev</code>, <code>smbus2</code>, <code>Jetson.GPIO</code>, <code>pyserial</code>, <code>cv2</code>) shall be loaded lazily or injected via adapter interfaces so core pipeline modules run deterministically in unit/integration tests on non-Jetson hosts.</li>
+</ul>
+<hr>
+<h2 id="3-non-functional-requirements-nfr-001-nfr-025">3. Non-Functional Requirements (<code>NFR-001</code> – <code>NFR-025</code>)</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Category</th><th>Requirement Statement &amp; Measurable Target</th></tr></thead><tbody><tr><td><strong>NFR-001</strong></td><td>Performance</td><td>Edge inference + preprocessing + tracking shall sustain ≥10 FPS (target ≥15 FPS at <code>640×640</code> TensorRT FP16 on Jetson Nano 4 GB) with end-to-end frame-to-event latency ≤150 ms.</td></tr><tr><td><strong>NFR-002</strong></td><td>Performance</td><td>Server REST API read queries (<code>GET /potholes</code>, <code>GET /analytics/summary</code>) shall respond in &lt;300 ms p95 for up to 100,000 <code>detection_events</code> on PostgreSQL 15+.</td></tr><tr><td><strong>NFR-003</strong></td><td>Reliability</td><td>Edge application shall preserve 100% of committed detection events and evidence files across temporary network outages (days/weeks up to storage watermark).</td></tr><tr><td><strong>NFR-004</strong></td><td>Reliability</td><td>Edge application shall recover cleanly from unexpected process restart or sudden power loss via SQLite WAL replay, reclaiming orphaned <code>uploading</code> rows back to <code>retry_scheduled</code>.</td></tr><tr><td><strong>NFR-005</strong></td><td>Availability</td><td>Systemd services (<code>rtqi-edge.service</code>, <code>rtqi-server.service</code>) shall auto-start on boot and automatically restart within 10 s on non-zero exit.</td></tr><tr><td><strong>NFR-006</strong></td><td>Availability</td><td>Central server <code>/api/v1/system/health</code> shall verify live DB connectivity and writable <code>EVIDENCE_STORAGE_ROOT</code>, returning HTTP 503 if degraded.</td></tr><tr><td><strong>NFR-007</strong></td><td>Scalability</td><td>Central server schema and API shall support ≥25 concurrent Jetson edge devices and ≥50 concurrent dashboard users without code changes.</td></tr><tr><td><strong>NFR-008</strong></td><td>Scalability</td><td>UUIDv4 primary keys and indexed <code>(latitude, longitude)</code>, <code>captured_at</code>, <code>device_id</code>, <code>status</code> columns shall support migration from SQLite dev to PostgreSQL 15+ production via Alembic.</td></tr><tr><td><strong>NFR-009</strong></td><td>Security</td><td>User passwords and device API keys shall be stored only as salted PBKDF2-SHA256 hashes (<code>hashlib.pbkdf2_hmac</code>) and compared in constant time (<code>hmac.compare_digest</code>).</td></tr><tr><td><strong>NFR-010</strong></td><td>Security</td><td>All user endpoints shall enforce JWT Bearer authentication and 4-role RBAC (<code>viewer &lt; operator &lt; reviewer &lt; admin</code>); evidence image endpoints shall reject query-string tokens.</td></tr><tr><td><strong>NFR-011</strong></td><td>Security</td><td>Production edge-to-server and browser-to-server transport shall use HTTPS/TLS 1.2+ terminated at Nginx with HSTS and <code>X-Frame-Options</code> headers.</td></tr><tr><td><strong>NFR-012</strong></td><td>Security</td><td>Login and ingestion endpoints shall enforce configurable rate limiting (<code>429 Too Many Requests</code> + <code>Retry-After</code>), and evidence uploads shall enforce magic-byte verification, Pillow decode, size limits (<code>10 MiB</code>), and strict <code>Path.resolve()</code> containment.</td></tr><tr><td><strong>NFR-013</strong></td><td>Maintainability</td><td>Edge software shall be organized into single-responsibility modules under <code>edge/rtqi_edge/</code> (with <code>edge/main.py</code> orchestrator), YAML/env configuration, and structured rotating logs.</td></tr><tr><td><strong>NFR-014</strong></td><td>Maintainability</td><td>Server schema evolution shall be version-controlled via Alembic migrations, and <code>server/openapi.json</code> shall stay 100% synchronized with <code>FastAPI.openapi()</code>.</td></tr><tr><td><strong>NFR-015</strong></td><td>Portability</td><td>All <code>edge/**/*.py</code> code shall be strictly compatible with Python 3.6.9 (JetPack 4.6.6 default) AND testable on Python 3.10–3.13 without banned Python 3.7+ syntax/stdlib calls.</td></tr><tr><td><strong>NFR-016</strong></td><td>Portability</td><td>Central server shall run identically against SQLite (unit/dev tests) and PostgreSQL 15+ (production) using SQLAlchemy 2.0+ ORM abstractions.</td></tr><tr><td><strong>NFR-017</strong></td><td>Usability</td><td>Web dashboard shall operate cleanly on desktop (≥1280 px) and tablet/mobile viewports (≥375 px) with no Node/npm build step required.</td></tr><tr><td><strong>NFR-018</strong></td><td>Usability</td><td>Map interface shall gracefully degrade to an offline coordinate grid/canvas overlay if OpenStreetMap tile servers are unreachable on an isolated local LAN.</td></tr><tr><td><strong>NFR-019</strong></td><td>Data Integrity</td><td>Every uploaded evidence file shall match its declared <code>sha256_checksum</code> end-to-end; corrupted uploads shall be rejected with HTTP <code>400</code>/<code>422</code> and retried by edge.</td></tr><tr><td><strong>NFR-020</strong></td><td>Data Integrity</td><td>Every pothole status transition, verification decision, merge, split, user role change, and device registration shall be recorded in <code>Pothole_Status_History</code> / <code>System_Audit_Logs</code>.</td></tr><tr><td><strong>NFR-021</strong></td><td>Data Integrity</td><td>Local edge SQLite rows and evidence files shall never be deleted until confirmed synced (<code>completed</code>) by the central server.</td></tr><tr><td><strong>NFR-022</strong></td><td>Storage Efficiency</td><td>Derivative <code>annotated</code> (JPEG q=85) and <code>thumbnail</code> (max 320 px, JPEG q=75) images shall minimize bandwidth/UI load while keeping <code>original</code> JPEG q=95 immutable.</td></tr><tr><td><strong>NFR-023</strong></td><td>Storage Efficiency</td><td>Edge FIFO storage pruner shall maintain free disk headroom above the configured high-watermark (<code>80%</code> default) by pruning only synced <code>completed</code> images.</td></tr><tr><td><strong>NFR-024</strong></td><td>Privacy</td><td>Edge <code>EvidenceManager</code> shall provide a configurable privacy-blur hook for <code>annotated</code>/<code>thumbnail</code> derivatives, and server shall restrict <code>original</code> evidence downloads to <code>reviewer</code>/<code>admin</code> by default.</td></tr><tr><td><strong>NFR-025</strong></td><td>Observability</td><td>Edge logs and server health logs shall exclude raw credentials, JWTs, and API keys while exposing full pipeline latency, queue depth, and GNSS quality telemetry.</td></tr></tbody></table></div>
+<hr>
+<h2 id="4-hardware-requirements-specification-hr-001-hr-013">4. Hardware Requirements Specification (<code>HR-001</code> – <code>HR-013</code>)</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Subsystem</th><th>Hardware Requirement</th><th>Verification Status</th></tr></thead><tbody><tr><td><strong>HR-001</strong></td><td>Edge Compute</td><td>NVIDIA Jetson Nano 4 GB Developer Kit (<code>P3449</code> B01 carrier) running JetPack 4.6.x (<code>L4T R32.7.x</code>) with active cooling fan recommended for continuous vehicle inference.</td><td>Design Target <strong>CONFIRMED</strong>; Bench Unit <strong>UNVERIFIED</strong></td></tr><tr><td><strong>HR-002</strong></td><td>Edge Storage</td><td>Minimum 64 GB (128 GB recommended) Industrial/High-Endurance UHS-I microSD (or NVMe/eMMC equivalent) with ≥30% reserved headroom for OS, TensorRT engine, SQLite WAL, and offline evidence queue.</td><td><strong>UNVERIFIED / MISSING</strong></td></tr><tr><td><strong>HR-003</strong></td><td>Sensor HAT</td><td><code>RTQI_Jetson_HAT</code> <code>Rev2_Prod</code> mated to Jetson <code>J41</code> via bottom <code>J6</code>, secured with M2.5 standoffs matching the 4 × 2.743 mm mounting holes.</td><td>PCB <strong>CONFIRMED</strong>; Mechanical fit <strong>UNVERIFIED</strong></td></tr><tr><td><strong>HR-004</strong></td><td>GNSS Receiver</td><td>Onboard <code>U1</code> (<code>NEO-F10N-01B</code>) on <code>/dev/ttyTHS1</code> (38,400 8N1) with <code>TIMEPULSE</code> on <code>J6.32</code> and <code>nvgetty.service</code> disabled.</td><td><strong>CONFIRMED</strong></td></tr><tr><td><strong>HR-005</strong></td><td>GNSS Antenna</td><td>External 50 Ω L1/L5 active GNSS antenna (<code>U.FL</code> to <code>J1</code>, compatible with ~3.3 V <code>VCC_RF</code> bias via 10 Ω <code>R2</code>, or DC-blocked if passive), mounted with clear sky view.</td><td><strong>UNVERIFIED / MISSING</strong></td></tr><tr><td><strong>HR-006</strong></td><td>RTC &amp; Backup</td><td>Onboard <code>U4</code> (<code>DS3231SN#</code> @ <code>0x68</code> on <code>/dev/i2c-1</code>) with 3 V CR2032 cell installed in <code>BT1</code> (≥1.65 V at <code>U1.V_BCKP</code> for GNSS warm start).</td><td>PCB <strong>CONFIRMED</strong>; Cell fitted <strong>UNVERIFIED</strong></td></tr><tr><td><strong>HR-007</strong></td><td>IMU &amp; Mag</td><td>Onboard <code>U2</code> (<code>ISM330DHCXTR</code>) on <code>/dev/spidev0.0</code> (enabled via <code>Jetson-IO</code>) and <code>U3</code> (<code>IIS2MDCTR</code>) via sensor-hub <code>0x1E</code>.</td><td><strong>CONFIRMED</strong> (bench calibration <strong>UNVERIFIED</strong>)</td></tr><tr><td><strong>HR-008</strong></td><td>Road Camera</td><td>Vibration-mounted road-facing camera (≥1080p or 720p @ ≥30 FPS, global shutter or fast exposure ≤2 ms preferred to limit motion blur at 40–60 km/h) over USB 3.0 UVC or MIPI CSI-2.</td><td><strong>UNVERIFIED / MISSING</strong></td></tr><tr><td><strong>HR-009</strong></td><td>HAT Power Input</td><td>Regulated DC ≥12.5 V (max 28 V TVS standoff) at <code>J3</code> XT30 OR verified 15 V USB-C PD source at <code>J4</code> (buck rising UVLO ~11.38 V precludes 5 V USB sources).</td><td><strong>CONFIRMED</strong></td></tr><tr><td><strong>HR-010</strong></td><td>Jetson Power</td><td>Independent regulated 5 V / 4 A supply at Jetson <code>J25</code> (with <code>J48</code> fitted and HAT <code>J5</code> <strong>OPEN</strong>), OR HAT-supplied <code>J5</code> (1–2 &amp; 3–4 bridged) <strong>only after</strong> loaded sag (≥4.75 V at module) and thermal qualification.</td><td><strong>UNVERIFIED</strong> under load</td></tr><tr><td><strong>HR-011</strong></td><td>Signal Safety</td><td>Keep <code>GNSS_PWR_EN</code> (<code>J6.11</code>), <code>IMU_PWR_EN</code> (<code>J6.12</code>), and <code>GNSS_RST_N</code> (<code>J6.15</code>) undriven during normal operation; never power only one board of the mated stack without <code>Ioff</code> leakage qualification.</td><td><strong>CONFIRMED</strong> design rule</td></tr><tr><td><strong>HR-012</strong></td><td>Central Server</td><td>Dedicated local mini-PC/server (x86_64/ARM64, ≥4 CPU cores, ≥8 GB RAM, ≥256 GB SSD/RAID storage) running Ubuntu 22.04/24.04 LTS + PostgreSQL 15+ + Nginx (Option A).</td><td>Recommended Target</td></tr><tr><td><strong>HR-013</strong></td><td>Network Link</td><td>Local LAN / Wi-Fi / 4G LTE uplink between vehicle Jetson and Central Server supporting HTTPS (TCP 443) with store-and-forward tolerance for zero connectivity intervals.</td><td><strong>UNVERIFIED / MISSING</strong></td></tr></tbody></table></div>
+<hr>
+<h2 id="5-primary-use-cases-acceptance-criteria">5. Primary Use Cases &amp; Acceptance Criteria</h2>
+<div class="table-wrap"><table><thead><tr><th>Use Case ID</th><th>Actor(s)</th><th>Trigger &amp; Flow Summary</th><th>Measurable Acceptance Criteria</th></tr></thead><tbody><tr><td><strong>UC-001</strong></td><td>Edge System (<code>Auto</code>)</td><td>Vehicle drives over pothole with valid GNSS fix → camera captures frames → AI detects + tracker confirms (<code>≥3</code> frames) → <code>EvidenceManager</code> saves <code>original</code>/<code>annotated</code>/<code>thumbnail</code> + SHA-256 → SQLite WAL stores event → <code>UploadQueue</code> syncs event &amp; images → server assigns <code>PTH-YYYYMMDD-NNNN</code>.</td><td>1 <code>Detection_Event</code> + 3 <code>Detection_Images</code> created (not 1 per frame); <code>sync_status == &#x27;completed&#x27;</code> only after all 3 images ACKed with matching SHA-256.</td></tr><tr><td><strong>UC-002</strong></td><td>Edge System (<code>Auto</code>)</td><td>Vehicle enters urban canyon / tunnel (<code>gps_fix_status = unavailable</code>). Detection occurs without GPS fix.</td><td>Detection continues; edge saves <code>latitude=None, longitude=None, location_assignment_method=&#x27;unavailable&#x27;</code>; server creates unlocated <code>Pothole_Entity</code>; dashboard skips map pin and lists it in Unlocated Potholes panel.</td></tr><tr><td><strong>UC-003</strong></td><td>Edge System (<code>Auto</code>)</td><td>Network drops mid-upload or sudden vehicle ignition power-off occurs during <code>uploading</code> state.</td><td>On restart, SQLite WAL replays committed state; rows stuck in <code>uploading</code> reset to <code>retry_scheduled</code>; retry succeeds idempotently (<code>200 duplicate_ignored</code> if server already persisted).</td></tr><tr><td><strong>UC-004</strong></td><td>Edge System (<code>Auto</code>)</td><td>Vehicle drives for days offline until local storage exceeds <code>80%</code> watermark.</td><td>Storage pruner deletes oldest <code>completed</code> evidence files FIFO; 100% of <code>pending</code>/<code>event_synced</code>/<code>retry_scheduled</code> records &amp; images remain intact on disk.</td></tr><tr><td><strong>UC-005</strong></td><td><code>Operator</code></td><td>Maintenance crew views verified potholes on GIS map, assigns crew, updates status <code>open</code> → <code>in_progress</code> → <code>resolved</code> with <code>maintenance_notes</code>.</td><td><code>PATCH /status</code> returns <code>200</code>; <code>Pothole_Status_History</code> + <code>System_Audit_Logs</code> record transition; <code>operator</code> attempt to alter <code>verification_status</code> returns <code>403</code>.</td></tr><tr><td><strong>UC-006</strong></td><td><code>Reviewer</code></td><td>Reviewer inspects <code>original</code> + <code>annotated</code> images in detail view, marks pothole <code>verified</code> (or <code>rejected</code> false positive), or merges two duplicate entities / splits a mistakenly merged entity.</td><td><code>original</code> image cannot be overwritten; merge moves events/images and sets <code>merged_into_id</code>; split creates new <code>Pothole_Entity</code> and updates <code>observation_count</code>.</td></tr><tr><td><strong>UC-007</strong></td><td><code>Admin</code></td><td>Admin registers new Jetson device (<code>POST /devices/register</code>), rotates API key, manages user roles, and monitors offline alerts (<code>&gt;120 s</code> heartbeat gap).</td><td>Device receives one-time API key (stored only as PBKDF2-SHA256 hash); offline devices appear flagged in <code>/api/v1/devices</code> and KPI card.</td></tr><tr><td><strong>UC-008</strong></td><td><code>Viewer</code> / <code>Reviewer</code></td><td>Municipal engineer filters potholes by date/zone/severity and exports CSV, XLSX, PDF report, and ZIP evidence bundle.</td><td>All 4 exports return HTTP 200 with matching filtered scope, linked coordinates, and <code>manifest.csv</code> in ZIP.</td></tr></tbody></table></div>
+<hr>
+<h2 id="6-requirement-traceability-matrix-rtm">6. Requirement Traceability Matrix (RTM)</h2>
+<div class="table-wrap"><table><thead><tr><th>Req ID</th><th>Design Module / Layer</th><th>Primary Source File(s)</th><th>Automated / Hardware Test Case(s)</th><th>Completion Status</th></tr></thead><tbody><tr><td><strong>FR-001, FR-002</strong></td><td>Edge: Camera Manager</td><td><code>edge/rtqi_edge/camera_manager.py</code></td><td><code>tests/edge/test_edge_units.py</code>, <code>tests/hardware/test_hardware_placeholders.py</code></td><td><code>Tested</code> <em>(software-verified; HW camera test Not Started (Hardware))</em></td></tr><tr><td><strong>FR-003</strong></td><td>Edge: Frame Processor</td><td><code>edge/rtqi_edge/frame_processor.py</code></td><td><code>tests/edge/test_edge_units.py</code></td><td><code>Tested</code> <em>(software-verified)</em></td></tr><tr><td><strong>FR-004, FR-005</strong></td><td>Edge: AI Inference &amp; Event Mgr</td><td><code>edge/rtqi_edge/ai_inference.py</code>, <code>edge/rtqi_edge/event_manager.py</code></td><td><code>tests/edge/test_edge_units.py</code>, <code>tests/integration/test_edge_to_server_sync.py</code></td><td><code>Tested</code> <em>(software-verified)</em></td></tr><tr><td><strong>FR-006, FR-007</strong></td><td>Edge: Validator &amp; SeverityEstimator</td><td><code>edge/rtqi_edge/detection_validator.py</code></td><td><code>tests/edge/test_edge_units.py</code></td><td><code>Tested</code> <em>(software-verified)</em></td></tr><tr><td><strong>FR-008, FR-009</strong></td><td>Edge: Detection Tracker</td><td><code>edge/rtqi_edge/detection_tracker.py</code></td><td><code>tests/edge/test_edge_units.py</code></td><td><code>Tested</code> <em>(software-verified)</em></td></tr><tr><td><strong>FR-010 – FR-013</strong></td><td>Edge: GPS &amp; Time Sync</td><td><code>edge/rtqi_edge/gps_manager.py</code>, <code>edge/rtqi_edge/time_sync.py</code></td><td><code>tests/edge/test_edge_units.py</code>, <code>tests/hardware/test_hardware_placeholders.py</code></td><td><code>Tested</code> <em>(software-verified; HW GNSS/RTC test Not Started (Hardware))</em></td></tr><tr><td><strong>FR-014 – FR-016</strong></td><td>Edge: Evidence Manager</td><td><code>edge/rtqi_edge/evidence_manager.py</code></td><td><code>tests/edge/test_edge_units.py</code>, <code>tests/edge/test_edge_outbox_recovery.py</code></td><td><code>Tested</code> <em>(software-verified)</em></td></tr><tr><td><strong>FR-017 – FR-020</strong></td><td>Edge: Local DB &amp; Upload Queue</td><td><code>edge/rtqi_edge/local_db.py</code>, <code>edge/rtqi_edge/upload_queue.py</code>, <code>edge/rtqi_edge/server_client.py</code>, <code>edge/sql/init_edge.sql</code></td><td><code>tests/edge/test_edge_outbox_recovery.py</code>, <code>tests/integration/test_edge_to_server_sync.py</code></td><td><code>Tested</code> <em>(software-verified)</em></td></tr><tr><td><strong>FR-021, FR-022</strong></td><td>Server: Auth &amp; Ingestion API</td><td><code>server/app/routers/auth.py</code>, <code>server/app/routers/detections.py</code>, <code>server/app/security.py</code></td><td><code>tests/server/test_api_rbac_and_auth.py</code>, <code>tests/server/test_ingestion_association_exports.py</code></td><td><code>Tested</code> <em>(software-verified)</em></td></tr><tr><td><strong>FR-023, FR-024</strong></td><td>Server: Association &amp; Registry</td><td><code>server/app/services/association.py</code>, <code>server/app/models.py</code></td><td><code>tests/server/test_ingestion_association_exports.py</code>, <code>tests/server/test_schema_and_migrations.py</code></td><td><code>Tested</code> <em>(software-verified)</em></td></tr><tr><td><strong>FR-025, FR-033</strong></td><td>Server: Evidence Storage &amp; Guard</td><td><code>server/app/routers/detections.py</code>, <code>server/app/routers/potholes.py</code>, <code>server/app/services/evidence_store.py</code></td><td><code>tests/server/test_ingestion_association_exports.py</code>, <code>tests/server/test_api_rbac_and_auth.py</code></td><td><code>Tested</code> <em>(software-verified)</em></td></tr><tr><td><strong>FR-026 – FR-028</strong></td><td>Edge/Server: Health, Devices, Users</td><td><code>edge/rtqi_edge/health_monitor.py</code>, <code>server/app/routers/devices.py</code>, <code>server/app/routers/auth.py</code>, <code>server/app/routers/system.py</code>, <code>server/app/services/audit.py</code></td><td><code>tests/edge/test_edge_units.py</code>, <code>tests/server/test_api_rbac_and_auth.py</code>, <code>tests/server/test_ingestion_association_exports.py</code></td><td><code>Tested</code> <em>(software-verified)</em></td></tr><tr><td><strong>FR-029 – FR-032</strong></td><td>Dashboard: Map, Detail, Workflow</td><td><code>dashboard/index.html</code>, <code>dashboard/js/{api,app,map,pothole_detail,devices}.js</code>, <code>server/app/routers/potholes.py</code></td><td><code>tests/frontend/test_dashboard_static.py</code>, <code>tests/server/test_api_rbac_and_auth.py</code>, <code>tests/server/test_ingestion_association_exports.py</code></td><td><code>Tested</code> <em>(software-verified)</em></td></tr><tr><td><strong>FR-034, FR-035</strong></td><td>Server/Dashboard: Analytics &amp; Exports</td><td><code>server/app/routers/analytics.py</code>, <code>server/app/routers/exports.py</code>, <code>server/app/services/{analytics,exports}.py</code>, <code>dashboard/js/analytics.js</code></td><td><code>tests/server/test_ingestion_association_exports.py</code>, <code>tests/frontend/test_dashboard_static.py</code></td><td><code>Tested</code> <em>(software-verified)</em></td></tr><tr><td><strong>FR-036 – FR-038</strong></td><td>Edge: HAT Sensors &amp; Portability</td><td><code>edge/rtqi_edge/hat_sensors.py</code>, <code>edge/rtqi_edge/config_manager.py</code>, <code>edge/main.py</code></td><td><code>tests/edge/test_python36_compat.py</code>, <code>tests/edge/test_edge_units.py</code>, <code>tests/hardware/test_hardware_placeholders.py</code></td><td><code>Tested</code> <em>(software-verified; HW SPI/I2C test Not Started (Hardware))</em></td></tr><tr><td><strong>NFR-001 – NFR-025</strong></td><td>Cross-Cutting (Edge/Server/UI)</td><td><code>edge/rtqi_edge/*.py</code>, <code>server/app/**/*.py</code>, <code>dashboard/**</code></td><td><code>tests/edge/{test_edge_units,test_edge_outbox_recovery,test_python36_compat}.py</code>, <code>tests/server/{test_api_rbac_and_auth,test_ingestion_association_exports,test_schema_and_migrations}.py</code>, <code>tests/frontend/test_dashboard_static.py</code>, <code>tests/integration/test_edge_to_server_sync.py</code></td><td><code>Tested</code> <em>(software-verified)</em></td></tr><tr><td><strong>HR-001 – HR-013</strong></td><td>Layer A: Hardware &amp; Bench Stack</td><td><code>docs/PHASE0_HARDWARE_DISCOVERY.md</code>, <code>examples/rtqi_hat.py</code></td><td><code>tests/hardware/test_hardware_placeholders.py</code> (<code>hardware</code> marker — Not Executed)</td><td><code>Not Started (Hardware)</code></td></tr></tbody></table></div>
+
+  <nav class="page-pager" aria-label="Page navigation"><a class="pager-link" href="migration.html"><span class="pager-dir">&larr; Previous</span><span class="pager-title">Pi to Jetson Migration</span></a><a class="pager-link" href="architecture.html"><span class="pager-dir">Next &rarr;</span><span class="pager-title">System Architecture</span></a></nav>
+</main>
+</div>
+  <footer class="site-footer">
+  <div>RTQI Jetson HAT (Rev2_Prod) &amp; AI Pothole Detection System · Engineering Documentation Portal</div>
+</footer>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
+  <img id="lightbox-img" src="" alt="Preview">
+</div>
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search Documentation">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span>Search:</span>
+      <input id="search-input" type="search" placeholder="Type to search pages and sections (Esc to close)...">
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<script src="../../assets/js/search-index.js"></script>
+  <script src="../../assets/js/nav-tree.js"></script>
+  <script src="../../assets/js/portal-core.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

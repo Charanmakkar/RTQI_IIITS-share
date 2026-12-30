@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pipeline &amp; SQLite WAL Spec — RTQI_IIITS</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="mobile-bar">
+  <a class="mobile-bar-title" href="../../../index.html">RTQI_IIITS</a>
+  <div class="mobile-bar-actions">
+    <button type="button" class="mobile-icon-btn" data-search-trigger aria-label="Search documentation"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <button type="button" class="mobile-icon-btn" data-theme-toggle data-icon-only aria-label="Toggle dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    <button type="button" class="menu-btn" aria-controls="sidebar" aria-expanded="false"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg><span>Menu</span></button>
+  </div>
+</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+    <div class="brand">
+      <a class="brand-link" href="../../../index.html">
+        <div class="brand-badge">Dec 2026 • v2.0 Unified</div>
+        <div class="brand-title">RTQI_IIITS</div>
+        <p>Real-Time Quality Inspection<br>Master Engineering Portal</p>
+      </a>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-label">Overview</div>
+      <a href="../../../index.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Project Home</a>
+      <div class="nav-label">Full Portals (Complete)</div>
+      <a href="../../../hw-portal/index.html" class="nav-portal-hw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>HW Engineering Portal</a>
+      <a href="../../../sw-portal/index.html" class="nav-portal-sw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>SW Engineering Portal</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="../../../pages/evaluation.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>RPi 5 vs Jetson Nano</a>
+      <a href="../../../pages/rpi5-4gb-plan.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering Summaries</div>
+      <a href="../../../pages/hardware.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>Hardware (RPi5_HAT)</a>
+      <a href="../../../pages/software.html" class="active" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Software (RTQI_SW)</a>
+      <a href="../../../pages/planning.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><path d="M9 3v15M15 6v15"/></svg></span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Library</div>
+      <a href="../../../pages/budget.html"><span class="nav-icon"><span class="nav-icon-rupee" aria-hidden="true">₹</span></span>Budget &amp; Costing (INR)</a>
+      <a href="../../../pages/reports.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>All Web Docs (38+14)</a>
+    </nav>
+    <div class="sidebar-footer"><strong>SW Release:</strong> RTQI_SW V3 (v1.0.0)<br><strong>Verified:</strong> 33.0 FPS NCNN • 23/23 Pass</div>
+  </aside>
+  <main class="main" id="main-content" tabindex="-1">
+    <div class="topbar" role="region" aria-label="Portal controls">
+      <div class="topbar-left"><span class="topbar-context">Pipeline &amp; SQLite WAL Spec</span></div>
+      <div class="topbar-actions">
+        <button type="button" class="tb-btn tb-search" data-search-trigger aria-label="Search all 81 pages">
+          <span class="tb-search-label"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search all docs…</span></span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button type="button" class="tb-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark Mode</span></button>
+        <button type="button" class="tb-btn" onclick="window.print()" aria-label="Print or save as PDF"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+      </div>
+    </div>
+    <div class="content-wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../../index.html">Home</a><span class="sep">/</span>
+        <a href="../../../pages/software.html">Software (V3)</a><span class="sep">/</span>
+        <span>Pipeline &amp; SQLite WAL Spec</span>
+      </nav>
+      <header class="hero hero-purple">
+        <span class="hero-tag">RTQI_SW V3 • Architecture</span>
+        <h1>Pipeline, Deduplication &amp; SQLite WAL Schema</h1>
+        <p>Zero-delay producer-consumer worker threads, ByteTrack confirmation gate, severity formula, and SQLite WAL database schema.</p>
+        <div class="meta-bar"><span class="meta-chip">4 Workers + Watchdog</span><span class="meta-chip">Drop-Oldest q=2</span><span class="meta-chip">WAL Mode</span></div>
+        <div class="hero-actions">
+          <a href="../../../sw-portal/index.html" class="btn btn-primary">← SW V3 Portal</a>
+          <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+          <a href="../../../pages/reports.html" class="btn">All Docs</a>
+        </div>
+      </header>
+      <nav class="portal-context-nav pcn-sw" aria-label="SW V3 cross-navigation"><div class="pcn-links"><span class="pcn-label">SW V3 Portal</span><a class="pcn-pill pcn-primary" href="../../../sw-portal/index.html">← SW V3 Portal</a><a class="pcn-pill" href="../../../pages/docs/software/v3-beginner-setup-guide.html">Setup Guide</a><a class="pcn-pill" href="../../../pages/docs/software/v3-config-and-model-guide.html">Config &amp; Models</a><a class="pcn-pill" href="../../../pages/docs/software/v3-benchmarks-and-results.html">33 FPS Results</a><a class="pcn-pill" href="../../../pages/docs/software/v3-scripts-and-artifacts.html">Scripts &amp; Artifacts</a><a class="pcn-pill" href="../../../pages/software.html">SW Summary</a></div><span style="font-size:11.5px;color:var(--muted);font-weight:600;">RTQI_SW V3 Docs (5/13)</span></nav>
+      <div class="card">
+        <div class="doc-body">
+<div class="img-card" style="margin:0 0 18px;"><img src="../../../sw-portal/assets/images/v3_architecture_flowchart.png" alt="RTQI_SW V3 Multi-Threaded Pipeline Architecture"><div class="cap">RTQI_SW V3 Multi-Threaded Zero-Delay Pipeline Architecture (Source: docs/images/)</div></div>
+<h2 id="1-parallel-producer-consumer-pipeline">1. Parallel Producer-Consumer Pipeline</h2>
+<p><code>RTQIPipeline</code> (<code>core/pipeline.py</code>) decouples I/O, AI inference, sensor polling, disk persistence, and GUI rendering across dedicated threads so slow operations never block the live camera feed.</p>
+<div class="code-toolbar"><span>MERMAID</span><button class="copy-btn" type="button" data-copy-target="#sw4-1">Copy</button></div><pre><code id="sw4-1">flowchart LR
+    CAM[&quot;CaptureWorker\n(OpenCV / Picamera2 / Video)&quot;] --&gt;|&quot;_capture_q (maxsize=2)\nDrop-oldest policy&quot;| INF[&quot;InferenceWorker\n(YOLO11n + ByteTrack + HUD)&quot;]
+    SENS[&quot;SensorWorker\n(GPS + 6/9-axis IMU @ 10Hz)&quot;] --&gt;|&quot;Lock-protected\nTelemetrySnapshot&quot;| INF
+    WD[&quot;SystemWatchdog\n(CPU / Disk / RPi5 Temp)&quot;] -.-&gt;|&quot;Adaptive frame-skip\n&amp; disk-low guard&quot;| INF
+    INF --&gt;|&quot;LiveFramePacket\n(Qt Signal)&quot;| GUI[&quot;PySide6 GUI\n(Format_BGR888)&quot;]
+    INF --&gt;|&quot;_storage_q (maxsize=128)\nConfirmed batches only&quot;| STOR[&quot;StorageWorker\n(JPEG + SQLite WAL)&quot;]</code></pre>
+<h3 id="zero-delay-guarantees">Zero-Delay Guarantees</h3>
+<ol><li><strong>Drop-Oldest Bounded Capture Queue</strong>: <code>_put_drop_oldest()</code> ensures <code>_capture_q</code> never accumulates stale frames; <code>InferenceWorker</code> always processes the newest frame.</li><li><strong>Non-Blocking Sensor Reads</strong>: <code>SensorManager</code> polls GPS/IMU on its own thread and exposes <code>get_latest()</code> via a lightweight <code>threading.Lock</code>.</li><li><strong>ROI-Only HUD Blending</strong>: <code>FrameAnnotator</code> (<code>detection/annotator.py</code>) blends only the top <code>84px</code> banner slice (<code>out[:banner_h, :]</code>) instead of copying the full frame.</li><li><strong>Zero-Copy GUI Rendering</strong>: <code>LiveMonitorWidget</code> passes <code>QImage.Format_BGR888</code> directly to Qt6 without an extra <code>cv2.cvtColor(..., COLOR_BGR2RGB)</code> copy.</li><li><strong>Graceful Shutdown Order</strong>: <code>RTQIPipeline.stop()</code> joins <code>CaptureWorker</code> and <code>InferenceWorker</code> first, then waits for <code>StorageWorker</code> to finish draining <code>_storage_q</code> before closing the session in SQLite.</li></ol>
+<hr>
+<h2 id="2-multi-pothole-tracking-zero-duplicate-counting">2. Multi-Pothole Tracking &amp; Zero-Duplicate Counting</h2>
+<p>Implemented in <code>detection/detector.py</code> (<code>PotholeDetector</code>) and <code>detection/tracker.py</code> (<code>PotholeDeduplicator</code>):</p>
+<ol><li><strong>Object Tracking</strong>: Each frame is processed by <code>YOLO11n</code> + <code>ByteTrack</code> (<code>persist=True</code>), assigning each pothole a persistent integer <code>track_id</code>.</li><li><strong>Confirmation Gate</strong>: A <code>track_id</code> must be observed for at least <code>min_confirm_frames</code> (default <code>3</code>) before it is counted, filtering out single-frame false positives.</li><li><strong>Rolling Deduplication Cache</strong>:</li></ol>
+<ul><li>Confirmed IDs are stored in an <code>OrderedDict[int, float]</code> (<code>track_id -&gt; last_seen_ts</code>), bounded by <code>dedup_cache_size</code> (default <code>5000</code>) and <code>dedup_ttl_sec</code> (default <code>300s</code>).</li><li>When an already-counted <code>track_id</code> stays in view, its timestamp is updated and <code>move_to_end(tid)</code> keeps the cache strictly ordered by recency.</li><li>Stale unconfirmed candidates in <code>_pending_counts</code> are periodically pruned so long drives never leak memory.</li></ul>
+<ol><li><strong>Multi-Pothole Frame Batching</strong>:</li></ol>
+<ul><li>If multiple new potholes are confirmed in the same frame (e.g., 3 potholes with distinct <code>track_id</code>s), all 3 are counted accurately.</li><li><code>StorageWorker</code> saves <strong>one</strong> shared evidence JPEG for that frame batch and inserts all 3 rows atomically via <code>DatabaseManager.insert_events_batch()</code>.</li></ul>
+<hr>
+<h2 id="3-severity-scoring-formula">3. Severity Scoring Formula</h2>
+<p>Calculated in <code>RTQIPipeline._storage_loop()</code>:</p>
+<div class="code-toolbar"><span>PYTHON</span><button class="copy-btn" type="button" data-copy-target="#sw4-2">Copy</button></div><pre><code id="sw4-2">bump_bonus = max(0.0, imu.impact_g - 1.0) * 0.5
+severity_score = round(min(1.0, detection.confidence * 0.7 + bump_bonus), 3)</code></pre>
+<ul><li>Visual confidence contributes up to <code>0.70</code>.</li><li>Physical impact above <code>1.0 G</code> (measured by the accelerometer) boosts the severity score up to <code>1.00</code>.</li></ul>
+<hr>
+<h2 id="4-local-sqlite-wal-database-schema">4. Local SQLite WAL Database Schema</h2>
+<p>Stored locally at <code>data/rtqi.db</code> (<code>storage/database.py</code>) with <code>PRAGMA journal_mode=WAL;</code> and <code>PRAGMA synchronous=NORMAL;</code> so the Dashboard can query concurrently while <code>StorageWorker</code> writes.</p>
+<h3 id="table-sessions">Table: <code>sessions</code></h3>
+<div class="table-wrap"><table><thead><tr><th>Column</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>INTEGER PRIMARY KEY</code></td><td>Auto-increment session ID</td></tr><tr><td><code>started_at</code></td><td><code>TEXT</code></td><td>UTC ISO-8601 start timestamp</td></tr><tr><td><code>ended_at</code></td><td><code>TEXT</code></td><td>UTC ISO-8601 end timestamp</td></tr><tr><td><code>device_name</code></td><td><code>TEXT</code></td><td>Configured device identifier (e.g. <code>win10-dev</code>, <code>rpi5-unit-01</code>)</td></tr><tr><td><code>app_version</code></td><td><code>TEXT</code></td><td>Software version recorded at session start (e.g. <code>1.0.0</code>)</td></tr><tr><td><code>gps_mode</code></td><td><code>TEXT</code></td><td>Active GPS mode (<code>static</code>, <code>mock_route</code>, <code>serial_nmea</code>)</td></tr><tr><td><code>imu_mode</code></td><td><code>TEXT</code></td><td>Active IMU mode (<code>static</code>, <code>mock_vibration</code>, <code>i2c_mpu6050</code>, <code>i2c_mpu9250</code>)</td></tr><tr><td><code>total_unique_potholes</code></td><td><code>INTEGER</code></td><td>Final deduplicated pothole count for the session</td></tr></tbody></table></div>
+<h3 id="table-pothole-events">Table: <code>pothole_events</code></h3>
+<div class="table-wrap"><table><thead><tr><th>Column</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>INTEGER PRIMARY KEY</code></td><td>Auto-increment event ID</td></tr><tr><td><code>session_id</code></td><td><code>INTEGER</code></td><td>Foreign key to <code>sessions.id</code></td></tr><tr><td><code>track_id</code></td><td><code>INTEGER</code></td><td>ByteTrack persistent ID</td></tr><tr><td><code>timestamp_utc</code></td><td><code>TEXT</code></td><td>UTC ISO-8601 capture timestamp</td></tr><tr><td><code>latitude</code>, <code>longitude</code></td><td><code>REAL</code></td><td>GPS coordinates (indexed: <code>idx_events_lat_lon</code>)</td></tr><tr><td><code>speed_kmh</code></td><td><code>REAL</code></td><td>Vehicle speed in km/h</td></tr><tr><td><code>accel_x</code>, <code>accel_y</code>, <code>accel_z</code></td><td><code>REAL</code></td><td>Accelerometer axes in m/s²</td></tr><tr><td><code>gyro_x</code>, <code>gyro_y</code>, <code>gyro_z</code></td><td><code>REAL</code></td><td>Gyroscope axes in deg/s</td></tr><tr><td><code>impact_g</code></td><td><code>REAL</code></td><td>Total acceleration magnitude in G</td></tr><tr><td><code>confidence</code></td><td><code>REAL</code></td><td>YOLO11n detection confidence (0–1)</td></tr><tr><td><code>bbox_x1..bbox_y2</code></td><td><code>INTEGER</code></td><td>Bounding box pixel coordinates</td></tr><tr><td><code>severity_score</code></td><td><code>REAL</code></td><td>Combined visual + IMU severity (0–1)</td></tr><tr><td><code>image_path</code></td><td><code>TEXT</code></td><td>Local path to saved JPEG evidence</td></tr></tbody></table></div>
+        </div>
+      </div>
+      <nav class="pcn-pager" aria-label="Sibling document navigation"><a class="pcn-pager-link" href="v3-scripts-and-artifacts.html"><span class="pcn-pager-dir">← Previous SW V3 Doc</span><span class="pcn-pager-title">V3 Scripts, Models &amp; Logs</span></a><a class="pcn-pager-link pcn-next" href="module-reference.html"><span class="pcn-pager-dir">Next SW V3 Doc →</span><span class="pcn-pager-title">Software Module Reference</span></a></nav>
+      <footer>RTQI_IIITS Portal • RTQI_SW V3 (v1.0.0) • Pipeline &amp; SQLite WAL Spec • <a href="../../../sw-portal/index.html">SW V3 Portal</a></footer>
+    </div>
+  </main>
+</div>
+<script src="../../../assets/js/search-index.js"></script>
+<script src="../../../assets/js/nav-tree.js"></script>
+<script src="../../../assets/js/portal-core.js"></script>
+<script src="../../../assets/js/app.js"></script>
+</body>
+</html>

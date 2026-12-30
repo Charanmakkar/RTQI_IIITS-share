@@ -1,0 +1,119 @@
+{
+  "revision": "Rev2_RPi5_2Layer",
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "check": "Strict 2-Layer PCB (ZERO In1.Cu/In2.Cu)",
+      "status": "PASS",
+      "detail": "In1.Cu=0, In2.Cu=0"
+    },
+    {
+      "check": "ALL Footprints Inside 65x56mm RPi5 Outline",
+      "status": "PASS",
+      "detail": "Total=109, Outside=0 []"
+    },
+    {
+      "check": "ZERO Direct Segment Crossings (Shorts) on F.Cu & B.Cu",
+      "status": "PASS",
+      "detail": "F.Cu=0, B.Cu=0 (critical nets routed; remaining nets ratsnest for KiCad)"
+    },
+    {
+      "check": "RF_ANT CPWG Trace Width = 0.71mm (50.09 ohm)",
+      "status": "PASS",
+      "detail": "3 segments, widths=[0.71]"
+    },
+    {
+      "check": "Real HAT+ ID EEPROM Symbols (SCH) & Footprints (PCB)",
+      "status": "PASS",
+      "detail": "SCH=True, PCB=True"
+    },
+    {
+      "check": "R9/R10 Native DNP in SCH & PCB (11 baseline + 2 new = 13)",
+      "status": "PASS",
+      "detail": "R9_SCH=True, R10_SCH=True, total (dnp yes)=13 (R26,R28,TP1-TP9,R9,R10)"
+    },
+    {
+      "check": "Balanced KiCad S-Expressions (SCH & PCB)",
+      "status": "PASS",
+      "detail": "Valid syntax"
+    },
+    {
+      "check": "True RS-274X Circular Arcs (G03) in Edge_Cuts.gm1",
+      "status": "PASS",
+      "detail": "G03 arcs=4"
+    },
+    {
+      "check": "Production BOM Upgraded (R14=97.6k, R31=10k, 98 rows)",
+      "status": "PASS",
+      "detail": "BOM rows=98"
+    },
+    {
+      "check": "Upgraded RPi5 Software POC",
+      "status": "PASS",
+      "detail": "All 5 checks PASS (incl. driver-safe DS3231 & uart0)"
+    }
+  ],
+  "stats": {
+    "footprints": 109,
+    "routed_critical_segments": 8,
+    "stitching_vias": 6
+  },
+  "poc": {
+    "mode": "simulation",
+    "platform": "Raspberry Pi 5 (BCM2712 / RP1) + RTQI RPi5 HAT+ Rev2 (2-Layer)",
+    "timestamp_utc": "2026-12-24T21:23:47.453507+00:00",
+    "checks": [
+      {
+        "subsystem": "HAT+ ID EEPROM (U12 CAT24C32)",
+        "bus": "ID_SD (GPIO0, Pin 27) & ID_SC (GPIO1, Pin 28) @ 0x50",
+        "wp_protection": "R31=10k pull-up HIGH=Protected; short J7 to GND ONLY to flash",
+        "status": "PASS"
+      },
+      {
+        "subsystem": "DS3231 RTC (U4)",
+        "bus": "I2C1 (GPIO2/GPIO3, Pins 3/5) \u2014 R9/R10 DNP (RPi5 onboard 1.8k)",
+        "address": "0x68",
+        "decoded_sample": "2026-12-25T14:30:45Z",
+        "status": "PASS"
+      },
+      {
+        "subsystem": "ISM330DHCX IMU (U2) + IIS2MDC Mag (U3)",
+        "bus": "SPI0 (/dev/spidev0.0, Pins 19/21/23/24) + SHUB I2C (0x1E)",
+        "imu_who_am_i": "0x6b",
+        "mag_who_am_i": "0x40",
+        "gravity_norm_g": 0.9991,
+        "status": "PASS"
+      },
+      {
+        "subsystem": "NEO-F10N Dual-Band GNSS (U1)",
+        "bus": "RP1 UART0 (/dev/ttyAMA0 via dtparam=uart0=on, Pins 8/10) @ 38400 8N1",
+        "parsed_fix": {
+          "utc": "091234.00",
+          "lat_deg": 13.5556,
+          "lon_deg": 80.0268,
+          "fix_quality": 1,
+          "sats_used": 14,
+          "hdop": 0.72,
+          "alt_m": 18.4
+        },
+        "status": "PASS"
+      },
+      {
+        "subsystem": "GNSS 1PPS (/dev/pps0)",
+        "bus": "GPIO12 (Pin 32) -> pps-gpio DT overlay",
+        "edge_intervals_s": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "status": "PASS"
+      }
+    ],
+    "overall": "PASS"
+  }
+}

@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V3 Scripts, Models &amp; Logs — RTQI_IIITS</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="mobile-bar">
+  <a class="mobile-bar-title" href="../../../index.html">RTQI_IIITS</a>
+  <div class="mobile-bar-actions">
+    <button type="button" class="mobile-icon-btn" data-search-trigger aria-label="Search documentation"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <button type="button" class="mobile-icon-btn" data-theme-toggle data-icon-only aria-label="Toggle dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    <button type="button" class="menu-btn" aria-controls="sidebar" aria-expanded="false"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg><span>Menu</span></button>
+  </div>
+</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+    <div class="brand">
+      <a class="brand-link" href="../../../index.html">
+        <div class="brand-badge">Dec 2026 • v2.0 Unified</div>
+        <div class="brand-title">RTQI_IIITS</div>
+        <p>Real-Time Quality Inspection<br>Master Engineering Portal</p>
+      </a>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-label">Overview</div>
+      <a href="../../../index.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Project Home</a>
+      <div class="nav-label">Full Portals (Complete)</div>
+      <a href="../../../hw-portal/index.html" class="nav-portal-hw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>HW Engineering Portal</a>
+      <a href="../../../sw-portal/index.html" class="nav-portal-sw"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>SW Engineering Portal</a>
+      <div class="nav-label">Platform Decisions</div>
+      <a href="../../../pages/evaluation.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>RPi 5 vs Jetson Nano</a>
+      <a href="../../../pages/rpi5-4gb-plan.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>RPi 5 (4 GB) Only Plan</a>
+      <div class="nav-label">Engineering Summaries</div>
+      <a href="../../../pages/hardware.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>Hardware (RPi5_HAT)</a>
+      <a href="../../../pages/software.html" class="active" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Software (RTQI_SW)</a>
+      <a href="../../../pages/planning.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><path d="M9 3v15M15 6v15"/></svg></span>Planning &amp; Roadmap</a>
+      <div class="nav-label">Finance &amp; Library</div>
+      <a href="../../../pages/budget.html"><span class="nav-icon"><span class="nav-icon-rupee" aria-hidden="true">₹</span></span>Budget &amp; Costing (INR)</a>
+      <a href="../../../pages/reports.html"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>All Web Docs (38+14)</a>
+    </nav>
+    <div class="sidebar-footer"><strong>SW Release:</strong> RTQI_SW V3 (v1.0.0)<br><strong>Verified:</strong> 33.0 FPS NCNN • 23/23 Pass</div>
+  </aside>
+  <main class="main" id="main-content" tabindex="-1">
+    <div class="topbar" role="region" aria-label="Portal controls">
+      <div class="topbar-left"><span class="topbar-context">V3 Scripts, Models &amp; Logs</span></div>
+      <div class="topbar-actions">
+        <button type="button" class="tb-btn tb-search" data-search-trigger aria-label="Search all 81 pages">
+          <span class="tb-search-label"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search all docs…</span></span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button type="button" class="tb-btn" data-theme-toggle aria-label="Switch to dark mode"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Dark Mode</span></button>
+        <button type="button" class="tb-btn" onclick="window.print()" aria-label="Print or save as PDF"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+      </div>
+    </div>
+    <div class="content-wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../../index.html">Home</a><span class="sep">/</span>
+        <a href="../../../pages/software.html">Software (V3)</a><span class="sep">/</span>
+        <span>V3 Scripts, Models &amp; Logs</span>
+      </nav>
+      <header class="hero hero-purple">
+        <span class="hero-tag">RTQI_SW V3 • Scripts &amp; Artifacts</span>
+        <h1>Lifecycle Scripts, Model Metadata &amp; Runtime Artifacts</h1>
+        <p>Complete native HTML snapshots of setup.sh, start_headless.sh, start_gui.sh, restart.sh, stop.sh, rtqi.sh, rtqi.bat, requirements, NCNN metadata, and log evidence.</p>
+        <div class="meta-bar"><span class="meta-chip">7 Control Scripts</span><span class="meta-chip">9.10 MB NCNN Bin</span><span class="meta-chip">Zero Raw Downloads</span></div>
+        <div class="hero-actions">
+          <a href="../../../sw-portal/index.html" class="btn btn-primary">← SW V3 Portal</a>
+          <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+          <a href="../../../pages/reports.html" class="btn">All Docs</a>
+        </div>
+      </header>
+      <nav class="portal-context-nav pcn-sw" aria-label="SW V3 cross-navigation"><div class="pcn-links"><span class="pcn-label">SW V3 Portal</span><a class="pcn-pill pcn-primary" href="../../../sw-portal/index.html">← SW V3 Portal</a><a class="pcn-pill" href="../../../pages/docs/software/v3-beginner-setup-guide.html">Setup Guide</a><a class="pcn-pill" href="../../../pages/docs/software/v3-config-and-model-guide.html">Config &amp; Models</a><a class="pcn-pill" href="../../../pages/docs/software/v3-benchmarks-and-results.html">33 FPS Results</a><a class="pcn-pill" href="../../../pages/docs/software/v3-scripts-and-artifacts.html">Scripts &amp; Artifacts</a><a class="pcn-pill" href="../../../pages/software.html">SW Summary</a></div><span style="font-size:11.5px;color:var(--muted);font-weight:600;">RTQI_SW V3 Docs (4/13)</span></nav>
+      <div class="card">
+        <div class="doc-body">
+<h2 id="artifact-footprint">1. V3 Model &amp; Runtime Artifact Footprint</h2>
+<div class="img-card" style="margin:12px 0 16px;"><img src="../../../sw-portal/assets/images/v3_artifact_sizes.png" alt="RTQI_SW V3 Model and Runtime Artifact Sizes"><div class="cap">Measured byte sizes inside RTQI_SW/V3/ (log scale)</div></div>
+<div class="table-wrap"><table><thead><tr><th>Artifact</th><th>Path in <code>RTQI_SW/V3/</code></th><th>Size</th></tr></thead><tbody><tr><td><strong>Master PyTorch Weights (YOLO26n)</strong></td><td><code>data/models/yolo11n_pothole.pt</code></td><td class="num">5.13 MB</td></tr><tr><td><strong>NCNN Exported Weights</strong></td><td><code>data/models/yolo11n_pothole_ncnn_model/model.ncnn.bin</code></td><td class="num">9.10 MB</td></tr><tr><td><strong>NCNN Graph Topology</strong></td><td><code>data/models/yolo11n_pothole_ncnn_model/model.ncnn.param</code></td><td class="num">26.1 KB</td></tr><tr><td><strong>NCNN Export Metadata</strong></td><td><code>data/models/yolo11n_pothole_ncnn_model/metadata.yaml</code></td><td class="num">452 B</td></tr><tr><td><strong>NCNN Python Loader</strong></td><td><code>data/models/yolo11n_pothole_ncnn_model/model_ncnn.py</code></td><td class="num">781 B</td></tr><tr><td><strong>SQLite WAL Database (16 sessions)</strong></td><td><code>data/rtqi.db</code></td><td class="num">24.0 KB</td></tr><tr><td><strong>Runtime Lifecycle Log</strong></td><td><code>results/logs/runtime.log</code></td><td class="num">147.0 KB</td></tr><tr><td><strong>Structured Rotating App Log</strong></td><td><code>results/logs/rtqi.log</code></td><td class="num">38.8 KB</td></tr><tr><td><strong>Last Mode State File</strong></td><td><code>results/logs/rtqi.mode</code></td><td class="num">36 B</td></tr></tbody></table></div>
+<h2 id="lifecycle-diagram">2. Control Script Lifecycle Flow</h2>
+<div class="img-card" style="margin:12px 0 16px;"><img src="../../../sw-portal/assets/images/v3_lifecycle_scripts.png" alt="RTQI_SW V3 Lifecycle Scripts Flowchart"><div class="cap">setup.sh → start_headless.sh / start_gui.sh → restart.sh → stop.sh</div></div>
+<h2 id="script-snapshots">3. Complete Native Source Snapshots (Zero Raw Downloads)</h2>
+<div class="sheet-nav"><button class="sheet-tab active" data-sheet-tab="all">Show All</button><button class="sheet-tab" data-sheet-tab="sheet-setup">setup.sh</button><button class="sheet-tab" data-sheet-tab="sheet-headless">start_headless.sh</button><button class="sheet-tab" data-sheet-tab="sheet-gui">start_gui.sh</button><button class="sheet-tab" data-sheet-tab="sheet-restart">restart.sh</button><button class="sheet-tab" data-sheet-tab="sheet-stop">stop.sh</button><button class="sheet-tab" data-sheet-tab="sheet-rtqish">rtqi.sh</button><button class="sheet-tab" data-sheet-tab="sheet-rtqibat">rtqi.bat</button><button class="sheet-tab" data-sheet-tab="sheet-reqs">requirements-rpi5.txt &amp; requirements.txt</button><button class="sheet-tab" data-sheet-tab="sheet-modelmeta">metadata.yaml &amp; model_ncnn.py</button><button class="sheet-tab" data-sheet-tab="sheet-logtail">rtqi.log (Latest 60 Lines)</button></div>
+<div class="card sheet-section" id="sheet-setup" style="margin:14px 0;"><h3 style="margin-top:0;">setup.sh</h3><div class="code-toolbar"><span>BASH • setup.sh</span><button class="copy-btn" type="button" data-copy-target="#code-setup">Copy</button></div><pre><code id="code-setup">#!/usr/bin/env bash
+# ==============================================================================
+# RTQI_SW V3 — One-Command Environment Setup Script (Linux / Raspberry Pi 5)
+#
+# Usage:
+#   chmod +x setup.sh
+#   ./setup.sh              # Full install (venv + deps + optional NCNN export + verify)
+#   ./setup.sh --skip-apt   # Skip sudo apt package installation check
+#   ./setup.sh --skip-test  # Skip pytest verification at the end
+#   ./setup.sh --skip-export# Skip automatic .pt -&gt; NCNN export
+#   ./setup.sh --imgsz 320  # Export NCNN at custom imgsz (default: 416)
+# ==============================================================================
+
+set -euo pipefail
+
+ROOT_DIR=&quot;$(cd &quot;$(dirname &quot;${BASH_SOURCE[0]}&quot;)&quot; &amp;&amp; pwd)&quot;
+cd &quot;$ROOT_DIR&quot;
+
+SKIP_APT=0
+SKIP_TEST=0
+SKIP_EXPORT=0
+EXPORT_IMGSZ=416
+
+while [[ $# -gt 0 ]]; do
+    case &quot;$1&quot; in
+        --skip-apt)    SKIP_APT=1; shift ;;
+        --skip-test)   SKIP_TEST=1; shift ;;
+        --skip-export) SKIP_EXPORT=1; shift ;;
+        --imgsz)       EXPORT_IMGSZ=&quot;${2:-416}&quot;; shift 2 ;;
+        -h|--help)
+            sed -n &#x27;2,12p&#x27; &quot;$0&quot;
+            exit 0
+            ;;
+        *)
+            echo &quot;[ERROR] Unknown option: $1&quot; &gt;&amp;2
+            exit 1
+            ;;
+    esac
+done
+
+echo &quot;==================================================================&quot;
+echo &quot; RTQI_SW V3 — Automated Setup ($(uname -m))&quot;
+echo &quot; Project root: $ROOT_DIR&quot;
+echo &quot;==================================================================&quot;
+
+# 1. Check / install OS packages (Debian / Raspberry Pi OS)
+if [[ &quot;$SKIP_APT&quot; -eq 0 ]] &amp;&amp; command -v apt-get &gt;/dev/null 2&gt;&amp;1; then
+    echo &quot;[1/6] Checking required OS packages...&quot;
+    MISSING_APT=()
+    for pkg in python3-full python3-venv; do
+        dpkg -s &quot;$pkg&quot; &gt;/dev/null 2&gt;&amp;1 || MISSING_APT+=(&quot;$pkg&quot;)
+    done
+    # Only suggest/install python3-picamera2 on ARM Raspberry Pi
+    if uname -m | grep -qiE &quot;arm|aarch64&quot;; then
+        dpkg -s python3-picamera2 &gt;/dev/null 2&gt;&amp;1 || MISSING_APT+=(&quot;python3-picamera2&quot;)
+    fi
+
+    if [[ ${#MISSING_APT[@]} -gt 0 ]]; then
+        echo &quot;[INFO] Installing OS packages: ${MISSING_APT[*]}&quot;
+        sudo apt-get update
+        sudo apt-get install -y &quot;${MISSING_APT[@]}&quot;
+    else
+        echo &quot;[OK] OS packages already installed.&quot;
+    fi
+else
+    echo &quot;[1/6] Skipping OS package check.&quot;
+fi
+
+# 2. Create or reuse .venv (with --system-site-packages so apt picamera2 works)
+echo &quot;[2/6] Setting up virtual environment (.venv)...&quot;
+VENV_DIR=&quot;$ROOT_DIR/.venv&quot;
+if [[ -x &quot;$VENV_DIR/bin/python&quot; ]]; then
+    echo &quot;[OK] Found existing virtual environment at $VENV_DIR&quot;
+else
+    if ! command -v python3 &gt;/dev/null 2&gt;&amp;1; then
+        echo &quot;[ERROR] python3 not found. Install Python 3.10+ and retry.&quot; &gt;&amp;2
+        exit 1
+    fi
+    python3 -m venv --system-site-packages &quot;$VENV_DIR&quot;
+    echo &quot;[OK] Created virtual environment at $VENV_DIR&quot;
+fi
+
+VENV_PY=&quot;$VENV_DIR/bin/python&quot;
+
+# 3. Upgrade pip and install Python dependencies
+echo &quot;[3/6] Installing Python dependencies...&quot;
+&quot;$VENV_PY&quot; -m pip install --upgrade pip setuptools wheel
+
+if uname -m | grep -qiE &quot;arm|aarch64&quot;; then
+    echo &quot;[INFO] Detected ARM64 ($(uname -m)) — installing requirements-rpi5.txt...&quot;
+    &quot;$VENV_PY&quot; -m pip install -r &quot;$ROOT_DIR/requirements-rpi5.txt&quot;
+else
+    echo &quot;[INFO] Detected x86/other ($(uname -m)) — installing requirements.txt + extras...&quot;
+    &quot;$VENV_PY&quot; -m pip install -r &quot;$ROOT_DIR/requirements.txt&quot; reportlab psutil pypdf onnxruntime
+fi
+
+# 4. Ensure runtime directories and executable permissions on shell scripts
+echo &quot;[4/6] Preparing folders and script permissions...&quot;
+mkdir -p &quot;$ROOT_DIR/data/models&quot; &quot;$ROOT_DIR/results/images&quot; &quot;$ROOT_DIR/results/reports&quot; &quot;$ROOT_DIR/results/logs&quot; &quot;$ROOT_DIR/sample_inputs&quot;
+chmod +x &quot;$ROOT_DIR&quot;/*.sh 2&gt;/dev/null || true
+echo &quot;[OK] Directories ready and *.sh scripts marked executable.&quot;
+
+# 5. Export master .pt -&gt; NCNN (ARM) if weights exist and artifact is missing
+echo &quot;[5/6] Checking model weights...&quot;
+PT_FILE=&quot;$ROOT_DIR/data/models/yolo11n_pothole.pt&quot;
+NCNN_DIR=&quot;$ROOT_DIR/data/models/yolo11n_pothole_ncnn_model&quot;
+if [[ &quot;$SKIP_EXPORT&quot; -eq 0 ]] &amp;&amp; [[ -f &quot;$PT_FILE&quot; ]]; then
+    if uname -m | grep -qiE &quot;arm|aarch64&quot;; then
+        if [[ ! -f &quot;$NCNN_DIR/model.ncnn.param&quot; ]] || [[ ! -f &quot;$NCNN_DIR/model.ncnn.bin&quot; ]]; then
+            echo &quot;[INFO] Exporting $PT_FILE -&gt; NCNN (imgsz=$EXPORT_IMGSZ)...&quot;
+            &quot;$VENV_PY&quot; &quot;$ROOT_DIR/scripts/export_model.py&quot; --model &quot;$PT_FILE&quot; --format ncnn --imgsz &quot;$EXPORT_IMGSZ&quot;
+        else
+            echo &quot;[OK] NCNN model already exported at $NCNN_DIR&quot;
+        fi
+    else
+        ONNX_FILE=&quot;$ROOT_DIR/data/models/yolo11n_pothole.onnx&quot;
+        if [[ ! -f &quot;$ONNX_FILE&quot; ]]; then
+            echo &quot;[INFO] Exporting $PT_FILE -&gt; ONNX (imgsz=$EXPORT_IMGSZ)...&quot;
+            &quot;$VENV_PY&quot; &quot;$ROOT_DIR/scripts/export_model.py&quot; --model &quot;$PT_FILE&quot; --format onnx --imgsz &quot;$EXPORT_IMGSZ&quot; || \
+                echo &quot;[WARN] ONNX export skipped/failed; PyTorch .pt will be used as fallback.&quot;
+        else
+            echo &quot;[OK] ONNX model already exported at $ONNX_FILE&quot;
+        fi
+    fi
+else
+    if [[ ! -f &quot;$PT_FILE&quot; ]]; then
+        echo &quot;[WARN] Master weights not found at $PT_FILE&quot;
+        echo &quot;       Copy your trained .pt file there and re-run ./setup.sh (or scripts/export_model.py).&quot;
+    else
+        echo &quot;[INFO] Skipping model export (--skip-export).&quot;
+    fi
+fi
+
+# 6. Verify installation and run pytest
+echo &quot;[6/6] Verifying installation...&quot;
+&quot;$VENV_PY&quot; -c &quot;
+import cv2, ultralytics, numpy, yaml, PySide6, matplotlib, pytest, torch, reportlab, psutil
+print(&#x27;[OK] Core imports succeeded:&#x27;)
+print(&#x27;     Python      :&#x27;, __import__(&#x27;sys&#x27;).version.split()[0])
+print(&#x27;     PyTorch     :&#x27;, torch.__version__)
+print(&#x27;     Ultralytics :&#x27;, ultralytics.__version__)
+print(&#x27;     OpenCV      :&#x27;, cv2.__version__)
+print(&#x27;     PySide6     :&#x27;, PySide6.__version__)
+for opt in (&#x27;ncnn&#x27;, &#x27;onnxruntime&#x27;, &#x27;serial&#x27;, &#x27;pynmea2&#x27;, &#x27;smbus2&#x27;, &#x27;picamera2&#x27;, &#x27;pypdf&#x27;):
+    try:
+        m = __import__(opt)
+        print(f&#x27;     {opt:12s}:&#x27;, getattr(m, &#x27;__version__&#x27;, &#x27;installed&#x27;))
+    except Exception:
+        print(f&#x27;     {opt:12s}: NOT installed (optional on this host)&#x27;)
+&quot;
+
+if [[ &quot;$SKIP_TEST&quot; -eq 0 ]]; then
+    echo &quot;[INFO] Running pytest suite...&quot;
+    &quot;$VENV_PY&quot; -m pytest &quot;$ROOT_DIR/tests&quot; -q
+fi
+
+echo &quot;==================================================================&quot;
+echo &quot; Setup Complete!&quot;
+echo &quot;   Start headless : ./start_headless.sh&quot;
+echo &quot;   Start GUI      : ./start_gui.sh&quot;
+echo &quot;   Restart        : ./restart.sh&quot;
+echo &quot;   Stop           : ./stop.sh&quot;
+echo &quot;==================================================================&quot;
+</code></pre></div><div class="card sheet-section" id="sheet-headless" style="margin:14px 0;"><h3 style="margin-top:0;">start_headless.sh</h3><div class="code-toolbar"><span>BASH • start_headless.sh</span><button class="copy-btn" type="button" data-copy-target="#code-headless">Copy</button></div><pre><code id="code-headless">#!/usr/bin/env bash
+# ==============================================================================
+# RTQI_SW V3 — Start in Headless Mode (Raspberry Pi 5 / Production)
+#
+# Usage:
+#   ./start_headless.sh                           # Uses config/settings.rpi5.yaml
+#   ./start_headless.sh config/settings.yaml      # Uses custom YAML config
+# ==============================================================================
+
+set -euo pipefail
+
+ROOT_DIR=&quot;$(cd &quot;$(dirname &quot;${BASH_SOURCE[0]}&quot;)&quot; &amp;&amp; pwd)&quot;
+cd &quot;$ROOT_DIR&quot;
+
+CONFIG=&quot;${1:-config/settings.rpi5.yaml}&quot;
+LOG_DIR=&quot;$ROOT_DIR/results/logs&quot;
+LOG_FILE=&quot;$LOG_DIR/runtime.log&quot;
+PID_FILE=&quot;$LOG_DIR/rtqi.pid&quot;
+MODE_FILE=&quot;$LOG_DIR/rtqi.mode&quot;
+mkdir -p &quot;$LOG_DIR&quot;
+
+if [[ ! -f &quot;$CONFIG&quot; ]]; then
+    echo &quot;[ERROR] Config file not found: $CONFIG&quot; &gt;&amp;2
+    exit 1
+fi
+
+# Prefer local virtual environment
+if [[ -x &quot;$ROOT_DIR/.venv/bin/python&quot; ]]; then
+    PYTHON_BIN=&quot;$ROOT_DIR/.venv/bin/python&quot;
+elif [[ -x &quot;$ROOT_DIR/venv/bin/python&quot; ]]; then
+    PYTHON_BIN=&quot;$ROOT_DIR/venv/bin/python&quot;
+else
+    PYTHON_BIN=&quot;$(command -v python3 || command -v python)&quot;
+fi
+
+log_event() {
+    echo &quot;[$(date &#x27;+%Y-%m-%d %H:%M:%S&#x27;)] $*&quot; &gt;&gt; &quot;$LOG_FILE&quot;
+}
+
+if [[ -f &quot;$PID_FILE&quot; ]]; then
+    OLD_PID=&quot;$(cat &quot;$PID_FILE&quot; 2&gt;/dev/null || true)&quot;
+    if [[ -n &quot;$OLD_PID&quot; ]] &amp;&amp; kill -0 &quot;$OLD_PID&quot; 2&gt;/dev/null; then
+        echo &quot;[INFO] RTQI_SW is already running (PID=$OLD_PID). Use &#x27;./restart.sh headless&#x27; or &#x27;./stop.sh&#x27;.&quot;
+        exit 0
+    fi
+    rm -f &quot;$PID_FILE&quot;
+fi
+
+log_event &quot;START mode=headless config=$CONFIG python=$PYTHON_BIN&quot;
+nohup &quot;$PYTHON_BIN&quot; -u &quot;$ROOT_DIR/main.py&quot; --headless --config &quot;$CONFIG&quot; &gt;&gt; &quot;$LOG_FILE&quot; 2&gt;&amp;1 &amp;
+PID=$!
+echo &quot;$PID&quot; &gt; &quot;$PID_FILE&quot;
+echo &quot;headless $CONFIG&quot; &gt; &quot;$MODE_FILE&quot;
+
+sleep 1.5
+if kill -0 &quot;$PID&quot; 2&gt;/dev/null; then
+    log_event &quot;STARTED PID=$PID mode=headless config=$CONFIG&quot;
+    echo &quot;[OK] RTQI_SW started in HEADLESS mode (PID=$PID).&quot;
+    echo &quot;     Config : $CONFIG&quot;
+    echo &quot;     Python : $PYTHON_BIN&quot;
+    echo &quot;     Logs   : $LOG_FILE&quot;
+    echo &quot;     AppLog : $LOG_DIR/rtqi.log&quot;
+else
+    rm -f &quot;$PID_FILE&quot;
+    log_event &quot;ERROR failed to start mode=headless config=$CONFIG&quot;
+    echo &quot;[ERROR] RTQI_SW failed to start. Check last lines of $LOG_FILE:&quot; &gt;&amp;2
+    tail -n 20 &quot;$LOG_FILE&quot; &gt;&amp;2 || true
+    exit 1
+fi
+</code></pre></div><div class="card sheet-section" id="sheet-gui" style="margin:14px 0;"><h3 style="margin-top:0;">start_gui.sh</h3><div class="code-toolbar"><span>BASH • start_gui.sh</span><button class="copy-btn" type="button" data-copy-target="#code-gui">Copy</button></div><pre><code id="code-gui">#!/usr/bin/env bash
+# ==============================================================================
+# RTQI_SW V3 — Start in GUI Mode (PySide6 Live Monitor &amp; Dashboard)
+#
+# Usage:
+#   ./start_gui.sh                                # Uses config/settings.yaml
+#   ./start_gui.sh config/settings.rpi5.yaml      # Uses custom YAML config
+# ==============================================================================
+
+set -euo pipefail
+
+ROOT_DIR=&quot;$(cd &quot;$(dirname &quot;${BASH_SOURCE[0]}&quot;)&quot; &amp;&amp; pwd)&quot;
+cd &quot;$ROOT_DIR&quot;
+
+CONFIG=&quot;${1:-config/settings.yaml}&quot;
+LOG_DIR=&quot;$ROOT_DIR/results/logs&quot;
+LOG_FILE=&quot;$LOG_DIR/runtime.log&quot;
+PID_FILE=&quot;$LOG_DIR/rtqi.pid&quot;
+MODE_FILE=&quot;$LOG_DIR/rtqi.mode&quot;
+mkdir -p &quot;$LOG_DIR&quot;
+
+if [[ ! -f &quot;$CONFIG&quot; ]]; then
+    echo &quot;[ERROR] Config file not found: $CONFIG&quot; &gt;&amp;2
+    exit 1
+fi
+
+if [[ -z &quot;${DISPLAY:-}&quot; ]] &amp;&amp; [[ -z &quot;${WAYLAND_DISPLAY:-}&quot; ]]; then
+    echo &quot;[WARN] Neither DISPLAY nor WAYLAND_DISPLAY is set.&quot;
+    echo &quot;       If running over SSH without a desktop session, use &#x27;./start_headless.sh&#x27; instead.&quot;
+    echo &quot;       Or export DISPLAY=:0 (or WAYLAND_DISPLAY=wayland-0) to show on the attached monitor.&quot;
+fi
+
+# Prefer local virtual environment
+if [[ -x &quot;$ROOT_DIR/.venv/bin/python&quot; ]]; then
+    PYTHON_BIN=&quot;$ROOT_DIR/.venv/bin/python&quot;
+elif [[ -x &quot;$ROOT_DIR/venv/bin/python&quot; ]]; then
+    PYTHON_BIN=&quot;$ROOT_DIR/venv/bin/python&quot;
+else
+    PYTHON_BIN=&quot;$(command -v python3 || command -v python)&quot;
+fi
+
+log_event() {
+    echo &quot;[$(date &#x27;+%Y-%m-%d %H:%M:%S&#x27;)] $*&quot; &gt;&gt; &quot;$LOG_FILE&quot;
+}
+
+if [[ -f &quot;$PID_FILE&quot; ]]; then
+    OLD_PID=&quot;$(cat &quot;$PID_FILE&quot; 2&gt;/dev/null || true)&quot;
+    if [[ -n &quot;$OLD_PID&quot; ]] &amp;&amp; kill -0 &quot;$OLD_PID&quot; 2&gt;/dev/null; then
+        echo &quot;[INFO] RTQI_SW is already running (PID=$OLD_PID). Use &#x27;./restart.sh gui&#x27; or &#x27;./stop.sh&#x27;.&quot;
+        exit 0
+    fi
+    rm -f &quot;$PID_FILE&quot;
+fi
+
+log_event &quot;START mode=gui config=$CONFIG python=$PYTHON_BIN&quot;
+nohup &quot;$PYTHON_BIN&quot; -u &quot;$ROOT_DIR/main.py&quot; --config &quot;$CONFIG&quot; &gt;&gt; &quot;$LOG_FILE&quot; 2&gt;&amp;1 &amp;
+PID=$!
+echo &quot;$PID&quot; &gt; &quot;$PID_FILE&quot;
+echo &quot;gui $CONFIG&quot; &gt; &quot;$MODE_FILE&quot;
+
+sleep 1.5
+if kill -0 &quot;$PID&quot; 2&gt;/dev/null; then
+    log_event &quot;STARTED PID=$PID mode=gui config=$CONFIG&quot;
+    echo &quot;[OK] RTQI_SW started in GUI mode (PID=$PID).&quot;
+    echo &quot;     Config : $CONFIG&quot;
+    echo &quot;     Python : $PYTHON_BIN&quot;
+    echo &quot;     Logs   : $LOG_FILE&quot;
+    echo &quot;     AppLog : $LOG_DIR/rtqi.log&quot;
+else
+    rm -f &quot;$PID_FILE&quot;
+    log_event &quot;ERROR failed to start mode=gui config=$CONFIG&quot;
+    echo &quot;[ERROR] RTQI_SW failed to start. Check last lines of $LOG_FILE:&quot; &gt;&amp;2
+    tail -n 20 &quot;$LOG_FILE&quot; &gt;&amp;2 || true
+    exit 1
+fi
+</code></pre></div><div class="card sheet-section" id="sheet-restart" style="margin:14px 0;"><h3 style="margin-top:0;">restart.sh</h3><div class="code-toolbar"><span>BASH • restart.sh</span><button class="copy-btn" type="button" data-copy-target="#code-restart">Copy</button></div><pre><code id="code-restart">#!/usr/bin/env bash
+# ==============================================================================
+# RTQI_SW V3 — Restart RTQI_SW (Headless or GUI)
+#
+# Usage:
+#   ./restart.sh                                  # Reuses last mode &amp; config (default: headless)
+#   ./restart.sh headless                         # Restarts in headless mode (config/settings.rpi5.yaml)
+#   ./restart.sh gui                              # Restarts in GUI mode (config/settings.yaml)
+#   ./restart.sh headless config/settings.yaml    # Restarts in headless with custom config
+#   ./restart.sh gui config/settings.yaml         # Restarts in GUI with custom config
+# ==============================================================================
+
+set -euo pipefail
+
+ROOT_DIR=&quot;$(cd &quot;$(dirname &quot;${BASH_SOURCE[0]}&quot;)&quot; &amp;&amp; pwd)&quot;
+cd &quot;$ROOT_DIR&quot;
+
+LOG_DIR=&quot;$ROOT_DIR/results/logs&quot;
+LOG_FILE=&quot;$LOG_DIR/runtime.log&quot;
+MODE_FILE=&quot;$LOG_DIR/rtqi.mode&quot;
+mkdir -p &quot;$LOG_DIR&quot;
+
+MODE=&quot;${1:-}&quot;
+CONFIG=&quot;${2:-}&quot;
+
+if [[ -z &quot;$MODE&quot; ]] &amp;&amp; [[ -f &quot;$MODE_FILE&quot; ]]; then
+    read -r SAVED_MODE SAVED_CONFIG &lt; &quot;$MODE_FILE&quot; || true
+    MODE=&quot;${SAVED_MODE:-headless}&quot;
+    CONFIG=&quot;${CONFIG:-${SAVED_CONFIG:-}}&quot;
+fi
+
+MODE=&quot;${MODE:-headless}&quot;
+if [[ -z &quot;$CONFIG&quot; ]]; then
+    if [[ &quot;$MODE&quot; == &quot;gui&quot; ]]; then
+        CONFIG=&quot;config/settings.yaml&quot;
+    else
+        CONFIG=&quot;config/settings.rpi5.yaml&quot;
+    fi
+fi
+
+echo &quot;[$(date &#x27;+%Y-%m-%d %H:%M:%S&#x27;)] RESTART requested mode=$MODE config=$CONFIG&quot; &gt;&gt; &quot;$LOG_FILE&quot;
+
+&quot;$ROOT_DIR/stop.sh&quot;
+sleep 1
+
+case &quot;$MODE&quot; in
+    headless)
+        exec &quot;$ROOT_DIR/start_headless.sh&quot; &quot;$CONFIG&quot;
+        ;;
+    gui)
+        exec &quot;$ROOT_DIR/start_gui.sh&quot; &quot;$CONFIG&quot;
+        ;;
+    *)
+        echo &quot;[ERROR] Invalid mode &#x27;$MODE&#x27;. Use &#x27;headless&#x27; or &#x27;gui&#x27;.&quot; &gt;&amp;2
+        exit 1
+        ;;
+esac
+</code></pre></div><div class="card sheet-section" id="sheet-stop" style="margin:14px 0;"><h3 style="margin-top:0;">stop.sh</h3><div class="code-toolbar"><span>BASH • stop.sh</span><button class="copy-btn" type="button" data-copy-target="#code-stop">Copy</button></div><pre><code id="code-stop">#!/usr/bin/env bash
+# ==============================================================================
+# RTQI_SW V3 — Stop the Running Instance Gracefully
+#
+# Usage:
+#   ./stop.sh
+# ==============================================================================
+
+set -euo pipefail
+
+ROOT_DIR=&quot;$(cd &quot;$(dirname &quot;${BASH_SOURCE[0]}&quot;)&quot; &amp;&amp; pwd)&quot;
+cd &quot;$ROOT_DIR&quot;
+
+LOG_DIR=&quot;$ROOT_DIR/results/logs&quot;
+LOG_FILE=&quot;$LOG_DIR/runtime.log&quot;
+PID_FILE=&quot;$LOG_DIR/rtqi.pid&quot;
+mkdir -p &quot;$LOG_DIR&quot;
+
+log_event() {
+    echo &quot;[$(date &#x27;+%Y-%m-%d %H:%M:%S&#x27;)] $*&quot; &gt;&gt; &quot;$LOG_FILE&quot;
+}
+
+if [[ ! -f &quot;$PID_FILE&quot; ]]; then
+    echo &quot;[INFO] RTQI_SW is not running (no PID file).&quot;
+    log_event &quot;STOP requested (not running)&quot;
+    exit 0
+fi
+
+PID=&quot;$(cat &quot;$PID_FILE&quot; 2&gt;/dev/null || true)&quot;
+if [[ -z &quot;$PID&quot; ]] || ! kill -0 &quot;$PID&quot; 2&gt;/dev/null; then
+    rm -f &quot;$PID_FILE&quot;
+    echo &quot;[INFO] RTQI_SW is not running (cleaned up stale PID file).&quot;
+    log_event &quot;STOP requested (stale PID=$PID)&quot;
+    exit 0
+fi
+
+log_event &quot;STOP PID=$PID&quot;
+echo &quot;[INFO] Stopping RTQI_SW (PID=$PID)...&quot;
+kill -TERM &quot;$PID&quot; 2&gt;/dev/null || true
+
+for _ in 1 2 3 4 5; do
+    if ! kill -0 &quot;$PID&quot; 2&gt;/dev/null; then
+        break
+    fi
+    sleep 1
+done
+
+if kill -0 &quot;$PID&quot; 2&gt;/dev/null; then
+    log_event &quot;FORCE_KILL PID=$PID&quot;
+    echo &quot;[WARN] Process did not exit cleanly within 5s; sending SIGKILL...&quot;
+    kill -KILL &quot;$PID&quot; 2&gt;/dev/null || true
+    sleep 0.5
+fi
+
+rm -f &quot;$PID_FILE&quot;
+log_event &quot;STOPPED PID=$PID&quot;
+echo &quot;[OK] RTQI_SW stopped (PID=$PID).&quot;
+</code></pre></div><div class="card sheet-section" id="sheet-rtqish" style="margin:14px 0;"><h3 style="margin-top:0;">rtqi.sh</h3><div class="code-toolbar"><span>BASH • rtqi.sh</span><button class="copy-btn" type="button" data-copy-target="#code-rtqish">Copy</button></div><pre><code id="code-rtqish">#!/usr/bin/env bash
+# ==============================================================================
+# RTQI_SW Linux / Raspberry Pi 5 Launcher (start | stop | restart | status)
+# Logs lifecycle events and stdout/stderr to results/logs/runtime.log
+# ==============================================================================
+
+set -u
+
+ROOT_DIR=&quot;$(cd &quot;$(dirname &quot;${BASH_SOURCE[0]}&quot;)&quot; &amp;&amp; pwd)&quot;
+cd &quot;$ROOT_DIR&quot;
+
+LOG_DIR=&quot;$ROOT_DIR/results/logs&quot;
+LOG_FILE=&quot;$LOG_DIR/runtime.log&quot;
+PID_FILE=&quot;$LOG_DIR/rtqi.pid&quot;
+mkdir -p &quot;$LOG_DIR&quot;
+
+ACTION=&quot;${1:-start}&quot;
+MODE=&quot;${2:-headless}&quot;
+DEFAULT_CONFIG=&quot;config/settings.rpi5.yaml&quot;
+if [[ &quot;$MODE&quot; == &quot;gui&quot; ]]; then
+    DEFAULT_CONFIG=&quot;config/settings.yaml&quot;
+fi
+CONFIG=&quot;${3:-$DEFAULT_CONFIG}&quot;
+
+# Prefer local virtual environment if present
+if [[ -x &quot;$ROOT_DIR/venv/bin/python&quot; ]]; then
+    PYTHON_BIN=&quot;$ROOT_DIR/venv/bin/python&quot;
+elif [[ -x &quot;$ROOT_DIR/.venv/bin/python&quot; ]]; then
+    PYTHON_BIN=&quot;$ROOT_DIR/.venv/bin/python&quot;
+else
+    PYTHON_BIN=&quot;$(command -v python3 || command -v python)&quot;
+fi
+
+log_event() {
+    echo &quot;[$(date &#x27;+%Y-%m-%d %H:%M:%S&#x27;)] $*&quot; &gt;&gt; &quot;$LOG_FILE&quot;
+}
+
+do_install() {
+    local venv_dir
+    if [[ -x &quot;$ROOT_DIR/venv/bin/python&quot; ]]; then
+        venv_dir=&quot;$ROOT_DIR/venv&quot;
+    elif [[ -x &quot;$ROOT_DIR/.venv/bin/python&quot; ]]; then
+        venv_dir=&quot;$ROOT_DIR/.venv&quot;
+    else
+        venv_dir=&quot;$ROOT_DIR/.venv&quot;
+        if ! command -v python3 &gt;/dev/null 2&gt;&amp;1; then
+            echo &quot;[ERROR] python3 is required to create the virtual environment.&quot;
+            return 1
+        fi
+        if ! python3 -m venv --system-site-packages &quot;$venv_dir&quot;; then
+            echo &quot;[ERROR] Could not create the virtual environment.&quot;
+            echo &quot;        Install it with: sudo apt install python3-full python3-venv&quot;
+            return 1
+        fi
+    fi
+
+    echo &quot;[INFO] Installing Raspberry Pi dependencies into $venv_dir&quot;
+    &quot;$venv_dir/bin/python&quot; -m pip install -r &quot;$ROOT_DIR/requirements-rpi5.txt&quot;
+}
+
+is_running() {
+    if [[ ! -f &quot;$PID_FILE&quot; ]]; then
+        return 1
+    fi
+    local pid
+    pid=&quot;$(cat &quot;$PID_FILE&quot; 2&gt;/dev/null || true)&quot;
+    if [[ -z &quot;$pid&quot; ]]; then
+        return 1
+    fi
+    if kill -0 &quot;$pid&quot; 2&gt;/dev/null; then
+        return 0
+    fi
+    rm -f &quot;$PID_FILE&quot;
+    return 1
+}
+
+do_start() {
+    if is_running; then
+        local pid
+        pid=&quot;$(cat &quot;$PID_FILE&quot;)&quot;
+        echo &quot;[INFO] RTQI_SW is already running (PID=$pid). Use &#x27;./rtqi.sh restart&#x27; to restart.&quot;
+        return 0
+    fi
+
+    local args=(--config &quot;$CONFIG&quot;)
+    if [[ &quot;$MODE&quot; == &quot;headless&quot; ]]; then
+        args=(--headless &quot;${args[@]}&quot;)
+    fi
+
+    log_event &quot;START mode=$MODE config=$CONFIG python=$PYTHON_BIN&quot;
+    nohup &quot;$PYTHON_BIN&quot; -u &quot;$ROOT_DIR/main.py&quot; &quot;${args[@]}&quot; &gt;&gt; &quot;$LOG_FILE&quot; 2&gt;&amp;1 &amp;
+    local pid=$!
+    echo &quot;$pid&quot; &gt; &quot;$PID_FILE&quot;
+
+    sleep 1
+    if kill -0 &quot;$pid&quot; 2&gt;/dev/null; then
+        log_event &quot;STARTED PID=$pid mode=$MODE&quot;
+        echo &quot;[OK] RTQI_SW started (PID=$pid, mode=$MODE).&quot;
+        echo &quot;     Logs: $LOG_FILE&quot;
+        return 0
+    else
+        rm -f &quot;$PID_FILE&quot;
+        log_event &quot;ERROR failed to start mode=$MODE&quot;
+        echo &quot;[ERROR] RTQI_SW failed to start. Check $LOG_FILE&quot;
+        return 1
+    fi
+}
+
+do_stop() {
+    if ! is_running; then
+        echo &quot;[INFO] RTQI_SW is not running.&quot;
+        log_event &quot;STOP requested (not running)&quot;
+        return 0
+    fi
+
+    local pid
+    pid=&quot;$(cat &quot;$PID_FILE&quot;)&quot;
+    log_event &quot;STOP PID=$pid&quot;
+    kill -TERM &quot;$pid&quot; 2&gt;/dev/null || true
+
+    for _ in 1 2 3 4 5; do
+        if ! kill -0 &quot;$pid&quot; 2&gt;/dev/null; then
+            break
+        fi
+        sleep 1
+    done
+
+    if kill -0 &quot;$pid&quot; 2&gt;/dev/null; then
+        log_event &quot;FORCE_KILL PID=$pid&quot;
+        kill -KILL &quot;$pid&quot; 2&gt;/dev/null || true
+    fi
+
+    rm -f &quot;$PID_FILE&quot;
+    log_event &quot;STOPPED PID=$pid&quot;
+    echo &quot;[OK] RTQI_SW stopped (PID=$pid).&quot;
+    return 0
+}
+
+do_status() {
+    if is_running; then
+        local pid
+        pid=&quot;$(cat &quot;$PID_FILE&quot;)&quot;
+        echo &quot;[RUNNING] RTQI_SW PID=$pid | Log: $LOG_FILE&quot;
+        return 0
+    else
+        echo &quot;[STOPPED] RTQI_SW is not running. | Log: $LOG_FILE&quot;
+        return 1
+    fi
+}
+
+case &quot;$ACTION&quot; in
+    install)
+        do_install
+        ;;
+    start)
+        do_start
+        ;;
+    stop)
+        do_stop
+        ;;
+    restart)
+        log_event &quot;RESTART requested mode=$MODE config=$CONFIG&quot;
+        do_stop
+        sleep 1
+        do_start
+        ;;
+    status)
+        do_status
+        ;;
+    *)
+        echo &quot;Usage: ./rtqi.sh [install|start|stop|restart|status] [headless|gui] [config_path]&quot;
+        exit 1
+        ;;
+esac
+</code></pre></div><div class="card sheet-section" id="sheet-rtqibat" style="margin:14px 0;"><h3 style="margin-top:0;">rtqi.bat</h3><div class="code-toolbar"><span>BATCH • rtqi.bat</span><button class="copy-btn" type="button" data-copy-target="#code-rtqibat">Copy</button></div><pre><code id="code-rtqibat">@echo off
+setlocal enabledelayedexpansion
+
+REM ============================================================================
+REM RTQI_SW Windows Launcher (start | stop | restart | status)
+REM Logs lifecycle events to results\logs\runtime.log
+REM Redirects app stdout/stderr to results\logs\stdout.log and stderr.log
+REM ============================================================================
+
+set &quot;ROOT_DIR=%~dp0&quot;
+if &quot;%ROOT_DIR:~-1%&quot;==&quot;\&quot; set &quot;ROOT_DIR=%ROOT_DIR:~0,-1%&quot;
+cd /d &quot;%ROOT_DIR%&quot;
+
+set &quot;LOG_DIR=%ROOT_DIR%\results\logs&quot;
+set &quot;LOG_FILE=%LOG_DIR%\runtime.log&quot;
+set &quot;OUT_LOG=%LOG_DIR%\stdout.log&quot;
+set &quot;ERR_LOG=%LOG_DIR%\stderr.log&quot;
+set &quot;PID_FILE=%LOG_DIR%\rtqi.pid&quot;
+if not exist &quot;%LOG_DIR%&quot; mkdir &quot;%LOG_DIR%&quot;
+
+set &quot;ACTION=%~1&quot;
+set &quot;MODE=%~2&quot;
+set &quot;CONFIG=%~3&quot;
+
+if &quot;%ACTION%&quot;==&quot;&quot; set &quot;ACTION=start&quot;
+if &quot;%MODE%&quot;==&quot;&quot; set &quot;MODE=gui&quot;
+if &quot;%CONFIG%&quot;==&quot;&quot; set &quot;CONFIG=config\settings.yaml&quot;
+
+REM Resolve Python executable (prefer local venv if present)
+set &quot;PYTHON_EXE=python&quot;
+if exist &quot;%ROOT_DIR%\venv\Scripts\python.exe&quot; set &quot;PYTHON_EXE=%ROOT_DIR%\venv\Scripts\python.exe&quot;
+if exist &quot;%ROOT_DIR%\.venv\Scripts\python.exe&quot; set &quot;PYTHON_EXE=%ROOT_DIR%\.venv\Scripts\python.exe&quot;
+
+if /i &quot;%ACTION%&quot;==&quot;start&quot; goto :do_start
+if /i &quot;%ACTION%&quot;==&quot;stop&quot; goto :do_stop
+if /i &quot;%ACTION%&quot;==&quot;restart&quot; goto :do_restart
+if /i &quot;%ACTION%&quot;==&quot;status&quot; goto :do_status
+
+echo Usage: rtqi.bat [start^|stop^|restart^|status] [gui^|headless] [config_path]
+exit /b 1
+
+:log_event
+set &quot;LOG_MSG=%~1&quot;
+powershell -NoProfile -Command &quot;Add-Content -Path $env:LOG_FILE -Value (&#x27;[&#x27; + (Get-Date -Format &#x27;yyyy-MM-dd HH:mm:ss&#x27;) + &#x27;] &#x27; + $env:LOG_MSG)&quot;
+exit /b 0
+
+:check_running
+set &quot;RUNNING_PID=&quot;
+if not exist &quot;%PID_FILE%&quot; exit /b 1
+set /p RUNNING_PID=&lt;&quot;%PID_FILE%&quot;
+if &quot;%RUNNING_PID%&quot;==&quot;&quot; exit /b 1
+powershell -NoProfile -Command &quot;if (Get-Process -Id ([int]$env:RUNNING_PID) -ErrorAction SilentlyContinue) { exit 0 } else { exit 1 }&quot;
+if errorlevel 1 (
+    del /f /q &quot;%PID_FILE%&quot; &gt;nul 2&gt;&amp;1
+    set &quot;RUNNING_PID=&quot;
+    exit /b 1
+)
+exit /b 0
+
+:do_status
+call :check_running
+if defined RUNNING_PID (
+    echo [RUNNING] RTQI_SW PID=%RUNNING_PID% ^| Log: %LOG_FILE%
+    exit /b 0
+) else (
+    echo [STOPPED] RTQI_SW is not running. ^| Log: %LOG_FILE%
+    exit /b 1
+)
+
+:do_start
+call :check_running
+if defined RUNNING_PID (
+    echo [INFO] RTQI_SW is already running ^(PID=%RUNNING_PID%^). Use &quot;rtqi.bat restart&quot; to restart.
+    exit /b 0
+)
+
+call :log_event &quot;START mode=%MODE% config=%CONFIG% python=%PYTHON_EXE%&quot;
+
+if /i &quot;%MODE%&quot;==&quot;headless&quot; (
+    powershell -NoProfile -Command &quot;$p = Start-Process -FilePath $env:PYTHON_EXE -ArgumentList @(&#x27;-u&#x27;, &#x27;main.py&#x27;, &#x27;--headless&#x27;, &#x27;--config&#x27;, $env:CONFIG) -WorkingDirectory $env:ROOT_DIR -RedirectStandardOutput $env:OUT_LOG -RedirectStandardError $env:ERR_LOG -WindowStyle Hidden -PassThru; Set-Content -Path $env:PID_FILE -Value $p.Id&quot;
+) else (
+    powershell -NoProfile -Command &quot;$p = Start-Process -FilePath $env:PYTHON_EXE -ArgumentList @(&#x27;-u&#x27;, &#x27;main.py&#x27;, &#x27;--config&#x27;, $env:CONFIG) -WorkingDirectory $env:ROOT_DIR -RedirectStandardOutput $env:OUT_LOG -RedirectStandardError $env:ERR_LOG -PassThru; Set-Content -Path $env:PID_FILE -Value $p.Id&quot;
+)
+
+ping -n 2 127.0.0.1 &gt;nul
+call :check_running
+if defined RUNNING_PID (
+    call :log_event &quot;STARTED PID=%RUNNING_PID% mode=%MODE%&quot;
+    echo [OK] RTQI_SW started ^(PID=%RUNNING_PID%, mode=%MODE%^).
+    echo      Runtime Log: %LOG_FILE%
+    echo      App Out/Err: %OUT_LOG% ^| %ERR_LOG%
+    exit /b 0
+) else (
+    call :log_event &quot;ERROR failed to start mode=%MODE%&quot;
+    echo [ERROR] RTQI_SW failed to start. Check %LOG_FILE% and %ERR_LOG%
+    exit /b 1
+)
+
+:do_stop
+call :check_running
+if not defined RUNNING_PID (
+    echo [INFO] RTQI_SW is not running.
+    call :log_event &quot;STOP requested (not running)&quot;
+    exit /b 0
+)
+
+call :log_event &quot;STOP PID=%RUNNING_PID%&quot;
+taskkill /PID %RUNNING_PID% /T &gt;nul 2&gt;&amp;1
+ping -n 3 127.0.0.1 &gt;nul
+powershell -NoProfile -Command &quot;if (Get-Process -Id ([int]$env:RUNNING_PID) -ErrorAction SilentlyContinue) { Stop-Process -Id ([int]$env:RUNNING_PID) -Force -ErrorAction SilentlyContinue }&quot;
+del /f /q &quot;%PID_FILE%&quot; &gt;nul 2&gt;&amp;1
+call :log_event &quot;STOPPED PID=%RUNNING_PID%&quot;
+echo [OK] RTQI_SW stopped ^(PID=%RUNNING_PID%^).
+exit /b 0
+
+:do_restart
+call :log_event &quot;RESTART requested mode=%MODE% config=%CONFIG%&quot;
+call :do_stop
+ping -n 2 127.0.0.1 &gt;nul
+call :do_start
+exit /b %ERRORLEVEL%
+</code></pre></div><div class="card sheet-section" id="sheet-reqs" style="margin:14px 0;"><h3 style="margin-top:0;">requirements-rpi5.txt &amp; requirements.txt</h3><h4><code>requirements-rpi5.txt</code></h4><div class="code-toolbar"><span>REQUIREMENTS-RPI5.TXT</span><button class="copy-btn" type="button" data-copy-target="#code-req-rpi">Copy</button></div><pre><code id="code-req-rpi"># Raspberry Pi 5 Production Extras
+-r requirements.txt
+# Use the CPU-only ARM64 build; Raspberry Pi 5 has no NVIDIA CUDA GPU.
+--find-links https://download.pytorch.org/whl/cpu/torch/
+torch==2.16.0+cpu
+onnxruntime&gt;=1.18.0
+ncnn&gt;=1.0.20240410
+portalocker&gt;=2.8.0
+pyserial&gt;=3.5
+pynmea2&gt;=1.19.0
+smbus2&gt;=0.4.3
+psutil&gt;=5.9.0
+reportlab&gt;=4.0.0
+pypdf&gt;=4.0.0
+# picamera2 is typically installed via apt: sudo apt install -y python3-picamera2
+</code></pre><h4><code>requirements.txt</code> (Desktop / Core)</h4><div class="code-toolbar"><span>REQUIREMENTS.TXT</span><button class="copy-btn" type="button" data-copy-target="#code-req-core">Copy</button></div><pre><code id="code-req-core"># Core cross-platform dependencies (Windows 10 Dev &amp; RPi5 Base)
+opencv-python&gt;=4.9.0
+ultralytics&gt;=8.3.0
+numpy&gt;=1.26.0
+PyYAML&gt;=6.0.1
+PySide6&gt;=6.7.0
+matplotlib&gt;=3.8.0
+pytest&gt;=8.0.0
+</code></pre><h4><code>results/all-instructions.txt</code></h4><div class="code-toolbar"><span>ALL-INSTRUCTIONS.TXT</span><button class="copy-btn" type="button" data-copy-target="#code-all-inst">Copy</button></div><pre><code id="code-all-inst">sudo apt update
+sudo apt install -y python3-venv python3-picamera2
+
+python3 -m venv --system-site-packages .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -r requirements-rpi5.txt
+----------------------------------------------------
+cd ~/RTQI_SW
+sudo apt update -y
+sudo apt install -y python3-full python3-venv python3-picamera2
+
+python3 -m venv --system-site-packages .venv_rpi
+.venv_rpi/bin/python -m pip install -r requirements-rpi5.txt</code></pre></div><div class="card sheet-section" id="sheet-modelmeta" style="margin:14px 0;"><h3 style="margin-top:0;">metadata.yaml &amp; model_ncnn.py</h3><h4><code>data/models/yolo11n_pothole_ncnn_model/metadata.yaml</code></h4><div class="code-toolbar"><span>METADATA.YAML</span><button class="copy-btn" type="button" data-copy-target="#code-ncnn-meta">Copy</button></div><pre><code id="code-ncnn-meta">description: Ultralytics YOLO26n model trained on /content/drive/MyDrive/Potholes Detector/YOLO26/data.yaml
+author: Ultralytics
+date: &quot;2026-12-29T04:23:46.422387+05:30&quot;
+version: &quot;8.4.260&quot;
+license: AGPL-3.0 License (https://ultralytics.com/license)
+docs: https://docs.ultralytics.com
+stride: 32
+task: detect
+head: Detect
+batch: 1
+imgsz:
+- 416
+- 416
+names:
+  0: pothole
+args:
+  quantize: null
+  embed: null
+channels: 3
+end2end: false
+</code></pre><h4><code>data/models/yolo11n_pothole_ncnn_model/model_ncnn.py</code></h4><div class="code-toolbar"><span>MODEL_NCNN.PY</span><button class="copy-btn" type="button" data-copy-target="#code-ncnn-py">Copy</button></div><pre><code id="code-ncnn-py">import numpy as np
+import ncnn
+import torch
+
+def test_inference():
+    torch.manual_seed(0)
+    in0 = torch.rand(1, 3, 416, 416, dtype=torch.float)
+    out = []
+
+    with ncnn.Net() as net:
+        net.load_param(&quot;/home/pi/RTQI_SW/V3/data/models/yolo11n_pothole_ncnn_model/model.ncnn.param&quot;)
+        net.load_model(&quot;/home/pi/RTQI_SW/V3/data/models/yolo11n_pothole_ncnn_model/model.ncnn.bin&quot;)
+
+        with net.create_extractor() as ex:
+            ex.input(&quot;in0&quot;, ncnn.Mat(in0.squeeze(0).numpy()).clone())
+
+            _, out0 = ex.extract(&quot;out0&quot;)
+            out.append(torch.from_numpy(np.array(out0)).unsqueeze(0))
+
+    if len(out) == 1:
+        return out[0]
+    else:
+        return tuple(out)
+
+if __name__ == &quot;__main__&quot;:
+    print(test_inference())
+</code></pre></div><div class="card sheet-section" id="sheet-logtail" style="margin:14px 0;"><h3 style="margin-top:0;">rtqi.log (Latest 60 Lines)</h3><div class="code-toolbar"><span>RTQI.LOG (LAST 60 OF 292 LINES)</span><button class="copy-btn" type="button" data-copy-target="#code-log-tail">Copy</button></div><pre><code id="code-log-tail">2026-12-27 00:46:02 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=6)
+2026-12-27 00:46:07 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: &#x27;/dev/i2c-1&#x27;); returning fallback reading.
+2026-12-27 00:46:12 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: &#x27;/dev/i2c-1&#x27;); returning fallback reading.
+2026-12-27 00:46:17 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: &#x27;/dev/i2c-1&#x27;); returning fallback reading.
+2026-12-27 00:46:22 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: &#x27;/dev/i2c-1&#x27;); returning fallback reading.
+2026-12-27 00:46:27 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: &#x27;/dev/i2c-1&#x27;); returning fallback reading.
+2026-12-27 00:46:32 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: &#x27;/dev/i2c-1&#x27;); returning fallback reading.
+2026-12-27 00:46:37 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: &#x27;/dev/i2c-1&#x27;); returning fallback reading.
+2026-12-27 00:46:42 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: &#x27;/dev/i2c-1&#x27;); returning fallback reading.
+2026-12-27 00:46:47 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: &#x27;/dev/i2c-1&#x27;); returning fallback reading.
+2026-12-27 00:46:52 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: &#x27;/dev/i2c-1&#x27;); returning fallback reading.
+2026-12-27 00:46:57 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: &#x27;/dev/i2c-1&#x27;); returning fallback reading.
+2026-12-27 00:47:02 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 2] No such file or directory: &#x27;/dev/i2c-1&#x27;); returning fallback reading.
+2026-12-27 00:47:07 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 11] Resource temporarily unavailable); returning fallback reading.
+2026-12-27 00:47:12 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 11] Resource temporarily unavailable); returning fallback reading.
+2026-12-27 00:47:17 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 11] Resource temporarily unavailable); returning fallback reading.
+2026-12-27 00:47:22 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 11] Resource temporarily unavailable); returning fallback reading.
+2026-12-27 00:47:25 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0
+2026-12-27 11:33:51 | WARNING | MainThread     | rtqi.detector | Model weights not found at &#x27;data/models/yolo11n_pothole.pt&#x27; (backend=pytorch). Running in dry-run mode (0 detections) until YOLO11n pothole weights (.pt / .onnx / _ncnn_model) are placed there.
+2026-12-27 11:34:27 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=7)
+2026-12-27 13:29:20 | WARNING | MainThread     | rtqi.detector | Model weights not found at &#x27;data/models/yolo11n_pothole.pt&#x27; (backend=pytorch). Running in dry-run mode (0 detections) until YOLO11n pothole weights (.pt / .onnx / _ncnn_model) are placed there.
+2026-12-27 15:14:32 | WARNING | MainThread     | rtqi.detector | Model weights not found at &#x27;data/models/yolo11n_pothole.pt&#x27; (backend=pytorch). Running in dry-run mode (0 detections) until YOLO11n pothole weights (.pt / .onnx / _ncnn_model) are placed there.
+2026-12-27 15:14:41 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=8)
+2026-12-28 09:29:25 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0
+2026-12-28 09:32:25 | WARNING | MainThread     | rtqi.detector | Model weights not found at &#x27;data/models/yolo11n_pothole.pt&#x27; (backend=pytorch). Running in dry-run mode (0 detections) until YOLO11n pothole weights (.pt / .onnx / _ncnn_model) are placed there.
+2026-12-28 09:32:30 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=9)
+2026-12-28 09:34:13 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0
+2026-12-28 11:41:42 | WARNING | MainThread     | rtqi.detector | Model weights not found at &#x27;data/models/yolo11n_pothole.pt&#x27; (backend=pytorch). Running in dry-run mode (0 detections) until YOLO11n pothole weights (.pt / .onnx / _ncnn_model) are placed there.
+2026-12-28 11:41:46 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=10)
+2026-12-29 05:40:38 | INFO    | MainThread     | rtqi.gps | Connected to GPS serial port /dev/ttyAMA0
+2026-12-29 05:40:38 | WARNING | MainThread     | rtqi.imu | I2C IMU unavailable ([Errno 11] Resource temporarily unavailable); returning fallback reading.
+2026-12-29 05:40:40 | INFO    | MainThread     | rtqi.detector | Loading YOLO11n model from data/models/yolo11n_pothole_ncnn_model (backend=ncnn, imgsz=416)
+2026-12-29 05:40:40 | INFO    | MainThread     | rtqi | Starting RTQI_SW in headless mode...
+2026-12-29 05:40:40 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=11)
+2026-12-29 05:40:40 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-29 05:40:43 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 11] Resource temporarily unavailable); returning fallback reading.
+2026-12-29 05:40:44 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0
+2026-12-29 05:45:56 | INFO    | MainThread     | rtqi.detector | Loading YOLO11n model from data/models/yolo11n_pothole_ncnn_model (backend=ncnn, imgsz=416)
+2026-12-29 05:45:59 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=12)
+2026-12-29 05:45:59 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-29 05:46:02 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-29 05:46:05 | WARNING | CaptureWorker  | rtqi.pipeline | Camera unavailable; retrying in 3.0s...
+2026-12-29 05:46:08 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0
+2026-12-29 05:49:57 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=13)
+2026-12-29 05:50:17 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0
+2026-12-29 05:50:32 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=14)
+2026-12-29 05:50:35 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0
+2026-12-29 06:04:34 | INFO    | MainThread     | rtqi.gps | Connected to GPS serial port /dev/ttyAMA0
+2026-12-29 06:04:34 | WARNING | MainThread     | rtqi.imu | I2C IMU unavailable ([Errno 11] Resource temporarily unavailable); returning fallback reading.
+2026-12-29 06:04:36 | INFO    | MainThread     | rtqi.detector | Loading YOLO11n model from data/models/yolo11n_pothole_ncnn_model (backend=ncnn, imgsz=416)
+2026-12-29 06:04:36 | INFO    | MainThread     | rtqi | Starting RTQI_SW in headless mode...
+2026-12-29 06:04:36 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=15)
+2026-12-29 06:04:39 | WARNING | SensorWorker   | rtqi.imu | I2C IMU unavailable ([Errno 11] Resource temporarily unavailable); returning fallback reading.
+2026-12-29 06:04:39 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0
+2026-12-29 06:04:42 | INFO    | MainThread     | rtqi.gps | Connected to GPS serial port /dev/ttyAMA0
+2026-12-29 06:04:42 | WARNING | MainThread     | rtqi.imu | I2C IMU unavailable ([Errno 11] Resource temporarily unavailable); returning fallback reading.
+2026-12-29 06:04:43 | INFO    | MainThread     | rtqi.detector | Loading YOLO11n model from data/models/yolo11n_pothole_ncnn_model (backend=ncnn, imgsz=416)
+2026-12-29 06:04:43 | INFO    | MainThread     | rtqi | Starting RTQI_SW in headless mode...
+2026-12-29 06:04:44 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline started (session_id=16)
+2026-12-29 06:04:47 | INFO    | MainThread     | rtqi.pipeline | RTQIPipeline stopped. Unique potholes=0</code></pre></div>
+        </div>
+      </div>
+      <nav class="pcn-pager" aria-label="Sibling document navigation"><a class="pcn-pager-link" href="v3-benchmarks-and-results.html"><span class="pcn-pager-dir">← Previous SW V3 Doc</span><span class="pcn-pager-title">V3 Benchmarks &amp; Results</span></a><a class="pcn-pager-link pcn-next" href="pipeline-and-db.html"><span class="pcn-pager-dir">Next SW V3 Doc →</span><span class="pcn-pager-title">Pipeline &amp; SQLite WAL Spec</span></a></nav>
+      <footer>RTQI_IIITS Portal • RTQI_SW V3 (v1.0.0) • V3 Scripts, Models &amp; Logs • <a href="../../../sw-portal/index.html">SW V3 Portal</a></footer>
+    </div>
+  </main>
+</div>
+<script src="../../../assets/js/search-index.js"></script>
+<script src="../../../assets/js/nav-tree.js"></script>
+<script src="../../../assets/js/portal-core.js"></script>
+<script src="../../../assets/js/app.js"></script>
+</body>
+</html>

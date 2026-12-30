@@ -1,0 +1,3160 @@
+{
+  "coordinate_translation_mm_after_Y_inversion": [
+    73.1012,
+    169.9006
+  ],
+  "source_pcb_stream_counts": {
+    "Advanced Placer Options6": 0,
+    "Arcs6": 33,
+    "Board6": 1,
+    "BoardRegions": 1,
+    "Classes6": 15,
+    "ComponentBodies6": 115,
+    "Components6": 103,
+    "Connections6": 0,
+    "ConstraintManager": 1,
+    "Coordinates6": 0,
+    "Design Rule Checker Options6": 0,
+    "DifferentialPairs6": 0,
+    "Dimensions6": 0,
+    "DrillManager": 1,
+    "EmbeddedBoards6": 0,
+    "EmbeddedFonts6": 1,
+    "Embeddeds6": 0,
+    "ExtendedPrimitiveInformation": 2,
+    "FileVersionInfo": 1,
+    "Fills6": 35,
+    "FromTos6": 0,
+    "LayerKindMapping": 1,
+    "LettersGeometry": 2,
+    "Models": 53,
+    "ModelsNoEmbed": 0,
+    "Nets6": 63,
+    "PadViaCacheLibraryLinksSection": 568,
+    "PadViaLibrary": 0,
+    "PadViaLibraryCache": 71,
+    "PadViaLibraryLinks": 0,
+    "Pads6": 382,
+    "Pin Swap Options6": 0,
+    "PinPairsSection": 0,
+    "Polygons6": 7,
+    "PrimitiveGuids": 9038,
+    "PrimitiveParameters": 309,
+    "Regions6": 30,
+    "Rules6": 41,
+    "ShapeBasedComponentBodies6": 115,
+    "ShapeBasedRegions6": 30,
+    "SignalClasses": 1,
+    "SmartUnions": 0,
+    "Texts": 3,
+    "Texts6": 222,
+    "Textures": 0,
+    "Tracks6": 7657,
+    "UnionNames": 1,
+    "UniqueIDPrimitiveInformation": 382,
+    "Vias6": 186,
+    "WaivedViolations": 0,
+    "WideStrings6": 222
+  },
+  "source_schematic_record_counts": {
+    "header": 1,
+    "31": 1,
+    "41": 2149,
+    "1": 104,
+    "14": 54,
+    "2": 439,
+    "34": 104,
+    "44": 104,
+    "45": 135,
+    "46": 135,
+    "48": 135,
+    "4": 12,
+    "22": 43,
+    "6": 94,
+    "25": 102,
+    "12": 38,
+    "13": 270,
+    "17": 48,
+    "8": 11,
+    "7": 2,
+    "27": 221,
+    "29": 110
+  },
+  "copper_layers": [
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu",
+    "B.Cu"
+  ],
+  "placements_by_reference_side_angle_and_center": {
+    "source": 103,
+    "converted": 103,
+    "identical": 102,
+    "within_tolerance": 1,
+    "largest_tolerated_delta": 2e-06,
+    "missing": [],
+    "extra": []
+  },
+  "straight_outline_edges": {
+    "source": 8,
+    "converted": 8,
+    "identical": 8,
+    "within_tolerance": 0,
+    "largest_tolerated_delta": 0.0,
+    "missing": [],
+    "extra": []
+  },
+  "routed_segments_by_net_layer_width_and_endpoints": {
+    "source": 1152,
+    "converted": 1152,
+    "identical": 807,
+    "within_tolerance": 345,
+    "largest_tolerated_delta": 5e-06,
+    "missing": [],
+    "extra": []
+  },
+  "vias_by_net_position_diameter_drill_and_layer_pair": {
+    "source": 186,
+    "converted": 186,
+    "identical": 171,
+    "within_tolerance": 15,
+    "largest_tolerated_delta": 4e-06,
+    "missing": [],
+    "extra": []
+  },
+  "pads_by_reference_pin_net_position_type_and_drill": {
+    "source": 382,
+    "converted": 384,
+    "identical": 133,
+    "within_tolerance": 249,
+    "largest_tolerated_delta": 4e-06,
+    "missing": [],
+    "extra": [
+      [
+        "Q1",
+        "5",
+        "V_BUS",
+        [
+          42.8898,
+          -49.9372
+        ],
+        "F.Cu",
+        []
+      ],
+      [
+        "Q2",
+        "5",
+        "V_BUS",
+        [
+          48.818,
+          -42.331
+        ],
+        "F.Cu",
+        []
+      ]
+    ]
+  },
+  "drill_features_by_center_size_and_type": {
+    "source": 246,
+    "converted": 246,
+    "identical": 215,
+    "within_tolerance": 31,
+    "largest_tolerated_delta": 4e-06,
+    "missing": [],
+    "extra": []
+  },
+  "copper_zone_outline_net_and_layer": {
+    "source": 7,
+    "converted": 7,
+    "identical": 7,
+    "within_tolerance": 0,
+    "largest_tolerated_delta": 0.0,
+    "missing": [],
+    "extra": []
+  },
+  "copper_zone_count": 7,
+  "copper_zones_with_stored_fill": 7,
+  "keepout_count": {
+    "source_tracks": 8,
+    "converted_rule_areas": 8
+  },
+  "free_board_silkscreen_strokes": {
+    "F.SilkS": {
+      "source": 1929,
+      "converted": 1929,
+      "identical": 1721,
+      "within_tolerance": 208,
+      "largest_tolerated_delta": 4e-06,
+      "missing": [],
+      "extra": [],
+      "duplicate_source_strokes": 5
+    },
+    "B.SilkS": {
+      "source": 3127,
+      "converted": 3127,
+      "identical": 2396,
+      "within_tolerance": 731,
+      "largest_tolerated_delta": 4e-06,
+      "missing": [],
+      "extra": [],
+      "duplicate_source_strokes": 184
+    }
+  },
+  "stackup_copper_and_dielectric_thickness_mm": {
+    "source": 7,
+    "converted": 7,
+    "identical": 7,
+    "within_tolerance": 0,
+    "largest_tolerated_delta": 0.0,
+    "missing": [],
+    "extra": []
+  },
+  "board_model_instances": 95,
+  "board_footprint_count": 107,
+  "pcb_net_names": {
+    "source": 63,
+    "converted": 63,
+    "identical": 63,
+    "within_tolerance": 0,
+    "largest_tolerated_delta": 0.0,
+    "missing": [],
+    "extra": []
+  },
+  "schematic_component_units_by_reference": {
+    "source": 104,
+    "converted": 104,
+    "identical": 104,
+    "within_tolerance": 0,
+    "largest_tolerated_delta": 0.0,
+    "missing": [],
+    "extra": []
+  },
+  "schematic_wire_and_annotation_geometry": {
+    "no_connect": {
+      "source": 43,
+      "converted": 43,
+      "identical": 43,
+      "within_tolerance": 0,
+      "largest_tolerated_delta": 0.0,
+      "missing": [],
+      "extra": []
+    },
+    "label": {
+      "source": 102,
+      "converted": 102,
+      "identical": 102,
+      "within_tolerance": 0,
+      "largest_tolerated_delta": 0.0,
+      "missing": [],
+      "extra": []
+    },
+    "junction": {
+      "source": 110,
+      "converted": 110,
+      "identical": 110,
+      "within_tolerance": 0,
+      "largest_tolerated_delta": 0.0,
+      "missing": [],
+      "extra": []
+    },
+    "power_port": {
+      "source": 48,
+      "converted": 48,
+      "identical": 48,
+      "within_tolerance": 0,
+      "largest_tolerated_delta": 0.0,
+      "missing": [],
+      "extra": []
+    },
+    "wire_segments": {
+      "source": 396,
+      "converted": 396,
+      "identical": 396,
+      "within_tolerance": 0,
+      "largest_tolerated_delta": 0.0,
+      "missing": [],
+      "extra": []
+    },
+    "wire_geometry_union": {
+      "source": 301,
+      "converted": 301,
+      "identical": 301,
+      "within_tolerance": 0,
+      "largest_tolerated_delta": 0.0,
+      "missing": [],
+      "extra": []
+    }
+  },
+  "schematic_net_groups_vs_pcb_source": {
+    "original_pcb_named_nets": 63,
+    "converted_pcb_named_nets": 63,
+    "schematic_nets_with_original_pcb_pins": 63,
+    "matched_source_groups": 63,
+    "verified_source_to_kicad_net_names": {
+      "3V3_GNSS": "/3V3_GNSS",
+      "3V3_IMU": "/3V3_IMU",
+      "3V3_SENS": "3V3_SENS",
+      "5V_JETSON_HDR": "/5V_JETSON_HDR",
+      "5V_SYS": "/5V_SYS",
+      "BT1_POS": "/BT1_POS",
+      "BUCK_BOOT": "/BUCK_BOOT",
+      "BUCK_EN": "/BUCK_EN",
+      "BUCK_FB": "/BUCK_FB",
+      "BUCK_SW": "/BUCK_SW",
+      "BUCK_VCC": "/BUCK_VCC",
+      "CH224K_VDD": "/CH224K_VDD",
+      "GND": "GND",
+      "GNSS_1PPS": "/GNSS_1PPS",
+      "GNSS_PWR_EN": "/GNSS_PWR_EN",
+      "GNSS_RST_N": "/GNSS_RST_N",
+      "GNSS_RX_HOST_TX": "/GNSS_RX_HOST_TX",
+      "GNSS_SAFEBOOT_N": "/GNSS_SAFEBOOT_N",
+      "GNSS_TX_HOST_RX": "/GNSS_TX_HOST_RX",
+      "I2C_SCL": "/I2C_SCL",
+      "I2C_SDA": "/I2C_SDA",
+      "IDEAL_B_GATE": "/IDEAL_B_GATE",
+      "IDEAL_B_VCAP": "/IDEAL_B_VCAP",
+      "IDEAL_GATE": "/IDEAL_GATE",
+      "IDEAL_VCAP": "/IDEAL_VCAP",
+      "IMU_CS_N": "/IMU_CS_N",
+      "IMU_INT1": "/IMU_INT1",
+      "IMU_INT2": "/IMU_INT2",
+      "IMU_MISO": "/IMU_MISO",
+      "IMU_MOSI": "/IMU_MOSI",
+      "IMU_PWR_EN": "/IMU_PWR_EN",
+      "IMU_SCLK": "/IMU_SCLK",
+      "NetC1_1": "Net-(C1-Pad1)",
+      "NetC32_1": "Net-(U10-CT)",
+      "NetC35_1": "Net-(U11-CT)",
+      "NetC3_1": "Net-(U1-VCC)",
+      "NetC8_1": "Net-(U3-C1)",
+      "NetD3_1": "Net-(D3-A)",
+      "NetD7_2": "Net-(D7-A)",
+      "NetD8_2": "Net-(D8-A)",
+      "NetD9_A": "Net-(D9-PadA)",
+      "NetR1_1": "Net-(U1-TIMEPULSE)",
+      "NetR23_1": "Net-(U8-VBUS)",
+      "NetR24_2": "Net-(U8-CFG1)",
+      "NetR2_1": "Net-(U1-VCC_RF)",
+      "NetR3_1": "Net-(U1-TXD)",
+      "NetR4_1": "Net-(U1-RXD)",
+      "NetTP2_1": "Net-(TP2-TP)",
+      "NetU8_4": "Net-(U8-DM)",
+      "PD_PG_N": "/PD_PG_N",
+      "PG_5V": "/PG_5V",
+      "RF_ANT": "/RF_ANT",
+      "RTC_INT_N": "/RTC_INT_N",
+      "SHUB_SCL": "/SHUB_SCL",
+      "SHUB_SDA": "/SHUB_SDA",
+      "USBC_CC1": "/USBC_CC1",
+      "USBC_CC2": "/USBC_CC2",
+      "USBC_FUSED": "/USBC_FUSED",
+      "USBC_IN": "/USBC_IN",
+      "VBATT_IN": "/VBATT_IN",
+      "V_BCKP": "/V_BCKP",
+      "V_BUS": "/V_BUS",
+      "V_FUSED": "/V_FUSED"
+    },
+    "source_groups_missing_or_changed": {},
+    "extra_or_changed_schematic_groups": {},
+    "nets_unexpectedly_using_originally_unassigned_pcb_pads": {}
+  },
+  "native_schematic_parity_classification": {
+    "diagnostic_counts": {
+      "net_conflict": 199
+    },
+    "net_conflict_classes": {
+      "root_sheet_prefix": 136,
+      "equivalent_automatic_net_name": 30,
+      "isolated_schematic_pin_and_unassigned_source_pad": 33
+    },
+    "individual_net_conflict_classification": [
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (BT1_POS) doesn't match net given by schematic (/BT1_POS)",
+        "pads": [
+          {
+            "description": "Pad 2 [BT1_POS] of BT1 on Top Layer",
+            "pos": {
+              "x": 180.9872,
+              "y": 133.6167
+            },
+            "uuid": "b9385679-52e9-45b0-82c2-e3768c345925"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (BT1_POS) doesn't match net given by schematic (/BT1_POS)",
+        "pads": [
+          {
+            "description": "Pad 2 [BT1_POS] of BT1 on Top Layer",
+            "pos": {
+              "x": 159.0172,
+              "y": 133.6167
+            },
+            "uuid": "349fe82d-4a42-43d5-a115-15222bab4c82"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetC1_1) doesn't match net given by schematic (Net-(C1-Pad1))",
+        "pads": [
+          {
+            "description": "Pad 1 [NetC1_1] of C1 on Top Layer",
+            "pos": {
+              "x": 109.8622,
+              "y": 100.3046
+            },
+            "uuid": "ed88c1b4-2451-47eb-a918-d1fc8015a396"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_BCKP) doesn't match net given by schematic (/V_BCKP)",
+        "pads": [
+          {
+            "description": "Pad 1 [V_BCKP] of C2 on Top Layer",
+            "pos": {
+              "x": 107.071,
+              "y": 75.9968
+            },
+            "uuid": "0faeec04-8976-408b-91bc-53253887deda"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetC3_1) doesn't match net given by schematic (Net-(U1-VCC))",
+        "pads": [
+          {
+            "description": "Pad 1 [NetC3_1] of C3 on Top Layer",
+            "pos": {
+              "x": 106.796,
+              "y": 72.9996
+            },
+            "uuid": "3a570233-3ee2-49c7-ba79-46c529ca236f"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetC3_1) doesn't match net given by schematic (Net-(U1-VCC))",
+        "pads": [
+          {
+            "description": "Pad 1 [NetC3_1] of C4 on Top Layer",
+            "pos": {
+              "x": 107.306,
+              "y": 70.5104
+            },
+            "uuid": "d1aa4db7-a802-4a58-90d3-ed46a4252b11"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (3V3_IMU) doesn't match net given by schematic (/3V3_IMU)",
+        "pads": [
+          {
+            "description": "Pad 1 [3V3_IMU] of C5 on Top Layer",
+            "pos": {
+              "x": 181.3216,
+              "y": 89.0016
+            },
+            "uuid": "5e32c75c-cd0d-4290-9d93-a77c26854402"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (3V3_IMU) doesn't match net given by schematic (/3V3_IMU)",
+        "pads": [
+          {
+            "description": "Pad 1 [3V3_IMU] of C6 on Top Layer",
+            "pos": {
+              "x": 181.3216,
+              "y": 86.0044
+            },
+            "uuid": "94bca63e-2267-4f93-b51a-41672171ecb3"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (3V3_IMU) doesn't match net given by schematic (/3V3_IMU)",
+        "pads": [
+          {
+            "description": "Pad 1 [3V3_IMU] of C7 on Top Layer",
+            "pos": {
+              "x": 180.8616,
+              "y": 82.4992
+            },
+            "uuid": "1e093679-25df-42fc-9ac0-7cd2bc3f3752"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetC8_1) doesn't match net given by schematic (Net-(U3-C1))",
+        "pads": [
+          {
+            "description": "Pad 1 [NetC8_1] of C8 on Top Layer",
+            "pos": {
+              "x": 181.33304,
+              "y": 104.4956
+            },
+            "uuid": "c960ec74-06c2-482d-981d-d977c6c6bcb3"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (3V3_IMU) doesn't match net given by schematic (/3V3_IMU)",
+        "pads": [
+          {
+            "description": "Pad 1 [3V3_IMU] of C9 on Top Layer",
+            "pos": {
+              "x": 181.3216,
+              "y": 101.7016
+            },
+            "uuid": "b44e609a-ad2c-4961-b589-69658dc46ae7"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (3V3_IMU) doesn't match net given by schematic (/3V3_IMU)",
+        "pads": [
+          {
+            "description": "Pad 1 [3V3_IMU] of C10 on Top Layer",
+            "pos": {
+              "x": 180.8616,
+              "y": 75.0062
+            },
+            "uuid": "cd6ba74b-2e1c-4715-a37c-89563b863674"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_FUSED) doesn't match net given by schematic (/V_FUSED)",
+        "pads": [
+          {
+            "description": "Pad 1 [V_FUSED] of C12 on Top Layer",
+            "pos": {
+              "x": 111.7092,
+              "y": 121.7322
+            },
+            "uuid": "34d5a8fc-f2d9-481e-a387-0565fa15e4a7"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IDEAL_VCAP) doesn't match net given by schematic (/IDEAL_VCAP)",
+        "pads": [
+          {
+            "description": "Pad 1 [IDEAL_VCAP] of C13 on Top Layer",
+            "pos": {
+              "x": 110.0074,
+              "y": 129.1236
+            },
+            "uuid": "ba8d306e-a48a-474c-bd1d-99d426010bd9"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_FUSED) doesn't match net given by schematic (/V_FUSED)",
+        "pads": [
+          {
+            "description": "Pad 2 [V_FUSED] of C13 on Top Layer",
+            "pos": {
+              "x": 110.0074,
+              "y": 127.8736
+            },
+            "uuid": "097c1cfa-a06d-4124-9d89-539cf3a24221"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_BUS) doesn't match net given by schematic (/V_BUS)",
+        "pads": [
+          {
+            "description": "Pad 1 [V_BUS] of C14 on Top Layer",
+            "pos": {
+              "x": 117.4556,
+              "y": 133.5024
+            },
+            "uuid": "a35770c5-34da-48c0-a5e8-f3c89e05314d"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_BUS) doesn't match net given by schematic (/V_BUS)",
+        "pads": [
+          {
+            "description": "Pad 1 [V_BUS] of C15 on Top Layer",
+            "pos": {
+              "x": 133.2992,
+              "y": 128.142
+            },
+            "uuid": "88013434-cc66-49e6-8d2a-14abe797052a"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_BUS) doesn't match net given by schematic (/V_BUS)",
+        "pads": [
+          {
+            "description": "Pad 1 [V_BUS] of C16 on Top Layer",
+            "pos": {
+              "x": 137.4902,
+              "y": 128.142
+            },
+            "uuid": "fc8ccf91-0cbb-4758-afd3-291f5ca48035"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_BUS) doesn't match net given by schematic (/V_BUS)",
+        "pads": [
+          {
+            "description": "Pad 1 [V_BUS] of C17 on Top Layer",
+            "pos": {
+              "x": 137.4902,
+              "y": 131.6836
+            },
+            "uuid": "781d7358-fa9d-4288-ab73-f98512fafdd5"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (BUCK_VCC) doesn't match net given by schematic (/BUCK_VCC)",
+        "pads": [
+          {
+            "description": "Pad 1 [BUCK_VCC] of C18 on Top Layer",
+            "pos": {
+              "x": 141.2414,
+              "y": 135.7122
+            },
+            "uuid": "6b926b1a-7dc4-4ca1-9f66-ae496f866434"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (BUCK_SW) doesn't match net given by schematic (/BUCK_SW)",
+        "pads": [
+          {
+            "description": "Pad 1 [BUCK_SW] of C19 on Top Layer",
+            "pos": {
+              "x": 142.58009,
+              "y": 121.9962
+            },
+            "uuid": "db1cf551-d6ab-4493-b3a9-9287355628b5"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (BUCK_BOOT) doesn't match net given by schematic (/BUCK_BOOT)",
+        "pads": [
+          {
+            "description": "Pad 2 [BUCK_BOOT] of C19 on Top Layer",
+            "pos": {
+              "x": 144.03351,
+              "y": 121.9962
+            },
+            "uuid": "dfbddbc3-f8e5-4ada-845b-6a63b2f5bd0e"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (5V_SYS) doesn't match net given by schematic (/5V_SYS)",
+        "pads": [
+          {
+            "description": "Pad 1 [5V_SYS] of C20 on Top Layer",
+            "pos": {
+              "x": 154.2658,
+              "y": 121.3104
+            },
+            "uuid": "5d05e0ad-de86-4c2d-b286-af76076e54fa"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (5V_SYS) doesn't match net given by schematic (/5V_SYS)",
+        "pads": [
+          {
+            "description": "Pad 1 [5V_SYS] of C21 on Top Layer",
+            "pos": {
+              "x": 147.5762,
+              "y": 121.1072
+            },
+            "uuid": "c6b526d9-7e28-4e84-a35f-0b745d621be7"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (5V_SYS) doesn't match net given by schematic (/5V_SYS)",
+        "pads": [
+          {
+            "description": "Pad 1 [5V_SYS] of C22 on Top Layer",
+            "pos": {
+              "x": 147.5762,
+              "y": 116.9924
+            },
+            "uuid": "0f476a0c-a764-4a2c-a99f-92ef0be6b57f"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (5V_SYS) doesn't match net given by schematic (/5V_SYS)",
+        "pads": [
+          {
+            "description": "Pad 1 [5V_SYS] of C23 on Top Layer",
+            "pos": {
+              "x": 147.5762,
+              "y": 112.903
+            },
+            "uuid": "6b9c509b-1460-45cf-8c3a-5a72a2a33b5e"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (BUCK_FB) doesn't match net given by schematic (/BUCK_FB)",
+        "pads": [
+          {
+            "description": "Pad 1 [BUCK_FB] of C24 on Top Layer",
+            "pos": {
+              "x": 146.0844,
+              "y": 134.2898
+            },
+            "uuid": "9c0604ce-f70d-4045-9543-363afb198b6e"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (5V_SYS) doesn't match net given by schematic (/5V_SYS)",
+        "pads": [
+          {
+            "description": "Pad 2 [5V_SYS] of C24 on Top Layer",
+            "pos": {
+              "x": 145.3044,
+              "y": 134.2898
+            },
+            "uuid": "7b1f54c5-a9db-4e8f-90e2-57d2e56c4f43"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (5V_SYS) doesn't match net given by schematic (/5V_SYS)",
+        "pads": [
+          {
+            "description": "Pad 1 [5V_SYS] of C25 on Top Layer",
+            "pos": {
+              "x": 153.9864,
+              "y": 112.4966
+            },
+            "uuid": "083dfe1d-f14e-40b2-83dc-cae4f10d35b9"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (CH224K_VDD) doesn't match net given by schematic (/CH224K_VDD)",
+        "pads": [
+          {
+            "description": "Pad 1 [CH224K_VDD] of C27 on Top Layer",
+            "pos": {
+              "x": 107.1234,
+              "y": 108.3056
+            },
+            "uuid": "146635b4-9ce4-44d8-b68c-d6fde7b8d5f4"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (USBC_FUSED) doesn't match net given by schematic (/USBC_FUSED)",
+        "pads": [
+          {
+            "description": "Pad 1 [USBC_FUSED] of C28 on Top Layer",
+            "pos": {
+              "x": 124.5462,
+              "y": 119.6086
+            },
+            "uuid": "688b57b7-80ca-4aa3-a7c0-8c12e86b743a"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (USBC_FUSED) doesn't match net given by schematic (/USBC_FUSED)",
+        "pads": [
+          {
+            "description": "Pad 1 [USBC_FUSED] of C29 on Top Layer",
+            "pos": {
+              "x": 131.2772,
+              "y": 118.4656
+            },
+            "uuid": "42c4a4c1-c962-4270-85c3-ff68fa5e435b"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IDEAL_B_VCAP) doesn't match net given by schematic (/IDEAL_B_VCAP)",
+        "pads": [
+          {
+            "description": "Pad 2 [IDEAL_B_VCAP] of C29 on Top Layer",
+            "pos": {
+              "x": 132.5272,
+              "y": 118.4656
+            },
+            "uuid": "7e0e7442-4534-456a-af9e-57dc7a127075"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (3V3_GNSS) doesn't match net given by schematic (/3V3_GNSS)",
+        "pads": [
+          {
+            "description": "Pad 1 [3V3_GNSS] of C31 on Top Layer",
+            "pos": {
+              "x": 151.3432,
+              "y": 140.6398
+            },
+            "uuid": "a1b36747-b89d-4cca-8d74-2a18ce1fdfc3"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetC32_1) doesn't match net given by schematic (Net-(U10-CT))",
+        "pads": [
+          {
+            "description": "Pad 1 [NetC32_1] of C32 on Top Layer",
+            "pos": {
+              "x": 155.15121,
+              "y": 140.6398
+            },
+            "uuid": "6249502d-aaec-47a3-9fd1-384467beacf2"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (3V3_IMU) doesn't match net given by schematic (/3V3_IMU)",
+        "pads": [
+          {
+            "description": "Pad 1 [3V3_IMU] of C34 on Top Layer",
+            "pos": {
+              "x": 184.8612,
+              "y": 114.7726
+            },
+            "uuid": "4d03440e-164c-4630-8e11-27b0bbde70d5"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetC35_1) doesn't match net given by schematic (Net-(U11-CT))",
+        "pads": [
+          {
+            "description": "Pad 1 [NetC35_1] of C35 on Top Layer",
+            "pos": {
+              "x": 184.8104,
+              "y": 118.96559
+            },
+            "uuid": "c55fdaf0-78d4-4e2f-9012-dca850b0d119"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (RF_ANT) doesn't match net given by schematic (/RF_ANT)",
+        "pads": [
+          {
+            "description": "Pad 1 [RF_ANT] of D1 on Top Layer",
+            "pos": {
+              "x": 105.41,
+              "y": 98.6182
+            },
+            "uuid": "59e1af7a-4b25-46aa-93da-c9f85b570989"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_BCKP) doesn't match net given by schematic (/V_BCKP)",
+        "pads": [
+          {
+            "description": "Pad 2 [V_BCKP] of D2 on Top Layer",
+            "pos": {
+              "x": 176.7078,
+              "y": 117.7288
+            },
+            "uuid": "d7020622-179e-4a45-9264-e68dfe7088fb"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetD3_1) doesn't match net given by schematic (Net-(D3-A))",
+        "pads": [
+          {
+            "description": "Pad 1 [NetD3_1] of D3 on Top Layer",
+            "pos": {
+              "x": 176.7078,
+              "y": 114.8844
+            },
+            "uuid": "b7f4ba65-de07-4b61-94be-833e560dc0ba"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_BCKP) doesn't match net given by schematic (/V_BCKP)",
+        "pads": [
+          {
+            "description": "Pad 2 [V_BCKP] of D3 on Top Layer",
+            "pos": {
+              "x": 176.7078,
+              "y": 111.7344
+            },
+            "uuid": "6e927207-30a8-4449-92de-1fa93d741d1a"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_FUSED) doesn't match net given by schematic (/V_FUSED)",
+        "pads": [
+          {
+            "description": "Pad 1 [V_FUSED] of D4 on Top Layer",
+            "pos": {
+              "x": 115.191,
+              "y": 114.3
+            },
+            "uuid": "5d623577-f1f4-488d-bee0-90662501035a"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetD7_2) doesn't match net given by schematic (Net-(D7-A))",
+        "pads": [
+          {
+            "description": "Pad 2 [NetD7_2] of D7 on Top Layer",
+            "pos": {
+              "x": 131.0506,
+              "y": 141.7066
+            },
+            "uuid": "72abd3cb-6ed3-4838-b742-ad6c651fb034"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetD8_2) doesn't match net given by schematic (Net-(D8-A))",
+        "pads": [
+          {
+            "description": "Pad 2 [NetD8_2] of D8 on Top Layer",
+            "pos": {
+              "x": 139.0516,
+              "y": 141.7066
+            },
+            "uuid": "f12cc409-61d6-4a8f-bf88-f2066a6d274a"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetD9_A) doesn't match net given by schematic (Net-(D9-PadA))",
+        "pads": [
+          {
+            "description": "Pad A [NetD9_A] of D9 on Top Layer",
+            "pos": {
+              "x": 123.0396,
+              "y": 141.7066
+            },
+            "uuid": "94939f35-4993-43b4-bd0f-e56539fd2ccf"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (PD_PG_N) doesn't match net given by schematic (/PD_PG_N)",
+        "pads": [
+          {
+            "description": "Pad C [PD_PG_N] of D9 on Top Layer",
+            "pos": {
+              "x": 124.5596,
+              "y": 141.7066
+            },
+            "uuid": "d5172862-a313-44d7-8245-a5a8faec1456"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (USBC_FUSED) doesn't match net given by schematic (/USBC_FUSED)",
+        "pads": [
+          {
+            "description": "Pad 1 [USBC_FUSED] of D10 on Top Layer",
+            "pos": {
+              "x": 125.3002,
+              "y": 113.1316
+            },
+            "uuid": "79f289d9-69b9-4650-a6c8-28116a0cc2a0"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (VBATT_IN) doesn't match net given by schematic (/VBATT_IN)",
+        "pads": [
+          {
+            "description": "Pad 1 [VBATT_IN] of F1 on Top Layer",
+            "pos": {
+              "x": 110.998,
+              "y": 117.5112
+            },
+            "uuid": "b7ba32cf-8f06-42fd-b39e-901ae7571ea6"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_FUSED) doesn't match net given by schematic (/V_FUSED)",
+        "pads": [
+          {
+            "description": "Pad 2 [V_FUSED] of F1 on Top Layer",
+            "pos": {
+              "x": 110.998,
+              "y": 112.5112
+            },
+            "uuid": "7b252041-b86a-4e94-a53d-c2bbaa5995de"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (USBC_FUSED) doesn't match net given by schematic (/USBC_FUSED)",
+        "pads": [
+          {
+            "description": "Pad 1 [USBC_FUSED] of F2 on Top Layer",
+            "pos": {
+              "x": 129.6162,
+              "y": 131.5866
+            },
+            "uuid": "88d63b44-b389-475b-9bd9-f77ce34eb7fc"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (USBC_IN) doesn't match net given by schematic (/USBC_IN)",
+        "pads": [
+          {
+            "description": "Pad 2 [USBC_IN] of F2 on Top Layer",
+            "pos": {
+              "x": 129.6162,
+              "y": 136.5866
+            },
+            "uuid": "38da9dd8-2467-496b-be3a-40eb2112a70f"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (3V3_GNSS) doesn't match net given by schematic (/3V3_GNSS)",
+        "pads": [
+          {
+            "description": "Pad 1 [3V3_GNSS] of FB1 on Top Layer",
+            "pos": {
+              "x": 107.021,
+              "y": 67.9958
+            },
+            "uuid": "8b554052-27b0-4c9d-a138-f7c5500cc7bf"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetC3_1) doesn't match net given by schematic (Net-(U1-VCC))",
+        "pads": [
+          {
+            "description": "Pad 2 [NetC3_1] of FB1 on Top Layer",
+            "pos": {
+              "x": 108.371,
+              "y": 67.9958
+            },
+            "uuid": "e59ba3e0-eb60-42a8-84cf-f598c0232841"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (RF_ANT) doesn't match net given by schematic (/RF_ANT)",
+        "pads": [
+          {
+            "description": "Pad 1 [RF_ANT] of J1 on Top Layer",
+            "pos": {
+              "x": 103.2266,
+              "y": 101.2952
+            },
+            "uuid": "36acf60d-9552-4f5f-b555-2bf3971f1f3f"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (GNSS_SAFEBOOT_N) doesn't match net given by schematic (/GNSS_SAFEBOOT_N)",
+        "pads": [
+          {
+            "description": "PTH pad 1 [GNSS_SAFEBOOT_N] of J2",
+            "pos": {
+              "x": 101.2952,
+              "y": 75.438
+            },
+            "uuid": "c98cf730-8100-4869-9922-8a478c4dbbc7"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (VBATT_IN) doesn't match net given by schematic (/VBATT_IN)",
+        "pads": [
+          {
+            "description": "PTH pad P [VBATT_IN] of J3",
+            "pos": {
+              "x": 113.124,
+              "y": 140.2696
+            },
+            "uuid": "af5013fb-ee71-40ef-9db1-e11cb60d0543"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (USBC_IN) doesn't match net given by schematic (/USBC_IN)",
+        "pads": [
+          {
+            "description": "Pad A4_B9 [USBC_IN] of J4 on Top Layer",
+            "pos": {
+              "x": 105.6692,
+              "y": 113.9066
+            },
+            "uuid": "ca7e0e3c-67da-4fc9-a13c-d8f607f2b52d"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (USBC_CC1) doesn't match net given by schematic (/USBC_CC1)",
+        "pads": [
+          {
+            "description": "Pad A5 [USBC_CC1] of J4 on Top Layer",
+            "pos": {
+              "x": 105.6692,
+              "y": 115.0566
+            },
+            "uuid": "36fca04e-e77e-4605-9470-9b42820cd11a"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J4-DP1-PadA6))",
+        "pads": [
+          {
+            "description": "Pad A6 [<no net>] of J4 on Top Layer",
+            "pos": {
+              "x": 105.6692,
+              "y": 116.0566
+            },
+            "uuid": "73788eae-a6f1-4f09-bad8-c17c6794eb7c"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J4-DN1-PadA7))",
+        "pads": [
+          {
+            "description": "Pad A7 [<no net>] of J4 on Top Layer",
+            "pos": {
+              "x": 105.6692,
+              "y": 116.5566
+            },
+            "uuid": "70de27ef-9fd9-43e4-a37a-d38d47077bd2"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J4-SBU1-PadA8))",
+        "pads": [
+          {
+            "description": "Pad A8 [<no net>] of J4 on Top Layer",
+            "pos": {
+              "x": 105.6692,
+              "y": 117.5566
+            },
+            "uuid": "f167aec9-9846-4e35-9eff-bb9d33cbb535"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (USBC_IN) doesn't match net given by schematic (/USBC_IN)",
+        "pads": [
+          {
+            "description": "Pad B4_A9 [USBC_IN] of J4 on Top Layer",
+            "pos": {
+              "x": 105.6692,
+              "y": 118.7066
+            },
+            "uuid": "696f9400-5327-4e15-9366-b66e48cb1488"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (USBC_CC2) doesn't match net given by schematic (/USBC_CC2)",
+        "pads": [
+          {
+            "description": "Pad B5 [USBC_CC2] of J4 on Top Layer",
+            "pos": {
+              "x": 105.6692,
+              "y": 118.0566
+            },
+            "uuid": "da0adeef-c3b0-4d74-84b6-e6b1c1a54e9f"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J4-DP2-PadB6))",
+        "pads": [
+          {
+            "description": "Pad B6 [<no net>] of J4 on Top Layer",
+            "pos": {
+              "x": 105.6692,
+              "y": 117.0566
+            },
+            "uuid": "e04a478d-c917-4429-95c9-a7f4118e9c23"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J4-DN2-PadB7))",
+        "pads": [
+          {
+            "description": "Pad B7 [<no net>] of J4 on Top Layer",
+            "pos": {
+              "x": 105.6692,
+              "y": 115.5566
+            },
+            "uuid": "29db9923-c2fd-4ce0-8b2a-de3978143977"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J4-SBU2-PadB8))",
+        "pads": [
+          {
+            "description": "Pad B8 [<no net>] of J4 on Top Layer",
+            "pos": {
+              "x": 105.6692,
+              "y": 114.5566
+            },
+            "uuid": "506fe1c0-05b8-4e57-b553-deeddbeca9f9"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (5V_SYS) doesn't match net given by schematic (/5V_SYS)",
+        "pads": [
+          {
+            "description": "PTH pad 1 [5V_SYS] of J5",
+            "pos": {
+              "x": 195.7832,
+              "y": 120.777
+            },
+            "uuid": "dabb8e95-75ce-4e52-b876-c7ba166ec8ea"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (5V_JETSON_HDR) doesn't match net given by schematic (/5V_JETSON_HDR)",
+        "pads": [
+          {
+            "description": "PTH pad 2 [5V_JETSON_HDR] of J5",
+            "pos": {
+              "x": 193.2432,
+              "y": 120.777
+            },
+            "uuid": "bc8f6470-149d-44d9-a99e-ff3f644e7901"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (5V_SYS) doesn't match net given by schematic (/5V_SYS)",
+        "pads": [
+          {
+            "description": "PTH pad 3 [5V_SYS] of J5",
+            "pos": {
+              "x": 195.7832,
+              "y": 118.237
+            },
+            "uuid": "b5ba0393-6af6-49d4-89bb-b504552bf2d5"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (5V_JETSON_HDR) doesn't match net given by schematic (/5V_JETSON_HDR)",
+        "pads": [
+          {
+            "description": "PTH pad 4 [5V_JETSON_HDR] of J5",
+            "pos": {
+              "x": 193.2432,
+              "y": 118.237
+            },
+            "uuid": "41e40ebd-07df-48cf-a7ae-136fef5e50f4"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J6-Pad01))",
+        "pads": [
+          {
+            "description": "PTH pad 01 [<no net>] of J6",
+            "pos": {
+              "x": 189.7634,
+              "y": 122.6312
+            },
+            "uuid": "528b7325-04d3-40c0-8b59-87de0fea98a9"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (5V_JETSON_HDR) doesn't match net given by schematic (/5V_JETSON_HDR)",
+        "pads": [
+          {
+            "description": "PTH pad 02 [5V_JETSON_HDR] of J6",
+            "pos": {
+              "x": 187.2234,
+              "y": 122.6312
+            },
+            "uuid": "fadc850b-3028-4d88-aba7-bf0562a18e81"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (I2C_SDA) doesn't match net given by schematic (/I2C_SDA)",
+        "pads": [
+          {
+            "description": "PTH pad 03 [I2C_SDA] of J6",
+            "pos": {
+              "x": 189.7634,
+              "y": 120.0912
+            },
+            "uuid": "49b7110b-100d-4324-8233-7a3a10101b15"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (5V_JETSON_HDR) doesn't match net given by schematic (/5V_JETSON_HDR)",
+        "pads": [
+          {
+            "description": "PTH pad 04 [5V_JETSON_HDR] of J6",
+            "pos": {
+              "x": 187.2234,
+              "y": 120.0912
+            },
+            "uuid": "dabf6d95-c0a1-4ebc-bc12-d7274f1217c3"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (I2C_SCL) doesn't match net given by schematic (/I2C_SCL)",
+        "pads": [
+          {
+            "description": "PTH pad 05 [I2C_SCL] of J6",
+            "pos": {
+              "x": 189.7634,
+              "y": 117.5512
+            },
+            "uuid": "e3c6de94-c8fb-411a-a917-f57a0f08717c"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (RTC_INT_N) doesn't match net given by schematic (/RTC_INT_N)",
+        "pads": [
+          {
+            "description": "PTH pad 07 [RTC_INT_N] of J6",
+            "pos": {
+              "x": 189.7634,
+              "y": 115.0112
+            },
+            "uuid": "ec434f90-f9b4-49bb-996d-35d699ef0cee"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (GNSS_RX_HOST_TX) doesn't match net given by schematic (/GNSS_RX_HOST_TX)",
+        "pads": [
+          {
+            "description": "PTH pad 08 [GNSS_RX_HOST_TX] of J6",
+            "pos": {
+              "x": 187.2234,
+              "y": 115.0112
+            },
+            "uuid": "861acd5d-1c92-4958-b575-b941eb0b2ee0"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (GNSS_TX_HOST_RX) doesn't match net given by schematic (/GNSS_TX_HOST_RX)",
+        "pads": [
+          {
+            "description": "PTH pad 10 [GNSS_TX_HOST_RX] of J6",
+            "pos": {
+              "x": 187.2234,
+              "y": 112.4712
+            },
+            "uuid": "8d5042ec-7e85-4457-9007-70562884b7f9"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (GNSS_PWR_EN) doesn't match net given by schematic (/GNSS_PWR_EN)",
+        "pads": [
+          {
+            "description": "PTH pad 11 [GNSS_PWR_EN] of J6",
+            "pos": {
+              "x": 189.7634,
+              "y": 109.9312
+            },
+            "uuid": "dc50d602-396f-479d-a3b8-36e1519a7d31"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IMU_PWR_EN) doesn't match net given by schematic (/IMU_PWR_EN)",
+        "pads": [
+          {
+            "description": "PTH pad 12 [IMU_PWR_EN] of J6",
+            "pos": {
+              "x": 187.2234,
+              "y": 109.9312
+            },
+            "uuid": "69dfa9af-aba2-4755-b5e5-6d6c3721a9b1"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J6-Pad13))",
+        "pads": [
+          {
+            "description": "PTH pad 13 [<no net>] of J6",
+            "pos": {
+              "x": 189.7634,
+              "y": 107.3912
+            },
+            "uuid": "6b551f32-bcca-4134-b4cd-2aadd99d8a62"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (GNSS_RST_N) doesn't match net given by schematic (/GNSS_RST_N)",
+        "pads": [
+          {
+            "description": "PTH pad 15 [GNSS_RST_N] of J6",
+            "pos": {
+              "x": 189.7634,
+              "y": 104.8512
+            },
+            "uuid": "8745561f-3f8b-4112-bda3-312ac1490036"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J6-Pad16))",
+        "pads": [
+          {
+            "description": "PTH pad 16 [<no net>] of J6",
+            "pos": {
+              "x": 187.2234,
+              "y": 104.8512
+            },
+            "uuid": "013f1d3a-2fe5-4381-8f32-5fef52aa823d"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J6-Pad17))",
+        "pads": [
+          {
+            "description": "PTH pad 17 [<no net>] of J6",
+            "pos": {
+              "x": 189.7634,
+              "y": 102.3112
+            },
+            "uuid": "6be31df7-4335-493f-a691-9693a5bc99de"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J6-Pad18))",
+        "pads": [
+          {
+            "description": "PTH pad 18 [<no net>] of J6",
+            "pos": {
+              "x": 187.2234,
+              "y": 102.3112
+            },
+            "uuid": "2237883f-0840-4eea-9cec-1acc6188aab7"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IMU_MOSI) doesn't match net given by schematic (/IMU_MOSI)",
+        "pads": [
+          {
+            "description": "PTH pad 19 [IMU_MOSI] of J6",
+            "pos": {
+              "x": 189.7634,
+              "y": 99.7712
+            },
+            "uuid": "5f0219e0-296f-41ba-8500-a3896ded291f"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IMU_MISO) doesn't match net given by schematic (/IMU_MISO)",
+        "pads": [
+          {
+            "description": "PTH pad 21 [IMU_MISO] of J6",
+            "pos": {
+              "x": 189.7634,
+              "y": 97.2312
+            },
+            "uuid": "98728ef9-1e3c-43ba-b244-95654221e2e8"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J6-Pad22))",
+        "pads": [
+          {
+            "description": "PTH pad 22 [<no net>] of J6",
+            "pos": {
+              "x": 187.2234,
+              "y": 97.2312
+            },
+            "uuid": "a55c5fd8-055d-4b44-a2cf-0473ac737596"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IMU_SCLK) doesn't match net given by schematic (/IMU_SCLK)",
+        "pads": [
+          {
+            "description": "PTH pad 23 [IMU_SCLK] of J6",
+            "pos": {
+              "x": 189.7634,
+              "y": 94.6912
+            },
+            "uuid": "054b8ece-ade7-4e1b-9502-f01423bf4c20"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IMU_CS_N) doesn't match net given by schematic (/IMU_CS_N)",
+        "pads": [
+          {
+            "description": "PTH pad 24 [IMU_CS_N] of J6",
+            "pos": {
+              "x": 187.2234,
+              "y": 94.6912
+            },
+            "uuid": "cc2a17cd-b0d1-4e4d-8d17-ff89e093e386"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J6-Pad26))",
+        "pads": [
+          {
+            "description": "PTH pad 26 [<no net>] of J6",
+            "pos": {
+              "x": 187.2234,
+              "y": 92.1512
+            },
+            "uuid": "cd34ec08-e6fb-43da-9402-b2e04d7f8918"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J6-Pad27))",
+        "pads": [
+          {
+            "description": "PTH pad 27 [<no net>] of J6",
+            "pos": {
+              "x": 189.7634,
+              "y": 89.6112
+            },
+            "uuid": "17fa72dd-7bbb-4b0a-9246-6695d139976c"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J6-Pad28))",
+        "pads": [
+          {
+            "description": "PTH pad 28 [<no net>] of J6",
+            "pos": {
+              "x": 187.2234,
+              "y": 89.6112
+            },
+            "uuid": "c3bf3637-bcad-43da-b7f9-87c170ca0008"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IMU_INT1) doesn't match net given by schematic (/IMU_INT1)",
+        "pads": [
+          {
+            "description": "PTH pad 29 [IMU_INT1] of J6",
+            "pos": {
+              "x": 189.7634,
+              "y": 87.0712
+            },
+            "uuid": "f604dfd8-0b04-4cf9-a98a-213cd7dbcae6"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IMU_INT2) doesn't match net given by schematic (/IMU_INT2)",
+        "pads": [
+          {
+            "description": "PTH pad 31 [IMU_INT2] of J6",
+            "pos": {
+              "x": 189.7634,
+              "y": 84.5312
+            },
+            "uuid": "3a514eb7-f9ab-46ce-a484-eb3d003df979"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (GNSS_1PPS) doesn't match net given by schematic (/GNSS_1PPS)",
+        "pads": [
+          {
+            "description": "PTH pad 32 [GNSS_1PPS] of J6",
+            "pos": {
+              "x": 187.2234,
+              "y": 84.5312
+            },
+            "uuid": "b0ca735f-d6fe-42c5-bc0c-9e46cad99eba"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J6-Pad33))",
+        "pads": [
+          {
+            "description": "PTH pad 33 [<no net>] of J6",
+            "pos": {
+              "x": 189.7634,
+              "y": 81.9912
+            },
+            "uuid": "21250b5e-84e0-4a8d-b3f1-eae834f0fed9"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J6-Pad35))",
+        "pads": [
+          {
+            "description": "PTH pad 35 [<no net>] of J6",
+            "pos": {
+              "x": 189.7634,
+              "y": 79.4512
+            },
+            "uuid": "e6fe1b90-ebe1-4895-a5a3-330922d3294a"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J6-Pad36))",
+        "pads": [
+          {
+            "description": "PTH pad 36 [<no net>] of J6",
+            "pos": {
+              "x": 187.2234,
+              "y": 79.4512
+            },
+            "uuid": "7987bf72-9a3d-4c2c-b60b-90e9e10173a6"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J6-Pad37))",
+        "pads": [
+          {
+            "description": "PTH pad 37 [<no net>] of J6",
+            "pos": {
+              "x": 189.7634,
+              "y": 76.9112
+            },
+            "uuid": "a705acd2-30bb-4aa6-9840-4ef97f067e98"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J6-Pad38))",
+        "pads": [
+          {
+            "description": "PTH pad 38 [<no net>] of J6",
+            "pos": {
+              "x": 187.2234,
+              "y": 76.9112
+            },
+            "uuid": "728e5489-3446-447a-baef-85ce91ff8682"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(J6-Pad40))",
+        "pads": [
+          {
+            "description": "PTH pad 40 [<no net>] of J6",
+            "pos": {
+              "x": 187.2234,
+              "y": 74.3712
+            },
+            "uuid": "fd3042e4-e89c-484d-bc4c-af492749e3a2"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetC1_1) doesn't match net given by schematic (Net-(C1-Pad1))",
+        "pads": [
+          {
+            "description": "Pad 1 [NetC1_1] of L1 on Top Layer",
+            "pos": {
+              "x": 107.696,
+              "y": 99.71716
+            },
+            "uuid": "555d4ae8-c3a8-4589-8128-5c429c250460"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (RF_ANT) doesn't match net given by schematic (/RF_ANT)",
+        "pads": [
+          {
+            "description": "Pad 2 [RF_ANT] of L1 on Top Layer",
+            "pos": {
+              "x": 107.696,
+              "y": 98.86004
+            },
+            "uuid": "2468ab38-5711-4c36-9237-fe955c55296e"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (BUCK_SW) doesn't match net given by schematic (/BUCK_SW)",
+        "pads": [
+          {
+            "description": "Pad 1 [BUCK_SW] of L2 on Top Layer",
+            "pos": {
+              "x": 147.772,
+              "y": 127.9906
+            },
+            "uuid": "6bdbc020-7a95-4334-a963-5076192d52ae"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (5V_SYS) doesn't match net given by schematic (/5V_SYS)",
+        "pads": [
+          {
+            "description": "Pad 2 [5V_SYS] of L2 on Top Layer",
+            "pos": {
+              "x": 153.472,
+              "y": 127.9906
+            },
+            "uuid": "cd5e0b26-5b5b-4d58-94e6-f88f7742f87e"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_BUS) doesn't match net given by schematic (/V_BUS)",
+        "pads": [
+          {
+            "description": "Pad 5 [V_BUS] of Q1 on Top Layer",
+            "pos": {
+              "x": 115.991,
+              "y": 119.9634
+            },
+            "uuid": "15b65b25-2e4c-457c-a250-5efba87288e9"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_FUSED) doesn't match net given by schematic (/V_FUSED)",
+        "pads": [
+          {
+            "description": "Pad 1 [V_FUSED] of Q1 on Top Layer",
+            "pos": {
+              "x": 116.586,
+              "y": 125.8034
+            },
+            "uuid": "ea542b63-74a7-46ce-8c4e-2eb8548c4966"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_FUSED) doesn't match net given by schematic (/V_FUSED)",
+        "pads": [
+          {
+            "description": "Pad 2 [V_FUSED] of Q1 on Top Layer",
+            "pos": {
+              "x": 117.856,
+              "y": 125.8034
+            },
+            "uuid": "8c7afe98-c3a8-4d89-982f-e79b8ec7ec58"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_FUSED) doesn't match net given by schematic (/V_FUSED)",
+        "pads": [
+          {
+            "description": "Pad 3 [V_FUSED] of Q1 on Top Layer",
+            "pos": {
+              "x": 119.126,
+              "y": 125.8034
+            },
+            "uuid": "dce787f3-81f1-4256-ad0e-54759c65dbcf"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IDEAL_GATE) doesn't match net given by schematic (/IDEAL_GATE)",
+        "pads": [
+          {
+            "description": "Pad 4 [IDEAL_GATE] of Q1 on Top Layer",
+            "pos": {
+              "x": 120.396,
+              "y": 125.8034
+            },
+            "uuid": "576638d7-ecb9-43a2-8d27-dbd50a15c8be"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_BUS) doesn't match net given by schematic (/V_BUS)",
+        "pads": [
+          {
+            "description": "Pad 5 [V_BUS] of Q1 on Top Layer",
+            "pos": {
+              "x": 118.491,
+              "y": 122.01857
+            },
+            "uuid": "d051c23b-fbfe-45ab-8c3a-6f8fd80b1477"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_BUS) doesn't match net given by schematic (/V_BUS)",
+        "pads": [
+          {
+            "description": "Pad 5 [V_BUS] of Q2 on Top Layer",
+            "pos": {
+              "x": 121.9192,
+              "y": 127.5696
+            },
+            "uuid": "0d3f2ea4-df3e-44a3-bab0-b43a90c33dc4"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (USBC_FUSED) doesn't match net given by schematic (/USBC_FUSED)",
+        "pads": [
+          {
+            "description": "Pad 1 [USBC_FUSED] of Q2 on Top Layer",
+            "pos": {
+              "x": 127.7592,
+              "y": 126.9746
+            },
+            "uuid": "f504475b-7ed5-46eb-b4b0-db1ea7c203f8"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (USBC_FUSED) doesn't match net given by schematic (/USBC_FUSED)",
+        "pads": [
+          {
+            "description": "Pad 2 [USBC_FUSED] of Q2 on Top Layer",
+            "pos": {
+              "x": 127.7592,
+              "y": 125.7046
+            },
+            "uuid": "324bc236-ab9e-4027-bd0e-a114560de2ae"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (USBC_FUSED) doesn't match net given by schematic (/USBC_FUSED)",
+        "pads": [
+          {
+            "description": "Pad 3 [USBC_FUSED] of Q2 on Top Layer",
+            "pos": {
+              "x": 127.7592,
+              "y": 124.4346
+            },
+            "uuid": "ad4eb39d-5c05-4d20-a035-884b0aeb4bb5"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IDEAL_B_GATE) doesn't match net given by schematic (/IDEAL_B_GATE)",
+        "pads": [
+          {
+            "description": "Pad 4 [IDEAL_B_GATE] of Q2 on Top Layer",
+            "pos": {
+              "x": 127.7592,
+              "y": 123.1646
+            },
+            "uuid": "1bcfc1ee-336c-4017-9513-11106a0f62f7"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_BUS) doesn't match net given by schematic (/V_BUS)",
+        "pads": [
+          {
+            "description": "Pad 5 [V_BUS] of Q2 on Top Layer",
+            "pos": {
+              "x": 123.97437,
+              "y": 125.0696
+            },
+            "uuid": "ff238855-0283-4353-a9b0-7773d5959d0c"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetR1_1) doesn't match net given by schematic (Net-(U1-TIMEPULSE))",
+        "pads": [
+          {
+            "description": "Pad 1 [NetR1_1] of R1 on Top Layer",
+            "pos": {
+              "x": 107.5508,
+              "y": 78.994
+            },
+            "uuid": "e648a8a3-1ee8-4874-86f3-cfb43588a6a3"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (GNSS_1PPS) doesn't match net given by schematic (/GNSS_1PPS)",
+        "pads": [
+          {
+            "description": "Pad 2 [GNSS_1PPS] of R1 on Top Layer",
+            "pos": {
+              "x": 108.4508,
+              "y": 78.994
+            },
+            "uuid": "f34f4864-e73e-4bf3-8b61-91f480c9128d"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetR2_1) doesn't match net given by schematic (Net-(U1-VCC_RF))",
+        "pads": [
+          {
+            "description": "Pad 1 [NetR2_1] of R2 on Top Layer",
+            "pos": {
+              "x": 111.7248,
+              "y": 102.3112
+            },
+            "uuid": "a0b0554c-b712-4ca4-9aa4-aa38cc170596"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetC1_1) doesn't match net given by schematic (Net-(C1-Pad1))",
+        "pads": [
+          {
+            "description": "Pad 2 [NetC1_1] of R2 on Top Layer",
+            "pos": {
+              "x": 113.6748,
+              "y": 102.3112
+            },
+            "uuid": "8112209b-c386-4bf9-9ec2-32a2c261d3b6"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetR3_1) doesn't match net given by schematic (Net-(U1-TXD))",
+        "pads": [
+          {
+            "description": "Pad 1 [NetR3_1] of R3 on Top Layer",
+            "pos": {
+              "x": 110.2432,
+              "y": 78.994
+            },
+            "uuid": "e0833aea-20b7-4da1-a025-c99ac7df113e"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (GNSS_TX_HOST_RX) doesn't match net given by schematic (/GNSS_TX_HOST_RX)",
+        "pads": [
+          {
+            "description": "Pad 2 [GNSS_TX_HOST_RX] of R3 on Top Layer",
+            "pos": {
+              "x": 111.1432,
+              "y": 78.994
+            },
+            "uuid": "4e7d99c8-b2be-4325-b9d1-3d29035bb73d"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetR4_1) doesn't match net given by schematic (Net-(U1-RXD))",
+        "pads": [
+          {
+            "description": "Pad 1 [NetR4_1] of R4 on Top Layer",
+            "pos": {
+              "x": 110.2432,
+              "y": 75.9968
+            },
+            "uuid": "1719f988-cc12-40dc-92d2-6af526abeaba"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (GNSS_RX_HOST_TX) doesn't match net given by schematic (/GNSS_RX_HOST_TX)",
+        "pads": [
+          {
+            "description": "Pad 2 [GNSS_RX_HOST_TX] of R4 on Top Layer",
+            "pos": {
+              "x": 111.1432,
+              "y": 75.9968
+            },
+            "uuid": "36e5ffd8-d83c-4d41-b235-8a430f9e1790"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (3V3_IMU) doesn't match net given by schematic (/3V3_IMU)",
+        "pads": [
+          {
+            "description": "Pad 1 [3V3_IMU] of R5 on Top Layer",
+            "pos": {
+              "x": 180.9616,
+              "y": 112.4966
+            },
+            "uuid": "a6581a5c-7ee3-4714-b319-f4a4a38432d3"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (SHUB_SCL) doesn't match net given by schematic (/SHUB_SCL)",
+        "pads": [
+          {
+            "description": "Pad 2 [SHUB_SCL] of R5 on Top Layer",
+            "pos": {
+              "x": 182.4616,
+              "y": 112.4966
+            },
+            "uuid": "38978dd7-c5d4-4aaa-9697-262de44944c9"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (3V3_IMU) doesn't match net given by schematic (/3V3_IMU)",
+        "pads": [
+          {
+            "description": "Pad 1 [3V3_IMU] of R6 on Top Layer",
+            "pos": {
+              "x": 180.9616,
+              "y": 115.4938
+            },
+            "uuid": "03554550-860e-49e1-b65d-49e9445b1c5c"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (SHUB_SDA) doesn't match net given by schematic (/SHUB_SDA)",
+        "pads": [
+          {
+            "description": "Pad 2 [SHUB_SDA] of R6 on Top Layer",
+            "pos": {
+              "x": 182.4616,
+              "y": 115.4938
+            },
+            "uuid": "f754e2bd-430d-4a45-abbb-5b7cfbe0d209"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (3V3_IMU) doesn't match net given by schematic (/3V3_IMU)",
+        "pads": [
+          {
+            "description": "Pad 1 [3V3_IMU] of R7 on Top Layer",
+            "pos": {
+              "x": 180.9616,
+              "y": 78.5114
+            },
+            "uuid": "c6052e13-60be-4f02-b446-cee9c500416f"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IMU_CS_N) doesn't match net given by schematic (/IMU_CS_N)",
+        "pads": [
+          {
+            "description": "Pad 2 [IMU_CS_N] of R7 on Top Layer",
+            "pos": {
+              "x": 182.4616,
+              "y": 78.5114
+            },
+            "uuid": "b436ea53-c9b4-416d-87f7-9d73d865f140"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (RTC_INT_N) doesn't match net given by schematic (/RTC_INT_N)",
+        "pads": [
+          {
+            "description": "Pad 1 [RTC_INT_N] of R8 on Top Layer",
+            "pos": {
+              "x": 162.2418,
+              "y": 124.0028
+            },
+            "uuid": "636dac4a-b714-455c-8b4e-24e3eac56980"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (I2C_SDA) doesn't match net given by schematic (/I2C_SDA)",
+        "pads": [
+          {
+            "description": "Pad 1 [I2C_SDA] of R9 on Top Layer",
+            "pos": {
+              "x": 166.255,
+              "y": 124.0028
+            },
+            "uuid": "38e1a785-2691-4247-8e59-40ad5209a695"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (I2C_SCL) doesn't match net given by schematic (/I2C_SCL)",
+        "pads": [
+          {
+            "description": "Pad 1 [I2C_SCL] of R10 on Top Layer",
+            "pos": {
+              "x": 170.2428,
+              "y": 124.0028
+            },
+            "uuid": "62ac162f-ea82-42df-a379-10b1c9b8ab01"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (BT1_POS) doesn't match net given by schematic (/BT1_POS)",
+        "pads": [
+          {
+            "description": "Pad 1 [BT1_POS] of R11 on Top Layer",
+            "pos": {
+              "x": 174.9418,
+              "y": 124.206
+            },
+            "uuid": "70408201-ff5d-44c5-a56b-3a3c5f04229e"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetD3_1) doesn't match net given by schematic (Net-(D3-A))",
+        "pads": [
+          {
+            "description": "Pad 2 [NetD3_1] of R11 on Top Layer",
+            "pos": {
+              "x": 176.4418,
+              "y": 124.206
+            },
+            "uuid": "b373a48e-48a5-49c2-9d03-9bc20e24e9e6"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_BUS) doesn't match net given by schematic (/V_BUS)",
+        "pads": [
+          {
+            "description": "Pad 1 [V_BUS] of R12 on Top Layer",
+            "pos": {
+              "x": 133.7056,
+              "y": 134.7604
+            },
+            "uuid": "c94ba9f0-668a-4dc7-9912-dd0795698b16"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (BUCK_EN) doesn't match net given by schematic (/BUCK_EN)",
+        "pads": [
+          {
+            "description": "Pad 2 [BUCK_EN] of R12 on Top Layer",
+            "pos": {
+              "x": 133.7056,
+              "y": 133.2604
+            },
+            "uuid": "2f7b3d1a-a1a7-4899-9ef9-6e6473690e3e"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (BUCK_EN) doesn't match net given by schematic (/BUCK_EN)",
+        "pads": [
+          {
+            "description": "Pad 1 [BUCK_EN] of R13 on Top Layer",
+            "pos": {
+              "x": 136.7402,
+              "y": 136.7028
+            },
+            "uuid": "1d28f1e8-4ddd-4b18-8c86-a33b97e685bc"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (5V_SYS) doesn't match net given by schematic (/5V_SYS)",
+        "pads": [
+          {
+            "description": "Pad 1 [5V_SYS] of R14 on Top Layer",
+            "pos": {
+              "x": 148.6544,
+              "y": 134.2898
+            },
+            "uuid": "6ee819ee-4220-42a8-babe-4803e8570e47"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (BUCK_FB) doesn't match net given by schematic (/BUCK_FB)",
+        "pads": [
+          {
+            "description": "Pad 2 [BUCK_FB] of R14 on Top Layer",
+            "pos": {
+              "x": 150.3544,
+              "y": 134.2898
+            },
+            "uuid": "a8985f6b-198f-4eb7-850c-edb6eed6f266"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (BUCK_FB) doesn't match net given by schematic (/BUCK_FB)",
+        "pads": [
+          {
+            "description": "Pad 2 [BUCK_FB] of R15 on Top Layer",
+            "pos": {
+              "x": 153.289,
+              "y": 135.1398
+            },
+            "uuid": "790fee8b-45ae-4019-96c1-f8e5ec2cf275"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (PG_5V) doesn't match net given by schematic (/PG_5V)",
+        "pads": [
+          {
+            "description": "Pad 2 [PG_5V] of R16 on Top Layer",
+            "pos": {
+              "x": 150.2544,
+              "y": 137.6934
+            },
+            "uuid": "311a195c-717a-4e9c-9636-0308ce31e706"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (5V_SYS) doesn't match net given by schematic (/5V_SYS)",
+        "pads": [
+          {
+            "description": "Pad 1 [5V_SYS] of R19 on Top Layer",
+            "pos": {
+              "x": 127.2406,
+              "y": 141.7066
+            },
+            "uuid": "efd2eebc-5392-4882-8055-b711c322ac06"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetD7_2) doesn't match net given by schematic (Net-(D7-A))",
+        "pads": [
+          {
+            "description": "Pad 2 [NetD7_2] of R19 on Top Layer",
+            "pos": {
+              "x": 128.7406,
+              "y": 141.7066
+            },
+            "uuid": "84822572-82bb-4952-880b-5261d66ff6d7"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetD8_2) doesn't match net given by schematic (Net-(D8-A))",
+        "pads": [
+          {
+            "description": "Pad 2 [NetD8_2] of R20 on Top Layer",
+            "pos": {
+              "x": 136.60133,
+              "y": 141.7066
+            },
+            "uuid": "85868716-6cd7-4a1f-9532-34f2ab8e69ab"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (CH224K_VDD) doesn't match net given by schematic (/CH224K_VDD)",
+        "pads": [
+          {
+            "description": "Pad 1 [CH224K_VDD] of R21 on Top Layer",
+            "pos": {
+              "x": 119.2396,
+              "y": 141.7066
+            },
+            "uuid": "dcadda2c-551e-4dbd-8fb0-21922315aefc"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetD9_A) doesn't match net given by schematic (Net-(D9-PadA))",
+        "pads": [
+          {
+            "description": "Pad 2 [NetD9_A] of R21 on Top Layer",
+            "pos": {
+              "x": 120.7396,
+              "y": 141.7066
+            },
+            "uuid": "f4de82a9-1bf8-4338-8b6e-3454638e9227"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (CH224K_VDD) doesn't match net given by schematic (/CH224K_VDD)",
+        "pads": [
+          {
+            "description": "Pad 1 [CH224K_VDD] of R22 on Top Layer",
+            "pos": {
+              "x": 110.617,
+              "y": 105.5116
+            },
+            "uuid": "b13ff690-d2de-4a1d-bba4-915d29181be1"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (USBC_IN) doesn't match net given by schematic (/USBC_IN)",
+        "pads": [
+          {
+            "description": "Pad 2 [USBC_IN] of R22 on Top Layer",
+            "pos": {
+              "x": 113.6142,
+              "y": 105.5116
+            },
+            "uuid": "880d8b73-30e8-491e-952c-c46288759493"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetR23_1) doesn't match net given by schematic (Net-(U8-VBUS))",
+        "pads": [
+          {
+            "description": "Pad 1 [NetR23_1] of R23 on Top Layer",
+            "pos": {
+              "x": 110.6036,
+              "y": 108.3056
+            },
+            "uuid": "be774615-ad7f-48d5-85aa-95f4150bfd62"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (USBC_IN) doesn't match net given by schematic (/USBC_IN)",
+        "pads": [
+          {
+            "description": "Pad 2 [USBC_IN] of R23 on Top Layer",
+            "pos": {
+              "x": 112.1036,
+              "y": 108.3056
+            },
+            "uuid": "860ab107-4226-435b-ad73-70b92f266089"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetR24_2) doesn't match net given by schematic (Net-(U8-CFG1))",
+        "pads": [
+          {
+            "description": "Pad 2 [NetR24_2] of R24 on Top Layer",
+            "pos": {
+              "x": 107.7976,
+              "y": 106.1616
+            },
+            "uuid": "1179a63e-720f-46e1-ac73-33b21ed53753"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (GNSS_PWR_EN) doesn't match net given by schematic (/GNSS_PWR_EN)",
+        "pads": [
+          {
+            "description": "Pad 1 [GNSS_PWR_EN] of R25 on Top Layer",
+            "pos": {
+              "x": 151.2182,
+              "y": 143.1036
+            },
+            "uuid": "29aa3d5c-d2b4-4ee6-b57d-06e68a6c1421"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (3V3_GNSS) doesn't match net given by schematic (/3V3_GNSS)",
+        "pads": [
+          {
+            "description": "Pad 2 [3V3_GNSS] of R26 on Top Layer",
+            "pos": {
+              "x": 156.5282,
+              "y": 143.1036
+            },
+            "uuid": "aeeb2620-7ced-4196-ad35-77e96dba2d51"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IMU_PWR_EN) doesn't match net given by schematic (/IMU_PWR_EN)",
+        "pads": [
+          {
+            "description": "Pad 1 [IMU_PWR_EN] of R27 on Top Layer",
+            "pos": {
+              "x": 182.7142,
+              "y": 124.0536
+            },
+            "uuid": "861585b9-3fae-4a67-91b0-908f5b873fda"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (3V3_IMU) doesn't match net given by schematic (/3V3_IMU)",
+        "pads": [
+          {
+            "description": "Pad 2 [3V3_IMU] of R28 on Top Layer",
+            "pos": {
+              "x": 184.9,
+              "y": 121.6914
+            },
+            "uuid": "fe78a003-94c1-4ab4-b02e-6c23d6d8d2b9"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (GNSS_1PPS) doesn't match net given by schematic (/GNSS_1PPS)",
+        "pads": [
+          {
+            "description": "Pad 1 [GNSS_1PPS] of TP1 on Top Layer",
+            "pos": {
+              "x": 113.3094,
+              "y": 78.994
+            },
+            "uuid": "3c4e8bca-01a7-4ba9-a699-8a883ad3e466"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetTP2_1) doesn't match net given by schematic (Net-(TP2-TP))",
+        "pads": [
+          {
+            "description": "Pad 1 [NetTP2_1] of TP2 on Top Layer",
+            "pos": {
+              "x": 105.3084,
+              "y": 78.994
+            },
+            "uuid": "55d2cdf1-ea65-450d-82eb-b43ab26275ad"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IMU_INT1) doesn't match net given by schematic (/IMU_INT1)",
+        "pads": [
+          {
+            "description": "Pad 1 [IMU_INT1] of TP3 on Top Layer",
+            "pos": {
+              "x": 183.4896,
+              "y": 97.9932
+            },
+            "uuid": "0c47eddf-9d11-4c00-853c-c3dbcadcf854"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IMU_INT2) doesn't match net given by schematic (/IMU_INT2)",
+        "pads": [
+          {
+            "description": "Pad 1 [IMU_INT2] of TP4 on Top Layer",
+            "pos": {
+              "x": 179.705,
+              "y": 97.9932
+            },
+            "uuid": "34ee346a-a65e-4ee2-a91e-2d437eacb5ed"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_BUS) doesn't match net given by schematic (/V_BUS)",
+        "pads": [
+          {
+            "description": "Pad 1 [V_BUS] of TP5 on Top Layer",
+            "pos": {
+              "x": 137.9982,
+              "y": 119.9896
+            },
+            "uuid": "e0b9619e-b3e7-4f06-b664-f672ffb75a27"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (PG_5V) doesn't match net given by schematic (/PG_5V)",
+        "pads": [
+          {
+            "description": "Pad 1 [PG_5V] of TP6 on Top Layer",
+            "pos": {
+              "x": 139.7,
+              "y": 122.301
+            },
+            "uuid": "af413e88-40fa-4a96-9f81-15e0c9902a7b"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (5V_SYS) doesn't match net given by schematic (/5V_SYS)",
+        "pads": [
+          {
+            "description": "Pad 1 [5V_SYS] of TP7 on Top Layer",
+            "pos": {
+              "x": 143.9926,
+              "y": 141.7066
+            },
+            "uuid": "dfa66ad5-8913-4de9-aa89-c22257037c31"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (USBC_FUSED) doesn't match net given by schematic (/USBC_FUSED)",
+        "pads": [
+          {
+            "description": "Pad 1 [USBC_FUSED] of TP9 on Top Layer",
+            "pos": {
+              "x": 116.4082,
+              "y": 141.7066
+            },
+            "uuid": "6a5f5ad5-5a94-411c-8a40-2b18d8c86a10"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (GNSS_SAFEBOOT_N) doesn't match net given by schematic (/GNSS_SAFEBOOT_N)",
+        "pads": [
+          {
+            "description": "Pad 1 [GNSS_SAFEBOOT_N] of U1 on Top Layer",
+            "pos": {
+              "x": 100.9086,
+              "y": 81.4936
+            },
+            "uuid": "0ccbb812-85c2-4040-a0dc-58278e44ba38"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(U1-RESERVED_1-Pad2))",
+        "pads": [
+          {
+            "description": "Pad 2 [<no net>] of U1 on Top Layer",
+            "pos": {
+              "x": 100.9086,
+              "y": 82.5936
+            },
+            "uuid": "e35cff0a-0451-46cd-80d2-6ace8cf73ae9"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetR1_1) doesn't match net given by schematic (Net-(U1-TIMEPULSE))",
+        "pads": [
+          {
+            "description": "Pad 3 [NetR1_1] of U1 on Top Layer",
+            "pos": {
+              "x": 100.9086,
+              "y": 83.6936
+            },
+            "uuid": "70373b1e-8847-4b04-8e5b-1de2ce73d808"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetTP2_1) doesn't match net given by schematic (Net-(TP2-TP))",
+        "pads": [
+          {
+            "description": "Pad 4 [NetTP2_1] of U1 on Top Layer",
+            "pos": {
+              "x": 100.9086,
+              "y": 84.7936
+            },
+            "uuid": "b3e609e7-aa9e-4b9f-8d68-b1cb26dbb797"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(U1-RESERVED_2-Pad5))",
+        "pads": [
+          {
+            "description": "Pad 5 [<no net>] of U1 on Top Layer",
+            "pos": {
+              "x": 100.9086,
+              "y": 85.8936
+            },
+            "uuid": "0c6020f9-7541-4175-b194-c839a5025c32"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(U1-RESERVED_3-Pad6))",
+        "pads": [
+          {
+            "description": "Pad 6 [<no net>] of U1 on Top Layer",
+            "pos": {
+              "x": 100.9086,
+              "y": 86.9936
+            },
+            "uuid": "6c19cae2-3655-4bbf-bee2-3da7a884dbff"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(U1-RESERVED_4-Pad7))",
+        "pads": [
+          {
+            "description": "Pad 7 [<no net>] of U1 on Top Layer",
+            "pos": {
+              "x": 100.9086,
+              "y": 88.0936
+            },
+            "uuid": "4077c9bc-54d0-4df7-ab8e-b7e640bc401a"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (GNSS_RST_N) doesn't match net given by schematic (/GNSS_RST_N)",
+        "pads": [
+          {
+            "description": "Pad 8 [GNSS_RST_N] of U1 on Top Layer",
+            "pos": {
+              "x": 100.9086,
+              "y": 91.0936
+            },
+            "uuid": "bd66ae73-3c41-40b5-8fda-390dc62dc0ac"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetR2_1) doesn't match net given by schematic (Net-(U1-VCC_RF))",
+        "pads": [
+          {
+            "description": "Pad 9 [NetR2_1] of U1 on Top Layer",
+            "pos": {
+              "x": 100.9086,
+              "y": 92.1936
+            },
+            "uuid": "63193785-5cf8-4bd2-9fd1-7a74ed2f7547"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (RF_ANT) doesn't match net given by schematic (/RF_ANT)",
+        "pads": [
+          {
+            "description": "Pad 11 [RF_ANT] of U1 on Top Layer",
+            "pos": {
+              "x": 100.9086,
+              "y": 94.3936
+            },
+            "uuid": "26a88fca-aae7-4390-8a86-4fa039649a85"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(U1-LNA_EN-Pad14))",
+        "pads": [
+          {
+            "description": "Pad 14 [<no net>] of U1 on Top Layer",
+            "pos": {
+              "x": 112.9086,
+              "y": 94.3936
+            },
+            "uuid": "76c8ac93-aa9e-4ea7-8a1a-ae797e471d58"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(U1-RESERVED_5-Pad15))",
+        "pads": [
+          {
+            "description": "Pad 15 [<no net>] of U1 on Top Layer",
+            "pos": {
+              "x": 112.9086,
+              "y": 93.2936
+            },
+            "uuid": "c4cc5bad-de46-473a-be1b-4872032bf0b6"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(U1-RESERVED_6-Pad16))",
+        "pads": [
+          {
+            "description": "Pad 16 [<no net>] of U1 on Top Layer",
+            "pos": {
+              "x": 112.9086,
+              "y": 92.1936
+            },
+            "uuid": "b7b9a23b-0c4a-4ae4-8891-7f8e4a661a55"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(U1-RESERVED_7-Pad17))",
+        "pads": [
+          {
+            "description": "Pad 17 [<no net>] of U1 on Top Layer",
+            "pos": {
+              "x": 112.9086,
+              "y": 91.0936
+            },
+            "uuid": "5f6f00aa-7831-4de1-b6af-03bb9af2f98c"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(U1-RESERVED_8-Pad18))",
+        "pads": [
+          {
+            "description": "Pad 18 [<no net>] of U1 on Top Layer",
+            "pos": {
+              "x": 112.9086,
+              "y": 88.0936
+            },
+            "uuid": "f30b02ee-5dfb-4ce9-b510-17beb4137085"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(U1-RESERVED_9-Pad19))",
+        "pads": [
+          {
+            "description": "Pad 19 [<no net>] of U1 on Top Layer",
+            "pos": {
+              "x": 112.9086,
+              "y": 86.9936
+            },
+            "uuid": "584f79d1-15f1-477a-bc66-11fe63c7f25f"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetR3_1) doesn't match net given by schematic (Net-(U1-TXD))",
+        "pads": [
+          {
+            "description": "Pad 20 [NetR3_1] of U1 on Top Layer",
+            "pos": {
+              "x": 112.9086,
+              "y": 85.8936
+            },
+            "uuid": "aeb1d9ab-c0fb-496e-bb85-a45d3c2e4868"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetR4_1) doesn't match net given by schematic (Net-(U1-RXD))",
+        "pads": [
+          {
+            "description": "Pad 21 [NetR4_1] of U1 on Top Layer",
+            "pos": {
+              "x": 112.9086,
+              "y": 84.7936
+            },
+            "uuid": "7ebca327-ded6-492b-b2a7-8d4b30d2351d"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (V_BCKP) doesn't match net given by schematic (/V_BCKP)",
+        "pads": [
+          {
+            "description": "Pad 22 [V_BCKP] of U1 on Top Layer",
+            "pos": {
+              "x": 112.9086,
+              "y": 83.6936
+            },
+            "uuid": "d6989625-3890-4a98-afb8-9d94284ca845"
+          }
+        ]
+      },
+      {
+        "classification": "equivalent_automatic_net_name",
+        "description": "Pad net (NetC3_1) doesn't match net given by schematic (Net-(U1-VCC))",
+        "pads": [
+          {
+            "description": "Pad 23 [NetC3_1] of U1 on Top Layer",
+            "pos": {
+              "x": 112.9086,
+              "y": 82.5936
+            },
+            "uuid": "54502549-4427-4fbb-8ebc-a7950fe407df"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IMU_MISO) doesn't match net given by schematic (/IMU_MISO)",
+        "pads": [
+          {
+            "description": "Pad 1 [IMU_MISO] of U2 on Top Layer",
+            "pos": {
+              "x": 180.5491,
+              "y": 92.7474
+            },
+            "uuid": "c8559f7e-0e4d-4ea4-b271-bfeff355c0bb"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (SHUB_SDA) doesn't match net given by schematic (/SHUB_SDA)",
+        "pads": [
+          {
+            "description": "Pad 2 [SHUB_SDA] of U2 on Top Layer",
+            "pos": {
+              "x": 180.5491,
+              "y": 93.2474
+            },
+            "uuid": "c780e178-6475-4eb6-9ced-5bf7d0270d49"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (SHUB_SCL) doesn't match net given by schematic (/SHUB_SCL)",
+        "pads": [
+          {
+            "description": "Pad 3 [SHUB_SCL] of U2 on Top Layer",
+            "pos": {
+              "x": 180.5491,
+              "y": 93.7474
+            },
+            "uuid": "60b3747b-9d43-4551-a195-1c87f3b7200c"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IMU_INT1) doesn't match net given by schematic (/IMU_INT1)",
+        "pads": [
+          {
+            "description": "Pad 4 [IMU_INT1] of U2 on Top Layer",
+            "pos": {
+              "x": 180.5491,
+              "y": 94.2474
+            },
+            "uuid": "b1410451-bafb-4e3c-b2d8-c7a758787612"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (3V3_IMU) doesn't match net given by schematic (/3V3_IMU)",
+        "pads": [
+          {
+            "description": "Pad 5 [3V3_IMU] of U2 on Top Layer",
+            "pos": {
+              "x": 181.2116,
+              "y": 94.4099
+            },
+            "uuid": "4e6220f4-e607-43e9-a01f-c68a35955794"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (3V3_IMU) doesn't match net given by schematic (/3V3_IMU)",
+        "pads": [
+          {
+            "description": "Pad 8 [3V3_IMU] of U2 on Top Layer",
+            "pos": {
+              "x": 182.8741,
+              "y": 94.2474
+            },
+            "uuid": "6311af22-552b-43f6-9a11-7a1a15b9a12f"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IMU_INT2) doesn't match net given by schematic (/IMU_INT2)",
+        "pads": [
+          {
+            "description": "Pad 9 [IMU_INT2] of U2 on Top Layer",
+            "pos": {
+              "x": 182.8741,
+              "y": 93.7474
+            },
+            "uuid": "340182a3-7e2c-4f9a-8235-72be82285b45"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(U2-OCS_Aux-Pad10))",
+        "pads": [
+          {
+            "description": "Pad 10 [<no net>] of U2 on Top Layer",
+            "pos": {
+              "x": 182.8741,
+              "y": 93.2474
+            },
+            "uuid": "15a7b776-0eba-4f72-a0f8-5437ff375135"
+          }
+        ]
+      },
+      {
+        "classification": "isolated_schematic_pin_and_unassigned_source_pad",
+        "description": "Pad missing net given by schematic (unconnected-(U2-SDO_Aux-Pad11))",
+        "pads": [
+          {
+            "description": "Pad 11 [<no net>] of U2 on Top Layer",
+            "pos": {
+              "x": 182.8741,
+              "y": 92.7474
+            },
+            "uuid": "9a60bb0f-de1a-488e-9eb6-0e89f4aa92dd"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IMU_CS_N) doesn't match net given by schematic (/IMU_CS_N)",
+        "pads": [
+          {
+            "description": "Pad 12 [IMU_CS_N] of U2 on Top Layer",
+            "pos": {
+              "x": 182.2116,
+              "y": 92.5849
+            },
+            "uuid": "5d3bc4d5-52df-44ce-965f-044922aa1997"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IMU_SCLK) doesn't match net given by schematic (/IMU_SCLK)",
+        "pads": [
+          {
+            "description": "Pad 13 [IMU_SCLK] of U2 on Top Layer",
+            "pos": {
+              "x": 181.7116,
+              "y": 92.5849
+            },
+            "uuid": "0446d9a8-87c0-485d-9f02-f8b6525c986b"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (IMU_MOSI) doesn't match net given by schematic (/IMU_MOSI)",
+        "pads": [
+          {
+            "description": "Pad 14 [IMU_MOSI] of U2 on Top Layer",
+            "pos": {
+              "x": 181.2116,
+              "y": 92.5849
+            },
+            "uuid": "fb70fad0-3f58-412e-afe0-38b9cba866b3"
+          }
+        ]
+      },
+      {
+        "classification": "root_sheet_prefix",
+        "description": "Pad net (SHUB_SCL) doesn't match net given by schematic (/SHUB_SCL)",
+        "pads": [
+          {
+            "description": "Pad 1 [SHUB_SCL] of U3 on Top Layer",
+            "pos": {
+              "x": 180.9491,
+              "y": 107.5556
+            },
+            "uuid": "e8cef087-3e9f-4df5-be2f-31f587e85f0e"
+          }
+        ]
+      }
+    ]
+  }
+}
